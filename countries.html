@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macro Wire — Countries</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a.active, nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    button, input {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-height: 36px;
+    }
+    button { cursor: pointer; }
+    button.active, button:hover { border-color: var(--accent); color: var(--text); }
+
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+    .country-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      background: var(--panel-2);
+    }
+    .alert-ico { color: var(--warn); margin-left: 4px; }
+    .story {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .story:last-child { border-bottom: 0; }
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    footer {
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .country-grid { max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">MACRO WIRE</div>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+        <a class="active" href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+        <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
+        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
+        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+      </nav>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 data-i18n="title">World News by Country</h1>
+      <div id="summaryLine" class="meta">feed.json</div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Find a country…" style="flex:1 1 220px;" />
+        <button class="region-btn active" data-region="ALL">ALL</button>
+        <button class="region-btn" data-region="Asia-Pacific">Asia-Pacific</button>
+        <button class="region-btn" data-region="Europe">Europe</button>
+        <button class="region-btn" data-region="Middle East">Middle East</button>
+        <button class="region-btn" data-region="Africa">Africa</button>
+        <button class="region-btn" data-region="Americas">Americas</button>
+      </div>
+      <div class="filters">
+        <button class="tag-btn active" data-tag="all" data-i18n="tag_all">All stories</button>
+        <button class="tag-btn" data-tag="top" data-i18n="tag_top">Top stories</button>
+        <button class="tag-btn" data-tag="elections" data-i18n="tag_elections">Elections</button>
+        <button class="tag-btn" data-tag="alerts" data-i18n="tag_alerts">Gov alerts</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="card">
+        <div id="countryList" class="country-grid"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <h2 id="activeCountryTitle" style="margin:0;font-size:1rem;">ALL</h2>
+          <button id="clearCountryBtn" type="button" data-i18n="clear_country">Show all countries</button>
+        </div>
+        <div id="storiesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="sources">Sources: Public RSS feeds aggregated by update.py into feed.json. Headlines link to original publishers.</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      el: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'Παγκόσμιες Ειδήσεις ανά Χώρα',
+        tag_all: 'Όλα', tag_top: 'Κορυφαία', tag_elections: 'Εκλογές', tag_alerts: 'Κυβ. ειδοποιήσεις',
+        clear_country: 'Όλες οι χώρες',
+        sources: 'Πηγές: Δημόσια RSS feeds μέσω update.py στο feed.json. Οι τίτλοι οδηγούν στις αρχικές πηγές.'
+      },
+      en: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'World News by Country',
+        tag_all: 'All stories', tag_top: 'Top stories', tag_elections: 'Elections', tag_alerts: 'Gov alerts',
+        clear_country: 'Show all countries',
+        sources: 'Sources: Public RSS feeds aggregated by update.py into feed.json. Headlines link to original publishers.'
+      }
+    };
+
+    const SAMPLE_COUNTRIES = [
+      { name: 'United States', region: 'Americas', count: 70, alert: true },
+      { name: 'Russia', region: 'Europe', count: 102, alert: false },
+      { name: 'Israel', region: 'Middle East', count: 73, alert: false },
+      { name: 'Iran', region: 'Middle East', count: 73, alert: true },
+      { name: 'Ukraine', region: 'Europe', count: 67, alert: false },
+      { name: 'Congo', region: 'Africa', count: 60, alert: true },
+      { name: 'India', region: 'Asia-Pacific', count: 55, alert: false },
+      { name: 'China', region: 'Asia-Pacific', count: 42, alert: false },
+      { name: 'United Kingdom', region: 'Europe', count: 19, alert: true },
+      { name: 'Greece', region: 'Europe', count: 11, alert: false }
+    ];
+
+    let lang = localStorage.getItem('mw_lang') || 'el';
+    let region = 'ALL';
+    let tag = 'all';
+    let selectedCountry = '';
+    let search = '';
+    let countries = SAMPLE_COUNTRIES;
+    let stories = [];
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      render();
+    }
+
+    function render() {
+      const filteredCountries = countries.filter((c) => {
+        const matchRegion = region === 'ALL' || c.region === region;
+        const matchSearch = !search || c.name.toLowerCase().includes(search.toLowerCase());
+        const matchTag = tag !== 'alerts' || c.alert;
+        return matchRegion && matchSearch && matchTag;
+      });
+
+      document.getElementById('summaryLine').textContent =
+        `${filteredCountries.length} countries · ${stories.length} stories`;
+
+      document.getElementById('countryList').innerHTML = filteredCountries.map((c) => `
+        <button type="button" class="country-btn ${selectedCountry === c.name ? 'active' : ''}" data-country="${c.name}">
+          <span>${c.name}${c.alert ? '<span class="alert-ico">📢</span>' : ''}</span>
+          <span class="meta">${c.count}</span>
+        </button>
+      `).join('') || '<div class="meta">—</div>';
+
+      document.querySelectorAll('.country-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCountry = btn.getAttribute('data-country');
+          render();
+        });
+      });
+
+      document.getElementById('activeCountryTitle').textContent = selectedCountry || (lang === 'el' ? 'Όλες οι χώρες' : 'All countries');
+
+      const filteredStories = stories.filter((s) => {
+        const matchCountry = !selectedCountry || (s.country || '').toLowerCase() === selectedCountry.toLowerCase();
+        const matchRegion = region === 'ALL' || (s.region || '') === region;
+        const matchTag = tag === 'all' || (s.tags || []).includes(tag) || (tag === 'top' && s.critical);
+        return matchCountry && matchRegion && matchTag;
+      });
+
+      document.getElementById('storiesList').innerHTML = filteredStories.length
+        ? filteredStories.map((s) => `
+            <div class="story">
+              <div>
+                <span class="pill">${s.country || 'World'}</span>
+                <span class="pill">${s.category || 'Wire'}</span>
+                <a href="${s.url || '#'}" target="_blank" rel="noopener noreferrer">${s.title || ''}</a>
+              </div>
+              <div class="meta">${s.source || ''} · ${s.time || ''}</div>
+            </div>
+          `).join('')
+        : `<div class="meta">${lang === 'el' ? 'Δεν υπάρχουν καταχωρημένες ειδήσεις στο feed.json για αυτό το φίλτρο.' : 'No stories in feed.json for this filter yet.'}</div>`;
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('./feed.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.countries) && data.countries.length) countries = data.countries;
+          if (Array.isArray(data.wire)) stories = data.wire;
+        }
+      } catch (_) {}
+      render();
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      applyLang();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      search = e.target.value.trim();
+      render();
+    });
+    document.querySelectorAll('.region-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        region = btn.getAttribute('data-region');
+        document.querySelectorAll('.region-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+    document.querySelectorAll('.tag-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tag = btn.getAttribute('data-tag');
+        document.querySelectorAll('.tag-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+    document.getElementById('clearCountryBtn').addEventListener('click', () => {
+      selectedCountry = '';
+      render();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    applyLang();
+    loadData();
+  </script>
+</body>
+</html>
