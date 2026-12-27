@@ -110,6 +110,15 @@
       border-radius: 8px;
       padding: 14px;
     }
+    .intro-card {
+      background: var(--panel-2);
+      border-left: 4px solid var(--accent);
+    }
+    .intro-card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 0.88rem;
+    }
     h1 { margin: 0 0 4px; font-size: 1.2rem; }
     h2 { margin: 0 0 10px; font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
     .meta { color: var(--muted); font-size: 0.78rem; }
@@ -236,6 +245,13 @@
   </header>
 
   <main>
+    <section class="card intro-card">
+      <h2 data-i18n="about_title">Τι βλέπετε σε αυτή τη σελίδα</h2>
+      <p data-i18n="about_text">
+        Ζωντανό στιγμιότυπο (snapshot) της τρέχουσας εναέριας δραστηριότητας, βασισμένο στην ιδέα του Kyle McDonald. Ο δείκτης παρακολουθεί σε πραγματικό χρόνο τον αριθμό των ιδιωτικών / VIP τζετ που πετούν ταυτόχρονα (καθώς και στρατιωτικά και μη ταυτοποιημένα αεροσκάφη) από δημόσια δεδομένα ADS-B (adsb.fi). Η απότομη αύξηση ιδιωτικών τζετ ή στρατιωτικών πτήσεων χρησιμοποιείται ως άτυπος δείκτης αυξημένης γεωπολιτικής κινητικότητας, δεν αποτελεί επίσημη στρατιωτική ή κρατική προειδοποίηση. Η ιδέα είναι ότι αν συμβεί κάποιο τρομακτικό γεγονός, οι έχοντες τον πλούτο και πρόσβαση σε εμπιστευτικές πληροφορίες (intelligence), θα απογειωθούν αμέσως με τα ιδιωτικά Jet τους για να αποφύγουν οποιαδήποτε επίθεση/καταστροφή.
+      </p>
+    </section>
+
     <section class="card">
       <div class="hero-top">
         <div>
@@ -337,6 +353,8 @@
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         back_footer: '← Επιστροφή στην αρχική',
         refresh: 'ΑΝΑΝΕΩΣΗ',
+        about_title: 'Τι βλέπετε σε αυτή τη σελίδα',
+        about_text: 'Ζωντανό στιγμιότυπο (snapshot) της τρέχουσας εναέριας δραστηριότητας, βασισμένο στην ιδέα του Kyle McDonald. Ο δείκτης παρακολουθεί σε πραγματικό χρόνο τον αριθμό των ιδιωτικών / VIP τζετ που πετούν ταυτόχρονα (καθώς και στρατιωτικά και μη ταυτοποιημένα αεροσκάφη) από δημόσια δεδομένα ADS-B (adsb.fi). Η απότομη αύξηση ιδιωτικών τζετ ή στρατιωτικών πτήσεων χρησιμοποιείται ως άτυπος δείκτης αυξημένης γεωπολιτικής κινητικότητας, δεν αποτελεί επίσημη στρατιωτική ή κρατική προειδοποίηση. Η ιδέα είναι ότι αν συμβεί κάποιο τρομακτικό γεγονός, οι έχοντες τον πλούτο και πρόσβαση σε εμπιστευτικές πληροφορίες (intelligence), θα απογειωθούν αμέσως με τα ιδιωτικά Jet τους για να αποφύγουν οποιαδήποτε επίθεση/καταστροφή.',
         title: 'Doomsday Tracker — Παγκόσμια Αεροπλοΐα & Κίνδυνος',
         subtitle: 'Αναλυτική εικόνα πτήσεων, αποκλίσεων από τη βάση (σ) και κινδύνου, εμπνευσμένη από το Apocalypse Early Warning System.',
         last_update: 'Τελευταία ενημέρωση',
@@ -383,6 +401,8 @@
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         back_footer: '← Back to dashboard',
         refresh: 'REFRESH',
+        about_title: 'What you are seeing on this page',
+        about_text: 'A live snapshot of current airborne activity, inspired by Kyle McDonald. This tracker monitors the real-time count of private / VIP jets flying simultaneously (alongside military and untracked aircraft) from public ADS-B data (adsb.fi). Spikes in private jets or military flights serve as an informal indicator of heightened geopolitical movement and are not an official military or government alert. The idea is that if a major, terrifying event is about to unfold, those with wealth and access to privileged intelligence would take off immediately in their private jets to avoid an attack or catastrophe.',
         title: 'Doomsday Tracker — Global Aviation & Flight Risk',
         subtitle: 'Detailed flight snapshot, baseline deviation (σ), and risk breakdown inspired by the Apocalypse Early Warning System.',
         last_update: 'Last Update',
