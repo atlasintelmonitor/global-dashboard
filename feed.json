@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 15:59 UTC",
+  "updated_at": "2026-12-27 16:36 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$49,894"
+      "value": "$49,860"
     }
   ],
   "briefs": [
@@ -26,11 +26,11 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 5"
+      "summary": "Wire items: 4"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 41"
+      "summary": "Wire items: 42"
     },
     {
       "code": "RU",
@@ -42,7 +42,7 @@
       "title": "Funeral taking place for Hezbollah commander killed in Israeli strike",
       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "12:53 UTC",
+      "time": "16:28 UTC",
       "country": "Israel",
       "region": "Middle East",
       "category": "Alert",
@@ -74,17 +74,6 @@
       "critical": false
     },
     {
-      "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
-      "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "12:01 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "El Niño-linked heatwave in Bolivia kills 13, president says",
       "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -99,7 +88,7 @@
       "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
       "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "15:04 UTC",
+      "time": "16:00 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -111,6 +100,28 @@
       "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "15:37 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "16:09 UTC",
+      "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+      "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:01 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -245,17 +256,6 @@
       "time": "20:33 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
-      "url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "19:53 UTC",
-      "country": "United States",
-      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -506,7 +506,7 @@
       "title": "Two police motorcyclists seriously injured in M40 crash",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "15:58 UTC",
+      "time": "16:31 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -967,8 +967,8 @@
       "alert": false
     },
     {
-      "name": "Iran",
-      "region": "Middle East",
+      "name": "France",
+      "region": "Europe",
       "count": 2,
       "alert": false
     },
@@ -991,8 +991,8 @@
       "alert": false
     },
     {
-      "name": "France",
-      "region": "Europe",
+      "name": "Iran",
+      "region": "Middle East",
       "count": 1,
       "alert": false
     },
@@ -1030,7 +1030,7 @@
     },
     {
       "name": "Atlassian",
-      "status": "operational"
+      "status": "unknown"
     },
     {
       "name": "USGS Quakes",
