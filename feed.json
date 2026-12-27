@@ -12,9 +12,16 @@
       "Shipping disruptions reported at Strait of Hormuz and Bab el-Mandeb",
       "56 reported strike events in the last 24 hours",
       "WHO Ebola emergency active in DRC (elevated CFR)"
+    ],
+    "drivers_el": [
+      "12 ενεργές ζώνες συγκρούσεων με διασυνοριακή κλιμάκωση",
+      "Αναφορές διαταραχών στη ναυτιλία σε Ορμούζ και Μπαμπ ελ-Μαντέμπ",
+      "56 καταγεγραμμένα πλήγματα το τελευταίο 24ωρο",
+      "Ενεργή έκτακτη ανάγκη Έμπολα (ΠΟΥ) στη ΛΔ Κονγκό με αυξημένη θνητότητα"
     ]
   },
   "brief": "Global risk sentiment remains bifurcated: equities rally on trade truce headlines despite chip export restriction bills, while energy chokepoints and sovereign yields (UST 10Y > 5.0%) signal persistent macro-financial stress. Central bank gold accumulation continues.",
+  "brief_el": "Το παγκόσμιο κλίμα κινδύνου παραμένει διχασμένο: οι μετοχές ενισχύονται λόγω ειδήσεων για εμπορική εκεχειρία παρά τα νομοσχέδια περιορισμών στα μικροτσίπ, ενώ τα θαλάσσια στενά ενέργειας και οι αποδόσεις ομολόγων (10ετές ΗΠΑ > 5,0%) δείχνουν επίμονη μακροοικονομική πίεση. Οι κεντρικές τράπεζες συνεχίζουν τις αγορές χρυσού.",
   "markets": [
     { "group": "EQUITIES", "symbol": "SPX", "name": "S&P 500", "price": "7,430.93", "chg_1d": "+0.71%", "chg_5d": "+3.26%", "dir": "up" },
     { "group": "EQUITIES", "symbol": "NDX", "name": "Nasdaq 100", "price": "28,003.51", "chg_1d": "+0.50%", "chg_5d": "+2.81%", "dir": "up" },
@@ -30,33 +37,68 @@
     { "group": "COMMODITIES", "symbol": "BTC", "name": "Bitcoin", "price": "$49,694.95", "chg_1d": "+0.81%", "chg_5d": "+4.15%", "dir": "up" }
   ],
   "flash": [
-    { "time": "08:12 UTC", "region": "MIDDLE EAST", "severity": "DISRUPTED", "title": "Strait of Hormuz: Tanker incidents and mine warnings trigger rerouting advisories", "source": "UKMTO / Wire" },
-    { "time": "07:45 UTC", "region": "EUROPE", "severity": "DISRUPTED", "title": "Kyiv missile strikes reported post-truce; freight vessel hit near Odesa port", "source": "Reuters / AP" },
-    { "time": "06:30 UTC", "region": "AFRICA", "severity": "TIGHTENING", "title": "Khartoum accuses Addis Ababa over cross-border RSF staging; Ethiopia denies", "source": "Wire" },
-    { "time": "05:55 UTC", "region": "CYBER", "severity": "DISRUPTED", "title": "Elevated GPS spoofing reports affecting civil aviation corridors in Eastern Med & UK", "source": "GPSJAM / CISA" },
-    { "time": "04:20 UTC", "region": "HEALTH", "severity": "TIGHTENING", "title": "WHO issues updated sitrep on DRC Ebola outbreak; neighboring border screening raised", "source": "WHO" }
+    {
+      "time": "08:12 UTC",
+      "region": "MIDDLE EAST",
+      "severity": "DISRUPTED",
+      "title": "Strait of Hormuz: Tanker incidents and mine warnings trigger rerouting advisories",
+      "title_el": "Στενά του Ορμούζ: Περιστατικά με δεξαμενόπλοια και προειδοποιήσεις για νάρκες οδηγούν σε αλλαγές πορείας.",
+      "source": "UKMTO / Wire"
+    },
+    {
+      "time": "07:45 UTC",
+      "region": "EUROPE",
+      "severity": "DISRUPTED",
+      "title": "Kyiv missile strikes reported post-truce; freight vessel hit near Odesa port",
+      "title_el": "Πυραυλικά πλήγματα στο Κίεβο μετά την εκεχειρία· εμπορικό πλοίο επλήγη κοντά στην Οδησσό.",
+      "source": "Reuters / AP"
+    },
+    {
+      "time": "06:30 UTC",
+      "region": "AFRICA",
+      "severity": "TIGHTENING",
+      "title": "Khartoum accuses Addis Ababa over cross-border RSF staging; Ethiopia denies",
+      "title_el": "Το Χαρτούμ κατηγορεί την Αντίς Αμπέμπα για διασυνοριακή διέλευση των RSF· η Αιθιοπία το αρνείται.",
+      "source": "Wire"
+    },
+    {
+      "time": "05:55 UTC",
+      "region": "CYBER",
+      "severity": "DISRUPTED",
+      "title": "Elevated GPS spoofing reports affecting civil aviation corridors in Eastern Med & UK",
+      "title_el": "Αυξημένες αναφορές παρεμβολών GPS σε διαδρόμους πολιτικής αεροπορίας σε Ανατολική Μεσόγειο και Ηνωμένο Βασίλειο.",
+      "source": "GPSJAM / CISA"
+    },
+    {
+      "time": "04:20 UTC",
+      "region": "HEALTH",
+      "severity": "TIGHTENING",
+      "title": "WHO issues updated sitrep on DRC Ebola outbreak; neighboring border screening raised",
+      "title_el": "Νέα έκθεση του ΠΟΥ για τον Έμπολα στη ΛΔ Κονγκό· ενισχυμένοι έλεγχοι στα γειτονικά σύνορα.",
+      "source": "WHO"
+    }
   ],
   "chokepoints": [
-    { "name": "Strait of Hormuz", "status": "DISRUPTED", "note": "46 maritime security alerts (72h)" },
-    { "name": "Bab el-Mandeb", "status": "DISRUPTED", "note": "Persistent drone/missile threat" },
-    { "name": "Suez Canal", "status": "TIGHTENING", "note": "Continued Cape of Good Hope diversions" },
-    { "name": "Bosphorus Strait", "status": "TIGHTENING", "note": "Black Sea transit insurance elevated" },
-    { "name": "Panama Canal", "status": "STABLE", "note": "Normal draft and daily transit slots" },
-    { "name": "Strait of Malacca", "status": "STABLE", "note": "Uninterrupted commercial flow" }
+    { "name": "Strait of Hormuz", "status": "DISRUPTED", "note": "46 maritime security alerts (72h)", "note_el": "46 ειδοποιήσεις ναυτικής ασφάλειας (72ωρο)" },
+    { "name": "Bab el-Mandeb", "status": "DISRUPTED", "note": "Persistent drone/missile threat", "note_el": "Συνεχής απειλή drones και πυραύλων" },
+    { "name": "Suez Canal", "status": "TIGHTENING", "note": "Continued Cape of Good Hope diversions", "note_el": "Συνεχείς εκτροπές μέσω Ακρωτηρίου Καλής Ελπίδος" },
+    { "name": "Bosphorus Strait", "status": "TIGHTENING", "note": "Black Sea transit insurance elevated", "note_el": "Αυξημένα ασφάλιστρα διέλευσης στη Μαύρη Θάλασσα" },
+    { "name": "Panama Canal", "status": "STABLE", "note": "Normal draft and daily transit slots", "note_el": "Κανονικό βύθισμα και ημερήσιες διελεύσεις" },
+    { "name": "Strait of Malacca", "status": "STABLE", "note": "Uninterrupted commercial flow", "note_el": "Αδιάλειπτη εμπορική ροή" }
   ],
   "ports": [
-    { "name": "Odesa (UA)", "status": "DISRUPTED", "note": "Vessel strike reported" },
-    { "name": "Basra (IQ)", "status": "DISRUPTED", "note": "Drone risk near terminals" },
-    { "name": "Hodeidah (YE)", "status": "DISRUPTED", "note": "Restricted access" },
-    { "name": "Rotterdam (NL)", "status": "TIGHTENING", "note": "Post-cyber incident review" },
-    { "name": "Manila (PH)", "status": "TIGHTENING", "note": "Berth congestion" },
-    { "name": "Durban (ZA)", "status": "TIGHTENING", "note": "Outer anchorage queues" }
+    { "name": "Odesa (UA)", "status": "DISRUPTED", "note": "Vessel strike reported", "note_el": "Αναφορά πλήγματος σε πλοίο" },
+    { "name": "Basra (IQ)", "status": "DISRUPTED", "note": "Drone risk near terminals", "note_el": "Κίνδυνος drones κοντά σε τερματικούς" },
+    { "name": "Hodeidah (YE)", "status": "DISRUPTED", "note": "Restricted access", "note_el": "Περιορισμένη πρόσβαση" },
+    { "name": "Rotterdam (NL)", "status": "TIGHTENING", "note": "Post-cyber incident review", "note_el": "Έλεγχος μετά από κυβερνοπεριστατικό" },
+    { "name": "Manila (PH)", "status": "TIGHTENING", "note": "Berth congestion", "note_el": "Συμφόρηση θέσεων πρόσδεσης" },
+    { "name": "Durban (ZA)", "status": "TIGHTENING", "note": "Outer anchorage queues", "note_el": "Αναμονές στο εξωτερικό αγκυροβόλιο" }
   ],
   "health": [
-    { "name": "Ebola (DRC)", "status": "DISRUPTED", "cases": "13,759", "note": "6,917+ fatalities (~50.3% CFR)" },
-    { "name": "Avian Flu H5N1 (US)", "status": "TIGHTENING", "cases": "76", "note": "Human cases monitored" },
-    { "name": "Measles (US)", "status": "TIGHTENING", "cases": "9,210", "note": "Multi-state clusters" },
-    { "name": "Mpox (Toronto)", "status": "TIGHTENING", "cases": "113", "note": "Localized outbreak" }
+    { "name": "Ebola (DRC)", "status": "DISRUPTED", "cases": "13,759", "note": "6,917+ fatalities (~50.3% CFR)", "note_el": "6.917+ θάνατοι (~50,3% θνητότητα)" },
+    { "name": "Avian Flu H5N1 (US)", "status": "TIGHTENING", "cases": "76", "note": "Human cases monitored", "note_el": "Παρακολούθηση κρουσμάτων σε ανθρώπους" },
+    { "name": "Measles (US)", "status": "TIGHTENING", "cases": "9,210", "note": "Multi-state clusters", "note_el": "Συρροές σε πολλαπλές πολιτείες" },
+    { "name": "Mpox (Toronto)", "status": "TIGHTENING", "cases": "113", "note": "Localized outbreak", "note_el": "Τοπική έξαρση" }
   ],
   "essentials": [
     { "name": "Crude Oil", "status": "DISRUPTED" },
