@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atlas — Preparedness Gear</title>
+  <title>Atlas Intel Monitor — Gear</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -26,7 +26,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -90,7 +90,7 @@
       border-radius: 6px;
       padding: 7px 11px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       min-height: 36px;
     }
@@ -111,7 +111,7 @@
     }
     h1 { margin: 0 0 6px; font-size: 1.2rem; }
     h2 { margin: 0 0 10px; font-size: 0.96rem; color: var(--accent); }
-    .meta { color: var(--muted); font-size: 0.8rem; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
     .cat-nav {
       display: flex;
       flex-wrap: wrap;
@@ -159,7 +159,7 @@
 <body>
   <header>
     <div class="topbar">
-      <a class="brand" href="./index.html">ATLAS</a>
+      <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
       <nav aria-label="Main navigation">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -172,6 +172,7 @@
       </nav>
       <div class="controls">
         <button id="langBtn" type="button">EN / ΕΛ</button>
+        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
       </div>
     </div>
   </header>
@@ -206,7 +207,7 @@
       el: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: 'Οδηγός Εξοπλισμού Ετοιμότητας',
         subtitle: 'Εξοπλισμός ετοιμότητας ανά απειλή. 100% ουδέτερος οδηγός χωρίς affiliate links. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες.',
         cat_water: 'Νερό', cat_food: 'Τρόφιμα', cat_power: 'Ενέργεια & Φως',
@@ -219,7 +220,7 @@
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         title: 'Preparedness Gear Guide',
         subtitle: 'Gear organized by threat. 100% neutral guide with zero affiliate links. Start with water and food, then power and comms.',
         cat_water: 'Water', cat_food: 'Food storage', cat_power: 'Power & light',
@@ -410,6 +411,7 @@
       lang = lang === 'el' ? 'en' : 'el';
       applyLang();
     });
+    document.getElementById('refreshBtn').addEventListener('click', () => location.reload());
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
