@@ -27,8 +27,6 @@ GOV_FEEDS = [
 ]
 
 # Μορφή: (name, region, pattern, ignore_case)
-# Το ignore_case=False σε US/EU αποτρέπει να πιάνει λέξεις όπως το "us" ("εμάς").
-# Η United States είναι στο τέλος ώστε να έχουν προτεραιότητα άλλες χώρες (π.χ. China vs US curbs).
 COUNTRY_RULES = [
     ("United Kingdom", "Europe", r"\b(?:U\.?K\.?|United Kingdom|Great Britain|Britain|British|England|Scotland|Wales|Northern Ireland|London|Edinburgh|Belfast|Westminster|Downing Street)\b", True),
     ("Greece", "Europe", r"\b(greece|greek|athens|aegean|thessaloniki)\b", True),
@@ -55,9 +53,6 @@ NAVAL_KEYWORDS = re.compile(
     re.I,
 )
 
-# Τύποι ελέγχου:
-# - "statuspage": Atlassian Statuspage API v2 (indicator: none/minor/major/critical/maintenance)
-# - "http": απλός έλεγχος διαθεσιμότητας HTTP 2xx/3xx (για υπηρεσίες χωρίς δημόσιο Statuspage JSON)
 STATUS_CHECKS = [
     ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/status.json", "statuspage"),
     ("GitHub", "https://www.githubstatus.com/api/v2/status.json", "statuspage"),
@@ -73,6 +68,13 @@ STATUS_CHECKS = [
 MIL_ENDPOINTS = [
     "https://opendata.adsb.fi/api/v2/mil",
     "https://api.adsb.fi/v2/mil",
+]
+
+# Συντεταγμένες για live μετρήσεις Safecast (ακτίνα αναζήτησης σε μέτρα)
+RAD_TARGETS = [
+    ("Athens (Safecast)", 37.9838, 23.7275, 50000),
+    ("Edinburgh (Safecast)", 55.9533, -3.1883, 60000),
+    ("Vienna (Safecast)", 48.2082, 16.3738, 50000),
 ]
 
 
@@ -178,7 +180,6 @@ def load_wire_and_countries():
             continue
 
         for title, link, pub_time in items:
-            # Αποφυγή διπλότυπων άρθρων (π.χ. κοινά μεταξύ BBC World και BBC Europe)
             title_key = title.strip().lower()
             if title_key in seen_titles:
                 continue
@@ -279,39 +280,67 @@ def load_gov_alerts(wire):
 
 def load_radiation():
     stations = []
-    seen = set()
-    try:
-        data = fetch_json("https://data.epa.ie/radmon/api/v1/measurements?per_page=25", timeout=12)
-        records = data.get("items") or data.get("results") or data.get("data") or (data if isinstance(data, list) else [])
-        for rec in records:
-            if not isinstance(rec, dict):
-                continue
-            station = (
-                rec.get("station_name")
-                or rec.get("site_name")
-                or rec.get("location")
-                or rec.get("station")
-                or "EPA IE"
+
+    # 1. Safecast public API (live μετρήσεις γύρω από Αθήνα, Εδιμβούργο, Βιέννη)
+    for label, lat, lon, dist in RAD_TARGETS:
+        try:
+            url = (
+                f"https://api.safecast.org/measurements.json"
+                f"?distance={dist}&latitude={lat}&longitude={lon}&order=captured_at+desc&per_page=5"
             )
-            val = rec.get("value")
-            unit = (rec.get("unit") or "").lower()
-            if station in seen or val is None:
+            data = fetch_json(url, timeout=12)
+            if not isinstance(data, list):
                 continue
-            try:
+            for rec in data:
+                val = rec.get("value")
+                unit = (rec.get("unit") or "").lower()
+                if val is None:
+                    continue
                 num = float(val)
-            except (TypeError, ValueError):
-                continue
-            if "usv" in unit or "µsv" in unit or "μsv" in unit:
-                num = num * 1000.0
-            seen.add(station)
-            stations.append({
-                "station": f"{station} (IE EPA)",
-                "value": round(num, 1),
-            })
-            if len(stations) >= 6:
+                if num <= 0:
+                    continue
+                # Μετατροπή CPM -> nSv/h (προσεγγιστικός συντελεστής bGeigie ~ 1/0.334 -> ~3.0 nSv/h ανά CPM)
+                if unit == "cpm":
+                    nsvh = round(num * 3.0, 1)
+                elif "usv" in unit or "µsv" in unit or "μsv" in unit:
+                    nsvh = round(num * 1000.0, 1)
+                else:
+                    nsvh = round(num, 1)
+                stations.append({
+                    "station": label,
+                    "value": nsvh,
+                })
                 break
-    except Exception:
-        pass
+        except Exception:
+            continue
+
+    # 2. Fallback: Γερμανικό BfS ODL-Info (επίσημο ευρωπαϊκό δίκτυο)
+    if len(stations) < 3:
+        try:
+            bfs_url = (
+                "https://www.imis.bfs.de/ogc/opendata/ows"
+                "?service=WFS&version=1.1.0&request=GetFeature"
+                "&typeName=opendata:odlinfo_odl_1h_latest"
+                "&outputFormat=application/json&maxFeatures=3"
+            )
+            data = fetch_json(bfs_url, timeout=12)
+            for feat in (data.get("features") or []):
+                props = feat.get("properties") or {}
+                name = props.get("name") or props.get("id") or "EU Station"
+                val = props.get("value")
+                if val is None:
+                    continue
+                # Το BfS δίνει µSv/h -> πολλαπλασιάζουμε επί 1000 για nSv/h
+                nsvh = round(float(val) * 1000.0, 1)
+                stations.append({
+                    "station": f"{name} (BfS EU)",
+                    "value": nsvh,
+                })
+                if len(stations) >= 6:
+                    break
+        except Exception:
+            pass
+
     return stations
 
 
