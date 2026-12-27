@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 17:25 UTC",
+  "updated_at": "2026-12-27 17:57 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$49,874"
+      "value": "$49,963"
     }
   ],
   "briefs": [
@@ -39,10 +39,10 @@
   ],
   "wire": [
     {
-      "title": "Funeral taking place for Hezbollah commander killed in Israeli strike",
+      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "16:28 UTC",
+      "time": "17:51 UTC",
       "country": "Israel",
       "region": "Middle East",
       "category": "Alert",
@@ -679,7 +679,7 @@
       "critical": false
     },
     {
-      "title": "At least 21 killed in stadium crush before French rapper’s Cameroon show",
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
       "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
       "source": "Guardian World",
       "time": "16:48 UTC",
