@@ -248,14 +248,20 @@
 
     <section class="card">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
+      <div class="card-note" data-i18n="brief_note">
+        Πλήθος πρόσφατων άρθρων ειδήσεων ανά περιοχή από τα δημόσια RSS feeds.
+      </div>
       <div id="briefGrid" class="grid-4"></div>
     </section>
 
     <section class="grid-2">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h2 style="margin:0;" data-i18n="wire_title">Latest from the wire</h2>
+          <h2 style="margin:0;" data-i18n="wire_title">Latest news articles</h2>
           <button id="toggleWireBtn" type="button">Show all</button>
+        </div>
+        <div class="card-note" data-i18n="wire_note">
+          Ζωντανή ροή τίτλων άρθρων από διεθνή πρακτορεία.
         </div>
         <div id="wireList" class="wire-list"></div>
       </div>
@@ -311,7 +317,11 @@
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
-        brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)', wire_title: 'Τελευταίες ειδήσεις',
+        brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)',
+        brief_note: 'Πλήθος πρόσφατων άρθρων ειδήσεων ανά περιοχή από τα δημόσια RSS feeds.',
+        brief_prefix: 'Άρθρα ειδήσεων',
+        wire_title: 'Τελευταία άρθρα ειδήσεων',
+        wire_note: 'Ζωντανή ροή τίτλων άρθρων από διεθνή πρακτορεία.',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
         mil_title: 'Στρατιωτικά Αεροσκάφη',
         mil_note: 'Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).',
@@ -328,7 +338,11 @@
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
-        brief_title: 'Country Brief (UK / US / EU / RU)', wire_title: 'Latest from the wire',
+        brief_title: 'Country Brief (UK / US / EU / RU)',
+        brief_note: 'Count of recent news articles per region from public RSS feeds.',
+        brief_prefix: 'News articles',
+        wire_title: 'Latest news articles',
+        wire_note: 'Live feed of article headlines from international news agencies.',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
         mil_title: 'Military Aircraft',
         mil_note: 'Public ADS-B snapshot (no full radar coverage or history log). FL = Flight Level (altitude × 100 ft).',
@@ -355,7 +369,7 @@
         { code: 'UK', summary: 'Weather & civil alerts active' },
         { code: 'US', summary: 'NWS & CISA feeds nominal' },
         { code: 'EU', summary: 'MeteoAlarm regional notices' },
-        { code: 'RU', summary: 'Wire monitoring active' }
+        { code: 'RU', summary: 'Article monitoring active' }
       ],
       wire: [],
       systems: [],
@@ -370,6 +384,11 @@
     let showAllWire = false;
     let feedData = { ...FALLBACK_FEED };
     let feedStatus = 'fallback';
+
+    function formatBriefSummary(summary) {
+      if (!summary) return '—';
+      return summary.replace(/^Wire items:/i, `${I18N[lang].brief_prefix}:`);
+    }
 
     function applyLang() {
       document.documentElement.lang = lang;
@@ -406,7 +425,7 @@
       renderList('briefGrid', feedData.briefs, (b) => `
         <div class="card" style="padding:10px;">
           <div class="kpi-label">${b.code}</div>
-          <div style="font-size:0.84rem;margin-top:4px;">${b.summary}</div>
+          <div style="font-size:0.84rem;margin-top:4px;">${formatBriefSummary(b.summary)}</div>
         </div>
       `);
 
