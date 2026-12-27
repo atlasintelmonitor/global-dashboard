@@ -376,4 +376,123 @@
         't-g1-h': t.g1h, 't-g1-t': t.g1t, 't-g2-h': t.g2h, 't-g2-t': t.g2t, 't-g3-h': t.g3h, 't-g3-t': t.g3t,
         't-footer-left': t.footerLeft, 't-footer-right': t.footerRight
       };
-      for (const
+      for (const [id, val] of Object.entries(map)) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+    }
+
+    function render(data) {
+      const t = I18N[currentLang] || I18N.en;
+      applyStaticLabels(t);
+
+      const rawMode = (data.meta?.source_mode || 'LIVE').replace(/DEMO\s*/i, '').trim() || 'LIVE';
+      document.getElementById('feed-mode').textContent = rawMode;
+      const ts = data.meta?.updated_utc ? data.meta.updated_utc.replace('T', ' ').replace('Z', ' UTC') : '--';
+      document.getElementById('updated-at').textContent = `${t.updated} ${ts}`;
+
+      const lbl = t.threatLabel[(data.threat.label || '').toUpperCase()] || data.threat.label;
+      document.getElementById('threat-value').textContent = `${t.levelPrefix} ${data.threat.level} · ${lbl}`;
+
+      const briefText = (currentLang === 'el' && data.brief_el) ? data.brief_el : (data.brief || '');
+      document.getElementById('threat-brief').textContent = briefText;
+
+      const driversArr = (currentLang === 'el' && data.threat.drivers_el?.length)
+        ? data.threat.drivers_el
+        : (data.threat.drivers || []);
+      document.getElementById('threat-drivers').innerHTML = driversArr.map(d => `<li>${d}</li>`).join('');
+
+      const marketsBody = document.getElementById('markets-body');
+      const groups = [...new Set((data.markets || []).map(m => m.group))];
+      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ${t.items}`;
+      marketsBody.innerHTML = groups.map(g => {
+        const gLabel = t.groups[g] || g;
+        const rows = data.markets.filter(m => m.group === g).map(m => `
+          <tr>
+            <td class="mono" style="font-weight:600;">${m.symbol}</td>
+            <td class="muted">${m.name}</td>
+            <td class="num mono" style="font-weight:500;">${m.price}</td>
+            <td class="num mono ${dirClass(m.chg_1d)}">${m.chg_1d}</td>
+            <td class="num mono ${dirClass(m.chg_5d)}">${m.chg_5d}</td>
+          </tr>
+        `).join('');
+        return `<tr class="group-row"><td colspan="5">${gLabel}</td></tr>${rows}`;
+      }).join('');
+
+      const flashEl = document.getElementById('flash-list');
+      document.getElementById('flash-count').textContent = `${(data.flash || []).length} ${t.events}`;
+      flashEl.innerHTML = (data.flash || []).map(f => `
+        <div class="flash-item">
+          <div class="flash-time mono">${f.time}</div>
+          <div>
+            <div class="flash-meta">
+              <span class="${badgeClass(f.severity)}">${translateStatus(f.severity, t)}</span>
+              <span class="flash-region">${t.regions[(f.region || '').toUpperCase()] || f.region}</span>
+            </div>
+            <div class="flash-title">${pickLang(f, 'title')}</div>
+            <div class="flash-source mono">${f.source}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const renderStatusList = (items, targetId, countId) => {
+        document.getElementById(countId).textContent = `${(items || []).length}`;
+        document.getElementById(targetId).innerHTML = (items || []).map(item => `
+          <tr>
+            <td>
+              <div style="font-weight:500;">${item.name}</div>
+              <div class="muted" style="font-size:11px;">${pickLang(item, 'note')}</div>
+            </td>
+            <td class="num"><span class="${badgeClass(item.status)}">${translateStatus(item.status, t)}</span></td>
+          </tr>
+        `).join('');
+      };
+
+      renderStatusList(data.chokepoints, 'choke-body', 'choke-count');
+      renderStatusList(data.ports, 'ports-body', 'ports-count');
+
+      document.getElementById('health-count').textContent = `${(data.health || []).length}`;
+      document.getElementById('health-body').innerHTML = (data.health || []).map(h => `
+        <tr>
+          <td>
+            <div style="font-weight:500;">${h.name}</div>
+            <div class="muted" style="font-size:11px;">${pickLang(h, 'note')}</div>
+          </td>
+          <td class="num mono">${h.cases}</td>
+          <td class="num"><span class="${badgeClass(h.status)}">${translateStatus(h.status, t)}</span></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('essentials-grid').innerHTML = (data.essentials || []).map(e => `
+        <div class="essential-cell">
+          <span style="font-size:12px;">${e.name}</span>
+          <span class="${badgeClass(e.status)}">${translateStatus(e.status, t)}</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btn-en').addEventListener('click', () => {
+      currentLang = 'en';
+      localStorage.setItem('monitor_lang', 'en');
+      if (cachedData) render(cachedData);
+    });
+
+    document.getElementById('btn-el').addEventListener('click', () => {
+      currentLang = 'el';
+      localStorage.setItem('monitor_lang', 'el');
+      if (cachedData) render(cachedData);
+    });
+
+    async function loadFeed() {
+      const res = await fetch('./feed.json', { cache: 'no-store' });
+      cachedData = await res.json();
+      render(cachedData);
+    }
+
+    loadFeed().catch(err => {
+      document.getElementById('threat-brief').textContent = 'Error loading ./feed.json — check that feed.json is in the same folder.';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
