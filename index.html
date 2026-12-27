@@ -444,6 +444,17 @@
       );
     }
 
+    function mergeMarkets(remoteMarkets) {
+      const live = Array.isArray(remoteMarkets) ? remoteMarkets.filter((m) => m && m.label) : [];
+      const merged = [...live];
+      for (const fb of FALLBACK_FEED.markets) {
+        if (!merged.some((m) => m.label === fb.label)) {
+          merged.push({ ...fb, value: `${fb.value} (cache)` });
+        }
+      }
+      return merged;
+    }
+
     function mergeFeed(remote) {
       const pickArray = (key) =>
         Array.isArray(remote[key]) && remote[key].length ? remote[key] : FALLBACK_FEED[key];
@@ -453,7 +464,7 @@
         ...remote,
         updated_at: remote.updated_at || FALLBACK_FEED.updated_at,
         threat_level: remote.threat_level || FALLBACK_FEED.threat_level,
-        markets: pickArray('markets'),
+        markets: mergeMarkets(remote.markets),
         briefs: pickArray('briefs'),
         wire: pickArray('wire'),
         systems: pickArray('systems'),
