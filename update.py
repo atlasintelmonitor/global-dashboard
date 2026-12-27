@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; MacroWireBot/1.2)"
+USER_AGENT = "Mozilla/5.0 (compatible; MacroWireBot/1.3)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -16,6 +16,12 @@ RSS_FEEDS = [
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("CISA Alerts", "https://www.cisa.gov/cybersecurity-advisories/all.xml"),
     ("MARAD Advisories", "https://www.maritime.dot.gov/msci/rss.xml"),
+]
+
+GOV_FEEDS = [
+    ("GDACS", "https://www.gdacs.org/xml/rss.xml", "GLOBAL"),
+    ("CISA", "https://www.cisa.gov/cybersecurity-advisories/all.xml", "CYBER"),
+    ("MARAD", "https://www.maritime.dot.gov/msci/rss.xml", "MARITIME"),
 ]
 
 COUNTRY_RULES = [
@@ -83,6 +89,35 @@ def detect_country(text: str):
     return "World", "Europe"
 
 
+def parse_rss_items(xml_data: str, limit: int = 20):
+    root = ET.fromstring(xml_data)
+    items = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+    parsed = []
+    for item in items[:limit]:
+        title_el = item.find("title")
+        if title_el is None:
+            title_el = item.find("{http://www.w3.org/2005/Atom}title")
+        title = clean_html(title_el.text if title_el is not None and title_el.text else "")
+        if not title:
+            continue
+
+        link = ""
+        link_el = item.find("link")
+        if link_el is not None:
+            link = (link_el.text or link_el.attrib.get("href") or "").strip()
+        if not link:
+            atom_link = item.find("{http://www.w3.org/2005/Atom}link")
+            if atom_link is not None:
+                link = (atom_link.attrib.get("href") or "").strip()
+
+        pub_el = item.find("pubDate")
+        if pub_el is None:
+            pub_el = item.find("updated")
+        pub_time = format_time(pub_el.text if pub_el is not None and pub_el.text else "")
+        parsed.append((title, link, pub_time))
+    return parsed
+
+
 def load_wire_and_countries():
     wire = []
     naval = []
@@ -93,35 +128,13 @@ def load_wire_and_countries():
     for source, url in RSS_FEEDS:
         try:
             xml_data = fetch_text(url)
-            root = ET.fromstring(xml_data)
+            items = parse_rss_items(xml_data, limit=20)
         except Exception:
             continue
 
-        items = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
-        for item in items[:20]:
-            title_el = item.find("title")
-            if title_el is None:
-                title_el = item.find("{http://www.w3.org/2005/Atom}title")
-            title = clean_html(title_el.text if title_el is not None and title_el.text else "")
-            if not title:
-                continue
-
-            link = ""
-            link_el = item.find("link")
-            if link_el is not None:
-                link = (link_el.text or link_el.attrib.get("href") or "").strip()
-            if not link:
-                atom_link = item.find("{http://www.w3.org/2005/Atom}link")
-                if atom_link is not None:
-                    link = (atom_link.attrib.get("href") or "").strip()
-
-            pub_el = item.find("pubDate")
-            if pub_el is None:
-                pub_el = item.find("updated")
-            pub_time = format_time(pub_el.text if pub_el is not None and pub_el.text else "")
-
+        for title, link, pub_time in items:
             country, region = detect_country(title)
-            is_alert = bool(re.search(r"\b(alert|advisory|warning|emergency|evacuat|cve|critical)\b", title.lower()))
+            is_alert = bool(re.search(r"\b(alert|advisory|warning|emergency|evacuat|cve|critical|sanction|strike|attack)\b", title.lower()))
             tags = ["alerts"] if is_alert else []
 
             if country != "World":
@@ -130,6 +143,7 @@ def load_wire_and_countries():
                 if is_alert:
                     country_alerts[country] += 1
 
+            is_naval = bool(NAVAL_KEYWORDS.search(title) or source == "MARAD Advisories")
             entry = {
                 "title": title,
                 "url": link,
@@ -137,13 +151,13 @@ def load_wire_and_countries():
                 "time": pub_time,
                 "country": country,
                 "region": region,
-                "category": "Naval" if NAVAL_KEYWORDS.search(title) or source == "MARAD Advisories" else ("Alert" if is_alert else "Wire"),
+                "category": "Naval" if is_naval else ("Alert" if is_alert else "Wire"),
                 "tags": tags,
                 "critical": is_alert,
             }
             wire.append(entry)
 
-            if entry["category"] == "Naval" and len(naval) < 15:
+            if is_naval and len(naval) < 15:
                 naval.append({
                     "title": title,
                     "url": link,
@@ -161,6 +175,57 @@ def load_wire_and_countries():
         for name, count in country_counts.most_common(40)
     ]
     return wire[:60], countries, naval
+
+
+def load_gov_alerts(wire):
+    alerts = []
+    seen = set()
+
+    for source, url, level in GOV_FEEDS:
+        try:
+            xml_data = fetch_text(url, timeout=12)
+            for title, link, _ in parse_rss_items(xml_data, limit=6):
+                if title in seen:
+                    continue
+                seen.add(title)
+                alerts.append({
+                    "title": title,
+                    "url": link or "#",
+                    "level": level,
+                })
+        except Exception:
+            continue
+
+    # Συμπλήρωμα από NWS (US ενεργές ειδοποιήσεις)
+    try:
+        nws = fetch_json("https://api.weather.gov/alerts/active?severity=Severe,Extreme&limit=5", timeout=10)
+        for feat in (nws.get("features") or [])[:5]:
+            props = feat.get("properties") or {}
+            headline = props.get("headline") or props.get("event") or ""
+            if headline and headline not in seen:
+                seen.add(headline)
+                alerts.append({
+                    "title": headline,
+                    "url": props.get("@id") or "https://www.weather.gov/",
+                    "level": "NWS",
+                })
+    except Exception:
+        pass
+
+    # Fallback από το wire αν οι επίσημες πηγές δεν έδωσαν αρκετά
+    if len(alerts) < 5:
+        for item in wire:
+            if (item.get("source") == "CISA Alerts" or item.get("critical")) and item["title"] not in seen:
+                seen.add(item["title"])
+                alerts.append({
+                    "title": item["title"],
+                    "url": item["url"] or "#",
+                    "level": "OFFICIAL",
+                })
+            if len(alerts) >= 12:
+                break
+
+    return alerts[:12]
 
 
 def load_markets():
@@ -311,12 +376,7 @@ def main():
     hazards = load_hazards() or previous.get("hazards") or []
     systems = load_systems() or previous.get("systems") or []
     military, doomsday = load_aircraft_and_doomsday()
-
-    gov_alerts = [
-        {"title": item["title"], "url": item["url"], "level": "OFFICIAL"}
-        for item in wire
-        if item.get("source") == "CISA Alerts" or item.get("critical")
-    ][:10]
+    gov_alerts = load_gov_alerts(wire) or previous.get("gov_alerts") or []
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     payload = {
@@ -329,15 +389,15 @@ def main():
             {"code": "EU", "summary": f"Wire items: {sum(1 for x in wire if x['region']=='Europe')}"},
             {"code": "RU", "summary": f"Wire items: {sum(1 for x in wire if x['country']=='Russia')}"},
         ],
-        "wire": wire,
+        "wire": wire or previous.get("wire") or [],
         "countries": countries or previous.get("countries") or [],
         "systems": systems,
         "radiation": previous.get("radiation") or [],
-        "military": military,
+        "military": military or previous.get("military") or [],
         "naval": naval or previous.get("naval") or [],
         "gov_alerts": gov_alerts,
         "hazards": hazards,
-        "doomsday": doomsday,
+        "doomsday": doomsday if military else (previous.get("doomsday") or doomsday),
     }
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
