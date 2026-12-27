@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27 23:25 UTC",
+  "updated_at": "2026-12-27 23:58 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,643.50"
+      "value": "$3,639.00"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$87.55"
+      "value": "$87.58"
     },
     {
       "label": "BITCOIN",
-      "value": "$49,121"
+      "value": "$49,229"
     }
   ],
   "briefs": [
@@ -462,7 +462,7 @@
       "title": "Greaves makes history with win to reach last 16",
       "url": "https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "23:18 UTC",
+      "time": "23:45 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -833,6 +833,17 @@
       "critical": false
     },
     {
+      "title": "Queensland tropical low downgraded and now ‘unlikely’ to form first cyclone of season",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/28/queensland-tropical-low-downgraded-cyclone-unlikely-weather",
+      "source": "Guardian World",
+      "time": "23:39 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "There were dark clouds over Australia’s economy this year. Will the sun finally break through in 2027?",
       "url": "https://www.theguardian.com/business/2026/dec/28/dark-clouds-australian-economy-questions-2027-outlook",
       "source": "Guardian World",
@@ -879,10 +890,10 @@
       "critical": true
     },
     {
-      "title": "More wild weather on way for Australia’s south-east as Queensland braces for cyclone",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
-      "source": "Guardian World",
-      "time": "04:12 UTC",
+      "title": "Deadly riots rock Bangladesh ahead of Sheikh Hasina’s anticipated return",
+      "url": "https://www.aljazeera.com/news/2026/12/27/deadly-riots-rock-bangladesh-ahead-of-sheikh-hasinas-anticipated-return?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:30 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1099,19 +1110,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Hezbollah holds funeral for commander killed in Israeli strike",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:17 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1339,7 +1337,7 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 8,
+      "count": 7,
       "alert": true
     },
     {
@@ -1460,7 +1458,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 66.0
+      "value": 27.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1473,52 +1471,12 @@
   ],
   "military": [
     {
-      "hex": "AF4F5F",
-      "callsign": "C6068",
-      "type": "H60",
-      "category": "Military",
-      "alt": 20,
-      "speed": 142
-    },
-    {
-      "hex": "AE1460",
-      "callsign": "RCH532",
-      "type": "C17",
-      "category": "Military",
-      "alt": 320,
-      "speed": 462
-    },
-    {
-      "hex": "AEE2E7",
-      "callsign": "",
-      "type": "E6",
-      "category": "Military",
-      "alt": 43,
-      "speed": 203
-    },
-    {
-      "hex": "AE1FB2",
-      "callsign": "R72163",
-      "type": "EC45",
-      "category": "Military",
-      "alt": 6,
-      "speed": 57
-    },
-    {
-      "hex": "AE0CC7",
-      "callsign": "R26344",
-      "type": "H60",
-      "category": "Military",
-      "alt": 6,
-      "speed": 58
-    },
-    {
       "hex": "A966B1",
       "callsign": "CONGO64",
       "type": "DHC6",
       "category": "Military",
-      "alt": null,
-      "speed": 0
+      "alt": 37,
+      "speed": 97
     },
     {
       "hex": "ADFB92",
@@ -1529,12 +1487,12 @@
       "speed": 1
     },
     {
-      "hex": "0D000F",
-      "callsign": "XCNPF",
-      "type": "B722",
+      "hex": "0D0E26",
+      "callsign": "ANX1231",
+      "type": "DH8B",
       "category": "Military",
-      "alt": 166,
-      "speed": 302
+      "alt": 250,
+      "speed": 283
     },
     {
       "hex": "AE145E",
@@ -1542,39 +1500,71 @@
       "type": "C17",
       "category": "Military",
       "alt": 350,
-      "speed": 503
-    },
-    {
-      "hex": "AE2914",
-      "callsign": "C6037",
-      "type": "H60",
-      "category": "Military",
-      "alt": 12,
-      "speed": 110
-    },
-    {
-      "hex": "A7A451",
-      "callsign": "N5916J",
-      "type": "C172",
-      "category": "Military",
-      "alt": 58,
-      "speed": 134
+      "speed": 479
     },
     {
       "hex": "AE49C6",
       "callsign": "TEDDY43",
       "type": "C17",
       "category": "Military",
-      "alt": 350,
-      "speed": 464
+      "alt": 174,
+      "speed": 404
+    },
+    {
+      "hex": "AE0114",
+      "callsign": "TEAL73",
+      "type": "C30J",
+      "category": "Military",
+      "alt": 310,
+      "speed": 249
+    },
+    {
+      "hex": "0BE2B0",
+      "callsign": "EAGLE06",
+      "type": "B350",
+      "category": "Military",
+      "alt": null,
+      "speed": 11
     },
     {
       "hex": "AE1468",
       "callsign": "RCH7170",
       "type": "C17",
       "category": "Military",
-      "alt": 389,
-      "speed": 531
+      "alt": 120,
+      "speed": 402
+    },
+    {
+      "hex": "C2B35F",
+      "callsign": "CFC3189",
+      "type": "A310",
+      "category": "Military",
+      "alt": 136,
+      "speed": 364
+    },
+    {
+      "hex": "AE146F",
+      "callsign": "ROYAL01",
+      "type": "C17",
+      "category": "Military",
+      "alt": 76,
+      "speed": 271
+    },
+    {
+      "hex": "0AC0E7",
+      "callsign": "FAC5727",
+      "type": "B350",
+      "category": "Military",
+      "alt": 177,
+      "speed": 268
+    },
+    {
+      "hex": "E8CFDC",
+      "callsign": "FAP001",
+      "type": "B738",
+      "category": "Military",
+      "alt": 318,
+      "speed": 452
     },
     {
       "hex": "AE4F14",
@@ -1582,15 +1572,23 @@
       "type": "C17",
       "category": "Military",
       "alt": 350,
-      "speed": 522
+      "speed": 528
     },
     {
-      "hex": "0AC3EA",
-      "callsign": "FAC5065",
-      "type": "C208",
+      "hex": "480C45",
+      "callsign": "MMF19",
+      "type": "A332",
       "category": "Military",
-      "alt": 128,
-      "speed": 137
+      "alt": 250,
+      "speed": 346
+    },
+    {
+      "hex": "4D03C0",
+      "callsign": "NATO06",
+      "type": "E3TF",
+      "category": "Military",
+      "alt": 320,
+      "speed": 392
     }
   ],
   "naval": [
@@ -1708,91 +1706,51 @@
   "doomsday": {
     "level": "LEVEL 2 · ELEVATED",
     "business_jets": 1,
-    "military": 46,
-    "untracked": 3,
-    "delta": "46 mil live",
+    "military": 53,
+    "untracked": 4,
+    "delta": "53 mil live",
     "top_models": [
       {
         "model": "TWR",
-        "count": 9
+        "count": 11
       },
       {
         "model": "C17",
-        "count": 8
+        "count": 7
       },
       {
-        "model": "H60",
+        "model": "C295",
         "count": 3
       },
       {
-        "model": "E6",
-        "count": 1
+        "model": "B350",
+        "count": 2
       },
       {
-        "model": "EC45",
-        "count": 1
+        "model": "B738",
+        "count": 2
+      },
+      {
+        "model": "C560",
+        "count": 2
       },
       {
         "model": "DHC6",
         "count": 1
       },
       {
-        "model": "B722",
-        "count": 1
-      },
-      {
-        "model": "C172",
+        "model": "DH8B",
         "count": 1
       }
     ],
     "aircraft": [
       {
-        "hex": "AF4F5F",
-        "callsign": "C6068",
-        "type": "H60",
-        "category": "Military",
-        "alt": 20,
-        "speed": 142
-      },
-      {
-        "hex": "AE1460",
-        "callsign": "RCH532",
-        "type": "C17",
-        "category": "Military",
-        "alt": 320,
-        "speed": 462
-      },
-      {
-        "hex": "AEE2E7",
-        "callsign": "",
-        "type": "E6",
-        "category": "Military",
-        "alt": 43,
-        "speed": 203
-      },
-      {
-        "hex": "AE1FB2",
-        "callsign": "R72163",
-        "type": "EC45",
-        "category": "Military",
-        "alt": 6,
-        "speed": 57
-      },
-      {
-        "hex": "AE0CC7",
-        "callsign": "R26344",
-        "type": "H60",
-        "category": "Military",
-        "alt": 6,
-        "speed": 58
-      },
-      {
         "hex": "A966B1",
         "callsign": "CONGO64",
         "type": "DHC6",
         "category": "Military",
-        "alt": null,
-        "speed": 0
+        "alt": 37,
+        "speed": 97
       },
       {
         "hex": "ADFB92",
@@ -1803,12 +1761,12 @@
         "speed": 1
       },
       {
-        "hex": "0D000F",
-        "callsign": "XCNPF",
-        "type": "B722",
+        "hex": "0D0E26",
+        "callsign": "ANX1231",
+        "type": "DH8B",
         "category": "Military",
-        "alt": 166,
-        "speed": 302
+        "alt": 250,
+        "speed": 283
       },
       {
         "hex": "AE145E",
@@ -1816,39 +1774,71 @@
         "type": "C17",
         "category": "Military",
         "alt": 350,
-        "speed": 503
-      },
-      {
-        "hex": "AE2914",
-        "callsign": "C6037",
-        "type": "H60",
-        "category": "Military",
-        "alt": 12,
-        "speed": 110
-      },
-      {
-        "hex": "A7A451",
-        "callsign": "N5916J",
-        "type": "C172",
-        "category": "Military",
-        "alt": 58,
-        "speed": 134
+        "speed": 479
       },
       {
         "hex": "AE49C6",
         "callsign": "TEDDY43",
         "type": "C17",
         "category": "Military",
-        "alt": 350,
-        "speed": 464
+        "alt": 174,
+        "speed": 404
+      },
+      {
+        "hex": "AE0114",
+        "callsign": "TEAL73",
+        "type": "C30J",
+        "category": "Military",
+        "alt": 310,
+        "speed": 249
+      },
+      {
+        "hex": "0BE2B0",
+        "callsign": "EAGLE06",
+        "type": "B350",
+        "category": "Military",
+        "alt": null,
+        "speed": 11
       },
       {
         "hex": "AE1468",
         "callsign": "RCH7170",
         "type": "C17",
         "category": "Military",
-        "alt": 389,
-        "speed": 531
+        "alt": 120,
+        "speed": 402
+      },
+      {
+        "hex": "C2B35F",
+        "callsign": "CFC3189",
+        "type": "A310",
+        "category": "Military",
+        "alt": 136,
+        "speed": 364
+      },
+      {
+        "hex": "AE146F",
+        "callsign": "ROYAL01",
+        "type": "C17",
+        "category": "Military",
+        "alt": 76,
+        "speed": 271
+      },
+      {
+        "hex": "0AC0E7",
+        "callsign": "FAC5727",
+        "type": "B350",
+        "category": "Military",
+        "alt": 177,
+        "speed": 268
+      },
+      {
+        "hex": "E8CFDC",
+        "callsign": "FAP001",
+        "type": "B738",
+        "category": "Military",
+        "alt": 318,
+        "speed": 452
       },
       {
         "hex": "AE4F14",
@@ -1856,23 +1846,7 @@
         "type": "C17",
         "category": "Military",
         "alt": 350,
-        "speed": 522
-      },
-      {
-        "hex": "0AC3EA",
-        "callsign": "FAC5065",
-        "type": "C208",
-        "category": "Military",
-        "alt": 128,
-        "speed": 137
-      },
-      {
-        "hex": "AE20C8",
-        "callsign": "RCH142",
-        "type": "C17",
-        "category": "Military",
-        "alt": 310,
-        "speed": 554
+        "speed": 528
       },
       {
         "hex": "480C45",
@@ -1880,15 +1854,7 @@
         "type": "A332",
         "category": "Military",
         "alt": 250,
-        "speed": 351
-      },
-      {
-        "hex": "AE123D",
-        "callsign": "RCH4957",
-        "type": "C17",
-        "category": "Military",
-        "alt": 330,
-        "speed": 479
+        "speed": 346
       },
       {
         "hex": "4D03C0",
@@ -1896,7 +1862,7 @@
         "type": "E3TF",
         "category": "Military",
         "alt": 320,
-        "speed": 360
+        "speed": 392
       },
       {
         "hex": "000001",
@@ -1904,39 +1870,63 @@
         "type": "",
         "category": "Military",
         "alt": 220,
-        "speed": 371
+        "speed": 415
+      },
+      {
+        "hex": "06A3D5",
+        "callsign": "QAF10",
+        "type": "B77L",
+        "category": "Military",
+        "alt": 380,
+        "speed": 382
+      },
+      {
+        "hex": "880416",
+        "callsign": "MTL221",
+        "type": "C295",
+        "category": "Military",
+        "alt": 128,
+        "speed": 176
       },
       {
         "hex": "8A0A01",
         "callsign": "KCN10",
         "type": "B738",
         "category": "Military",
-        "alt": 138,
-        "speed": 355
+        "alt": 370,
+        "speed": 457
       },
       {
-        "hex": "7586FA",
-        "callsign": "R204",
+        "hex": "758725",
+        "callsign": "R215",
         "type": "C295",
         "category": "Military",
-        "alt": 152,
-        "speed": 190
+        "alt": 150,
+        "speed": 221
       },
       {
-        "hex": "A2FAD1",
-        "callsign": "@@@@@@@@",
-        "type": "GLEX",
-        "category": "Business/VIP",
-        "alt": 74,
-        "speed": 238
+        "hex": "020036",
+        "callsign": "RMAF211",
+        "type": "C130",
+        "category": "Military",
+        "alt": 68,
+        "speed": 256
+      },
+      {
+        "hex": "71F76F",
+        "callsign": "OA22",
+        "type": "",
+        "category": "Military",
+        "alt": null,
+        "speed": 16
       },
       {
         "hex": "AE6470",
-        "callsign": "MAGIC64",
+        "callsign": "",
         "type": "BE20",
         "category": "Military",
-        "alt": 250,
-        "speed": 292
+        "alt": 80,
+        "speed": 178
       },
       {
         "hex": "AE08F1",
@@ -1945,6 +1935,14 @@
         "category": "Military",
         "alt": 240,
         "speed": 204
+      },
+      {
+        "hex": "ADFEBF",
+        "callsign": "NINJA24",
+        "type": "C560",
+        "category": "Military",
+        "alt": 286,
+        "speed": 316
       },
       {
         "hex": "3EA3C3",
@@ -1959,8 +1957,24 @@
         "callsign": "GAFTT15",
         "type": "TWR",
         "category": "Military",
+        "alt": 627,
+        "speed": null
+      },
+      {
+        "hex": "ADF8DB",
+        "callsign": "",
+        "type": "TWR",
+        "category": "Military",
         "alt": null,
         "speed": null
+      },
+      {
+        "hex": "AE1478",
+        "callsign": "MAGIC52",
+        "type": "C560",
+        "category": "Military",
+        "alt": 143,
+        "speed": 262
       },
       {
         "hex": "445566",
@@ -1985,6 +1999,14 @@
         "category": "Military",
         "alt": 700,
         "speed": 1
+      },
+      {
+        "hex": "706265",
+        "callsign": "01000000",
+        "type": "EC25",
+        "category": "Military",
+        "alt": 0,
+        "speed": null
       },
       {
         "hex": "ADF991",
@@ -2019,14 +2041,6 @@
         "speed": null
       },
       {
-        "hex": "32000C",
-        "callsign": "GCI2270",
-        "type": "AT45",
-        "category": "Military",
-        "alt": 38,
-        "speed": null
-      },
-      {
         "hex": "3EA3B0",
         "callsign": "GAFTT07",
         "type": "TWR",
@@ -2038,6 +2052,14 @@
         "hex": "40003E",
         "callsign": "TEST1234",
         "type": "",
+        "category": "Military",
+        "alt": null,
+        "speed": null
+      },
+      {
+        "hex": "ADF7E3",
+        "callsign": "",
+        "type": "TWR",
         "category": "Military",
         "alt": null,
         "speed": null
@@ -2072,7 +2094,15 @@
         "type": "GL5T",
         "category": "Military",
         "alt": 410,
-        "speed": 466
+        "speed": 470
+      },
+      {
+        "hex": "ADFB27",
+        "callsign": "",
+        "type": "",
+        "category": "Untracked",
+        "alt": null,
+        "speed": null
       },
       {
         "hex": "4CA331",
@@ -2083,19 +2113,43 @@
         "speed": null
       },
       {
-        "hex": "87C852",
-        "callsign": "",
-        "type": "P1",
-        "category": "Military",
+        "hex": "A88E57",
+        "callsign": "LATTE92",
+        "type": "GLEX",
+        "category": "Business/VIP",
         "alt": null,
         "speed": null
       },
       {
-        "hex": "AE4BF1",
-        "callsign": "C2317",
-        "type": "CN35",
+        "hex": "AE67D8",
+        "callsign": "",
+        "type": "P8",
         "category": "Military",
-        "alt": 15,
+        "alt": 110,
+        "speed": 296
+      },
+      {
+        "hex": "87C852",
+        "callsign": "",
+        "type": "P1",
+        "category": "Military",
+        "alt": 2,
+        "speed": null
+      },
+      {
+        "hex": "7583B0",
+        "callsign": "",
+        "type": "C295",
+        "category": "Military",
+        "alt": 150,
+        "speed": null
+      },
+      {
+        "hex": "AE123D",
+        "callsign": "RCH4957",
+        "type": "C17",
+        "category": "Military",
+        "alt": 330,
         "speed": null
       },
       {
