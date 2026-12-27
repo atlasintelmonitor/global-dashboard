@@ -43,7 +43,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top utility bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -58,242 +57,46 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand-sub { font-size: 11px; color: var(--text-dim); border-left: 1px solid var(--border-strong); padding-left: 10px; letter-spacing: 0.04em; }
 
-    .brand-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
+    .topbar-meta { display: flex; align-items: center; gap: 16px; font-size: 11px; color: var(--text-muted); }
+    .live-dot { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; margin-right: 6px; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--text-dim);
-      border-left: 1px solid var(--border-strong);
-      padding-left: 10px;
-      letter-spacing: 0.04em;
-    }
+    .lang-switch { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 2px; overflow: hidden; }
+    .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 3px 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; }
+    .lang-btn + .lang-btn { border-left: 1px solid var(--border-strong); }
+    .lang-btn.active { background: var(--surface-alt); color: var(--text); }
 
-    .topbar-meta {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .container { max-width: 1440px; margin: 0 auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 16px; }
 
-    .live-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      background: var(--green);
-      border-radius: 50%;
-      margin-right: 6px;
-    }
+    .threat-bar { display: grid; grid-template-columns: 220px 1fr; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); }
+    .threat-level-box { padding: 14px 16px; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
+    .threat-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; }
+    .threat-value { font-size: 19px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; margin-top: 2px; }
+    .threat-details { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .threat-brief { color: var(--text); font-size: 13px; }
+    .driver-list { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11px; color: var(--text-muted); list-style: none; }
+    .driver-list li::before { content: "— "; color: var(--text-dim); }
 
-    /* Language switcher */
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      overflow: hidden;
-    }
+    .grid-main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
+    .grid-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 
-    .lang-btn {
-      background: transparent;
-      color: var(--text-muted);
-      border: none;
-      padding: 3px 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-    }
+    .panel { background: var(--surface); border: 1px solid var(--border); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+    .panel-title { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
+    .panel-count { font-size: 11px; color: var(--text-dim); }
 
-    .lang-btn + .lang-btn {
-      border-left: 1px solid var(--border-strong);
-    }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); padding: 8px 14px; border-bottom: 1px solid var(--border); }
+    th.num, td.num { text-align: right; }
+    td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+    .group-row td { background: rgba(255, 255, 255, 0.015); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-dim); padding: 5px 14px; }
 
-    .lang-btn.active {
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-
-    /* Layout container */
-    .container {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 16px 20px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    /* Threat Banner */
-    .threat-bar {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-    }
-
-    .threat-level-box {
-      padding: 14px 16px;
-      border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .threat-kicker {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .threat-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--red);
-      letter-spacing: 0.04em;
-      margin-top: 2px;
-    }
-
-    .threat-details {
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .threat-brief {
-      color: var(--text);
-      font-size: 13px;
-    }
-
-    .driver-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 18px;
-      font-size: 11px;
-      color: var(--text-muted);
-      list-style: none;
-    }
-
-    .driver-list li::before {
-      content: "— ";
-      color: var(--text-dim);
-    }
-
-    /* Grid */
-    .grid-main {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 16px;
-      align-items: start;
-    }
-
-    .grid-bottom {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    /* Panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      background: var(--surface-alt);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .panel-title {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .panel-count {
-      font-size: 11px;
-      color: var(--text-dim);
-    }
-
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    th {
-      text-align: left;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th.num, td.num {
-      text-align: right;
-    }
-
-    td {
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .group-row td {
-      background: rgba(255, 255, 255, 0.015);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      padding: 5px 14px;
-    }
-
-    /* Badges */
-    .badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 2px 6px;
-      border-radius: 2px;
-      white-space: nowrap;
-    }
-
+    .badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 2px; white-space: nowrap; }
     .badge-disrupted { color: var(--red); background: var(--red-bg); border: 1px solid rgba(229, 72, 77, 0.28); }
     .badge-tightening { color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(229, 169, 60, 0.28); }
     .badge-stable { color: var(--green); background: var(--green-bg); border: 1px solid rgba(48, 164, 108, 0.28); }
@@ -302,84 +105,31 @@
     .down { color: var(--red); }
     .muted { color: var(--text-muted); }
 
-    /* Flash feed items */
-    .flash-item {
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 10px;
-    }
-
+    .flash-item { padding: 10px 14px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
     .flash-item:last-child { border-bottom: none; }
+    .flash-time { font-size: 11px; color: var(--text-dim); padding-top: 2px; }
+    .flash-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+    .flash-region { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
+    .flash-title { font-size: 12.5px; color: var(--text); font-weight: 500; }
+    .flash-source { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
 
-    .flash-time {
-      font-size: 11px;
-      color: var(--text-dim);
-      padding-top: 2px;
-    }
-
-    .flash-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .flash-region {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .flash-title {
-      font-size: 12.5px;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    .flash-source {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 2px;
-    }
-
-    /* Essentials compact grid */
-    .essentials-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: none;
-    }
-
-    .essential-cell {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      gap: 8px;
-    }
-
+    .essentials-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .essential-cell { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); gap: 8px; }
     .essential-cell:nth-child(2n) { border-right: none; }
 
-    /* Footer */
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-dim);
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    /* Methodology / Explanatory Note */
+    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .guide-cell { padding: 12px 14px; border-right: 1px solid var(--border); }
+    .guide-cell:last-child { border-right: none; }
+    .guide-heading { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .guide-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+    .footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-dim); padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
 
     @media (max-width: 1024px) {
-      .grid-main { grid-template-columns: 1fr; }
-      .grid-bottom { grid-template-columns: 1fr; }
+      .grid-main, .grid-bottom, .guide-grid { grid-template-columns: 1fr; }
+      .guide-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .guide-cell:last-child { border-bottom: none; }
       .threat-bar { grid-template-columns: 1fr; }
       .threat-level-box { border-right: none; border-bottom: 1px solid var(--border); }
     }
@@ -414,7 +164,6 @@
     </section>
 
     <section class="grid-main">
-      <!-- Markets -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title" id="t-markets-title">Markets &amp; Benchmarks</span>
@@ -434,7 +183,6 @@
         </table>
       </div>
 
-      <!-- Flash Events -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title" id="t-flash-title">Flash &amp; Event Log</span>
@@ -445,7 +193,6 @@
     </section>
 
     <section class="grid-bottom">
-      <!-- Chokepoints -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title" id="t-choke-title">Maritime Chokepoints</span>
@@ -462,7 +209,6 @@
         </table>
       </div>
 
-      <!-- Ports -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title" id="t-ports-title">Ports Under Watch</span>
@@ -479,7 +225,6 @@
         </table>
       </div>
 
-      <!-- Health & Essentials -->
       <div class="panel">
         <div class="panel-head">
           <span class="panel-title" id="t-health-title">Health Alerts</span>
@@ -502,6 +247,28 @@
       </div>
     </section>
 
+    <!-- Explanatory Guide / Methodology -->
+    <section class="panel">
+      <div class="panel-head">
+        <span class="panel-title" id="t-guide-title">Methodology &amp; Reading Guide</span>
+        <span class="panel-count mono" id="t-guide-sub">OSINT / FREE TIER</span>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-cell">
+          <div class="guide-heading" id="t-g1-h">Threat Scale (1–5)</div>
+          <p class="guide-text" id="t-g1-t">Levels 1–2 indicate baseline or guarded conditions; 3–4 indicate elevated/high regional friction; 5 (SEVERE) signals multi-theater conflict, chokepoint disruptions, or systemic macro stress.</p>
+        </div>
+        <div class="guide-cell">
+          <div class="guide-heading" id="t-g2-h">Status Tags</div>
+          <p class="guide-text" id="t-g2-t">STABLE: normal flow. TIGHTENING: insurance spikes, queues, or early warnings. DISRUPTED: active strikes, blockades, outages, or verified supply halts.</p>
+        </div>
+        <div class="guide-cell">
+          <div class="guide-heading" id="t-g3-h">Sources &amp; Cadence</div>
+          <p class="guide-text" id="t-g3-t">Market quotes use delayed public feeds (Yahoo Finance / CoinGecko). Events and alerts aggregate public RSS &amp; advisories (BBC, Al Jazeera, CISA, WHO) on a scheduled cycle.</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="footer mono">
       <span id="t-footer-left">Public OSINT Dashboard — Free &amp; Open Monitoring Feed</span>
       <span id="t-footer-right">Data intended for informational monitoring only</span>
@@ -517,21 +284,19 @@
         threatKicker: "Threat Assessment",
         levelPrefix: "LVL",
         marketsTitle: "Markets & Benchmarks",
-        thInst: "Instrument",
-        thName: "Name",
-        thLast: "Last",
-        items: "ITEMS",
-        flashTitle: "Flash & Event Log",
-        events: "EVENTS",
-        chokeTitle: "Maritime Chokepoints",
-        thPassage: "Passage",
-        portsTitle: "Ports Under Watch",
-        thPort: "Port",
-        healthTitle: "Health Alerts",
-        thEvent: "Event",
-        thCases: "Cases",
-        thStatus: "Status",
+        thInst: "Instrument", thName: "Name", thLast: "Last", items: "ITEMS",
+        flashTitle: "Flash & Event Log", events: "EVENTS",
+        chokeTitle: "Maritime Chokepoints", thPassage: "Passage",
+        portsTitle: "Ports Under Watch", thPort: "Port",
+        healthTitle: "Health Alerts", thEvent: "Event", thCases: "Cases", thStatus: "Status",
         essTitle: "Commodities & Essentials",
+        guideTitle: "Methodology & Reading Guide", guideSub: "OSINT / FREE TIER",
+        g1h: "Threat Scale (1–5)",
+        g1t: "Levels 1–2 indicate baseline or guarded conditions; 3–4 indicate elevated/high regional friction; 5 (SEVERE) signals multi-theater conflict, chokepoint disruptions, or systemic macro stress.",
+        g2h: "Status Tags",
+        g2t: "STABLE: normal flow. TIGHTENING: insurance spikes, queues, or early warnings. DISRUPTED: active strikes, blockades, outages, or verified supply halts.",
+        g3h: "Sources & Cadence",
+        g3t: "Market quotes use delayed public feeds (Yahoo Finance / CoinGecko). Events and alerts aggregate public RSS & advisories (BBC, Al Jazeera, CISA, WHO) on a scheduled cycle.",
         footerLeft: "Public OSINT Dashboard — Free & Open Monitoring Feed",
         footerRight: "Data intended for informational monitoring only",
         status: { DISRUPTED: "DISRUPTED", TIGHTENING: "TIGHTENING", STABLE: "STABLE" },
@@ -546,21 +311,19 @@
         threatKicker: "Εκτίμηση Απειλής",
         levelPrefix: "ΕΠΙΠ.",
         marketsTitle: "Αγορές & Δείκτες",
-        thInst: "Κωδικός",
-        thName: "Όνομα",
-        thLast: "Τελευταία",
-        items: "ΣΤΟΙΧΕΙΑ",
-        flashTitle: "Έκτακτα & Καταγραφή Γεγονότων",
-        events: "ΓΕΓΟΝΟΤΑ",
-        chokeTitle: "Θαλάσσια Στενά",
-        thPassage: "Δίαυλος",
-        portsTitle: "Λιμάνια υπό Παρακολούθηση",
-        thPort: "Λιμάνι",
-        healthTitle: "Υγειονομικές Ειδοποιήσεις",
-        thEvent: "Γεγονός",
-        thCases: "Κρούσματα",
-        thStatus: "Κατάσταση",
+        thInst: "Κωδικός", thName: "Όνομα", thLast: "Τελευταία", items: "ΣΤΟΙΧΕΙΑ",
+        flashTitle: "Έκτακτα & Καταγραφή Γεγονότων", events: "ΓΕΓΟΝΟΤΑ",
+        chokeTitle: "Θαλάσσια Στενά", thPassage: "Δίαυλος",
+        portsTitle: "Λιμάνια υπό Παρακολούθηση", thPort: "Λιμάνι",
+        healthTitle: "Υγειονομικές Ειδοποιήσεις", thEvent: "Γεγονός", thCases: "Κρούσματα", thStatus: "Κατάσταση",
         essTitle: "Εμπορεύματα & Βασικά",
+        guideTitle: "Μεθοδολογία & Οδηγός Ανάγνωσης", guideSub: "OSINT / ΔΩΡΕΑΝ ΡΟΗ",
+        g1h: "Κλίμακα Απειλής (1–5)",
+        g1t: "Τα επίπεδα 1–2 δείχνουν βασική ή επιφυλακτική κατάσταση· τα 3–4 αυξημένη/υψηλή τριβή· το 5 (ΣΟΒΑΡΟ) υποδηλώνει πολλαπλές εστίες, διαταραχές σε στενά ή έντονη μακροοικονομική πίεση.",
+        g2h: "Ετικέτες Κατάστασης",
+        g2t: "ΣΤΑΘΕΡΟ: ομαλή ροή. ΠΙΕΣΗ: αυξήσεις ασφαλίστρων, ουρές ή προειδοποιήσεις. ΔΙΑΤΑΡΑΧΗ: ενεργά πλήγματα, αποκλεισμοί, διακοπές ή επιβεβαιωμένη παύση εφοδιασμού.",
+        g3h: "Πηγές & Συχνότητα",
+        g3t: "Οι τιμές αγορών προέρχονται από δημόσιες ροές με καθυστέρηση (Yahoo Finance / CoinGecko). Τα γεγονότα συγκεντρώνουν ανοιχτά RSS & δελτία (BBC, Al Jazeera, CISA, WHO) ανά τακτά διαστήματα.",
         footerLeft: "Δημόσιο OSINT Dashboard — Δωρεάν & Ανοιχτή Ροή",
         footerRight: "Δεδομένα αποκλειστικά για ενημερωτική παρακολούθηση",
         status: { DISRUPTED: "ΔΙΑΤΑΡΑΧΗ", TIGHTENING: "ΠΙΕΣΗ", STABLE: "ΣΤΑΘΕΡΟ" },
@@ -582,8 +345,7 @@
 
     function translateStatus(status, t) {
       const s = (status || '').toUpperCase();
-      if (t.status[s]) return t.status[s];
-      return status;
+      return t.status[s] || status;
     }
 
     function dirClass(val) {
@@ -593,156 +355,25 @@
       return 'muted';
     }
 
+    function pickLang(obj, key) {
+      if (currentLang === 'el' && obj && obj[key + '_el']) return obj[key + '_el'];
+      return obj ? obj[key] : '';
+    }
+
     function applyStaticLabels(t) {
       document.documentElement.lang = currentLang;
       document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
       document.getElementById('btn-el').classList.toggle('active', currentLang === 'el');
 
-      document.getElementById('t-brand-title').textContent = t.brandTitle;
-      document.getElementById('t-brand-sub').textContent = t.brandSub;
-      document.getElementById('t-threat-kicker').textContent = t.threatKicker;
-      document.getElementById('t-markets-title').textContent = t.marketsTitle;
-      document.getElementById('t-th-inst').textContent = t.thInst;
-      document.getElementById('t-th-name').textContent = t.thName;
-      document.getElementById('t-th-last').textContent = t.thLast;
-      document.getElementById('t-flash-title').textContent = t.flashTitle;
-      document.getElementById('t-choke-title').textContent = t.chokeTitle;
-      document.getElementById('t-th-passage').textContent = t.thPassage;
-      document.getElementById('t-ports-title').textContent = t.portsTitle;
-      document.getElementById('t-th-port').textContent = t.thPort;
-      document.getElementById('t-health-title').textContent = t.healthTitle;
-      document.getElementById('t-th-event').textContent = t.thEvent;
-      document.getElementById('t-th-cases').textContent = t.thCases;
-      document.getElementById('t-th-status-1').textContent = t.thStatus;
-      document.getElementById('t-th-status-2').textContent = t.thStatus;
-      document.getElementById('t-th-status-3').textContent = t.thStatus;
-      document.getElementById('t-ess-title').textContent = t.essTitle;
-      document.getElementById('t-footer-left').textContent = t.footerLeft;
-      document.getElementById('t-footer-right').textContent = t.footerRight;
-    }
-
-    function render(data) {
-      const t = I18N[currentLang] || I18N.en;
-      applyStaticLabels(t);
-
-      const rawMode = (data.meta?.source_mode || 'LIVE').replace(/DEMO\s*/i, '').trim() || 'LIVE';
-      document.getElementById('feed-mode').textContent = rawMode;
-      const ts = data.meta?.updated_utc ? data.meta.updated_utc.replace('T', ' ').replace('Z', ' UTC') : '--';
-      document.getElementById('updated-at').textContent = `${t.updated} ${ts}`;
-
-      const lbl = t.threatLabel[(data.threat.label || '').toUpperCase()] || data.threat.label;
-      document.getElementById('threat-value').textContent = `${t.levelPrefix} ${data.threat.level} · ${lbl}`;
-      document.getElementById('threat-brief').textContent = data.brief || '';
-      const driversEl = document.getElementById('threat-drivers');
-      driversEl.innerHTML = (data.threat.drivers || []).map(d => `<li>${d}</li>`).join('');
-
-      // Markets grouped
-      const marketsBody = document.getElementById('markets-body');
-      const groups = [...new Set((data.markets || []).map(m => m.group))];
-      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ${t.items}`;
-      marketsBody.innerHTML = groups.map(g => {
-        const gLabel = t.groups[g] || g;
-        const rows = data.markets.filter(m => m.group === g).map(m => `
-          <tr>
-            <td class="mono" style="font-weight:600;">${m.symbol}</td>
-            <td class="muted">${m.name}</td>
-            <td class="num mono" style="font-weight:500;">${m.price}</td>
-            <td class="num mono ${dirClass(m.chg_1d)}">${m.chg_1d}</td>
-            <td class="num mono ${dirClass(m.chg_5d)}">${m.chg_5d}</td>
-          </tr>
-        `).join('');
-        return `<tr class="group-row"><td colspan="5">${gLabel}</td></tr>${rows}`;
-      }).join('');
-
-      // Flash
-      const flashEl = document.getElementById('flash-list');
-      document.getElementById('flash-count').textContent = `${(data.flash || []).length} ${t.events}`;
-      flashEl.innerHTML = (data.flash || []).map(f => `
-        <div class="flash-item">
-          <div class="flash-time mono">${f.time}</div>
-          <div>
-            <div class="flash-meta">
-              <span class="${badgeClass(f.severity)}">${translateStatus(f.severity, t)}</span>
-              <span class="flash-region">${t.regions[(f.region || '').toUpperCase()] || f.region}</span>
-            </div>
-            <div class="flash-title">${f.title}</div>
-            <div class="flash-source mono">${f.source}</div>
-          </div>
-        </div>
-      `).join('');
-
-      // Chokepoints
-      const chokeBody = document.getElementById('choke-body');
-      document.getElementById('choke-count').textContent = `${(data.chokepoints || []).length}`;
-      chokeBody.innerHTML = (data.chokepoints || []).map(c => `
-        <tr>
-          <td>
-            <div style="font-weight:500;">${c.name}</div>
-            <div class="muted" style="font-size:11px;">${c.note}</div>
-          </td>
-          <td class="num"><span class="${badgeClass(c.status)}">${translateStatus(c.status, t)}</span></td>
-        </tr>
-      `).join('');
-
-      // Ports
-      const portsBody = document.getElementById('ports-body');
-      document.getElementById('ports-count').textContent = `${(data.ports || []).length}`;
-      portsBody.innerHTML = (data.ports || []).map(p => `
-        <tr>
-          <td>
-            <div style="font-weight:500;">${p.name}</div>
-            <div class="muted" style="font-size:11px;">${p.note}</div>
-          </td>
-          <td class="num"><span class="${badgeClass(p.status)}">${translateStatus(p.status, t)}</span></td>
-        </tr>
-      `).join('');
-
-      // Health
-      const healthBody = document.getElementById('health-body');
-      document.getElementById('health-count').textContent = `${(data.health || []).length}`;
-      healthBody.innerHTML = (data.health || []).map(h => `
-        <tr>
-          <td>
-            <div style="font-weight:500;">${h.name}</div>
-            <div class="muted" style="font-size:11px;">${h.note}</div>
-          </td>
-          <td class="num mono">${h.cases}</td>
-          <td class="num"><span class="${badgeClass(h.status)}">${translateStatus(h.status, t)}</span></td>
-        </tr>
-      `).join('');
-
-      // Essentials
-      const essEl = document.getElementById('essentials-grid');
-      essEl.innerHTML = (data.essentials || []).map(e => `
-        <div class="essential-cell">
-          <span style="font-size:12px;">${e.name}</span>
-          <span class="${badgeClass(e.status)}">${translateStatus(e.status, t)}</span>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('btn-en').addEventListener('click', () => {
-      currentLang = 'en';
-      localStorage.setItem('monitor_lang', 'en');
-      if (cachedData) render(cachedData);
-    });
-
-    document.getElementById('btn-el').addEventListener('click', () => {
-      currentLang = 'el';
-      localStorage.setItem('monitor_lang', 'el');
-      if (cachedData) render(cachedData);
-    });
-
-    async function loadFeed() {
-      const res = await fetch('./feed.json', { cache: 'no-store' });
-      cachedData = await res.json();
-      render(cachedData);
-    }
-
-    loadFeed().catch(err => {
-      document.getElementById('threat-brief').textContent = 'Error loading ./feed.json — check that feed.json is in the same folder.';
-      console.error(err);
-    });
-  </script>
-</body>
-</html>
+      const map = {
+        't-brand-title': t.brandTitle, 't-brand-sub': t.brandSub, 't-threat-kicker': t.threatKicker,
+        't-markets-title': t.marketsTitle, 't-th-inst': t.thInst, 't-th-name': t.thName, 't-th-last': t.thLast,
+        't-flash-title': t.flashTitle, 't-choke-title': t.chokeTitle, 't-th-passage': t.thPassage,
+        't-ports-title': t.portsTitle, 't-th-port': t.thPort, 't-health-title': t.healthTitle,
+        't-th-event': t.thEvent, 't-th-cases': t.thCases, 't-th-status-1': t.thStatus,
+        't-th-status-2': t.thStatus, 't-th-status-3': t.thStatus, 't-ess-title': t.essTitle,
+        't-guide-title': t.guideTitle, 't-guide-sub': t.guideSub,
+        't-g1-h': t.g1h, 't-g1-t': t.g1t, 't-g2-h': t.g2h, 't-g2-t': t.g2t, 't-g3-h': t.g3h, 't-g3-t': t.g3t,
+        't-footer-left': t.footerLeft, 't-footer-right': t.footerRight
+      };
+      for (const
