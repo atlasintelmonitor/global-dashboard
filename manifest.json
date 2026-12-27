@@ -1,6 +1,6 @@
 {
-  "name": "Macro Wire — OSINT Dashboard",
-  "short_name": "Macro Wire",
+  "name": "Atlas Intel Monitor",
+  "short_name": "Atlas Intel",
   "description": "Static, privacy-first bilingual (EN/EL) OSINT and preparedness dashboard.",
   "start_url": "./index.html",
   "scope": "./",
