@@ -99,7 +99,8 @@
       cursor: pointer;
       min-height: 36px;
     }
-    button:hover { border-color: var(--accent); }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled { opacity: 0.6; cursor: wait; }
 
     main {
       max-width: 1380px;
@@ -325,7 +326,8 @@
       el: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        refresh: 'ΑΝΑΝΕΩΣΗ', loading: 'ΦΟΡΤΩΣΗ...',
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
         brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)',
         brief_note: 'Πλήθος πρόσφατων άρθρων ειδήσεων ανά περιοχή από τα δημόσια RSS feeds.',
@@ -347,7 +349,8 @@
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        refresh: 'REFRESH', loading: 'LOADING...',
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
         brief_title: 'Country Brief (UK / US / EU / RU)',
         brief_note: 'Count of recent news articles per region from public RSS feeds.',
@@ -509,7 +512,13 @@
       };
     }
 
-    async function loadFeed() {
+    async function loadFeed(isManual = false) {
+      const btn = document.getElementById('refreshBtn');
+      if (isManual && btn) {
+        btn.disabled = true;
+        btn.textContent = I18N[lang].loading;
+      }
+
       try {
         const res = await fetch('./feed.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
@@ -523,13 +532,21 @@
         feedStatus = 'offline/fallback';
       }
       renderFeed();
+
+      if (isManual && btn) {
+        btn.textContent = '✓ OK';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = I18N[lang].refresh;
+        }, 1200);
+      }
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
       lang = lang === 'el' ? 'en' : 'el';
       applyLang();
     });
-    document.getElementById('refreshBtn').addEventListener('click', loadFeed);
+    document.getElementById('refreshBtn').addEventListener('click', () => loadFeed(true));
     document.getElementById('toggleWireBtn').addEventListener('click', () => {
       showAllWire = !showAllWire;
       applyLang();
