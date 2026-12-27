@@ -8,10 +8,12 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.4)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.5)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+    ("BBC Europe", "https://feeds.bbci.co.uk/news/world/europe/rss.xml"),
+    ("BBC UK", "https://feeds.bbci.co.uk/news/uk/rss.xml"),
     ("Guardian World", "https://www.theguardian.com/world/rss"),
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("CISA Alerts", "https://www.cisa.gov/cybersecurity-advisories/all.xml"),
@@ -26,13 +28,21 @@ GOV_FEEDS = [
 
 COUNTRY_RULES = [
     ("United States", "Americas", r"\b(u\.?s\.?|united states|washington|pentagon|white house|america)\b"),
-    ("United Kingdom", "Europe", r"\b(u\.?k\.?|britain|british|london|downing street)\b"),
-    ("Greece", "Europe", r"\b(greece|greek|athens|aegean)\b"),
-    ("Ukraine", "Europe", r"\b(ukraine|kyiv|kiev|kharkiv|odessa)\b"),
+    ("United Kingdom", "Europe", r"\b(u\.?k\.?|united kingdom|great britain|britain|british|england|scotland|wales|northern ireland|london|edinburgh|belfast|westminster|downing street)\b"),
+    ("Greece", "Europe", r"\b(greece|greek|athens|aegean|thessaloniki)\b"),
+    ("Ukraine", "Europe", r"\b(ukraine|ukrainian|kyiv|kiev|kharkiv|odessa|zelensky)\b"),
     ("Russia", "Europe", r"\b(russia|russian|moscow|kremlin)\b"),
-    ("Israel", "Middle East", r"\b(israel|israeli|tel aviv|jerusalem)\b"),
+    ("France", "Europe", r"\b(france|french|paris)\b"),
+    ("Germany", "Europe", r"\b(germany|german|berlin)\b"),
+    ("Italy", "Europe", r"\b(italy|italian|rome)\b"),
+    ("Spain", "Europe", r"\b(spain|spanish|madrid)\b"),
+    ("Poland", "Europe", r"\b(poland|polish|warsaw)\b"),
+    ("Finland", "Europe", r"\b(finland|finnish|helsinki)\b"),
+    ("Sweden", "Europe", r"\b(sweden|swedish|stockholm)\b"),
+    ("European Union", "Europe", r"\b(eu|european union|brussels|european commission)\b"),
+    ("Israel", "Middle East", r"\b(israel|israeli|tel aviv|jerusalem|gaza|hezbollah)\b"),
     ("Iran", "Middle East", r"\b(iran|iranian|tehran)\b"),
-    ("China", "Asia-Pacific", r"\b(china|chinese|beijing|taiwan)\b"),
+    ("China", "Asia-Pacific", r"\b(china|chinese|beijing|taiwan|hong kong)\b"),
     ("Japan", "Asia-Pacific", r"\b(japan|japanese|tokyo)\b"),
     ("Congo", "Africa", r"\b(congo|drc|kinshasa)\b"),
 ]
@@ -86,12 +96,16 @@ def format_time(raw: str) -> str:
         return raw[:16]
 
 
-def detect_country(text: str):
+def detect_country(text: str, source: str = ""):
     low = text.lower()
     for name, region, pattern in COUNTRY_RULES:
         if re.search(pattern, low):
             return name, region
-    return "World", "Europe"
+    if source == "BBC UK":
+        return "United Kingdom", "Europe"
+    if source == "BBC Europe":
+        return "Europe", "Europe"
+    return "World", "Global"
 
 
 def parse_rss_items(xml_data: str, limit: int = 20):
@@ -138,7 +152,7 @@ def load_wire_and_countries():
             continue
 
         for title, link, pub_time in items:
-            country, region = detect_country(title)
+            country, region = detect_country(title, source=source)
             is_alert = bool(re.search(r"\b(alert|advisory|warning|emergency|evacuat|cve|critical|sanction|strike|attack)\b", title.lower()))
             tags = ["alerts"] if is_alert else []
 
@@ -173,13 +187,13 @@ def load_wire_and_countries():
     countries = [
         {
             "name": name,
-            "region": country_regions.get(name, "Europe"),
+            "region": country_regions.get(name, "Global"),
             "count": count,
             "alert": country_alerts[name] > 0,
         }
         for name, count in country_counts.most_common(40)
     ]
-    return wire[:60], countries, naval
+    return wire[:80], countries, naval
 
 
 def load_gov_alerts(wire):
@@ -255,7 +269,6 @@ def load_radiation():
                 num = float(val)
             except (TypeError, ValueError):
                 continue
-            # Αν η μονάδα είναι μSv/h, μετατροπή σε nSv/h (x1000)
             if "usv" in unit or "µsv" in unit or "μsv" in unit:
                 num = num * 1000.0
             seen.add(station)
