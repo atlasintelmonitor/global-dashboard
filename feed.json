@@ -1,22 +1,10 @@
 {
-  "updated_at": "2026-12-27 12:17 UTC",
+  "updated_at": "2026-12-27 12:31 UTC",
   "threat_level": "LEVEL 1 · NORMAL",
   "markets": [
     {
-      "label": "GOLD",
-      "value": "$3,651.50"
-    },
-    {
-      "label": "S&P 500",
-      "value": "7,430.93"
-    },
-    {
-      "label": "OIL · BRENT",
-      "value": "$87.94"
-    },
-    {
       "label": "BITCOIN",
-      "value": "$49,883"
+      "value": "$49,718"
     }
   ],
   "briefs": [
@@ -26,11 +14,11 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 3"
+      "summary": "Wire items: 6"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 45"
+      "summary": "Wire items: 40"
     },
     {
       "code": "RU",
@@ -42,7 +30,7 @@
       "title": "Hezbollah's top military commander killed in Israeli air strike",
       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "06:48 UTC",
+      "time": "12:29 UTC",
       "country": "Israel",
       "region": "Middle East",
       "category": "Wire",
@@ -197,6 +185,61 @@
       "url": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "00:02 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Bruce Willis' wife calls for US dementia registry",
+      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "21:01 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Al Jazeera network banned from operating in Pakistan",
+      "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "07:05 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US storm continues to disrupt holiday travel",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "15:12 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "As Bangladesh's ousted leader says she'll return any minute, people fear violence",
+      "url": "https://www.bbc.co.uk/news/articles/cqj33m7vg8exo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "00:22 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+      "url": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "19:26 UTC",
       "country": "World",
       "region": "Europe",
       "category": "Wire",
@@ -369,6 +412,61 @@
       "critical": false
     },
     {
+      "title": "First cyclone of the season heads for Queensland as Victoria and SA brace for catastrophic bushfire danger",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/27/first-cyclone-of-the-season-heads-for-queensland-as-victoria-and-sa-brace-for-catastrophic-bushfire-danger",
+      "source": "Guardian World",
+      "time": "06:21 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Up to $88 a swim: Victorian council latest to consider closing or scaling back public pools over cost",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/27/up-to-88-per-swim-victorian-council-latest-to-consider-closing-or-scaling-back-public-pools-over-cost",
+      "source": "Guardian World",
+      "time": "05:12 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
+      "source": "Guardian World",
+      "time": "04:26 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "More wild weather on way for Australia’s south-east as Queensland braces for cyclone",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
+      "source": "Guardian World",
+      "time": "04:12 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iran designates Australian navy as terrorist organisation in political retaliation",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+      "source": "Guardian World",
+      "time": "02:14 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Naval",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
       "url": "https://www.aljazeera.com/sports/2026/12/27/mohamed-salah-trabzonspor-turkiye-star-power-lasting-gains?traffic_source=rss",
       "source": "Al Jazeera",
@@ -534,10 +632,10 @@
       "critical": false
     },
     {
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
+      "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
+      "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:23 UTC",
       "country": "World",
       "region": "Europe",
       "category": "Wire",
@@ -545,10 +643,10 @@
       "critical": false
     },
     {
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
+      "title": "Why Sheikh Hasina wants to return to Bangladesh despite a death sentence",
+      "url": "https://www.aljazeera.com/news/2026/12/27/why-sheikh-hasina-wants-to-return-to-bangladesh-despite-a-death-sentence?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:17 UTC",
       "country": "World",
       "region": "Europe",
       "category": "Wire",
@@ -556,10 +654,21 @@
       "critical": false
     },
     {
-      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
+      "title": "Trump has not lost his power to shape US politics",
+      "url": "https://www.aljazeera.com/opinions/2026/12/27/trump-has-not-lost-his-power-to-shape-us-politics?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:04 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "One killed as two trains collide in northern Egypt",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/one-killed-as-two-trains-collide-in-northern-egypt?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "06:59 UTC",
       "country": "World",
       "region": "Europe",
       "category": "Wire",
@@ -567,133 +676,12 @@
       "critical": false
     },
     {
-      "title": "Inductive Automation Ignition",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Lantronix Inc. EDS5000",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "DPS Telecom NetGuardian832-G5",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Crebri Technologies ERP",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Tenda Technology Co. HG15",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Tycon Systems TPDIN-SC48-20",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "OFFIS DCMTK",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "LPD-MAX LPD-503",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Netis Systems MW5360",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Oxford Instruments Imaris Viewer",
-      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Europe",
+      "title": "Dr Hussam Abu Safia is the living, tortured symbol of Israeli medicide",
+      "url": "https://www.aljazeera.com/opinions/2026/12/27/dr-hussam-abu-safia-is-the-living-tortured-symbol-of-israeli-medicide?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "06:58 UTC",
+      "country": "Israel",
+      "region": "Middle East",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -703,13 +691,13 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 7,
+      "count": 8,
       "alert": false
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 3,
+      "count": 6,
       "alert": false
     },
     {
@@ -725,6 +713,12 @@
       "alert": false
     },
     {
+      "name": "Iran",
+      "region": "Middle East",
+      "count": 2,
+      "alert": false
+    },
+    {
       "name": "Japan",
       "region": "Asia-Pacific",
       "count": 1,
@@ -733,12 +727,6 @@
     {
       "name": "Congo",
       "region": "Africa",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Iran",
-      "region": "Middle East",
       "count": 1,
       "alert": false
     }
@@ -759,61 +747,22 @@
   ],
   "radiation": [],
   "military": [],
-  "gov_alerts": [
+  "naval": [
     {
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "Inductive Automation Ignition",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "Lantronix Inc. EDS5000",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "DPS Telecom NetGuardian832-G5",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "Crebri Technologies ERP",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "Tenda Technology Co. HG15",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "level": "OFFICIAL"
-    },
-    {
-      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
-      "level": "OFFICIAL"
+      "title": "Iran designates Australian navy as terrorist organisation in political retaliation",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/26/iran-designates-australian-navy-as-terrorist-organisation-in-political-retaliation-ntwnfb",
+      "zone": "Iran",
+      "source": "Guardian World"
     }
   ],
+  "gov_alerts": [],
   "hazards": [
     {
       "title": "M5 · Reykjanes Ridge",
+      "severity": "MOD"
+    },
+    {
+      "title": "M4.7 · Reykjanes Ridge",
       "severity": "MOD"
     },
     {
@@ -846,10 +795,6 @@
     },
     {
       "title": "M5.3 · South Sandwich Islands region",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5.5 · 190 km SSE of Baubau, Indonesia",
       "severity": "MOD"
     }
   ],
