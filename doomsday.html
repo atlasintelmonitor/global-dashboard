@@ -3,382 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Macro Wire — Doomsday: Billionaire Flight Risk</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>Atlas Doomsday Tracker</title>
   <style>
     :root {
-      --bg: #0b0f14;
-      --panel: #121821;
-      --panel-2: #18202c;
-      --text: #e6edf3;
-      --muted: #94a3b8;
-      --border: #263244;
-      --accent: #38bdf8;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --crit: #ef4444;
+      --bg: #0f131a;
+      --panel: #171d27;
+      --panel-2: #1f2735;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #3b82f6;
+      --warn: #eab308;
+      --border: #2c374b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 20, 0.95);
+      z-index: 10;
+      background: rgba(15, 19, 26, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .topbar {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 10px 14px;
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
     }
-    .brand {
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 1rem;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    .brand:hover { text-decoration: none; color: var(--accent); }
-    nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1 1 auto;
-      padding-bottom: 2px;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    nav a {
-      color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--panel);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      min-height: 36px;
+    .back-btn {
       display: inline-flex;
       align-items: center;
-    }
-    nav a.active, nav a:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-    .controls { display: flex; gap: 6px; align-items: center; }
-    button {
+      gap: 6px;
       background: var(--panel-2);
       color: var(--text);
+      text-decoration: none;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 11px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      min-height: 36px;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
-    button:hover { border-color: var(--accent); }
-
+    .back-btn:hover { border-color: var(--accent); }
+    h1 { margin: 0; font-size: 1.15rem; }
+    .subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
     main {
-      max-width: 1380px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 16px 14px 40px;
-      display: grid;
-      gap: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 18px 20px;
     }
-    h1 { margin: 0 0 6px; font-size: 1.2rem; }
-    h2 { margin: 0 0 10px; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; }
-    .meta { color: var(--muted); font-size: 0.78rem; }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .kpi-val { font-size: 1.35rem; font-weight: 700; margin-top: 4px; }
-    .level-badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--warn);
-      color: var(--warn);
-      font-weight: 700;
-      margin-top: 6px;
-    }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-    .row:last-child { border-bottom: 0; }
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    th, td {
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    th { color: var(--muted); font-weight: 600; }
-    footer {
-      max-width: 1380px;
-      margin: 0 auto 28px;
-      padding: 0 14px;
-      color: var(--muted);
-      font-size: 0.78rem;
+    .index-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 16px;
+      align-items: center;
       justify-content: space-between;
     }
-    @media (max-width: 960px) {
-      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .score-pill {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--warn);
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 12px;
+      padding: 10px 16px;
     }
-    @media (max-width: 720px) {
-      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin-top: 14px;
     }
+    .scale-item {
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+    .scale-item strong { display: block; margin-bottom: 2px; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .metric {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .metric .label { font-size: 0.82rem; color: var(--muted); }
+    .metric .value { font-size: 1.25rem; font-weight: 700; margin: 4px 0; }
+    .metric .note { font-size: 0.82rem; color: #c7d2e0; }
+    details {
+      margin-bottom: 10px;
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    details:last-child { margin-bottom: 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin: 8px 0 0; color: #c7d2e0; line-height: 1.55; }
   </style>
 </head>
 <body>
   <header>
-    <div class="topbar">
-      <a class="brand" href="./index.html">MACRO WIRE</a>
-      <nav aria-label="Main navigation">
-        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
-        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
-        <a href="./live.html" data-i18n="nav_live">CCTV</a>
-        <a class="active" href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
-        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
-        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
-        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
-        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
-      </nav>
-      <div class="controls">
-        <button id="langBtn" type="button">EN / ΕΛ</button>
-        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
+    <div class="header-left">
+      <a class="back-btn" href="index.html">← Dashboard</a>
+      <div>
+        <h1>Atlas Doomsday &amp; Flight Activity</h1>
+        <p class="subtitle">Ενδεικτική παρακολούθηση μοτίβων με απλούς όρους</p>
       </div>
     </div>
   </header>
 
   <main>
     <section class="card">
-      <h1 data-i18n="title">Doomsday: Billionaire Flight Risk</h1>
-      <div class="meta" data-i18n="subtitle">
-        Αν απογειωθούν ξαφνικά τα ιδιωτικά τζετ, πιάσε τον φακό σου. Ζωντανό στιγμιότυπο από το δημόσιο δίκτυο adsb.fi (χωρίς ιστορικό ραντάρ).
-      </div>
-      <div id="levelBadge" class="level-badge">LEVEL 2 · ELEVATED</div>
-      <div id="updatedMeta" class="meta" style="margin-top:8px;">feed.json</div>
-    </section>
-
-    <section class="grid-4">
-      <div class="card">
-        <div class="meta" data-i18n="kpi_jets">Business / Private Jets</div>
-        <div id="kpiJets" class="kpi-val">—</div>
-      </div>
-      <div class="card">
-        <div class="meta" data-i18n="kpi_mil">Military Aircraft</div>
-        <div id="kpiMil" class="kpi-val">—</div>
-      </div>
-      <div class="card">
-        <div class="meta" data-i18n="kpi_untracked">Untracked / Sparse</div>
-        <div id="kpiUntracked" class="kpi-val">—</div>
-      </div>
-      <div class="card">
-        <div class="meta" data-i18n="kpi_delta">Baseline Delta</div>
-        <div id="kpiDelta" class="kpi-val">—</div>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <h2 data-i18n="models_title">Top Airframes</h2>
-        <div id="modelsList"></div>
-      </div>
-      <div class="card">
-        <h2 data-i18n="notes_title">Methodology &amp; Inspiration</h2>
-        <div class="meta" data-i18n="inspiration_text">
-          Εμπνευσμένο από το ανοιχτού κώδικα έργο Apocalypse Early Warning System του Kyle McDonald (MIT License).
-          Τα δεδομένα προέρχονται από το δημόσιο ADS-B δίκτυο της adsb.fi την τρέχουσα στιγμή χωρίς ιστορικό ραντάρ.
+      <div class="index-top">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.05rem;">Τρέχων Δείκτης Δραστηριότητας</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">
+            Κλίμακα 0–5: ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.
+          </p>
         </div>
+        <div class="score-pill" id="scoreDisplay">3 / 5</div>
+      </div>
+
+      <div class="scale-grid">
+        <div class="scale-item"><strong>0–1 · Ήρεμο</strong>Σχεδόν κανονική εικόνα.</div>
+        <div class="scale-item"><strong>2 · Ελαφρά αυξημένο</strong>Μικρές αποκλίσεις από το μέσο όρο.</div>
+        <div class="scale-item"><strong>3 · Μέτρια απόκλιση</strong>Περισσότερες πτήσεις ή κύκλοι αναμονής.</div>
+        <div class="scale-item"><strong>4–5 · Έντονη δραστηριότητα</strong>Απαιτεί διασταύρωση πηγών.</div>
       </div>
     </section>
 
-    <section class="card">
-      <h2 data-i18n="airborne_title">Currently Airborne Snapshot</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-i18n="col_callsign">Callsign / Hex</th>
-              <th data-i18n="col_type">Type</th>
-              <th data-i18n="col_category">Category</th>
-              <th data-i18n="col_alt">Altitude</th>
-              <th data-i18n="col_speed">Speed</th>
-            </tr>
-          </thead>
-          <tbody id="aircraftBody"></tbody>
-        </table>
-      </div>
+    <section class="metrics-grid" id="metricsGrid"></section>
+
+    <section id="doomsday-faq" class="card">
+      <h2 style="margin:0 0 12px;font-size:1.1rem;">Συχνές Ερωτήσεις &amp; Όροι με απλά λόγια</h2>
+
+      <details open>
+        <summary>Τι σημαίνει ο δείκτης (π.χ. 3/5) και γιατί μπορεί να διαφέρει από άλλες σελίδες;</summary>
+        <p>
+          Είναι μια συνοπτική ένδειξη δραστηριότητας με βάση κανόνες (όπως ασυνήθιστη ώρα, κύκλοι αναμονής ή απόκλιση από το συνηθισμένο). Δεν είναι συναγερμός κρίσης. Διαφορές τύπου 3/5 έναντι 2/5 προκύπτουν συνήθως από διαφορετική βαρύτητα κριτηρίων, διαφορετικό χρονικό παράθυρο ή φίλτρα δεδομένων.
+        </p>
+      </details>
+
+      <details>
+        <summary>Τι είναι το Baseline Delta;</summary>
+        <p>
+          Η διαφορά σε σχέση με το «κανονικό» ιστορικό μέτρο (π.χ. ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απλώς απόκλιση από τη συνήθη εικόνα, όχι απαραίτητα έκτακτο περιστατικό.
+        </p>
+      </details>
+
+      <details>
+        <summary>Σημαίνει ότι υπάρχει ενεργή απειλή ή απογείωση για πόλεμο;</summary>
+        <p>
+          Όχι. Τα δημόσια σήματα πτήσεων δείχνουν κίνηση και μοτίβα, όχι προθέσεις ή διαταγές. Εκπαιδευτικές πτήσεις, μετασταθμεύσεις, συντήρηση και ασκήσεις συχνά ανεβάζουν προσωρινά τους δείκτες.
+        </p>
+      </details>
+
+      <details>
+        <summary>Γιατί μερικές φορές λείπουν αεροσκάφη ή «εξαφανίζονται» από τον χάρτη;</summary>
+        <p>
+          Λόγω κάλυψης σταθμών λήψης, χαμηλού ύψους, παρεμβολών ή επιλογής μη μετάδοσης θέσης σε συγκεκριμένες φάσεις πτήσης.
+        </p>
+      </details>
     </section>
   </main>
 
-  <footer>
-    <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
-    <span data-i18n="credits">
-      Sources: adsb.fi · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License, open-source reference only).
-    </span>
-  </footer>
-
   <script>
-    const I18N = {
-      el: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
-        title: 'Doomsday: Κίνδυνος Φυγής Δισεκατομμυριούχων',
-        subtitle: 'Αν απογειωθούν ξαφνικά τα ιδιωτικά τζετ, πιάσε τον φακό σου. Ζωντανό στιγμιότυπο από το adsb.fi (χωρίς ιστορικό ραντάρ).',
-        kpi_jets: 'Ιδιωτικά / Business Jets', kpi_mil: 'Στρατιωτικά Αεροσκάφη',
-        kpi_untracked: 'Χωρίς πλήρη ταυτότητα', kpi_delta: 'Απόκλιση βάσης',
-        models_title: 'Κυρίαρχα Μοντέλα', notes_title: 'Μεθοδολογία & Έμπνευση',
-        inspiration_text: 'Εμπνευσμένο από το ανοιχτού κώδικα έργο Apocalypse Early Warning System του Kyle McDonald (MIT License). Τα δεδομένα προέρχονται από το δημόσιο δίκτυο adsb.fi την τρέχουσα στιγμή, χωρίς αποθήκευση ιστορικού ραντάρ.',
-        airborne_title: 'Στιγμιότυπο Πτήσεων Τώρα',
-        col_callsign: 'Callsign / Hex', col_type: 'Τύπος', col_category: 'Κατηγορία',
-        col_alt: 'Ύψος', col_speed: 'Ταχύτητα',
-        back_home: '← Επιστροφή στην αρχική',
-        credits: 'Πηγές: adsb.fi · Έμπνευση: Apocalypse Early Warning System του Kyle McDonald (MIT License).'
+    const METRICS = [
+      {
+        label: "Baseline Delta (Απόκλιση βάσης)",
+        value: "+18%",
+        note: "Πόσο διαφέρει η σημερινή εικόνα από το συνηθισμένο ιστορικό μέτρο."
       },
-      en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
-        title: 'Doomsday: Billionaire Flight Risk',
-        subtitle: 'If the private jets suddenly spike, grab your flashlight. Live snapshot from adsb.fi (no transponder history log).',
-        kpi_jets: 'Business / Private Jets', kpi_mil: 'Military Aircraft',
-        kpi_untracked: 'Untracked / Sparse', kpi_delta: 'Baseline Delta',
-        models_title: 'Top Airframes', notes_title: 'Methodology & Inspiration',
-        inspiration_text: 'Inspired by the open-source Apocalypse Early Warning System by Kyle McDonald (MIT License). Powered by public adsb.fi snapshot data with no historical transponder log.',
-        airborne_title: 'Currently Airborne Snapshot',
-        col_callsign: 'Callsign / Hex', col_type: 'Type', col_category: 'Category',
-        col_alt: 'Altitude', col_speed: 'Speed',
-        back_home: '← Back to dashboard',
-        credits: 'Sources: adsb.fi · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).'
+      {
+        label: "Altitude / Υψόμετρο",
+        value: "28.000 ft",
+        note: "Πόσο ψηλά πετάει ένα αεροσκάφος σε σχέση με τη θάλασσα."
+      },
+      {
+        label: "Orbit / Κύκλοι αναμονής",
+        value: "2 ενεργοί",
+        note: "Επαναλαμβανόμενοι κύκλοι πάνω από συγκεκριμένη περιοχή."
+      },
+      {
+        label: "Squawk / Κωδικός πομπού",
+        value: "Κανονικός",
+        note: "Ο σύντομος αριθμός ταυτότητας που εκπέμπει στα ραντάρ."
       }
-    };
+    ];
 
-    const FALLBACK = {
-      updated_at: 'awaiting feed.json',
-      doomsday: {
-        level: 'LEVEL 2 · ELEVATED',
-        business_jets: 0,
-        military: 0,
-        untracked: 0,
-        delta: '—',
-        top_models: [],
-        aircraft: []
-      }
-    };
-
-    let lang = localStorage.getItem('mw_lang') || 'el';
-    let state = FALLBACK.doomsday;
-    let updatedAt = FALLBACK.updated_at;
-
-    function applyLang() {
-      document.documentElement.lang = lang;
-      localStorage.setItem('mw_lang', lang);
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const k = el.getAttribute('data-i18n');
-        if (I18N[lang][k]) el.textContent = I18N[lang][k];
-      });
-      render();
-    }
-
-    function render() {
-      document.getElementById('levelBadge').textContent = state.level || 'LEVEL 1 · NORMAL';
-      document.getElementById('updatedMeta').textContent = `feed.json · ${updatedAt}`;
-      document.getElementById('kpiJets').textContent = state.business_jets ?? '—';
-      document.getElementById('kpiMil').textContent = state.military ?? '—';
-      document.getElementById('kpiUntracked').textContent = state.untracked ?? '—';
-      document.getElementById('kpiDelta').textContent = state.delta ?? '—';
-
-      const models = state.top_models || [];
-      document.getElementById('modelsList').innerHTML = models.length
-        ? models.map((m) => `<div class="row"><span>${m.model}</span><span class="meta">${m.count}</span></div>`).join('')
-        : '<div class="meta">—</div>';
-
-      const rows = state.aircraft || [];
-      document.getElementById('aircraftBody').innerHTML = rows.length
-        ? rows.slice(0, 40).map((a) => `
-            <tr>
-              <td>${a.callsign || a.hex || '—'}</td>
-              <td>${a.type || '—'}</td>
-              <td>${a.category || '—'}</td>
-              <td>${a.alt ? `FL${a.alt}` : '—'}</td>
-              <td>${a.speed ? `${a.speed} kt` : '—'}</td>
-            </tr>
-          `).join('')
-        : '<tr><td colspan="5" class="meta">—</td></tr>';
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch('./feed.json?t=' + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          updatedAt = data.updated_at || updatedAt;
-          if (data.doomsday) state = { ...FALLBACK.doomsday, ...data.doomsday };
-        }
-      } catch (_) {}
-      render();
-    }
-
-    document.getElementById('langBtn').addEventListener('click', () => {
-      lang = lang === 'el' ? 'en' : 'el';
-      applyLang();
+    const grid = document.getElementById("metricsGrid");
+    METRICS.forEach((m) => {
+      const box = document.createElement("div");
+      box.className = "metric";
+      box.innerHTML = `
+        <div class="label">${m.label}</div>
+        <div class="value">${m.value}</div>
+        <div class="note">${m.note}</div>
+      `;
+      grid.appendChild(box);
     });
-    document.getElementById('refreshBtn').addEventListener('click', loadData);
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-
-    applyLang();
-    loadData();
   </script>
 </body>
 </html>
