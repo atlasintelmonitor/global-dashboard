@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atlas Live Cams</title>
+  <title>Atlas · Live Webcams</title>
   <style>
     :root {
       --bg: #0f131a;
@@ -53,35 +53,20 @@
       padding: 8px 12px;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: border-color 0.15s, background 0.15s;
     }
     .back-btn:hover {
       border-color: var(--accent);
       background: rgba(59, 130, 246, 0.16);
     }
-    .title-wrap h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-    .title-wrap p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .title-wrap h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .title-wrap p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
     input[type="search"] {
       background: var(--panel);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 8px 12px;
-      min-width: 220px;
+      min-width: 240px;
       outline: none;
     }
     .filters {
@@ -159,14 +144,8 @@
       align-items: center;
       justify-content: space-between;
     }
-    .player-meta h2 {
-      margin: 0;
-      font-size: 1rem;
-    }
-    .player-meta span {
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .player-meta h2 { margin: 0; font-size: 1rem; }
+    .player-meta span { color: var(--muted); font-size: 0.85rem; }
     .btn {
       display: inline-block;
       background: var(--accent);
@@ -176,14 +155,8 @@
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 600;
-      border: 0;
-      cursor: pointer;
     }
-    .list-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .list-panel { display: flex; flex-direction: column; gap: 14px; }
     .region-group {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -197,10 +170,7 @@
       display: flex;
       justify-content: space-between;
     }
-    .cam-list {
-      display: grid;
-      gap: 6px;
-    }
+    .cam-list { display: grid; gap: 6px; }
     .cam-item {
       width: 100%;
       text-align: left;
@@ -237,9 +207,7 @@
         <p id="stats">34 πηγές σε 6 κατηγορίες</p>
       </div>
     </div>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="Αναζήτηση πόλης, καναλιού ή ID..." />
-    </div>
+    <input id="searchInput" type="search" placeholder="Αναζήτηση πόλης, καναλιού ή ID..." />
   </header>
 
   <div class="filters" id="regionFilters"></div>
@@ -257,7 +225,7 @@
         <div class="external-box" id="externalBox">
           <strong id="externalTitle">Εξωτερική μετάδοση</strong>
           <p style="margin:0;color:var(--muted);font-size:0.9rem;">
-            Αυτή η κάμερα δεν υποστηρίζει απευθείας ενσωμάτωση YouTube ID.
+            Αυτή η κάμερα ανοίγει σε εξωτερική σελίδα.
           </p>
           <a id="externalLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">
             Άνοιγμα σε νέα καρτέλα
@@ -278,7 +246,6 @@
 
   <script>
     const CAMS = [
-      // Ευρώπη
       { id: 1,  region: "Ευρώπη", title: "London — Abbey Road Crossing (EarthCam)", ytId: "zMCea32gpmg" },
       { id: 2,  region: "Ευρώπη", title: "London — Notting Hill Gate Station (4K Cam)", ytId: "JBfaZmbobr8" },
       { id: 3,  region: "Ευρώπη", title: "Athens — Hellenic Parliament (SkylineWebcams)", ytId: null, externalUrl: "https://www.skylinewebcams.com/en/webcam/ellada/atiki/athina/hellenic-parliament.html" },
@@ -291,12 +258,10 @@
       { id: 10, region: "Ευρώπη", title: "Venice — Rolling Cam Venice 24/7 (I Love You Venice)", ytId: "a1mcaV3Sf9U" },
       { id: 11, region: "Ευρώπη", title: "Norway — Norway Now 24/7 Live Cameras (Earth Now)", ytId: "xYqhMHETOgI" },
 
-      // Ρωσία
       { id: 12, region: "Ρωσία", title: "Saint Petersburg — Interactive PTZ Cam (Mobotix Webcams Russia)", ytId: "VhGdKCs5KIA" },
       { id: 13, region: "Ρωσία", title: "Moscow — Novokosino Live Camera (Novokosino TV)", ytId: "mFOFyCzV8wM" },
       { id: 14, region: "Ρωσία", title: "Saint Petersburg — Nevsky Avenue, Gostiny Dvor (Mobotix Webcams Russia)", ytId: "w_Dg2vC0tUE" },
 
-      // Αμερική
       { id: 15, region: "Αμερική", title: "Washington DC — White House (earthTV)", ytId: "5p_KGD4fJZs" },
       { id: 16, region: "Αμερική", title: "New York — Times Square North 4K (EarthCam)", ytId: "ZxCeWQ3Lcig" },
       { id: 17, region: "Αμερική", title: "New York — Times Square Crossroads (EarthCam)", ytId: "KHy_n-EMWY8" },
@@ -306,7 +271,6 @@
       { id: 21, region: "Αμερική", title: "Brazil — Brazil Now 24/7 Live Cameras (Earth Now)", ytId: "-Xtz0Jo5Ln8" },
       { id: 22, region: "Αμερική", title: "USA — USA Now 24/7 Live Cameras (Earth Now)", ytId: "uY29Vmpptn4" },
 
-      // Ασία
       { id: 23, region: "Ασία", title: "Taipei — Xiangshan / Taipei 101 4K (Taipei Travel Live Cam)", ytId: "z_fY1pj1VBw" },
       { id: 24, region: "Ασία", title: "Seoul — Seoul Station Plaza (GiGAeyes Live TV)", ytId: "C3hW1VrwmNc" },
       { id: 25, region: "Ασία", title: "Seoul — Han River 4K Live (RIVERWORKER)", ytId: "vk5BHoDxXf0" },
@@ -316,12 +280,10 @@
       { id: 29, region: "Ασία", title: "Tokyo — Tokyo Bay / Rainbow Bridge 4K (Tokyo Views LIVE)", ytId: "_k-5U7IeK8g" },
       { id: 30, region: "Ασία", title: "Japan — Japan Now 24/7 Live Cameras (Earth Now)", ytId: "jLm26eRhrWg" },
 
-      // Μέση Ανατολή
       { id: 31, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall (EarthCam)", ytId: "LAo1ww3zkkQ" },
       { id: 32, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall, Temple Archaeological Park (Mt. of Olives Prayer Bridge)", ytId: "zp6LNSoq000" },
       { id: 33, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall, the Kotel (Mt. of Olives Prayer Bridge)", ytId: "AKGqd20ik_A" },
 
-      // Παγκόσμια
       { id: 34, region: "Παγκόσμια", title: "Global — The World Live - Original Version (earthTV)", ytId: "HfgIFGbdGJ0" }
     ];
 
@@ -372,9 +334,9 @@
         ytFrame.src = "";
         externalBox.style.display = "flex";
         externalTitle.textContent = cam.title;
-        externalLink.href = cam.externalUrl || "https://www.skylinewebcams.com/";
+        externalLink.href = cam.externalUrl;
         ytWatchLink.textContent = "Εξωτερικό";
-        ytWatchLink.href = cam.externalUrl || "https://www.skylinewebcams.com/";
+        ytWatchLink.href = cam.externalUrl;
       }
       renderList();
     }
