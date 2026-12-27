@@ -56,6 +56,7 @@
       color: var(--text);
       white-space: nowrap;
     }
+    .brand:hover { text-decoration: none; color: var(--accent); }
     nav {
       display: flex;
       gap: 6px;
@@ -183,6 +184,7 @@
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--muted);
+      white-space: nowrap;
     }
     footer {
       max-width: 1380px;
@@ -190,6 +192,10 @@
       padding: 0 14px;
       color: var(--muted);
       font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
     }
 
     @media (max-width: 1024px) {
@@ -203,7 +209,7 @@
 <body>
   <header>
     <div class="topbar">
-      <div class="brand">MACRO WIRE</div>
+      <a class="brand" href="./index.html">MACRO WIRE</a>
       <nav aria-label="Main navigation">
         <a class="active" href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -263,6 +269,10 @@
           <div id="milList"></div>
         </div>
         <div class="card">
+          <h2 data-i18n="naval_title">Naval Watch</h2>
+          <div id="navalList"></div>
+        </div>
+        <div class="card">
           <h2 data-i18n="gov_title">Government Alerts</h2>
           <div id="govList"></div>
         </div>
@@ -275,8 +285,11 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, public RSS.</span>
-    · <a href="./doomsday.html">Doomsday credits</a>
+    <span data-i18n="sources">Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, MARAD, CoinGecko, public RSS.</span>
+    <span>
+      <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
+      · <a href="./doomsday.html">Doomsday credits</a>
+    </span>
   </footer>
 
   <script>
@@ -288,9 +301,11 @@
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
         brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)', wire_title: 'Τελευταίες ειδήσεις',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
-        mil_title: 'Στρατιωτικά Αεροσκάφη', gov_title: 'Κυβερνητικές Ειδοποιήσεις',
-        haz_title: 'Κίνδυνοι & Σεισμοί', show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
-        sources: 'Πηγές: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, δημόσια RSS.'
+        mil_title: 'Στρατιωτικά Αεροσκάφη', naval_title: 'Ναυτική Παρακολούθηση',
+        gov_title: 'Κυβερνητικές Ειδοποιήσεις', haz_title: 'Κίνδυνοι & Σεισμοί',
+        show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
+        back_home: '← Επιστροφή στην αρχική',
+        sources: 'Πηγές: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, MARAD, CoinGecko, δημόσια RSS.'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
@@ -299,9 +314,11 @@
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
         brief_title: 'Country Brief (UK / US / EU / RU)', wire_title: 'Latest from the wire',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
-        mil_title: 'Military Aircraft', gov_title: 'Government Alerts',
-        haz_title: 'Hazards & Quakes', show_all: 'Show all', show_less: 'Show less',
-        sources: 'Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, public RSS.'
+        mil_title: 'Military Aircraft', naval_title: 'Naval Watch',
+        gov_title: 'Government Alerts', haz_title: 'Hazards & Quakes',
+        show_all: 'Show all', show_less: 'Show less',
+        back_home: '← Back to dashboard',
+        sources: 'Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, MARAD, CoinGecko, public RSS.'
       }
     };
 
@@ -324,6 +341,7 @@
       systems: [],
       radiation: [],
       military: [],
+      naval: [],
       gov_alerts: [],
       hazards: []
     };
@@ -389,6 +407,10 @@
 
       renderList('milList', feedData.military, (a) =>
         `<div class="row"><span>${a.callsign || a.hex} · ${a.type || ''}</span><span class="badge">FL${a.alt || '—'}</span></div>`
+      );
+
+      renderList('navalList', feedData.naval, (n) =>
+        `<div class="row"><a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer">${n.title || ''}</a><span class="badge">${n.zone || n.source || 'NAVAL'}</span></div>`
       );
 
       renderList('govList', feedData.gov_alerts, (g) =>
