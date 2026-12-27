@@ -362,7 +362,7 @@ def load_systems():
 
         try:
             if kind == "http":
-                status = "operational" if check_http_ok(url, timeout=8) else "down"
+                status = "operational" if check_http_ok(url, timeout=15) else "down"
             else:
                 data = fetch_json(url, timeout=8)
                 ind = ((data.get("status") or {}).get("indicator") or "").lower()
