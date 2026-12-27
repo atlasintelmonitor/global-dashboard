@@ -368,7 +368,8 @@
 
     let lang = localStorage.getItem('mw_lang') || 'el';
     let showAllWire = false;
-    let feedData = FALLBACK_FEED;
+    let feedData = { ...FALLBACK_FEED };
+    let feedStatus = 'fallback';
 
     function applyLang() {
       document.documentElement.lang = lang;
@@ -392,7 +393,8 @@
 
     function renderFeed() {
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
-      document.getElementById('updatedMeta').textContent = `feed.json · ${feedData.updated_at || ''}`;
+      document.getElementById('updatedMeta').textContent =
+        `feed.json (${feedStatus}) · ${feedData.updated_at || ''}`;
 
       renderList('mktGrid', feedData.markets, (m) => `
         <div class="card" style="padding:10px;">
@@ -426,7 +428,7 @@
       );
 
       renderList('milList', feedData.military, (a) =>
-        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || 'type n/a'}</span><span class="badge">FL${a.alt || '—'}</span></div>`
+        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || 'type n/a'}</span><span class="badge">FL${a.alt ?? '—'}</span></div>`
       );
 
       renderList('navalList', feedData.naval, (n) =>
@@ -442,11 +444,40 @@
       );
     }
 
+    function mergeFeed(remote) {
+      const pickArray = (key) =>
+        Array.isArray(remote[key]) && remote[key].length ? remote[key] : FALLBACK_FEED[key];
+
+      return {
+        ...FALLBACK_FEED,
+        ...remote,
+        updated_at: remote.updated_at || FALLBACK_FEED.updated_at,
+        threat_level: remote.threat_level || FALLBACK_FEED.threat_level,
+        markets: pickArray('markets'),
+        briefs: pickArray('briefs'),
+        wire: pickArray('wire'),
+        systems: pickArray('systems'),
+        radiation: pickArray('radiation'),
+        military: pickArray('military'),
+        naval: pickArray('naval'),
+        gov_alerts: pickArray('gov_alerts'),
+        hazards: pickArray('hazards')
+      };
+    }
+
     async function loadFeed() {
       try {
-        const res = await fetch('./feed.json?t=' + Date.now());
-        if (res.ok) feedData = await res.json();
-      } catch (_) {}
+        const res = await fetch('./feed.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const remote = await res.json();
+          feedData = mergeFeed(remote);
+          feedStatus = 'live';
+        } else {
+          feedStatus = `http ${res.status}`;
+        }
+      } catch (_) {
+        feedStatus = 'offline/fallback';
+      }
       renderFeed();
     }
 
