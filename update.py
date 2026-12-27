@@ -64,7 +64,7 @@ STATUS_CHECKS = [
     ("DigitalOcean", "https://status.digitalocean.com/api/v2/status.json", "statuspage"),
     ("Atlassian", "https://status.atlassian.com/api/v2/status.json", "statuspage"),
     ("USGS Quakes", "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", "http"),
-    ("ADSB.fi", "https://api.adsb.fi/v2/mil", "http"),
+    ("ADSB.fi", "https://opendata.adsb.fi/api/v2/mil", "http"),
 ]
 
 MIL_ENDPOINTS = [
