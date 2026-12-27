@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 15:40 UTC",
+  "updated_at": "2026-12-27 15:59 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$49,869"
+      "value": "$49,894"
     }
   ],
   "briefs": [
@@ -26,7 +26,7 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 4"
+      "summary": "Wire items: 5"
     },
     {
       "code": "EU",
@@ -107,10 +107,10 @@
       "critical": false
     },
     {
-      "title": "Beirut flights to resume after street protests stopped air travel",
-      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+      "title": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
+      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "09:18 UTC",
+      "time": "15:37 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -118,10 +118,10 @@
       "critical": false
     },
     {
-      "title": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
-      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+      "title": "Beirut flights to resume after street protests stopped air travel",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "15:37 UTC",
+      "time": "09:18 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -217,17 +217,6 @@
       "critical": false
     },
     {
-      "title": "Love Is Blind South Africa fuels debate over paying bride prices",
-      "url": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "00:02 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Police use stun grenades and water cannon on Tel Aviv protesters",
       "url": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -256,6 +245,17 @@
       "time": "20:33 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
+      "url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "19:53 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -506,7 +506,7 @@
       "title": "Two police motorcyclists seriously injured in M40 crash",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "15:37 UTC",
+      "time": "15:58 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -945,7 +945,7 @@
     {
       "name": "United States",
       "region": "Americas",
-      "count": 6,
+      "count": 7,
       "alert": false
     },
     {
