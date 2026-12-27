@@ -159,6 +159,7 @@
     .dot-ok { background: var(--ok); }
     .dot-warn { background: var(--warn); }
     .dot-crit { background: var(--crit); }
+    .dot-unknown { background: var(--muted); }
 
     .wire-list {
       display: grid;
@@ -190,7 +191,13 @@
       border: 1px solid var(--border);
       color: var(--muted);
       white-space: nowrap;
+      text-transform: uppercase;
     }
+    .badge-ok { border-color: var(--ok); color: var(--ok); }
+    .badge-warn { border-color: var(--warn); color: var(--warn); }
+    .badge-crit { border-color: var(--crit); color: var(--crit); }
+    .badge-unknown { border-color: var(--muted); color: var(--muted); }
+
     footer {
       max-width: 1380px;
       margin: 0 auto 28px;
@@ -438,8 +445,10 @@
       `);
 
       renderList('sysList', feedData.systems, (s) => {
-        const cls = s.status === 'down' ? 'dot-crit' : s.status === 'degraded' ? 'dot-warn' : 'dot-ok';
-        return `<div class="row"><span><span class="dot ${cls}"></span>${s.name}</span><span class="badge">${s.status}</span></div>`;
+        const st = (s.status || 'unknown').toLowerCase();
+        const dotCls = st === 'down' ? 'dot-crit' : st === 'degraded' ? 'dot-warn' : st === 'unknown' ? 'dot-unknown' : 'dot-ok';
+        const badgeCls = st === 'down' ? 'badge-crit' : st === 'degraded' ? 'badge-warn' : st === 'unknown' ? 'badge-unknown' : 'badge-ok';
+        return `<div class="row"><span><span class="dot ${dotCls}"></span>${s.name}</span><span class="badge ${badgeCls}">${st}</span></div>`;
       });
 
       renderList('radList', feedData.radiation, (r) =>
