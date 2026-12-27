@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 17:04 UTC",
+  "updated_at": "2026-12-27 17:25 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$49,876"
+      "value": "$49,874"
     }
   ],
   "briefs": [
@@ -206,28 +206,6 @@
       "critical": false
     },
     {
-      "title": "Japan's defence minister admits failures over soldier's death",
-      "url": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "05:10 UTC",
-      "country": "Japan",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "At least 14 elderly people killed in retirement home fire in Brazil",
-      "url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "12:10 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "'This is a show of defiance': Crowds gather for Hezbollah commander's funeral procession",
       "url": "https://www.bbc.co.uk/news/videos/cmjrr8nyyrjyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -254,6 +232,28 @@
       "url": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "23:06 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Landslide captured on CCTV in Indonesia",
+      "url": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "20:33 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
+      "url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "00:03 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -514,6 +514,17 @@
       "critical": false
     },
     {
+      "title": "Ruth Jones rules out return of Gavin and Stacey to screens",
+      "url": "https://www.bbc.co.uk/news/articles/cwd00jjkvlgpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "15:45 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Police seek man as murder inquiry launched",
       "url": "https://www.bbc.co.uk/news/articles/cmvggl8wzp8zo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -661,17 +672,6 @@
       "url": "https://www.bbc.co.uk/news/articles/cmjwwl8402lzo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "13:33 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
-      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "16:45 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -901,6 +901,17 @@
       "critical": false
     },
     {
+      "title": "Estonian FM Tsahkna: ‘Putin is boiling Europe like a frog’",
+      "url": "https://www.aljazeera.com/video/the-bottom-line/2026/12/27/estonian-fm-tsahkna-putin-is-boiling-europe-like-a?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "17:00 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Anti-drone netting installed on Kharkiv’s outdoor ice rink",
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/anti-drone-netting-installed-on-kharkivs-outdoor-ice-rink?traffic_source=rss",
       "source": "Al Jazeera",
@@ -1110,19 +1121,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Nurse survives DR Congo clinic attack as Ebola cases soar",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:34 UTC",
-      "country": "Congo",
-      "region": "Africa",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1384,12 +1382,6 @@
       "alert": false
     },
     {
-      "name": "Japan",
-      "region": "Asia-Pacific",
-      "count": 1,
-      "alert": false
-    },
-    {
       "name": "Greece",
       "region": "Europe",
       "count": 1,
@@ -1406,12 +1398,6 @@
       "region": "Middle East",
       "count": 1,
       "alert": false
-    },
-    {
-      "name": "Congo",
-      "region": "Africa",
-      "count": 1,
-      "alert": true
     }
   ],
   "systems": [
