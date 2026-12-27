@@ -8,7 +8,8 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.7)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.8)"
+CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -61,6 +62,13 @@ STATUS_CHECKS = [
     ("Reddit", "https://www.redditstatus.com/api/v2/status.json", "statuspage"),
     ("DigitalOcean", "https://status.digitalocean.com/api/v2/status.json", "statuspage"),
     ("Atlassian", "https://status.atlassian.com/api/v2/status.json", "statuspage"),
+    ("Zoom", "https://status.zoom.us/api/v2/status.json", "statuspage"),
+    ("Vercel", "https://www.vercel-status.com/api/v2/status.json", "statuspage"),
+    ("Microsoft 365", "https://status.cloud.microsoft/", "http"),
+    ("Microsoft Azure", "https://azure.status.microsoft/", "http"),
+    ("Meta", "https://metastatus.com/", "http"),
+    ("Google Workspace", "https://www.google.com/appsstatus/dashboard/", "http"),
+    ("AWS", "https://health.aws.amazon.com/health/status", "http"),
     ("USGS Quakes", "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", "http"),
     ("ADSB.fi", "https://opendata.adsb.fi/api/v2/mil", "http"),
 ]
@@ -70,7 +78,6 @@ MIL_ENDPOINTS = [
     "https://api.adsb.fi/v2/mil",
 ]
 
-# Συντεταγμένες για live μετρήσεις Safecast (ακτίνα αναζήτησης σε μέτρα)
 RAD_TARGETS = [
     ("Athens (Safecast)", 37.9838, 23.7275, 50000),
     ("Edinburgh (Safecast)", 55.9533, -3.1883, 60000),
@@ -78,14 +85,14 @@ RAD_TARGETS = [
 ]
 
 
-def fetch_text(url: str, timeout: int = 15) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json, application/xml, text/xml, text/csv, */*",
-        },
-    )
+def fetch_text(url: str, timeout: int = 15, extra_headers=None) -> str:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, application/xml, text/xml, text/csv, */*",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
@@ -103,8 +110,8 @@ def check_http_ok(url: str, timeout: int = 8) -> bool:
         return 200 <= code < 400
 
 
-def fetch_json(url: str, timeout: int = 15):
-    return json.loads(fetch_text(url, timeout=timeout))
+def fetch_json(url: str, timeout: int = 15, extra_headers=None):
+    return json.loads(fetch_text(url, timeout=timeout, extra_headers=extra_headers))
 
 
 def clean_html(text: str) -> str:
@@ -229,10 +236,45 @@ def load_wire_and_countries():
     return wire[:140], countries, naval
 
 
+def load_cloudflare_radar_outages():
+    if not CLOUDFLARE_API_TOKEN:
+        return []
+    outages = []
+    try:
+        url = "https://api.cloudflare.com/client/v4/radar/annotations/outages?limit=5&dateRange=7d"
+        data = fetch_json(
+            url,
+            timeout=12,
+            extra_headers={"Authorization": f"Bearer {CLOUDFLARE_API_TOKEN}"},
+        )
+        annotations = (data.get("result") or {}).get("annotations") or []
+        for ann in annotations:
+            desc = (ann.get("description") or "").strip()
+            locs = ann.get("locations") or []
+            loc_str = ", ".join(locs[:2]) if locs else "Global"
+            outage_type = ((ann.get("outage") or {}).get("outageType") or "OUTAGE").upper()
+            title = f"Internet Outage ({loc_str}): {desc[:90]}" if desc else f"Internet Outage ({loc_str}) · {outage_type}"
+            outages.append({
+                "title": title,
+                "url": ann.get("linkedUrl") or "https://radar.cloudflare.com/outage-center",
+                "level": "RADAR",
+            })
+    except Exception:
+        pass
+    return outages
+
+
 def load_gov_alerts(wire):
     alerts = []
     seen = set()
 
+    # 1. Cloudflare Radar Outage Center (εφόσον υπάρχει CLOUDFLARE_API_TOKEN)
+    for item in load_cloudflare_radar_outages():
+        if item["title"] not in seen:
+            seen.add(item["title"])
+            alerts.append(item)
+
+    # 2. GDACS / CISA / MARAD RSS feeds
     for source, url, level in GOV_FEEDS:
         try:
             xml_data = fetch_text(url, timeout=12)
@@ -248,6 +290,7 @@ def load_gov_alerts(wire):
         except Exception:
             continue
 
+    # 3. NWS Severe/Extreme Alerts
     try:
         nws = fetch_json("https://api.weather.gov/alerts/active?severity=Severe,Extreme&limit=5", timeout=10)
         for feat in (nws.get("features") or [])[:5]:
@@ -275,13 +318,12 @@ def load_gov_alerts(wire):
             if len(alerts) >= 12:
                 break
 
-    return alerts[:12]
+    return alerts[:15]
 
 
 def load_radiation():
     stations = []
 
-    # 1. Safecast public API (live μετρήσεις γύρω από Αθήνα, Εδιμβούργο, Βιέννη)
     for label, lat, lon, dist in RAD_TARGETS:
         try:
             url = (
@@ -299,7 +341,6 @@ def load_radiation():
                 num = float(val)
                 if num <= 0:
                     continue
-                # Μετατροπή CPM -> nSv/h (προσεγγιστικός συντελεστής bGeigie ~ 1/0.334 -> ~3.0 nSv/h ανά CPM)
                 if unit == "cpm":
                     nsvh = round(num * 3.0, 1)
                 elif "usv" in unit or "µsv" in unit or "μsv" in unit:
@@ -314,7 +355,6 @@ def load_radiation():
         except Exception:
             continue
 
-    # 2. Fallback: Γερμανικό BfS ODL-Info (επίσημο ευρωπαϊκό δίκτυο)
     if len(stations) < 3:
         try:
             bfs_url = (
@@ -330,7 +370,6 @@ def load_radiation():
                 val = props.get("value")
                 if val is None:
                     continue
-                # Το BfS δίνει µSv/h -> πολλαπλασιάζουμε επί 1000 για nSv/h
                 nsvh = round(float(val) * 1000.0, 1)
                 stations.append({
                     "station": f"{name} (BfS EU)",
