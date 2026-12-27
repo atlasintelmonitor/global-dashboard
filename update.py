@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.5)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.6)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -52,10 +52,19 @@ NAVAL_KEYWORDS = re.compile(
     re.I,
 )
 
+# Τύποι ελέγχου:
+# - "statuspage": Atlassian Statuspage API v2 (indicator: none/minor/major/critical/maintenance)
+# - "http": απλός έλεγχος διαθεσιμότητας HTTP 2xx/3xx (για υπηρεσίες χωρίς δημόσιο Statuspage JSON)
 STATUS_CHECKS = [
-    ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/status.json"),
-    ("GitHub", "https://www.githubstatus.com/api/v2/status.json"),
-    ("OpenAI", "https://status.openai.com/api/v2/status.json"),
+    ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/status.json", "statuspage"),
+    ("GitHub", "https://www.githubstatus.com/api/v2/status.json", "statuspage"),
+    ("OpenAI", "https://status.openai.com/api/v2/status.json", "statuspage"),
+    ("Discord", "https://discordstatus.com/api/v2/status.json", "statuspage"),
+    ("Reddit", "https://www.redditstatus.com/api/v2/status.json", "statuspage"),
+    ("DigitalOcean", "https://status.digitalocean.com/api/v2/status.json", "statuspage"),
+    ("Atlassian", "https://status.atlassian.com/api/v2/status.json", "statuspage"),
+    ("USGS Quakes", "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", "http"),
+    ("ADSB.fi", "https://api.adsb.fi/v2/mil", "http"),
 ]
 
 MIL_ENDPOINTS = [
@@ -74,6 +83,19 @@ def fetch_text(url: str, timeout: int = 15) -> str:
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
+
+
+def check_http_ok(url: str, timeout: int = 8) -> bool:
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "*/*",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        code = getattr(resp, "status", 200)
+        return 200 <= code < 400
 
 
 def fetch_json(url: str, timeout: int = 15):
@@ -332,17 +354,29 @@ def load_hazards():
 
 def load_systems():
     systems = []
-    for name, url in STATUS_CHECKS:
+    for entry in STATUS_CHECKS:
+        name = entry[0]
+        url = entry[1]
+        kind = entry[2] if len(entry) > 2 else "statuspage"
         status = "operational"
+
         try:
-            data = fetch_json(url, timeout=8)
-            ind = ((data.get("status") or {}).get("indicator") or "").lower()
-            if ind in ("major", "critical"):
-                status = "down"
-            elif ind in ("minor", "maintenance"):
-                status = "degraded"
+            if kind == "http":
+                status = "operational" if check_http_ok(url, timeout=8) else "down"
+            else:
+                data = fetch_json(url, timeout=8)
+                ind = ((data.get("status") or {}).get("indicator") or "").lower()
+                if ind in ("major", "critical"):
+                    status = "down"
+                elif ind in ("minor", "maintenance"):
+                    status = "degraded"
+                elif ind in ("none", "operational", ""):
+                    status = "operational"
+                else:
+                    status = "degraded"
         except Exception:
-            status = "degraded"
+            status = "unknown"
+
         systems.append({"name": name, "status": status})
     return systems
 
