@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macro Wire — Preparedness Gear</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a.active, nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    button:hover { border-color: var(--accent); }
+
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.2rem; }
+    h2 { margin: 0 0 10px; font-size: 0.96rem; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    .cat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .cat-nav a {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+    }
+    .cat-nav a:hover { border-color: var(--accent); text-decoration: none; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .item-title { font-weight: 700; font-size: 0.9rem; }
+    .lookfor { color: var(--ok); font-size: 0.78rem; margin-top: 3px; }
+    .warn { color: var(--warn); font-size: 0.78rem; margin-top: 3px; }
+    footer {
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="./index.html">MACRO WIRE</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+        <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
+        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+        <a class="active" href="./gear.html" data-i18n="nav_gear">GEAR</a>
+        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+      </nav>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 data-i18n="title">Preparedness Gear Guide</h1>
+      <div class="meta" data-i18n="subtitle">
+        Εξοπλισμός ετοιμότητας ανά απειλή. 100% ουδέτερος οδηγός χωρίς affiliate links. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες.
+      </div>
+      <div class="cat-nav">
+        <a href="#water">💧 <span data-i18n="cat_water">Νερό</span></a>
+        <a href="#food">🥫 <span data-i18n="cat_food">Τρόφιμα</span></a>
+        <a href="#power">🔋 <span data-i18n="cat_power">Ενέργεια &amp; Φως</span></a>
+        <a href="#comms">📻 <span data-i18n="cat_comms">Επικοινωνίες</span></a>
+        <a href="#firstaid">🩹 <span data-i18n="cat_firstaid">Πρώτες Βοήθειες</span></a>
+        <a href="#fuel">⛽ <span data-i18n="cat_fuel">Καύσιμα &amp; Θέρμανση</span></a>
+        <a href="#bob">🎒 <span data-i18n="cat_bob">Bug-out Bag</span></a>
+      </div>
+    </section>
+
+    <section class="grid-2" id="gearContainer"></section>
+  </main>
+
+  <footer>
+    <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
+    <span data-i18n="disclaimer">Ουδέτερες γενικές προτάσεις ετοιμότητας — όχι ιατρικές ή επαγγελματικές συμβουλές. Χωρίς affiliate links.</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      el: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'Οδηγός Εξοπλισμού Ετοιμότητας',
+        subtitle: 'Εξοπλισμός ετοιμότητας ανά απειλή. 100% ουδέτερος οδηγός χωρίς affiliate links. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες.',
+        cat_water: 'Νερό', cat_food: 'Τρόφιμα', cat_power: 'Ενέργεια & Φως',
+        cat_comms: 'Επικοινωνίες', cat_firstaid: 'Πρώτες Βοήθειες',
+        cat_fuel: 'Καύσιμα & Θέρμανση', cat_bob: 'Bug-out Bag',
+        look_label: 'Τι να προσέξεις: ',
+        back_home: '← Επιστροφή στην αρχική',
+        disclaimer: 'Ουδέτερες γενικές προτάσεις ετοιμότητας — όχι ιατρικές ή επαγγελματικές συμβουλές. Χωρίς affiliate links.'
+      },
+      en: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'Preparedness Gear Guide',
+        subtitle: 'Gear organized by threat. 100% neutral guide with zero affiliate links. Start with water and food, then power and comms.',
+        cat_water: 'Water', cat_food: 'Food storage', cat_power: 'Power & light',
+        cat_comms: 'Comms', cat_firstaid: 'First aid & outbreaks',
+        cat_fuel: 'Fuel & heat', cat_bob: 'Bug-out bag',
+        look_label: 'Look for: ',
+        back_home: '← Back to dashboard',
+        disclaimer: 'General preparedness suggestions only — not medical, safety, or emergency advice. Zero affiliate links.'
+      }
+    };
+
+    const GEAR = {
+      el: [
+        {
+          id: 'water', title: '💧 Νερό', sub: 'Ξηρασία & διακοπή υδροδότησης (~4L ανά άτομο/ημέρα)',
+          items: [
+            { name: 'Φίλτρο νερού βαρύτητας', desc: 'Καθαρίζει λίτρα την ημέρα χωρίς ρεύμα.', look: 'Πιστοποιημένο rating και διαθέσιμα ανταλλακτικά.' },
+            { name: 'Φίλτρο-καλαμάκι', desc: 'Μικρό και ελαφρύ για τσάντα και αυτοκίνητο.', look: 'Φίλτρανση 0.1 micron.' },
+            { name: 'Στοιβαζόμενα δοχεία νερού', desc: 'Αποθήκευση αποθέματος 2 εβδομάδων σε ντουλάπα.', look: 'Πλαστικό food-grade, BPA-free με βρυσάκι.' },
+            { name: 'Ταμπλέτες καθαρισμού νερού', desc: 'Εφεδρική λύση αν χαλάσει ή βουλώσει το φίλτρο.', look: 'Ημερομηνία λήξης και τακτική αντικατάσταση.' },
+            { name: 'Σάκος νερού μπανιέρας', desc: 'Χωράει ~350L σε περίπτωση επερχόμενης διακοπής.', look: 'Food-grade υλικό με αντλία.' }
+          ]
+        },
+        {
+          id: 'food', title: '🥫 Αποθήκευση Τροφίμων', sub: 'Αυξήσεις τιμών & προβλήματα εφοδιαστικής αλυσίδας',
+          items: [
+            { name: 'Τρόφιμα μακράς διαρκείας', desc: 'Λυοφιλιωμένα γεύματα με μεγάλη διάρκεια ζωής.', look: 'Πραγματικές θερμίδες/ημέρα, όχι μόνο αριθμός μερίδων.' },
+            { name: 'Σακούλες Mylar + απορροφητές οξυγόνου', desc: 'Για μακροχρόνια αποθήκευση ρυζιού, οσπρίων, βρώμης.', look: 'Πάχος 5–7 mil και σωστό μέγεθος absorber.' },
+            { name: 'Food-grade κουβάδες με καπάκι γάμμα', desc: 'Προστατεύουν από υγρασία και έντομα.', look: 'Πιστοποιημένο HDPE.' },
+            { name: 'Χειροκίνητο ανοιχτήρι κονσέρβας', desc: 'Το πιο φθηνό αντικείμενο που ξεχνούν όλοι.', look: 'Ανοξείδωτα γρανάζια.' }
+          ]
+        },
+        {
+          id: 'power', title: '🔋 Ενέργεια & Φωτισμός', sub: 'Blackout & ηλιακές καταιγίδες',
+          items: [
+            { name: 'Φορητός σταθμός ενέργειας', desc: 'Αθόρυβη μπαταρία ασφαλής για εσωτερικό χώρο.', look: 'Κυψέλες LiFePO4 και επαρκή Wh.' },
+            { name: 'Σετ ηλιακής γεννήτριας', desc: 'Power station μαζί με συμβατά ηλιακά πάνελ.', look: 'LiFePO4 μπαταρία και matched πάνελ.' },
+            { name: 'Πτυσσόμενο ηλιακό πάνελ', desc: 'Επαναφορτίζει τον σταθμό σε πολυήμερη διακοπή.', look: 'Συμβατοί κονέκτορες.' },
+            { name: 'Power bank', desc: 'Κρατάει κινητά ζωντανά για ημέρες.', look: '20,000 mAh+ με USB-C in/out.' },
+            { name: 'Επαναφορτιζόμενο φανάρι LED', desc: 'Φωτίζει δωμάτιο χωρίς κίνδυνο φωτιάς.', look: 'Φόρτιση USB και λειτουργία χαμηλής έντασης.' },
+            { name: 'Φακοί κεφαλής', desc: 'Ελεύθερα χέρια στο σκοτάδι.', look: 'Κόκκινο φως για νυχτερινή όραση.' },
+            { name: 'Επαναφορτιζόμενες μπαταρίες + φορτιστής', desc: 'Για φακούς και ραδιόφωνα.', look: 'Low self-discharge (τύπου Eneloop).' }
+          ]
+        },
+        {
+          id: 'comms', title: '📻 Επικοινωνίες', sub: 'Όταν πέσουν τα δίκτυα κινητής τηλεφωνίας',
+          items: [
+            { name: 'Ραδιόφωνο με μανιβέλα / ηλιακό', desc: 'Λήψη ανακοινώσεων χωρίς ρεύμα ή μπαταρίες.', look: 'AM/FM/SW + μανιβέλα + ηλιακό.' },
+            { name: 'Walkie-talkie (PMR446 / GMRS)', desc: 'Τοπική επικοινωνία οικογένειας και γειτονιάς.', look: 'Έλεγξε την τοπική νομοθεσία (PMR446 ελεύθερο στην ΕΕ).' },
+            { name: 'VHF/UHF πομποδέκτης (π.χ. Baofeng)', desc: 'Ακρόαση συχνοτήτων έκτακτης ανάγκης & ham.', look: 'Καλώδιο προγραμματισμού. Εκπομπή μόνο με άδεια.' },
+            { name: 'Τσάντες Faraday', desc: 'Θωράκιση εφεδρικών συσκευών από υπερτάσεις.', look: 'Διπλή σφράγιση και πιστοποιημένη θωράκιση.' }
+          ]
+        },
+        {
+          id: 'firstaid', title: '🩹 Πρώτες Βοήθειες & Επιδημίες', sub: 'Αυτάρκεια στο σπίτι πριν αυξηθεί η ζήτηση',
+          items: [
+            { name: 'Πλήρες φαρμακείο πρώτων βοηθειών', desc: 'Ένα στο σπίτι και ένα μικρότερο στο αυτοκίνητο.', look: 'Περιεχόμενα προσαρμοσμένα στην οικογένεια.' },
+            { name: 'Μάσκες N95 / FFP2', desc: 'Για ιούς, καπνό πυρκαγιάς και σκόνη.', look: 'Επίσημη πιστοποίηση (NIOSH / EN149).' },
+            { name: 'Γάντια νιτριλίου', desc: 'Για φροντίδα ασθενών και καθαρισμό.', look: 'Exam-grade, latex-free.' },
+            { name: 'Tourniquet (ιμάντας αιμόστασης)', desc: 'Για σοβαρές αιμορραγίες.', look: 'Επώνυμο προϊόν — όχι φθηνά αντίγραφα.', warn: '⚠ Η εκπαίδευση είναι εξίσου σημαντική με το εργαλείο.' },
+            { name: 'Δισκία ιωδιούχου καλίου (KI)', desc: 'Μόνο για συγκεκριμένα ραδιολογικά συμβάντα.', look: 'Εγκεκριμένο KI και ημερομηνία λήξης.', warn: '⚠ Λαμβάνεται μόνο κατόπιν οδηγίας υγειονομικών αρχών.' }
+          ]
+        },
+        {
+          id: 'fuel', title: '⛽ Καύσιμα & Θέρμανση', sub: 'Χειμερινές διακοπές ρεύματος & ενεργειακές κρίσεις',
+          items: [
+            { name: 'Σταθεροποιητής καυσίμου', desc: 'Κρατάει τη βενζίνη usable για μήνες.', look: 'Σαφείς οδηγίες δοσολογίας.' },
+            { name: 'Πιστοποιημένα δοχεία καυσίμου', desc: 'Ασφαλής αποθήκευση εκτός σπιτιού.', look: 'Εγκεκριμένα δοχεία, μόνο σε αεριζόμενο χώρο.' },
+            { name: 'Θερμάστρα προπανίου εσωτερικού χώρου', desc: 'Θέρμανση ενός δωματίου σε διακοπή.', look: 'Αισθητήρας χαμηλού οξυγόνου και ανατροπής.', warn: '⚠ Απαραίτητα με ανιχνευτή CO με μπαταρία.' },
+            { name: 'Ανιχνευτής μονοξειδίου του άνθρακα (CO)', desc: 'Απαραίτητος με γεννήτριες ή θερμάστρες.', look: 'Λειτουργία με μπαταρία.' }
+          ]
+        },
+        {
+          id: 'bob', title: '🎒 Bug-out Bag (72 Ωρών)', sub: 'Αν χρειαστεί να φύγεις γρήγορα',
+          items: [
+            { name: 'Σακίδιο 72 ωρών', desc: 'Κοντά στην πόρτα για άμεση αποχώρηση.', look: 'Ανθεκτική κατασκευή, προσαρμοσμένο περιεχόμενο.' },
+            { name: 'Κιτ εκκίνησης φωτιάς', desc: 'Θέρμανση και βράσιμο νερού.', look: 'Ferro rod και αδιάβροχα σπίρτα.' },
+            { name: 'Πολυεργαλείο (Multi-tool)', desc: 'Επισκευές και καθημερινές ανάγκες.', look: 'Ασφάλεια λεπίδων και κανονική πένσα.' },
+            { name: 'Χάρτινος οδικός άτλας', desc: 'Όταν το GPS και τα δεδομένα δεν λειτουργούν.', look: 'Πρόσφατη έκδοση με σημειωμένες διαδρομές.' },
+            { name: 'Πτυσσόμενο ηλεκτρικό πατίνι', desc: 'Εναλλακτική μετακίνηση χωρίς καύσιμα.', look: 'Αυτονομία 25+ km και φουσκωτά ελαστικά.', warn: '⚠ Φοράς πάντα κράνος και τηρείς τον τοπικό ΚΟΚ.' }
+          ]
+        }
+      ],
+      en: [
+        {
+          id: 'water', title: '💧 Water', sub: 'Droughts & outages (~1 gallon / 4L per person per day)',
+          items: [
+            { name: 'Gravity water filter', desc: 'Cleans gallons a day with no power.', look: 'Tested filter rating and available replacement elements.' },
+            { name: 'Personal straw filter', desc: 'Small backup for every bag and car.', look: '0.1 micron rating.' },
+            { name: 'Stackable water containers', desc: 'Store a 2-week supply in a closet.', look: 'Food-grade, BPA-free plastic with spigot.' },
+            { name: 'Water purification tablets', desc: 'Lightweight backup if a filter fails.', look: 'Expiration date; rotate on schedule.' },
+            { name: 'Bathtub water storage bladder', desc: 'Holds ~100 gallons before an incoming outage.', look: 'Food-grade liner with pump.' }
+          ]
+        },
+        {
+          id: 'food', title: '🥫 Food storage', sub: 'Price spikes & supply-chain disruptions',
+          items: [
+            { name: 'Long-shelf-life emergency food', desc: 'Freeze-dried buckets that last decades.', look: 'Real calories per day, not just serving counts.' },
+            { name: 'Mylar bags + oxygen absorbers', desc: 'Store bulk rice, beans, and oats long term.', look: '5–7 mil bags and properly sized absorbers.' },
+            { name: 'Food-grade buckets with gamma lids', desc: 'Blocks moisture and pests.', look: 'Food-grade HDPE.' },
+            { name: 'Manual can opener', desc: 'The cheapest item people forget.', look: 'Stainless steel gears.' }
+          ]
+        },
+        {
+          id: 'power', title: '🔋 Power & light', sub: 'Grid outages & solar storms',
+          items: [
+            { name: 'Portable power station', desc: 'Silent battery safe for indoor use.', look: 'LiFePO4 cells and sufficient Wh.' },
+            { name: 'Solar generator kit', desc: 'Power station bundled with matched panels.', look: 'LiFePO4 battery and included compatible panels.' },
+            { name: 'Folding solar panel', desc: 'Recharges during extended outages.', look: 'Matching connectors.' },
+            { name: 'Power bank', desc: 'Keeps phones running for days.', look: '20,000 mAh+ with USB-C in/out.' },
+            { name: 'Rechargeable LED lantern', desc: 'Whole-room light without candle fire risk.', look: 'USB charging and long low mode.' },
+            { name: 'Headlamps', desc: 'Hands-free lighting in the dark.', look: 'Red-light mode for night vision.' },
+            { name: 'Rechargeable batteries + charger', desc: 'Powers radios and flashlights.', look: 'Low self-discharge cells.' }
+          ]
+        },
+        {
+          id: 'comms', title: '📻 Comms', sub: 'When cell towers fail or overload',
+          items: [
+            { name: 'Hand-crank / solar weather radio', desc: 'Emergency broadcasts with no grid.', look: 'AM/FM/SW + weather band + crank + solar.' },
+            { name: 'Two-way radios (PMR446 / GMRS)', desc: 'Short-range family comms.', look: 'Check local licensing rules.' },
+            { name: 'VHF/UHF handheld (e.g., Baofeng)', desc: 'Monitor emergency and amateur bands.', look: 'Programming cable; transmit only with a license.' },
+            { name: 'Faraday bags', desc: 'Shield spare electronics from surges.', look: 'Tested shielding with double seal.' }
+          ]
+        },
+        {
+          id: 'firstaid', title: '🩹 First aid & outbreaks', sub: 'Home readiness before demand spikes',
+          items: [
+            { name: 'Complete first aid kit', desc: 'One at home and a smaller one per car.', look: 'Contents matched to your household.' },
+            { name: 'N95 / FFP2 respirator masks', desc: 'Airborne outbreaks, wildfire smoke, and dust.', look: 'Certified rating printed on the mask.' },
+            { name: 'Nitrile gloves', desc: 'Caregiving, cleanup, and first aid.', look: 'Exam-grade, latex-free.' },
+            { name: 'Tourniquet', desc: 'Controls severe bleeding.', look: 'Name-brand unit, not cheap copies.', warn: '⚠ Training matters as much as the tool.' },
+            { name: 'Potassium iodide (KI) tablets', desc: 'Only for specific radiation emergencies.', look: 'Approved KI and expiration date.', warn: '⚠ Take only when health officials advise it.' }
+          ]
+        },
+        {
+          id: 'fuel', title: '⛽ Fuel & heat', sub: 'Winter outages & energy crises',
+          items: [
+            { name: 'Fuel stabilizer', desc: 'Extends stored fuel life for months.', look: 'Clear dosing instructions.' },
+            { name: 'Approved fuel cans', desc: 'Store fuel safely outside living areas.', look: 'Certified cans in a ventilated shed/garage.' },
+            { name: 'Indoor-safe propane heater', desc: 'Heats one room in a winter outage.', look: 'Low-oxygen and tip-over shutoff.', warn: '⚠ Always pair with a battery CO alarm.' },
+            { name: 'Battery carbon monoxide alarm', desc: 'Essential during generator/heater use.', look: 'Battery-powered so it works grid-down.' }
+          ]
+        },
+        {
+          id: 'bob', title: '🎒 Bug-out bag (72-hour)', sub: 'Grab-and-go evacuation essentials',
+          items: [
+            { name: '72-hour backpack', desc: 'Kept near the door for quick departure.', look: 'Sturdy pack; upgrade cheap kit fillers.' },
+            { name: 'Fire starter kit', desc: 'Warmth and boiling water.', look: 'Ferro rod plus waterproof matches.' },
+            { name: 'Multi-tool', desc: 'Repairs and everyday utility.', look: 'Locking blades and real pliers.' },
+            { name: 'Paper road atlas', desc: 'When GPS and cell data fail.', look: 'Current edition with marked routes.' },
+            { name: 'Folding electric scooter', desc: 'Fuel-free backup transport.', look: '25+ mile range and air-filled tires.', warn: '⚠ Wear a helmet and follow local road laws.' }
+          ]
+        }
+      ]
+    };
+
+    let lang = localStorage.getItem('mw_lang') || 'el';
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      render();
+    }
+
+    function render() {
+      const lbl = I18N[lang].look_label;
+      document.getElementById('gearContainer').innerHTML = GEAR[lang].map((cat) => `
+        <article class="card" id="${cat.id}">
+          <h2>${cat.title}</h2>
+          <div class="meta" style="margin-bottom:8px;">${cat.sub}</div>
+          ${cat.items.map((item) => `
+            <div class="item">
+              <div class="item-title">${item.name}</div>
+              <div class="meta">${item.desc}</div>
+              <div class="lookfor">${lbl}${item.look}</div>
+              ${item.warn ? `<div class="warn">${item.warn}</div>` : ''}
+            </div>
+          `).join('')}
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      applyLang();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
