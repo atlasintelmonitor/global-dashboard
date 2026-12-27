@@ -3,353 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f14" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Macro Wire — Live Cams (CCTV)</title>
-  <link rel="manifest" href="./manifest.json" />
+  <title>Atlas Live Cams</title>
   <style>
     :root {
-      --bg: #0b0f14;
-      --panel: #121821;
-      --panel-2: #18202c;
-      --text: #e6edf3;
-      --muted: #94a3b8;
-      --border: #263244;
-      --accent: #38bdf8;
-      --ok: #22c55e;
+      --bg: #0f131a;
+      --panel: #171d27;
+      --panel-2: #1f2735;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #3b82f6;
+      --border: #2c374b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.5;
     }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 15, 20, 0.95);
+      z-index: 10;
+      background: rgba(15, 19, 26, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-    }
-    .topbar {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 10px 14px;
+      padding: 14px 20px;
       display: flex;
-      align-items: center;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
     }
-    .brand {
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      font-size: 1rem;
-      color: var(--text);
-      white-space: nowrap;
     }
-    nav {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      flex: 1 1 auto;
-      padding-bottom: 2px;
-    }
-    nav::-webkit-scrollbar { display: none; }
-    nav a {
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
       color: var(--muted);
-      border: 1px solid var(--border);
-      background: var(--panel);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-      min-height: 36px;
-      display: inline-flex;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
     }
-    nav a.active, nav a:hover {
-      color: var(--text);
-      border-color: var(--accent);
-      text-decoration: none;
-    }
-    .controls { display: flex; gap: 6px; align-items: center; }
-    button {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 7px 11px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
-      min-height: 36px;
-    }
-    button.active, button:hover { border-color: var(--accent); color: var(--text); }
-
-    main {
-      max-width: 1380px;
-      margin: 0 auto;
-      padding: 16px 14px 40px;
-      display: grid;
-      gap: 16px;
-    }
-    .card {
+    input[type="search"] {
       background: var(--panel);
+      color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 14px;
+      padding: 8px 12px;
+      min-width: 220px;
+      outline: none;
     }
-    h1 { margin: 0 0 6px; font-size: 1.15rem; }
-    .meta { color: var(--muted); font-size: 0.78rem; }
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
+      gap: 6px;
+      padding: 12px 20px 0;
     }
-    .cam-grid {
+    .chip {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    main {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      padding: 16px 20px 28px;
+      max-width: 1500px;
+      margin: 0 auto;
     }
-    .cam-card {
+    @media (max-width: 980px) {
+      main { grid-template-columns: 1fr; }
+    }
+    .player-panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      align-self: start;
+      position: sticky;
+      top: 84px;
     }
-    .cam-head {
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
+    @media (max-width: 980px) {
+      .player-panel { position: static; }
     }
-    .badge-live {
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      border: 1px solid var(--ok);
-      color: var(--ok);
-      white-space: nowrap;
-    }
-    .frame-wrap {
+    .video-box {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #05080c;
+      background: #000;
     }
-    .frame-wrap iframe {
-      position: absolute;
-      inset: 0;
+    .video-box iframe {
       width: 100%;
       height: 100%;
       border: 0;
+      display: block;
     }
-    .cam-foot {
+    .external-box {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      background: var(--panel-2);
+    }
+    .player-meta {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .player-meta h2 {
+      margin: 0;
+      font-size: 1rem;
+    }
+    .player-meta span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
       padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+    }
+    .list-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .region-group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .region-group h3 {
+      margin: 0 0 8px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .cam-list {
+      display: grid;
+      gap: 6px;
+    }
+    .cam-item {
+      width: 100%;
+      text-align: left;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
+      gap: 10px;
+      font-size: 0.9rem;
     }
-    footer {
-      max-width: 1380px;
-      margin: 0 auto 28px;
-      padding: 0 14px;
-      color: var(--muted);
-      font-size: 0.78rem;
+    .cam-item:hover { border-color: var(--border); }
+    .cam-item.active {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.16);
     }
-    @media (max-width: 900px) {
-      .cam-grid { grid-template-columns: 1fr; }
+    .badge {
+      font-size: 0.74rem;
+      color: var(--muted);
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="topbar">
-      <div class="brand">MACRO WIRE</div>
-      <nav aria-label="Main navigation">
-        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
-        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
-        <a class="active" href="./live.html" data-i18n="nav_live">CCTV</a>
-        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
-        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
-        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
-        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
-        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
-      </nav>
-      <div class="controls">
-        <button id="langBtn" type="button">EN / ΕΛ</button>
-      </div>
+    <div class="title-wrap">
+      <h1>Atlas Live Webcams</h1>
+      <p id="stats">33 πηγές σε 5 κατηγορίες</p>
+    </div>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Αναζήτηση πόλης, καναλιού ή ID..." />
     </div>
   </header>
 
+  <div class="filters" id="regionFilters"></div>
+
   <main>
-    <section class="card">
-      <h1 data-i18n="title">Live Cams (Public Streams)</h1>
-      <div class="meta" data-i18n="subtitle">
-        Δημόσιες κάμερες και ζωντανές ροές YouTube ανά περιοχή. Οι ροές ενδέχεται να αλλάζουν από τους παρόχους τους.
+    <section class="player-panel">
+      <div class="video-box">
+        <iframe
+          id="ytFrame"
+          src=""
+          title="Live Webcam Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+        <div class="external-box" id="externalBox">
+          <strong id="externalTitle">Εξωτερική μετάδοση</strong>
+          <p style="margin:0;color:var(--muted);font-size:0.9rem;">
+            Αυτή η κάμερα δεν υποστηρίζει απευθείας ενσωμάτωση YouTube ID.
+          </p>
+          <a id="externalLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">
+            Άνοιγμα σε νέα καρτέλα
+          </a>
+        </div>
       </div>
-      <div class="filters">
-        <button class="region-btn active" data-region="ALL" data-i18n="reg_all">ALL</button>
-        <button class="region-btn" data-region="Europe" data-i18n="reg_eu">Europe</button>
-        <button class="region-btn" data-region="Middle East" data-i18n="reg_me">Middle East</button>
-        <button class="region-btn" data-region="Americas" data-i18n="reg_am">Americas</button>
-        <button class="region-btn" data-region="Asia-Pacific" data-i18n="reg_ap">Asia-Pacific</button>
+      <div class="player-meta">
+        <div>
+          <h2 id="activeTitle">Επίλεξε κάμερα</h2>
+          <span id="activeSub"></span>
+        </div>
+        <a id="ytWatchLink" class="btn" href="#" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
     </section>
 
-    <section id="camGrid" class="cam-grid"></section>
+    <section class="list-panel" id="camContainer"></section>
   </main>
 
-  <footer>
-    <span data-i18n="sources">Sources: Public YouTube Live feeds. No API keys required. If a stream stops, open it directly on YouTube.</span>
-  </footer>
-
   <script>
-    const I18N = {
-      el: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
-        title: 'Live Cams (Δημόσιες Κάμερες)',
-        subtitle: 'Δημόσιες κάμερες και ζωντανές ροές YouTube ανά περιοχή. Αν κάποιο stream σταματήσει, άνοιξέ το απευθείας στο YouTube.',
-        reg_all: 'ΟΛΕΣ', reg_eu: 'Ευρώπη', reg_me: 'Μέση Ανατολή', reg_am: 'Αμερική', reg_ap: 'Ασία-Ειρηνικός',
-        open_yt: 'Άνοιγμα στο YouTube ↗',
-        sources: 'Πηγές: Δημόσια YouTube Live streams. Δεν απαιτούνται API keys.'
-      },
-      en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
-        title: 'Live Cams (Public Streams)',
-        subtitle: 'Public cameras and YouTube live streams by region. If a stream goes offline, open it directly on YouTube.',
-        reg_all: 'ALL', reg_eu: 'Europe', reg_me: 'Middle East', reg_am: 'Americas', reg_ap: 'Asia-Pacific',
-        open_yt: 'Open on YouTube ↗',
-        sources: 'Sources: Public YouTube Live streams. No API keys required.'
-      }
-    };
+    const CAMS = [
+      // Ευρώπη
+      { id: 1,  region: "Ευρώπη", title: "London — Abbey Road Crossing (EarthCam)", ytId: "zMCea32gpmg" },
+      { id: 2,  region: "Ευρώπη", title: "London — Notting Hill Gate Station (4K Cam)", ytId: "JBfaZmbobr8" },
+      { id: 3,  region: "Ευρώπη", title: "Athens — Hellenic Parliament (SkylineWebcams)", ytId: null, externalUrl: "https://www.skylinewebcams.com/" },
+      { id: 4,  region: "Ευρώπη", title: "Paris — Eiffel Tower & Montparnasse (Paris75Webcam)", ytId: "QI-PPEW2Bgc" },
+      { id: 5,  region: "Ευρώπη", title: "Paris — Sacré-Cœur de Montmartre 24/7 (PARIS TV)", ytId: "bnp-e484Ksc" },
+      { id: 6,  region: "Ευρώπη", title: "Saint Petersburg — Interactive PTZ Cam (Mobotix Webcams Russia)", ytId: "VhGdKCs5KIA" },
+      { id: 7,  region: "Ευρώπη", title: "Dublin — Temple Bar (EarthCam)", ytId: "3nyPER2kzqk" },
+      { id: 8,  region: "Ευρώπη", title: "Munich — Marienplatz Webcam (LUDWIG BECK)", ytId: "VAS9A0LRGHA" },
+      { id: 9,  region: "Ευρώπη", title: "Valencia — Plaza del Ayuntamiento 24h Live (Wolkam IT)", ytId: "dVAtjVi7bUQ" },
+      { id: 10, region: "Ευρώπη", title: "Vatican City — Vatican Media Live - English (Vatican News - English)", ytId: "EEM7a3mHMR4" },
+      { id: 11, region: "Ευρώπη", title: "Venice — Rolling Cam Venice 24/7 (I Love You Venice)", ytId: "a1mcaV3Sf9U" },
+      { id: 12, region: "Ευρώπη", title: "Norway — Norway Now 24/7 Live Cameras (Earth Now)", ytId: "xYqhMHETOgI" },
 
-    const DEFAULT_CAMS = [
-      {
-        title: 'Athens — Syntagma Square / Acropolis',
-        region: 'Europe',
-        country: 'Greece',
-        embed: 'https://www.youtube.com/embed/live_stream?channel=UCu9V2gG8kM1Q8G5j8kG1j6w',
-        url: 'https://www.youtube.com/results?search_query=athens+acropolis+live+cam'
-      },
-      {
-        title: 'London — Thames & City Skyline',
-        region: 'Europe',
-        country: 'United Kingdom',
-        embed: 'https://www.youtube.com/embed/live_stream?channel=UCiD0k2W4jX1v3C5j4m6n2pQ',
-        url: 'https://www.youtube.com/results?search_query=london+live+cam'
-      },
-      {
-        title: 'Middle East — Live Regional Feed',
-        region: 'Middle East',
-        country: 'Regional',
-        embed: '',
-        url: 'https://www.youtube.com/results?search_query=middle+east+live+cam'
-      },
-      {
-        title: 'New York — Times Square / Harbor',
-        region: 'Americas',
-        country: 'United States',
-        embed: '',
-        url: 'https://www.youtube.com/results?search_query=new+york+times+square+live+cam'
-      },
-      {
-        title: 'Tokyo — Shibuya Crossing',
-        region: 'Asia-Pacific',
-        country: 'Japan',
-        embed: '',
-        url: 'https://www.youtube.com/results?search_query=tokyo+shibuya+live+cam'
-      }
+      // Αμερική
+      { id: 13, region: "Αμερική", title: "Washington DC — White House (earthTV)", ytId: "5p_KGD4fJZs" },
+      { id: 14, region: "Αμερική", title: "New York — Times Square North 4K (EarthCam)", ytId: "ZxCeWQ3Lcig" },
+      { id: 15, region: "Αμερική", title: "New York — Times Square Live Cam (SkylineWebcams / YouTube)", ytId: "pnpJZF1x0YA" },
+      { id: 16, region: "Αμερική", title: "New York — Times Square Crossroads (EarthCam)", ytId: "KHy_n-EMWY8" },
+      { id: 17, region: "Αμερική", title: "Los Angeles — Hollywood 24/7 (LA Times Live Feeds)", ytId: "YHWJd_DNgKY" },
+      { id: 18, region: "Αμερική", title: "Los Angeles — Venice Beach (Teleport.camera)", ytId: "EO_1LWqsCNE" },
+      { id: 19, region: "Αμερική", title: "Mexico City — Zócalo Panoramic Live (webcamsdemexico)", ytId: "_3HCFccLKCw" },
+      { id: 20, region: "Αμερική", title: "Brazil — Brazil Now 24/7 Live Cameras (Earth Now)", ytId: "-Xtz0Jo5Ln8" },
+      { id: 21, region: "Αμερική", title: "USA — USA Now 24/7 Live Cameras (Earth Now)", ytId: "uY29Vmpptn4" },
+
+      // Ασία
+      { id: 22, region: "Ασία", title: "Taipei — Xiangshan / Taipei 101 4K (Taipei Travel Live Cam)", ytId: "z_fY1pj1VBw" },
+      { id: 23, region: "Ασία", title: "Seoul — Seoul Station Plaza (GiGAeyes Live TV)", ytId: "C3hW1VrwmNc" },
+      { id: 24, region: "Ασία", title: "Seoul — Han River 4K Live (RIVERWORKER)", ytId: "vk5BHoDxXf0" },
+      { id: 25, region: "Ασία", title: "South Korea — South Korea Now 24/7 Live Cameras (Earth Now)", ytId: "yl11N0NuHVQ" },
+      { id: 26, region: "Ασία", title: "Tokyo — Kabukicho Live Camera 1 (Kabukicho Live Channel)", ytId: "dC756lIFjIc" },
+      { id: 27, region: "Ασία", title: "Tokyo — Kabukicho Live Camera 2 (Kabukicho Live Channel II)", ytId: "gFRtAAmiFbE" },
+      { id: 28, region: "Ασία", title: "Tokyo — Tokyo Bay / Rainbow Bridge 4K (Tokyo Views LIVE)", ytId: "_k-5U7IeK8g" },
+      { id: 29, region: "Ασία", title: "Japan — Japan Now 24/7 Live Cameras (Earth Now)", ytId: "jLm26eRhrWg" },
+
+      // Μέση Ανατολή
+      { id: 30, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall (EarthCam)", ytId: "LAo1ww3zkkQ" },
+      { id: 31, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall, Temple Archaeological Park (Mt. of Olives Prayer Bridge)", ytId: "zp6LNSoq000" },
+      { id: 32, region: "Μέση Ανατολή", title: "Jerusalem — Western Wall, the Kotel (Mt. of Olives Prayer Bridge)", ytId: "AKGqd20ik_A" },
+
+      // Παγκόσμια
+      { id: 33, region: "Παγκόσμια", title: "Global — The World Live - Original Version (earthTV)", ytId: "HfgIFGbdGJ0" }
     ];
 
-    let lang = localStorage.getItem('mw_lang') || 'el';
-    let region = 'ALL';
-    let cams = DEFAULT_CAMS;
+    const REGIONS = ["Όλα", "Ευρώπη", "Αμερική", "Ασία", "Μέση Ανατολή", "Παγκόσμια"];
+    let activeRegion = "Όλα";
+    let activeCamId = CAMS[0].id;
 
-    function applyLang() {
-      document.documentElement.lang = lang;
-      localStorage.setItem('mw_lang', lang);
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const k = el.getAttribute('data-i18n');
-        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    const filtersEl = document.getElementById("regionFilters");
+    const containerEl = document.getElementById("camContainer");
+    const searchEl = document.getElementById("searchInput");
+    const ytFrame = document.getElementById("ytFrame");
+    const externalBox = document.getElementById("externalBox");
+    const externalTitle = document.getElementById("externalTitle");
+    const externalLink = document.getElementById("externalLink");
+    const activeTitle = document.getElementById("activeTitle");
+    const activeSub = document.getElementById("activeSub");
+    const ytWatchLink = document.getElementById("ytWatchLink");
+    const statsEl = document.getElementById("stats");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      REGIONS.forEach((region) => {
+        const btn = document.createElement("button");
+        btn.className = "chip" + (region === activeRegion ? " active" : "");
+        btn.textContent = region;
+        btn.onclick = () => {
+          activeRegion = region;
+          renderFilters();
+          renderList();
+        };
+        filtersEl.appendChild(btn);
       });
-      render();
     }
 
-    function render() {
-      const list = cams.filter((c) => region === 'ALL' || c.region === region);
-      document.getElementById('camGrid').innerHTML = list.map((c) => `
-        <article class="cam-card">
-          <div class="cam-head">
-            <strong>${c.title}</strong>
-            <span class="badge-live">● LIVE</span>
-          </div>
-          <div class="frame-wrap">
-            ${c.embed
-              ? `<iframe src="${c.embed}" title="${c.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-              : `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;color:#94a3b8;font-size:0.84rem;">
-                   <a href="${c.url}" target="_blank" rel="noopener noreferrer">${I18N[lang].open_yt}</a>
-                 </div>`
-            }
-          </div>
-          <div class="cam-foot">
-            <span>${c.region} · ${c.country || ''}</span>
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer">${I18N[lang].open_yt}</a>
-          </div>
-        </article>
-      `).join('');
+    function selectCam(cam) {
+      activeCamId = cam.id;
+      activeTitle.textContent = cam.title;
+      activeSub.textContent = `${cam.region} · #${cam.id}`;
+
+      if (cam.ytId) {
+        externalBox.style.display = "none";
+        ytFrame.style.display = "block";
+        ytFrame.src = `https://www.youtube.com/embed/${cam.ytId}?autoplay=1&rel=0`;
+        ytWatchLink.textContent = "YouTube";
+        ytWatchLink.href = `https://www.youtube.com/watch?v=${cam.ytId}`;
+      } else {
+        ytFrame.style.display = "none";
+        ytFrame.src = "";
+        externalBox.style.display = "flex";
+        externalTitle.textContent = cam.title;
+        externalLink.href = cam.externalUrl || "https://www.skylinewebcams.com/";
+        ytWatchLink.textContent = "Εξωτερικό";
+        ytWatchLink.href = cam.externalUrl || "https://www.skylinewebcams.com/";
+      }
+      renderList();
     }
 
-    async function loadCams() {
-      try {
-        const res = await fetch('./feed.json?t=' + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.cams) && data.cams.length) cams = data.cams;
-        }
-      } catch (_) {}
-      render();
-    }
-
-    document.getElementById('langBtn').addEventListener('click', () => {
-      lang = lang === 'el' ? 'en' : 'el';
-      applyLang();
-    });
-
-    document.querySelectorAll('.region-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        region = btn.getAttribute('data-region');
-        document.querySelectorAll('.region-btn').forEach((b) => b.classList.toggle('active', b === btn));
-        render();
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = CAMS.filter((cam) => {
+        const regionOk = activeRegion === "Όλα" || cam.region === activeRegion;
+        const searchOk =
+          !q ||
+          cam.title.toLowerCase().includes(q) ||
+          cam.region.toLowerCase().includes(q) ||
+          (cam.ytId && cam.ytId.toLowerCase().includes(q));
+        return regionOk && searchOk;
       });
-    });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+      statsEl.textContent = `${filtered.length} / ${CAMS.length} πηγές`;
+
+      const groups = {};
+      filtered.forEach((cam) => {
+        if (!groups[cam.region]) groups[cam.region] = [];
+        groups[cam.region].push(cam);
+      });
+
+      containerEl.innerHTML = "";
+      Object.entries(groups).forEach(([region, items]) => {
+        const box = document.createElement("div");
+        box.className = "region-group";
+        const heading = document.createElement("h3");
+        heading.innerHTML = `<span>${region}</span><span>${items.length}</span>`;
+        box.appendChild(heading);
+
+        const list = document.createElement("div");
+        list.className = "cam-list";
+        items.forEach((cam) => {
+          const btn = document.createElement("button");
+          btn.className = "cam-item" + (cam.id === activeCamId ? " active" : "");
+          btn.innerHTML = `
+            <span>${cam.id}. ${cam.title}</span>
+            <span class="badge">${cam.ytId ? cam.ytId : "Εξωτερικό"}</span>
+          `;
+          btn.onclick = () => selectCam(cam);
+          list.appendChild(btn);
+        });
+
+        box.appendChild(list);
+        containerEl.appendChild(box);
+      });
     }
 
-    applyLang();
-    loadCams();
+    searchEl.addEventListener("input", renderList);
+
+    renderFilters();
+    selectCam(CAMS[0]);
   </script>
 </body>
 </html>
