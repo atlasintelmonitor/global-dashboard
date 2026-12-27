@@ -1,114 +1,865 @@
 {
-  "meta": {
-    "updated_utc": "2026-12-27T08:40:00Z",
-    "source_mode": "LIVE OSINT",
-    "region_focus": "GLOBAL"
-  },
-  "threat": {
-    "level": 5,
-    "label": "SEVERE",
-    "drivers": [
-      "12 active conflict zones with cross-border escalation",
-      "Shipping disruptions reported at Strait of Hormuz and Bab el-Mandeb",
-      "56 reported strike events in the last 24 hours",
-      "WHO Ebola emergency active in DRC (elevated CFR)"
-    ],
-    "drivers_el": [
-      "12 ενεργές ζώνες συγκρούσεων με διασυνοριακή κλιμάκωση",
-      "Αναφορές διαταραχών στη ναυτιλία σε Ορμούζ και Μπαμπ ελ-Μαντέμπ",
-      "56 καταγεγραμμένα πλήγματα το τελευταίο 24ωρο",
-      "Ενεργή έκτακτη ανάγκη Έμπολα (ΠΟΥ) στη ΛΔ Κονγκό με αυξημένη θνητότητα"
-    ]
-  },
-  "brief": "Global risk sentiment remains bifurcated: equities rally on trade truce headlines despite chip export restriction bills, while energy chokepoints and sovereign yields (UST 10Y > 5.0%) signal persistent macro-financial stress. Central bank gold accumulation continues.",
-  "brief_el": "Το παγκόσμιο κλίμα κινδύνου παραμένει διχασμένο: οι μετοχές ενισχύονται λόγω ειδήσεων για εμπορική εκεχειρία παρά τα νομοσχέδια περιορισμών στα μικροτσίπ, ενώ τα θαλάσσια στενά ενέργειας και οι αποδόσεις ομολόγων (10ετές ΗΠΑ > 5,0%) δείχνουν επίμονη μακροοικονομική πίεση. Οι κεντρικές τράπεζες συνεχίζουν τις αγορές χρυσού.",
+  "updated_at": "2026-12-27 12:17 UTC",
+  "threat_level": "LEVEL 1 · NORMAL",
   "markets": [
-    { "group": "EQUITIES", "symbol": "SPX", "name": "S&P 500", "price": "7,430.93", "chg_1d": "+0.71%", "chg_5d": "+3.26%", "dir": "up" },
-    { "group": "EQUITIES", "symbol": "NDX", "name": "Nasdaq 100", "price": "28,003.51", "chg_1d": "+0.50%", "chg_5d": "+2.81%", "dir": "up" },
-    { "group": "EQUITIES", "symbol": "RUT", "name": "Russell 2000", "price": "2,701.40", "chg_1d": "+0.47%", "chg_5d": "+1.94%", "dir": "up" },
-    { "group": "EQUITIES", "symbol": "VIX", "name": "Volatility Index", "price": "14.82", "chg_1d": "-5.48%", "chg_5d": "-27.28%", "dir": "down" },
-    { "group": "RATES & FX", "symbol": "US10Y", "name": "US 10Y Yield", "price": "5.028%", "chg_1d": "+0.03%", "chg_5d": "+0.11%", "dir": "up" },
-    { "group": "RATES & FX", "symbol": "US03M", "name": "US 3M Yield", "price": "4.460%", "chg_1d": "-0.01%", "chg_5d": "-0.02%", "dir": "down" },
-    { "group": "RATES & FX", "symbol": "DXY", "name": "US Dollar Index", "price": "106.06", "chg_1d": "-0.29%", "chg_5d": "-0.84%", "dir": "down" },
-    { "group": "COMMODITIES", "symbol": "BRENT", "name": "Brent Crude", "price": "$87.94", "chg_1d": "-2.99%", "chg_5d": "-4.12%", "dir": "down" },
-    { "group": "COMMODITIES", "symbol": "WTI", "name": "WTI Crude", "price": "$80.63", "chg_1d": "-0.81%", "chg_5d": "-2.40%", "dir": "down" },
-    { "group": "COMMODITIES", "symbol": "XAU", "name": "Gold Spot", "price": "$3,651.50", "chg_1d": "+0.91%", "chg_5d": "+3.10%", "dir": "up" },
-    { "group": "COMMODITIES", "symbol": "XAG", "name": "Silver Spot", "price": "$42.81", "chg_1d": "+3.25%", "chg_5d": "+5.40%", "dir": "up" },
-    { "group": "COMMODITIES", "symbol": "BTC", "name": "Bitcoin", "price": "$49,694.95", "chg_1d": "+0.81%", "chg_5d": "+4.15%", "dir": "up" }
-  ],
-  "flash": [
     {
-      "time": "08:12 UTC",
-      "region": "MIDDLE EAST",
-      "severity": "DISRUPTED",
-      "title": "Strait of Hormuz: Tanker incidents and mine warnings trigger rerouting advisories",
-      "title_el": "Στενά του Ορμούζ: Περιστατικά με δεξαμενόπλοια και προειδοποιήσεις για νάρκες οδηγούν σε αλλαγές πορείας.",
-      "source": "UKMTO / Wire"
+      "label": "GOLD",
+      "value": "$3,651.50"
     },
     {
-      "time": "07:45 UTC",
-      "region": "EUROPE",
-      "severity": "DISRUPTED",
-      "title": "Kyiv missile strikes reported post-truce; freight vessel hit near Odesa port",
-      "title_el": "Πυραυλικά πλήγματα στο Κίεβο μετά την εκεχειρία· εμπορικό πλοίο επλήγη κοντά στην Οδησσό.",
-      "source": "Reuters / AP"
+      "label": "S&P 500",
+      "value": "7,430.93"
     },
     {
-      "time": "06:30 UTC",
-      "region": "AFRICA",
-      "severity": "TIGHTENING",
-      "title": "Khartoum accuses Addis Ababa over cross-border RSF staging; Ethiopia denies",
-      "title_el": "Το Χαρτούμ κατηγορεί την Αντίς Αμπέμπα για διασυνοριακή διέλευση των RSF· η Αιθιοπία το αρνείται.",
-      "source": "Wire"
+      "label": "OIL · BRENT",
+      "value": "$87.94"
     },
     {
-      "time": "05:55 UTC",
-      "region": "CYBER",
-      "severity": "DISRUPTED",
-      "title": "Elevated GPS spoofing reports affecting civil aviation corridors in Eastern Med & UK",
-      "title_el": "Αυξημένες αναφορές παρεμβολών GPS σε διαδρόμους πολιτικής αεροπορίας σε Ανατολική Μεσόγειο και Ηνωμένο Βασίλειο.",
-      "source": "GPSJAM / CISA"
-    },
-    {
-      "time": "04:20 UTC",
-      "region": "HEALTH",
-      "severity": "TIGHTENING",
-      "title": "WHO issues updated sitrep on DRC Ebola outbreak; neighboring border screening raised",
-      "title_el": "Νέα έκθεση του ΠΟΥ για τον Έμπολα στη ΛΔ Κονγκό· ενισχυμένοι έλεγχοι στα γειτονικά σύνορα.",
-      "source": "WHO"
+      "label": "BITCOIN",
+      "value": "$49,883"
     }
   ],
-  "chokepoints": [
-    { "name": "Strait of Hormuz", "status": "DISRUPTED", "note": "46 maritime security alerts (72h)", "note_el": "46 ειδοποιήσεις ναυτικής ασφάλειας (72ωρο)" },
-    { "name": "Bab el-Mandeb", "status": "DISRUPTED", "note": "Persistent drone/missile threat", "note_el": "Συνεχής απειλή drones και πυραύλων" },
-    { "name": "Suez Canal", "status": "TIGHTENING", "note": "Continued Cape of Good Hope diversions", "note_el": "Συνεχείς εκτροπές μέσω Ακρωτηρίου Καλής Ελπίδος" },
-    { "name": "Bosphorus Strait", "status": "TIGHTENING", "note": "Black Sea transit insurance elevated", "note_el": "Αυξημένα ασφάλιστρα διέλευσης στη Μαύρη Θάλασσα" },
-    { "name": "Panama Canal", "status": "STABLE", "note": "Normal draft and daily transit slots", "note_el": "Κανονικό βύθισμα και ημερήσιες διελεύσεις" },
-    { "name": "Strait of Malacca", "status": "STABLE", "note": "Uninterrupted commercial flow", "note_el": "Αδιάλειπτη εμπορική ροή" }
+  "briefs": [
+    {
+      "code": "UK",
+      "summary": "Wire items: 0"
+    },
+    {
+      "code": "US",
+      "summary": "Wire items: 3"
+    },
+    {
+      "code": "EU",
+      "summary": "Wire items: 45"
+    },
+    {
+      "code": "RU",
+      "summary": "Wire items: 2"
+    }
   ],
-  "ports": [
-    { "name": "Odesa (UA)", "status": "DISRUPTED", "note": "Vessel strike reported", "note_el": "Αναφορά πλήγματος σε πλοίο" },
-    { "name": "Basra (IQ)", "status": "DISRUPTED", "note": "Drone risk near terminals", "note_el": "Κίνδυνος drones κοντά σε τερματικούς" },
-    { "name": "Hodeidah (YE)", "status": "DISRUPTED", "note": "Restricted access", "note_el": "Περιορισμένη πρόσβαση" },
-    { "name": "Rotterdam (NL)", "status": "TIGHTENING", "note": "Post-cyber incident review", "note_el": "Έλεγχος μετά από κυβερνοπεριστατικό" },
-    { "name": "Manila (PH)", "status": "TIGHTENING", "note": "Berth congestion", "note_el": "Συμφόρηση θέσεων πρόσδεσης" },
-    { "name": "Durban (ZA)", "status": "TIGHTENING", "note": "Outer anchorage queues", "note_el": "Αναμονές στο εξωτερικό αγκυροβόλιο" }
+  "wire": [
+    {
+      "title": "Hezbollah's top military commander killed in Israeli air strike",
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "06:48 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "09:13 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "08:33 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+      "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:01 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "16:48 UTC",
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Beirut flights to resume after street protests stopped air travel",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "09:18 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
+      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "07:26 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+      "url": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "20:45 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+      "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "19:03 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return",
+      "url": "https://www.bbc.co.uk/news/articles/cqrkk011ggjno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "16:14 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "15:19 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "13:05 UTC",
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Japan's defence minister admits failures over soldier's death",
+      "url": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "05:10 UTC",
+      "country": "Japan",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least 14 elderly people killed in retirement home fire in Brazil",
+      "url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:10 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Love Is Blind South Africa fuels debate over paying bride prices",
+      "url": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "00:02 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
+      "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
+      "source": "Guardian World",
+      "time": "11:27 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+      "source": "Guardian World",
+      "time": "07:15 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump administration blocked from deporting Somali immigrants admitted as refugees",
+      "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump",
+      "source": "Guardian World",
+      "time": "20:55 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "A 3.7bn-year-old continental core in Botswana is rewriting plate tectonics",
+      "url": "https://www.theguardian.com/science/2026/dec/23/a-37bn-year-old-continental-core-in-botswana-is-rewriting-plate-tectonics",
+      "source": "Guardian World",
+      "time": "06:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US homeland security orders Somali refugees to leave country or be deported",
+      "url": "https://www.theguardian.com/us-news/2026/dec/22/homeland-security-somali-refugees-leave-or-be-deported",
+      "source": "Guardian World",
+      "time": "00:55 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Miami’s Cuban exiles pin hopes on Marco Rubio as speculation grows over 2028 run",
+      "url": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
+      "source": "Guardian World",
+      "time": "11:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘My house blew into the mangrove’: rebuilding the lives torn apart by Hurricane Melissa",
+      "url": "https://www.theguardian.com/society/2026/dec/26/hurricane-melissa-guardian-charity-appeal-caribbean",
+      "source": "Guardian World",
+      "time": "08:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+      "source": "Guardian World",
+      "time": "07:27 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least 14 die in retirement home fire in Brazil",
+      "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
+      "source": "Guardian World",
+      "time": "05:27 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "26 Bolivian miners trapped by El Niño floods rescued after two days underground",
+      "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
+      "source": "Guardian World",
+      "time": "15:23 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "China hopes boosting childcare will address looming demographic crisis",
+      "url": "https://www.theguardian.com/world/2026/dec/26/china-targets-childcare-to-arrest-population-decline",
+      "source": "Guardian World",
+      "time": "10:00 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+      "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+      "source": "Guardian World",
+      "time": "05:00 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Singapore police fatally shoot bus driver after expressway rampage injures 21 people",
+      "url": "https://www.theguardian.com/world/2026/dec/24/singapore-police-fatally-shoot-bus-driver-after-expressway-rampage",
+      "source": "Guardian World",
+      "time": "04:17 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+      "url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
+      "source": "Guardian World",
+      "time": "17:14 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital",
+      "url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+      "source": "Guardian World",
+      "time": "10:30 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
+      "url": "https://www.aljazeera.com/sports/2026/12/27/mohamed-salah-trabzonspor-turkiye-star-power-lasting-gains?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:35 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Nurse survives DR Congo clinic attack as Ebola cases soar",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:34 UTC",
+      "country": "Congo",
+      "region": "Africa",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Indian cricket star Kohli slams ‘frightening’ fans and calls for privacy",
+      "url": "https://www.aljazeera.com/sports/2026/12/27/indian-cricket-star-kohli-slams-frightening-fans-and-calls-for-privacy?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:29 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:24 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:16 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘You think things can’t get worse’: Iran’s civilians endure tumultuous year",
+      "url": "https://www.aljazeera.com/news/2026/12/27/you-think-things-cant-get-worse-irans-civilians-endure-tumultuous-year?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:11 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Gaza doctor Abu Safia completes two years in Israeli detention: All to know",
+      "url": "https://www.aljazeera.com/news/2026/12/27/gaza-doctor-abu-safia-completes-two-years-in-israeli-detention-all-to-know?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:09 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Fire engulfs retirement home in Brazil, killing more than a dozen residents",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/fire-engulfs-retirement-home-in-brazil-killing-more-than-a-dozen-residents?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:33 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Cuba approves homegrown Alzheimer’s drug",
+      "url": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:14 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+      "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:41 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Israel kills Hezbollah commander, Lebanon protests suspended: What we know",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:15 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Photos: Chaos lingers at Beirut airport despite road reopening efforts",
+      "url": "https://www.aljazeera.com/gallery/2026/12/27/photos-chaos-lingers-at-beirut-airport-despite-road-reopening-efforts?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "City boss Maresca concedes error-prone keeper Donnarumma may need ‘rest’",
+      "url": "https://www.aljazeera.com/sports/2026/12/27/city-boss-maresca-concedes-error-prone-keeper-donnarumma-may-need-rest?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:56 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Las Vegas continues sporting transformation with NBA expansion franchise",
+      "url": "https://www.aljazeera.com/sports/2026/12/27/las-vegas-nba-expansion-franchise-basketball?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:54 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Crowd crushes at Christmas charity events kill dozens in Nigeria",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/crowd-crushes-at-christmas-charity-events-kill-dozens-in-nigeria?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:36 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Crebri Technologies ERP",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Tenda Technology Co. HG15",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Tycon Systems TPDIN-SC48-20",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "OFFIS DCMTK",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "LPD-MAX LPD-503",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Netis Systems MW5360",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Oxford Instruments Imaris Viewer",
+      "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
+      "source": "CISA Alerts",
+      "time": "12:00 UTC",
+      "country": "World",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    }
   ],
-  "health": [
-    { "name": "Ebola (DRC)", "status": "DISRUPTED", "cases": "13,759", "note": "6,917+ fatalities (~50.3% CFR)", "note_el": "6.917+ θάνατοι (~50,3% θνητότητα)" },
-    { "name": "Avian Flu H5N1 (US)", "status": "TIGHTENING", "cases": "76", "note": "Human cases monitored", "note_el": "Παρακολούθηση κρουσμάτων σε ανθρώπους" },
-    { "name": "Measles (US)", "status": "TIGHTENING", "cases": "9,210", "note": "Multi-state clusters", "note_el": "Συρροές σε πολλαπλές πολιτείες" },
-    { "name": "Mpox (Toronto)", "status": "TIGHTENING", "cases": "113", "note": "Localized outbreak", "note_el": "Τοπική έξαρση" }
+  "countries": [
+    {
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 7,
+      "alert": false
+    },
+    {
+      "name": "United States",
+      "region": "Americas",
+      "count": 3,
+      "alert": false
+    },
+    {
+      "name": "Russia",
+      "region": "Europe",
+      "count": 2,
+      "alert": false
+    },
+    {
+      "name": "China",
+      "region": "Asia-Pacific",
+      "count": 2,
+      "alert": false
+    },
+    {
+      "name": "Japan",
+      "region": "Asia-Pacific",
+      "count": 1,
+      "alert": false
+    },
+    {
+      "name": "Congo",
+      "region": "Africa",
+      "count": 1,
+      "alert": false
+    },
+    {
+      "name": "Iran",
+      "region": "Middle East",
+      "count": 1,
+      "alert": false
+    }
   ],
-  "essentials": [
-    { "name": "Crude Oil", "status": "DISRUPTED" },
-    { "name": "Natural Gas", "status": "TIGHTENING" },
-    { "name": "Uranium", "status": "TIGHTENING" },
-    { "name": "Fertilizers", "status": "TIGHTENING" },
-    { "name": "Wheat", "status": "TIGHTENING" },
-    { "name": "Rare Earths", "status": "TIGHTENING" },
-    { "name": "Silver / PGM", "status": "TIGHTENING" },
-    { "name": "Lithium / Al", "status": "STABLE" },
-    { "name": "Coffee / Cocoa", "status": "STABLE" }
-  ]
+  "systems": [
+    {
+      "name": "Cloudflare",
+      "status": "degraded"
+    },
+    {
+      "name": "GitHub",
+      "status": "operational"
+    },
+    {
+      "name": "OpenAI",
+      "status": "operational"
+    }
+  ],
+  "radiation": [],
+  "military": [],
+  "gov_alerts": [
+    {
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "Inductive Automation Ignition",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "Lantronix Inc. EDS5000",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "DPS Telecom NetGuardian832-G5",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "Crebri Technologies ERP",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "Tenda Technology Co. HG15",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "level": "OFFICIAL"
+    },
+    {
+      "title": "Tozed Kangwei ZLT X300 5G CPE Router",
+      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
+      "level": "OFFICIAL"
+    }
+  ],
+  "hazards": [
+    {
+      "title": "M5 · Reykjanes Ridge",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5 · South Sandwich Islands region",
+      "severity": "MOD"
+    },
+    {
+      "title": "M4.5 · 235 km WSW of Tual, Indonesia",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5.4 · 124 km WNW of Ambon, Indonesia",
+      "severity": "MOD"
+    },
+    {
+      "title": "M4.7 · 30 km SE of Camiña, Chile",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5.1 · 115 km E of Sarangani, Philippines",
+      "severity": "MOD"
+    },
+    {
+      "title": "M4.5 · 147 km NNE of Lospalos, Timor Leste",
+      "severity": "MOD"
+    },
+    {
+      "title": "M4.6 · 250 km E of Kuril’sk, Russia",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5.3 · South Sandwich Islands region",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5.5 · 190 km SSE of Baubau, Indonesia",
+      "severity": "MOD"
+    }
+  ],
+  "doomsday": {
+    "level": "LEVEL 1 · NORMAL",
+    "business_jets": 0,
+    "military": 0,
+    "untracked": 0,
+    "delta": "0 mil live",
+    "top_models": [],
+    "aircraft": []
+  }
 }
