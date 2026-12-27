@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; MacroWireBot/1.3)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.4)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -46,6 +46,11 @@ STATUS_CHECKS = [
     ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/status.json"),
     ("GitHub", "https://www.githubstatus.com/api/v2/status.json"),
     ("OpenAI", "https://status.openai.com/api/v2/status.json"),
+]
+
+MIL_ENDPOINTS = [
+    "https://opendata.adsb.fi/api/v2/mil",
+    "https://api.adsb.fi/v2/mil",
 ]
 
 
@@ -196,7 +201,6 @@ def load_gov_alerts(wire):
         except Exception:
             continue
 
-    # Συμπλήρωμα από NWS (US ενεργές ειδοποιήσεις)
     try:
         nws = fetch_json("https://api.weather.gov/alerts/active?severity=Severe,Extreme&limit=5", timeout=10)
         for feat in (nws.get("features") or [])[:5]:
@@ -212,7 +216,6 @@ def load_gov_alerts(wire):
     except Exception:
         pass
 
-    # Fallback από το wire αν οι επίσημες πηγές δεν έδωσαν αρκετά
     if len(alerts) < 5:
         for item in wire:
             if (item.get("source") == "CISA Alerts" or item.get("critical")) and item["title"] not in seen:
@@ -226,6 +229,45 @@ def load_gov_alerts(wire):
                 break
 
     return alerts[:12]
+
+
+def load_radiation():
+    stations = []
+    seen = set()
+    try:
+        data = fetch_json("https://data.epa.ie/radmon/api/v1/measurements?per_page=25", timeout=12)
+        records = data.get("items") or data.get("results") or data.get("data") or (data if isinstance(data, list) else [])
+        for rec in records:
+            if not isinstance(rec, dict):
+                continue
+            station = (
+                rec.get("station_name")
+                or rec.get("site_name")
+                or rec.get("location")
+                or rec.get("station")
+                or "EPA IE"
+            )
+            val = rec.get("value")
+            unit = (rec.get("unit") or "").lower()
+            if station in seen or val is None:
+                continue
+            try:
+                num = float(val)
+            except (TypeError, ValueError):
+                continue
+            # Αν η μονάδα είναι μSv/h, μετατροπή σε nSv/h (x1000)
+            if "usv" in unit or "µsv" in unit or "μsv" in unit:
+                num = num * 1000.0
+            seen.add(station)
+            stations.append({
+                "station": f"{station} (IE EPA)",
+                "value": round(num, 1),
+            })
+            if len(stations) >= 6:
+                break
+    except Exception:
+        pass
+    return stations
 
 
 def load_markets():
@@ -298,12 +340,17 @@ def load_aircraft_and_doomsday():
     model_counts = Counter()
     jets_count = 0
     untracked_count = 0
+    ac_list = []
 
-    try:
-        data = fetch_json("https://api.adsb.fi/v2/mil", timeout=15)
-        ac_list = data.get("ac") or []
-    except Exception:
-        ac_list = []
+    for endpoint in MIL_ENDPOINTS:
+        try:
+            data = fetch_json(endpoint, timeout=15)
+            candidate = data.get("ac") or []
+            if candidate:
+                ac_list = candidate
+                break
+        except Exception:
+            continue
 
     jet_prefixes = ("GLF", "GLEX", "G280", "G550", "G650", "G700", "CL35", "CL60", "BD70", "FA7X", "FA8X", "E55P", "C56X", "C68A", "C700")
 
@@ -359,7 +406,7 @@ def load_aircraft_and_doomsday():
         "top_models": top_models,
         "aircraft": aircraft[:60],
     }
-    return military, doomsday
+    return military, doomsday, len(ac_list) > 0
 
 
 def main():
@@ -375,13 +422,14 @@ def main():
     markets = load_markets() or previous.get("markets") or []
     hazards = load_hazards() or previous.get("hazards") or []
     systems = load_systems() or previous.get("systems") or []
-    military, doomsday = load_aircraft_and_doomsday()
+    radiation = load_radiation() or previous.get("radiation") or []
+    military, doomsday, mil_ok = load_aircraft_and_doomsday()
     gov_alerts = load_gov_alerts(wire) or previous.get("gov_alerts") or []
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     payload = {
         "updated_at": now_str,
-        "threat_level": doomsday["level"],
+        "threat_level": doomsday["level"] if mil_ok else (previous.get("threat_level") or doomsday["level"]),
         "markets": markets,
         "briefs": [
             {"code": "UK", "summary": f"Wire items: {sum(1 for x in wire if x['country']=='United Kingdom')}"},
@@ -392,12 +440,12 @@ def main():
         "wire": wire or previous.get("wire") or [],
         "countries": countries or previous.get("countries") or [],
         "systems": systems,
-        "radiation": previous.get("radiation") or [],
-        "military": military or previous.get("military") or [],
+        "radiation": radiation,
+        "military": military if mil_ok else (previous.get("military") or []),
         "naval": naval or previous.get("naval") or [],
         "gov_alerts": gov_alerts,
         "hazards": hazards,
-        "doomsday": doomsday if military else (previous.get("doomsday") or doomsday),
+        "doomsday": doomsday if mil_ok else (previous.get("doomsday") or doomsday),
     }
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
