@@ -3,258 +3,417 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
   <title>Atlas · Doomsday Tracker</title>
   <style>
     :root {
-      --bg: #0f131a;
-      --panel: #171d27;
-      --panel-2: #1f2735;
-      --text: #eef2f7;
-      --muted: #9aa7b8;
-      --accent: #3b82f6;
-      --warn: #eab308;
-      --border: #2c374b;
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(15, 19, 26, 0.94);
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
     }
-    .header-left {
+    .topbar {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .back-btn, .lang-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .brand:hover { border-color: var(--accent); text-decoration: none; }
+    .spacer { flex: 1 1 auto; }
+    .controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    button, input, select {
       background: var(--panel-2);
       color: var(--text);
-      text-decoration: none;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-height: 36px;
     }
-    .back-btn:hover, .lang-btn:hover {
-      border-color: var(--accent);
-      background: rgba(59, 130, 246, 0.16);
-    }
-    .title-wrap h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
-    .title-wrap p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    button { cursor: pointer; font-weight: 600; }
+    button:hover, input:focus, select:focus { outline: none; border-color: var(--accent); }
+
     main {
-      max-width: 1500px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 18px 20px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 14px;
     }
-    .panel {
+    .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+      border-radius: 10px;
+      padding: 16px;
     }
-    .score-row {
+    h1 { margin: 0 0 4px; font-size: 1.2rem; }
+    h2 { margin: 0 0 10px; font-size: 0.9rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+
+    .hero-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
     }
-    .score-badge {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--warn);
-      background: rgba(234, 179, 8, 0.14);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      border-radius: 10px;
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: 1px solid var(--ok);
+      color: var(--ok);
+      background: rgba(34, 197, 94, 0.12);
     }
+    .level-pill.warn { border-color: var(--warn); color: var(--warn); background: rgba(245, 158, 11, 0.12); }
+    .level-pill.crit { border-color: var(--crit); color: var(--crit); background: rgba(239, 68, 68, 0.14); }
+
     .scale-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
       margin-top: 14px;
     }
     .scale-box {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.78rem;
     }
+    .scale-box.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .scale-box strong { display: block; margin-bottom: 2px; }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .kpi-val { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
     }
-    .metric-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .metric-label { font-size: 0.88rem; font-weight: 600; color: var(--text); }
-    .metric-val { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
-    .metric-note { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .row:last-child { border-bottom: 0; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-weight: 600; }
+
     .faq-item {
       background: var(--panel-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 12px 14px;
       margin-bottom: 10px;
     }
     .faq-item:last-child { margin-bottom: 0; }
-    summary { cursor: pointer; font-weight: 600; }
-    .faq-item p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+    summary { cursor: pointer; font-weight: 700; font-size: 0.88rem; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); font-size: 0.84rem; }
+
+    footer {
+      max-width: 1420px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 1040px) {
+      .scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .grid-2, .grid-4, .scale-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-left">
-      <a class="back-btn" href="index.html" data-i18n="back">← Dashboard</a>
-      <div class="title-wrap">
-        <h1 data-i18n="title">Atlas Doomsday</h1>
-        <p data-i18n="subtitle">Aviation &amp; Activity Index · Κλίμακα 0–5</p>
+    <div class="topbar">
+      <a class="brand" href="./index.html" data-i18n="back">← ATLAS DASHBOARD</a>
+      <span class="meta" id="headerSource">feed.json</span>
+      <div class="spacer"></div>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
       </div>
     </div>
-    <button id="langBtn" class="lang-btn" type="button">EN / ΕΛ</button>
   </header>
 
   <main>
-    <section class="panel">
-      <div class="score-row">
+    <section class="card">
+      <div class="hero-top">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.05rem;" data-i18n="score_title">Activity Score</h2>
-          <p style="margin:0;color:var(--muted);font-size:0.88rem;" data-i18n="score_desc">
-            Ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.
-          </p>
+          <h1 data-i18n="title">Doomsday Tracker — Global Aviation &amp; Flight Risk</h1>
+          <div class="meta" data-i18n="subtitle">
+            Αναλυτική εικόνα πτήσεων, αποκλίσεων από τη βάση (σ) και κινδύνου, εμπνευσμένη από το Apocalypse Early Warning System.
+          </div>
+          <div class="meta" id="lastUpdateLine" style="margin-top:6px;"></div>
         </div>
-        <div class="score-badge">3 / 5</div>
+        <div id="levelPill" class="level-pill">Emergency level 1/5</div>
       </div>
 
       <div class="scale-grid" id="scaleGrid"></div>
     </section>
 
-    <section class="metrics-grid" id="metricsGrid"></section>
+    <section class="grid-4">
+      <div class="card">
+        <div class="meta" data-i18n="kpi_airborne">Planes Airborne</div>
+        <div id="kpiAirborne" class="kpi-val">1,132 / 32,137</div>
+        <div class="kpi-sub" data-i18n="kpi_airborne_sub">Tracked / total snapshot</div>
+      </div>
+      <div class="card">
+        <div class="meta" data-i18n="kpi_pax">Max People Airborne</div>
+        <div id="kpiPax" class="kpi-val">12,365</div>
+        <div class="kpi-sub" data-i18n="kpi_pax_sub">Estimated occupancy ceiling</div>
+      </div>
+      <div class="card">
+        <div class="meta" data-i18n="kpi_dev">Deviation</div>
+        <div id="kpiDev" class="kpi-val">+83 (+1.6σ)</div>
+        <div class="kpi-sub" data-i18n="kpi_dev_sub">Delta vs rolling baseline</div>
+      </div>
+      <div class="card">
+        <div class="meta" data-i18n="kpi_jets">Business / Private Jets</div>
+        <div id="kpiJets" class="kpi-val">—</div>
+        <div class="kpi-sub" data-i18n="kpi_jets_sub">High-interest airframes</div>
+      </div>
+    </section>
 
-    <section class="panel">
-      <h2 style="margin:0 0 12px;font-size:1.05rem;" data-i18n="faq_title">F.A.Q. &amp; Terms</h2>
+    <section class="grid-3">
+      <div class="card">
+        <h2 data-i18n="breakdown_title">Fleet Breakdown</h2>
+        <div id="breakdownBars"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="models_title">Top Airframes</h2>
+        <div id="modelsList"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="metrics_title">Telemetry Signals</h2>
+        <div id="signalsList"></div>
+      </div>
+    </section>
 
-      <details class="faq-item" open>
-        <summary data-i18n="faq1_q">3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;</summary>
-        <p data-i18n="faq1_a">
-          Διαφέρουν τα βάρη των κανόνων, το χρονικό παράθυρο ή τα φίλτρα αξιοπιστίας σήματος. Ένα 3/5 δεν σημαίνει αυτόματα κρίση.
-        </p>
-      </details>
+    <section class="card">
+      <h2 data-i18n="airborne_title">Airborne Snapshot</h2>
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Callsign / Hex / Type..." />
+        <select id="catFilter">
+          <option value="ALL" data-i18n="filter_all">All categories</option>
+          <option value="Military">Military</option>
+          <option value="Business/VIP">Business/VIP</option>
+          <option value="Untracked">Untracked</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="col_callsign">Callsign / Hex</th>
+              <th data-i18n="col_type">Type</th>
+              <th data-i18n="col_category">Category</th>
+              <th data-i18n="col_alt">Altitude</th>
+              <th data-i18n="col_speed">Speed</th>
+            </tr>
+          </thead>
+          <tbody id="aircraftBody"></tbody>
+        </table>
+      </div>
+    </section>
 
-      <details class="faq-item">
-        <summary data-i18n="faq2_q">Baseline Delta</summary>
-        <p data-i18n="faq2_a">
-          Η διαφορά σε σχέση με το κανονικό ιστορικό μέτρο (ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απόκλιση, όχι απαραίτητα έκτακτο περιστατικό.
-        </p>
-      </details>
-
-      <details class="faq-item">
-        <summary data-i18n="faq3_q">Altitude / Heading / Orbit / Squawk</summary>
-        <p data-i18n="faq3_a">
-          <strong>Altitude:</strong> ύψος σε πόδια · <strong>Heading:</strong> κατεύθυνση μύτης · <strong>Orbit:</strong> κύκλοι αναμονής · <strong>Squawk:</strong> κωδικός ταυτότητας πομπού.
-        </p>
-      </details>
-
-      <details class="faq-item">
-        <summary data-i18n="faq4_q">Ενεργή απειλή ή κενό ραντάρ;</summary>
-        <p data-i18n="faq4_a">
-          Τα δημόσια σήματα δείχνουν κίνηση (συχνά ασκήσεις, μετασταθμεύσεις ή συντήρηση). Οι «εξαφανίσεις» οφείλονται συνήθως σε κάλυψη σταθμών ή χαμηλό ύψος.
-        </p>
-      </details>
+    <section class="card">
+      <h2 data-i18n="faq_title">F.A.Q. &amp; Methodology</h2>
+      <div id="faqList"></div>
     </section>
   </main>
+
+  <footer>
+    <a href="./index.html" data-i18n="back_footer">← Back to Atlas</a>
+    <span data-i18n="credits">
+      Sources: adsb.fi &amp; feed.json · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).
+    </span>
+  </footer>
 
   <script>
     const I18N = {
       el: {
-        back: '← Dashboard',
-        title: 'Atlas Doomsday',
-        subtitle: 'Aviation & Activity Index · Κλίμακα 0–5',
-        score_title: 'Activity Score',
-        score_desc: 'Ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.',
-        faq_title: 'F.A.Q. & Terms',
+        back: '← ATLAS DASHBOARD',
+        back_footer: '← Επιστροφή στο Atlas',
+        refresh: 'ΑΝΑΝΕΩΣΗ',
+        title: 'Doomsday Tracker — Παγκόσμια Αεροπλοΐα & Κίνδυνος',
+        subtitle: 'Αναλυτική εικόνα πτήσεων, αποκλίσεων από τη βάση (σ) και κινδύνου, εμπνευσμένη από το Apocalypse Early Warning System.',
+        last_update: 'Τελευταία ενημέρωση',
+        level_prefix: 'Επίπεδο έκτακτης ανάγκης',
+        kpi_airborne: 'Αεροσκάφη στον αέρα',
+        kpi_airborne_sub: 'Ενεργά / σύνολο στιγμιότυπου',
+        kpi_pax: 'Μέγιστοι επιβάτες στον αέρα',
+        kpi_pax_sub: 'Εκτίμηση χωρητικότητας',
+        kpi_dev: 'Απόκλιση (Deviation)',
+        kpi_dev_sub: 'Διαφορά από κυλιόμενη βάση',
+        kpi_jets: 'Ιδιωτικά / Business Jets',
+        kpi_jets_sub: 'Αεροσκάφη αυξημένου ενδιαφέροντος',
+        breakdown_title: 'Κατανομή Στόλου',
+        models_title: 'Κυρίαρχα Μοντέλα',
+        metrics_title: 'Σήματα Τηλεμετρίας',
+        airborne_title: 'Στιγμιότυπο Πτήσεων',
+        filter_all: 'Όλες οι κατηγορίες',
+        search_ph: 'Αναζήτηση callsign / hex / τύπου...',
+        col_callsign: 'Callsign / Hex',
+        col_type: 'Τύπος',
+        col_category: 'Κατηγορία',
+        col_alt: 'Ύψος',
+        col_speed: 'Ταχύτητα',
+        faq_title: 'Συχνές Ερωτήσεις (F.A.Q.) & Όροι',
+        credits: 'Πηγές: adsb.fi & feed.json · Έμπνευση: Apocalypse Early Warning System του Kyle McDonald (MIT License).',
         scale: [
-          ['0–1 · Low', 'Σχεδόν κανονική εικόνα.'],
-          ['2 · Elevated', 'Μικρές αποκλίσεις από το μέσο όρο.'],
-          ['3 · Moderate', 'Περισσότερες πτήσεις ή κύκλοι αναμονής.'],
-          ['4–5 · High', 'Απαιτεί διασταύρωση πηγών.']
+          ['1/5 · Normal', 'Κανονική κίνηση εντός αναμενόμενου εύρους.'],
+          ['2/5 · Elevated', 'Ήπια αύξηση ή τοπικές αποκλίσεις.'],
+          ['3/5 · Moderate', 'Αισθητή απόκλιση ή κύκλοι αναμονής.'],
+          ['4/5 · High', 'Έντονη δραστηριότητα· απαιτεί έλεγχο.'],
+          ['5/5 · Critical', 'Ακραία απόκλιση· άμεση διασταύρωση.']
         ],
-        metrics: [
-          { label: 'Baseline Delta', value: '+18%', note: 'Διαφορά από το συνηθισμένο ιστορικό μέτρο.' },
-          { label: 'Altitude', value: '28.000 ft', note: 'Ύψος πτήσης σε σχέση με τη θάλασσα.' },
-          { label: 'Orbit', value: '2 active', note: 'Επαναλαμβανόμενοι κύκλοι αναμονής.' },
-          { label: 'Squawk', value: 'Normal', note: 'Κωδικός ταυτότητας πομπού στα ραντάρ.' }
-        ],
-        faq1_q: '3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;',
-        faq1_a: 'Διαφέρουν τα βάρη των κανόνων, το χρονικό παράθυρο ή τα φίλτρα αξιοπιστίας σήματος. Ένα 3/5 δεν σημαίνει αυτόματα κρίση.',
-        faq2_q: 'Baseline Delta',
-        faq2_a: 'Η διαφορά σε σχέση με το κανονικό ιστορικό μέτρο (ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απόκλιση, όχι απαραίτητα έκτακτο περιστατικό.',
-        faq3_q: 'Altitude / Heading / Orbit / Squawk',
-        faq3_a: '<strong>Altitude:</strong> ύψος σε πόδια · <strong>Heading:</strong> κατεύθυνση μύτης · <strong>Orbit:</strong> κύκλοι αναμονής · <strong>Squawk:</strong> κωδικός ταυτότητας πομπού.',
-        faq4_q: 'Ενεργή απειλή ή κενό ραντάρ;',
-        faq4_a: 'Τα δημόσια σήματα δείχνουν κίνηση (συχνά ασκήσεις, μετασταθμεύσεις ή συντήρηση). Οι «εξαφανίσεις» οφείλονται συνήθως σε κάλυψη σταθμών ή χαμηλό ύψος.'
+        faq: [
+          ['Τι σημαίνει το +83 (+1.6σ);', 'Το σ (τυπική απόκλιση) δείχνει πόσο μακριά βρίσκεται το τρέχον πλήθος πτήσεων από τον ιστορικό μέσο όρο. Έως ±2σ θεωρείται συχνά φυσιολογική διακύμανση.'],
+          ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Διαφέρουν τα βάρη των κανόνων, το παράθυρο σύγκρισης (ώρα/ημέρα), τα φίλτρα ποιότητας ADS-B και το αν μετριέται το σύνολο ή μόνο στρατιωτικά/VIP.'],
+          ['Πώς υπολογίζεται το Max People Airborne;', 'Είναι εκτίμηση ανώτατου ορίου από τους τύπους αεροσκαφών που εκπέμπουν σήμα και δεν αποτελεί επιβεβαιωμένη λίστα επιβατών.'],
+          ['Altitude / Orbit / Squawk', 'Altitude: ύψος (FL / ft). Orbit: επαναλαμβανόμενοι κύκλοι αναμονής. Squawk: κωδικός ταυτότητας πομπού.'],
+          ['Κενό ραντάρ ή πραγματική απειλή;', 'Οι απώλειες σήματος οφείλονται συχνά σε κάλυψη σταθμών, γεωγραφικό ανάγλυφο ή χαμηλό ύψος—όχι απαραίτητα σε έκτακτο περιστατικό.']
+        ]
       },
       en: {
-        back: '← Dashboard',
-        title: 'Atlas Doomsday',
-        subtitle: 'Aviation & Activity Index · 0–5 Scale',
-        score_title: 'Activity Score',
-        score_desc: 'Indicative deviation from the usual baseline, not confirmation of an event.',
-        faq_title: 'F.A.Q. & Terms',
+        back: '← ATLAS DASHBOARD',
+        back_footer: '← Back to Atlas',
+        refresh: 'REFRESH',
+        title: 'Doomsday Tracker — Global Aviation & Flight Risk',
+        subtitle: 'Detailed flight snapshot, baseline deviation (σ), and risk breakdown inspired by the Apocalypse Early Warning System.',
+        last_update: 'Last Update',
+        level_prefix: 'Emergency level',
+        kpi_airborne: 'Planes Airborne',
+        kpi_airborne_sub: 'Tracked / total snapshot',
+        kpi_pax: 'Max People Airborne',
+        kpi_pax_sub: 'Estimated occupancy ceiling',
+        kpi_dev: 'Deviation',
+        kpi_dev_sub: 'Delta vs rolling baseline',
+        kpi_jets: 'Business / Private Jets',
+        kpi_jets_sub: 'High-interest airframes',
+        breakdown_title: 'Fleet Breakdown',
+        models_title: 'Top Airframes',
+        metrics_title: 'Telemetry Signals',
+        airborne_title: 'Airborne Snapshot',
+        filter_all: 'All categories',
+        search_ph: 'Search callsign / hex / type...',
+        col_callsign: 'Callsign / Hex',
+        col_type: 'Type',
+        col_category: 'Category',
+        col_alt: 'Altitude',
+        col_speed: 'Speed',
+        faq_title: 'F.A.Q. & Methodology',
+        credits: 'Sources: adsb.fi & feed.json · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).',
         scale: [
-          ['0–1 · Low', 'Near-normal baseline.'],
-          ['2 · Elevated', 'Minor deviations from average.'],
-          ['3 · Moderate', 'More flights or holding orbits.'],
-          ['4–5 · High', 'Requires cross-checking sources.']
+          ['1/5 · Normal', 'Baseline traffic within normal bounds.'],
+          ['2/5 · Elevated', 'Mild uptick or localized anomalies.'],
+          ['3/5 · Moderate', 'Noticeable deviation or holding orbits.'],
+          ['4/5 · High', 'Elevated activity; cross-check sources.'],
+          ['5/5 · Critical', 'Extreme outlier; verify immediately.']
         ],
-        metrics: [
-          { label: 'Baseline Delta', value: '+18%', note: 'Difference from the usual historical baseline.' },
-          { label: 'Altitude', value: '28,000 ft', note: 'Flight altitude above sea level.' },
-          { label: 'Orbit', value: '2 active', note: 'Repeating holding patterns.' },
-          { label: 'Squawk', value: 'Normal', note: 'Transponder identification code on radar.' }
-        ],
-        faq1_q: '3/5 vs 2/5 — Why does the index differ from Kyle’s?',
-        faq1_a: 'Rule weights, time windows, or signal reliability filters differ. A 3/5 does not automatically mean a crisis.',
-        faq2_q: 'Baseline Delta',
-        faq2_a: 'Difference relative to the normal historical baseline (time, altitude, or route). Positive or negative values show deviation, not necessarily an emergency.',
-        faq3_q: 'Altitude / Heading / Orbit / Squawk',
-        faq3_a: '<strong>Altitude:</strong> height in feet · <strong>Heading:</strong> nose direction · <strong>Orbit:</strong> holding loops · <strong>Squawk:</strong> transponder code.',
-        faq4_q: 'Active threat or radar gap?',
-        faq4_a: 'Public signals show traffic (often drills, repositionings, or maintenance). "Disappearances" usually come from receiver coverage or low altitude.'
+        faq: [
+          ['What does +83 (+1.6σ) mean?', 'Sigma (σ) measures how many standard deviations current traffic sits from the rolling baseline. Within ±2σ is often normal variance.'],
+          ['Why does the score differ from Kyle’s or other trackers?', 'Rule weights, comparison windows, ADS-B coverage filters, and whether totals or VIP/military subsets are scored all differ.'],
+          ['How is Max People Airborne estimated?', 'It is a ceiling estimate derived from aircraft types in the snapshot, not a confirmed passenger manifest.'],
+          ['Altitude / Orbit / Squawk', 'Altitude: flight level/feet. Orbit: repeated holding loops. Squawk: transponder identification code.'],
+          ['Radar gap or active threat?', 'Dropouts usually reflect receiver coverage, terrain, or low altitude rather than an emergency.']
+        ]
       }
     };
 
+    const DEFAULTS = {
+      updated_at: 'Dec 27, 2:00 PM GMT+0',
+      emergency_level: 1,
+      planes_airborne: 1132,
+      planes_total: 32137,
+      max_people_airborne: 12365,
+      deviation_text: '+83 (+1.6σ)',
+      business_jets: 5,
+      military: 67,
+      untracked: 7,
+      altitude_ref: 'FL280–340',
+      orbits: '2 active',
+      squawk: 'Normal',
+      top_models: [
+        { model: 'TWR', count: 9 },
+        { model: 'C17', count: 4 },
+        { model: 'C130', count: 3 },
+        { model: 'A319', count: 2 }
+      ],
+      aircraft: []
+    };
+
     let lang = localStorage.getItem('mw_lang') || 'el';
+    let data = { ...DEFAULTS };
 
     function render() {
       const t = I18N[lang];
@@ -262,34 +421,131 @@
       localStorage.setItem('mw_lang', lang);
 
       document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key] !== undefined) {
-          if (key === 'faq3_a') el.innerHTML = t[key];
-          else el.textContent = t[key];
-        }
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
       });
+      document.getElementById('searchInput').placeholder = t.search_ph;
+
+      const lvl = Number(data.emergency_level) || 1;
+      const pill = document.getElementById('levelPill');
+      pill.textContent = `${t.level_prefix} ${lvl}/5`;
+      pill.className = 'level-pill' + (lvl >= 4 ? ' crit' : lvl >= 2 ? ' warn' : '');
+
+      document.getElementById('lastUpdateLine').textContent = `${t.last_update}: ${data.updated_at}`;
+      document.getElementById('kpiAirborne').textContent =
+        `${Number(data.planes_airborne).toLocaleString()} / ${Number(data.planes_total).toLocaleString()}`;
+      document.getElementById('kpiPax').textContent = Number(data.max_people_airborne).toLocaleString();
+      document.getElementById('kpiDev').textContent = data.deviation_text;
+      document.getElementById('kpiJets').textContent = data.business_jets ?? '—';
 
       document.getElementById('scaleGrid').innerHTML = t.scale
-        .map(([head, desc]) => `<div class="scale-box"><strong>${head}</strong>${desc}</div>`)
-        .join('');
-
-      document.getElementById('metricsGrid').innerHTML = t.metrics
-        .map((m) => `
-          <div class="metric-card">
-            <div class="metric-label">${m.label}</div>
-            <div class="metric-val">${m.value}</div>
-            <div class="metric-note">${m.note}</div>
+        .map(([head, desc], i) => `
+          <div class="scale-box ${i + 1 === lvl ? 'active' : ''}">
+            <strong>${head}</strong>
+            <span class="meta">${desc}</span>
           </div>
-        `)
-        .join('');
+        `).join('');
+
+      const totalCats = Math.max(1, (data.military || 0) + (data.business_jets || 0) + (data.untracked || 0));
+      const bars = [
+        [lang === 'el' ? 'Στρατιωτικά' : 'Military', data.military || 0],
+        [lang === 'el' ? 'Business / VIP' : 'Business / VIP', data.business_jets || 0],
+        [lang === 'el' ? 'Χωρίς ταυτότητα' : 'Untracked', data.untracked || 0]
+      ];
+      document.getElementById('breakdownBars').innerHTML = bars
+        .map(([label, val]) => {
+          const pct = Math.round((val / totalCats) * 100);
+          return `
+            <div class="bar-row">
+              <div class="bar-head"><span>${label}</span><span>${val} (${pct}%)</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          `;
+        }).join('');
+
+      const models = data.top_models || [];
+      document.getElementById('modelsList').innerHTML = models.length
+        ? models.map((m) => `<div class="row"><span>${m.model}</span><span class="meta">${m.count}</span></div>`).join('')
+        : '<div class="meta">—</div>';
+
+      const signals = [
+        ['Altitude Ref', data.altitude_ref || '—'],
+        ['Orbit', data.orbits || '—'],
+        ['Squawk', data.squawk || '—']
+      ];
+      document.getElementById('signalsList').innerHTML = signals
+        .map(([k, v]) => `<div class="row"><span>${k}</span><span class="meta">${v}</span></div>`).join('');
+
+      renderAircraftTable();
+
+      document.getElementById('faqList').innerHTML = t.faq
+        .map(([q, a], idx) => `
+          <details class="faq-item" ${idx === 0 ? 'open' : ''}>
+            <summary>${q}</summary>
+            <p>${a}</p>
+          </details>
+        `).join('');
+    }
+
+    function renderAircraftTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+      const rows = (data.aircraft || []).filter((a) => {
+        const matchCat = cat === 'ALL' || (a.category || '').toLowerCase().includes(cat.toLowerCase());
+        const hay = `${a.callsign || ''} ${a.hex || ''} ${a.type || ''}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      document.getElementById('aircraftBody').innerHTML = rows.length
+        ? rows.slice(0, 50).map((a) => `
+            <tr>
+              <td>${a.callsign || a.hex || '—'}</td>
+              <td>${a.type || '—'}</td>
+              <td>${a.category || '—'}</td>
+              <td>${a.alt != null ? `FL${a.alt}` : '—'}</td>
+              <td>${a.speed != null ? `${a.speed} kt` : '—'}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="meta">${lang === 'el' ? 'Δεν υπάρχουν εγγραφές πτήσεων στο feed.json (εμφανίζονται συγκεντρωτικά KPIs).' : 'No aircraft rows in feed.json (showing aggregate KPIs).'}</td></tr>`;
+    }
+
+    async function loadFeed() {
+      try {
+        const res = await fetch('./feed.json?t=' + Date.now());
+        if (!res.ok) return;
+        const json = await res.json();
+        const d = json.doomsday || {};
+        const milList = Array.isArray(json.military) ? json.military : [];
+
+        const parsedLevel = parseInt(String(d.level || '').match(/[1-5]/)?.[0] || d.emergency_level || DEFAULTS.emergency_level, 10);
+        data = {
+          ...DEFAULTS,
+          updated_at: d.last_update || json.updated_at || DEFAULTS.updated_at,
+          emergency_level: parsedLevel,
+          planes_airborne: d.planes_airborne ?? DEFAULTS.planes_airborne,
+          planes_total: d.planes_total ?? DEFAULTS.planes_total,
+          max_people_airborne: d.max_people_airborne ?? DEFAULTS.max_people_airborne,
+          deviation_text: d.deviation_text || d.delta || DEFAULTS.deviation_text,
+          business_jets: d.business_jets ?? DEFAULTS.business_jets,
+          military: d.military ?? DEFAULTS.military,
+          untracked: d.untracked ?? DEFAULTS.untracked,
+          top_models: Array.isArray(d.top_models) && d.top_models.length ? d.top_models : DEFAULTS.top_models,
+          aircraft: Array.isArray(d.aircraft) && d.aircraft.length ? d.aircraft : milList
+        };
+      } catch (_) {}
+      render();
     }
 
     document.getElementById('langBtn').addEventListener('click', () => {
       lang = lang === 'el' ? 'en' : 'el';
       render();
     });
+    document.getElementById('refreshBtn').addEventListener('click', loadFeed);
+    document.getElementById('searchInput').addEventListener('input', renderAircraftTable);
+    document.getElementById('catFilter').addEventListener('change', renderAircraftTable);
 
     render();
+    loadFeed();
   </script>
 </body>
 </html>
