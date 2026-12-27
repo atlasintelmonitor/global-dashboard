@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atlas — Travel &amp; Expat Safety</title>
+  <title>Atlas Intel Monitor — Travel</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -27,7 +27,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -89,10 +89,10 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-family: inherit;
-      font-size: 0.82rem;
-      min-height: 38px;
+      font-size: 0.8rem;
+      min-height: 36px;
     }
     button { cursor: pointer; }
     button:hover { border-color: var(--accent); }
@@ -120,8 +120,8 @@
       padding: 14px;
     }
     h1 { margin: 0 0 6px; font-size: 1.2rem; }
-    h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; }
-    .meta { color: var(--muted); font-size: 0.8rem; }
+    h2 { margin: 0 0 10px; font-size: 0.92rem; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -187,7 +187,7 @@
 <body>
   <header>
     <div class="topbar">
-      <a class="brand" href="./index.html">ATLAS</a>
+      <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
       <nav aria-label="Main navigation">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -200,6 +200,7 @@
       </nav>
       <div class="controls">
         <button id="langBtn" type="button">EN / ΕΛ</button>
+        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
       </div>
     </div>
   </header>
@@ -276,9 +277,12 @@
       el: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: 'Ασφάλεια Ταξιδιών & Expats',
         subtitle: 'Αποθήκευσε τα ταξίδια σου τοπικά στον browser σου (localStorage). Δεν στέλνεται κανένα δεδομένο σε server.',
+        ph_country: 'Χώρα / Πόλη (π.χ. Greece, Athens)',
+        ph_dates: 'Ημερομηνίες (π.χ. 10–15 May)',
+        ph_note: 'Σημείωση / Ξενοδοχείο',
         add_trip: '+ Προσθήκη',
         uk_desc: 'Επίσημες ταξιδιωτικές οδηγίες Ηνωμένου Βασιλείου.',
         us_desc: 'Ταξιδιωτικές προειδοποιήσεις ΗΠΑ και STEP registration.',
@@ -297,9 +301,12 @@
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         title: 'Travel & Expat Safety',
         subtitle: 'Save your trips locally in this browser (localStorage). Nothing is ever sent to a server.',
+        ph_country: 'Country / City (e.g. Greece, Athens)',
+        ph_dates: 'Dates (e.g. 10–15 May)',
+        ph_note: 'Note / Hotel',
         add_trip: '+ Add trip',
         uk_desc: 'Official UK Foreign, Commonwealth & Development Office travel advice.',
         us_desc: 'US Department of State travel advisories and STEP enrollment.',
@@ -327,6 +334,9 @@
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
+      document.getElementById('tripCountry').placeholder = I18N[lang].ph_country;
+      document.getElementById('tripDates').placeholder = I18N[lang].ph_dates;
+      document.getElementById('tripNote').placeholder = I18N[lang].ph_note;
       renderTrips();
     }
 
@@ -375,6 +385,7 @@
       lang = lang === 'el' ? 'en' : 'el';
       applyLang();
     });
+    document.getElementById('refreshBtn').addEventListener('click', () => location.reload());
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
