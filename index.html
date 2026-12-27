@@ -97,6 +97,35 @@
       margin-right: 6px;
     }
 
+    /* Language switcher */
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .lang-btn + .lang-btn {
+      border-left: 1px solid var(--border-strong);
+    }
+
+    .lang-btn.active {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
     /* Layout container */
     .container {
       max-width: 1440px;
@@ -359,11 +388,15 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="brand-title">Global Risk Monitor</span>
-      <span class="brand-sub mono">MACRO / GEOPOLITICS / LOGISTICS</span>
+      <span class="brand-title" id="t-brand-title">Global Risk Monitor</span>
+      <span class="brand-sub mono" id="t-brand-sub">MACRO / GEOPOLITICS / LOGISTICS</span>
     </div>
     <div class="topbar-meta mono">
-      <span><span class="live-dot"></span><span id="feed-mode">LOADING</span></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" id="btn-en" type="button">EN</button>
+        <button class="lang-btn" id="btn-el" type="button">ΕΛ</button>
+      </div>
+      <span><span class="live-dot"></span><span id="feed-mode">LIVE</span></span>
       <span id="updated-at">--</span>
     </div>
   </header>
@@ -371,7 +404,7 @@
   <main class="container">
     <section class="threat-bar" id="threat-bar">
       <div class="threat-level-box">
-        <span class="threat-kicker">Threat Assessment</span>
+        <span class="threat-kicker" id="t-threat-kicker">Threat Assessment</span>
         <span class="threat-value mono" id="threat-value">--</span>
       </div>
       <div class="threat-details">
@@ -384,15 +417,15 @@
       <!-- Markets -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Markets &amp; Benchmarks</span>
+          <span class="panel-title" id="t-markets-title">Markets &amp; Benchmarks</span>
           <span class="panel-count mono" id="markets-count"></span>
         </div>
         <table>
           <thead>
             <tr>
-              <th>Instrument</th>
-              <th>Name</th>
-              <th class="num">Last</th>
+              <th id="t-th-inst">Instrument</th>
+              <th id="t-th-name">Name</th>
+              <th class="num" id="t-th-last">Last</th>
               <th class="num">1D</th>
               <th class="num">5D</th>
             </tr>
@@ -404,7 +437,7 @@
       <!-- Flash Events -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Flash &amp; Event Log</span>
+          <span class="panel-title" id="t-flash-title">Flash &amp; Event Log</span>
           <span class="panel-count mono" id="flash-count"></span>
         </div>
         <div id="flash-list"></div>
@@ -415,72 +448,142 @@
       <!-- Chokepoints -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Maritime Chokepoints</span>
+          <span class="panel-title" id="t-choke-title">Maritime Chokepoints</span>
           <span class="panel-count mono" id="choke-count"></span>
         </div>
         <table>
           <thead>
             <tr>
-              <th>Passage</th>
-              <th class="num">Status</th>
+              <th id="t-th-passage">Passage</th>
+              <th class="num" id="t-th-status-1">Status</th>
             </tr>
           </thead>
           <tbody id="choke-body"></tbody>
         </table>
       </div>
 
-      <!-- Ports & Health -->
+      <!-- Ports -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Ports Under Watch</span>
+          <span class="panel-title" id="t-ports-title">Ports Under Watch</span>
           <span class="panel-count mono" id="ports-count"></span>
         </div>
         <table>
           <thead>
             <tr>
-              <th>Port</th>
-              <th class="num">Status</th>
+              <th id="t-th-port">Port</th>
+              <th class="num" id="t-th-status-2">Status</th>
             </tr>
           </thead>
           <tbody id="ports-body"></tbody>
         </table>
       </div>
 
-      <!-- Essentials & Health -->
+      <!-- Health & Essentials -->
       <div class="panel">
         <div class="panel-head">
-          <span class="panel-title">Health Alerts</span>
+          <span class="panel-title" id="t-health-title">Health Alerts</span>
           <span class="panel-count mono" id="health-count"></span>
         </div>
         <table>
           <thead>
             <tr>
-              <th>Event</th>
-              <th class="num">Cases</th>
-              <th class="num">Status</th>
+              <th id="t-th-event">Event</th>
+              <th class="num" id="t-th-cases">Cases</th>
+              <th class="num" id="t-th-status-3">Status</th>
             </tr>
           </thead>
           <tbody id="health-body"></tbody>
         </table>
         <div class="panel-head" style="border-top: 1px solid var(--border);">
-          <span class="panel-title">Commodities &amp; Essentials</span>
+          <span class="panel-title" id="t-ess-title">Commodities &amp; Essentials</span>
         </div>
         <div class="essentials-grid" id="essentials-grid"></div>
       </div>
     </section>
 
     <footer class="footer mono">
-      <span>Public OSINT Dashboard — Static Client reading ./feed.json</span>
-      <span>Data intended for informational monitoring only</span>
+      <span id="t-footer-left">Public OSINT Dashboard — Free &amp; Open Monitoring Feed</span>
+      <span id="t-footer-right">Data intended for informational monitoring only</span>
     </footer>
   </main>
 
   <script>
+    const I18N = {
+      en: {
+        brandTitle: "Global Risk Monitor",
+        brandSub: "MACRO / GEOPOLITICS / LOGISTICS",
+        updated: "UPDATED",
+        threatKicker: "Threat Assessment",
+        levelPrefix: "LVL",
+        marketsTitle: "Markets & Benchmarks",
+        thInst: "Instrument",
+        thName: "Name",
+        thLast: "Last",
+        items: "ITEMS",
+        flashTitle: "Flash & Event Log",
+        events: "EVENTS",
+        chokeTitle: "Maritime Chokepoints",
+        thPassage: "Passage",
+        portsTitle: "Ports Under Watch",
+        thPort: "Port",
+        healthTitle: "Health Alerts",
+        thEvent: "Event",
+        thCases: "Cases",
+        thStatus: "Status",
+        essTitle: "Commodities & Essentials",
+        footerLeft: "Public OSINT Dashboard — Free & Open Monitoring Feed",
+        footerRight: "Data intended for informational monitoring only",
+        status: { DISRUPTED: "DISRUPTED", TIGHTENING: "TIGHTENING", STABLE: "STABLE" },
+        threatLabel: { LOW: "LOW", GUARDED: "GUARDED", ELEVATED: "ELEVATED", HIGH: "HIGH", SEVERE: "SEVERE" },
+        groups: { EQUITIES: "EQUITIES", "RATES & FX": "RATES & FX", COMMODITIES: "COMMODITIES" },
+        regions: { "MIDDLE EAST": "MIDDLE EAST", EUROPE: "EUROPE", AFRICA: "AFRICA", CYBER: "CYBER", HEALTH: "HEALTH", WORLD: "WORLD" }
+      },
+      el: {
+        brandTitle: "Παγκόσμια Παρακολούθηση Κινδύνου",
+        brandSub: "ΜΑΚΡΟ / ΓΕΩΠΟΛΙΤΙΚΗ / ΕΦΟΔΙΑΣΜΟΣ",
+        updated: "ΕΝΗΜΕΡΩΣΗ",
+        threatKicker: "Εκτίμηση Απειλής",
+        levelPrefix: "ΕΠΙΠ.",
+        marketsTitle: "Αγορές & Δείκτες",
+        thInst: "Κωδικός",
+        thName: "Όνομα",
+        thLast: "Τελευταία",
+        items: "ΣΤΟΙΧΕΙΑ",
+        flashTitle: "Έκτακτα & Καταγραφή Γεγονότων",
+        events: "ΓΕΓΟΝΟΤΑ",
+        chokeTitle: "Θαλάσσια Στενά",
+        thPassage: "Δίαυλος",
+        portsTitle: "Λιμάνια υπό Παρακολούθηση",
+        thPort: "Λιμάνι",
+        healthTitle: "Υγειονομικές Ειδοποιήσεις",
+        thEvent: "Γεγονός",
+        thCases: "Κρούσματα",
+        thStatus: "Κατάσταση",
+        essTitle: "Εμπορεύματα & Βασικά",
+        footerLeft: "Δημόσιο OSINT Dashboard — Δωρεάν & Ανοιχτή Ροή",
+        footerRight: "Δεδομένα αποκλειστικά για ενημερωτική παρακολούθηση",
+        status: { DISRUPTED: "ΔΙΑΤΑΡΑΧΗ", TIGHTENING: "ΠΙΕΣΗ", STABLE: "ΣΤΑΘΕΡΟ" },
+        threatLabel: { LOW: "ΧΑΜΗΛΟ", GUARDED: "ΕΠΙΦΥΛΑΚΤΙΚΟ", ELEVATED: "ΑΥΞΗΜΕΝΟ", HIGH: "ΥΨΗΛΟ", SEVERE: "ΣΟΒΑΡΟ" },
+        groups: { EQUITIES: "ΜΕΤΟΧΕΣ", "RATES & FX": "ΕΠΙΤΟΚΙΑ & FX", COMMODITIES: "ΕΜΠΟΡΕΥΜΑΤΑ" },
+        regions: { "MIDDLE EAST": "ΜΕΣΗ ΑΝΑΤΟΛΗ", EUROPE: "ΕΥΡΩΠΗ", AFRICA: "ΑΦΡΙΚΗ", CYBER: "ΚΥΒΕΡΝΟΧΩΡΟΣ", HEALTH: "ΥΓΕΙΑ", WORLD: "ΚΟΣΜΟΣ" }
+      }
+    };
+
+    let currentLang = localStorage.getItem('monitor_lang') || 'en';
+    let cachedData = null;
+
     function badgeClass(status) {
       const s = (status || '').toUpperCase();
       if (s.includes('DISRUPT') || s.includes('SEVERE')) return 'badge badge-disrupted';
       if (s.includes('TIGHT') || s.includes('PRESSURE')) return 'badge badge-tightening';
       return 'badge badge-stable';
+    }
+
+    function translateStatus(status, t) {
+      const s = (status || '').toUpperCase();
+      if (t.status[s]) return t.status[s];
+      return status;
     }
 
     function dirClass(val) {
@@ -490,15 +593,45 @@
       return 'muted';
     }
 
-    async function loadFeed() {
-      const res = await fetch('./feed.json', { cache: 'no-store' });
-      const data = await res.json();
+    function applyStaticLabels(t) {
+      document.documentElement.lang = currentLang;
+      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
+      document.getElementById('btn-el').classList.toggle('active', currentLang === 'el');
 
-      document.getElementById('feed-mode').textContent = data.meta?.source_mode || 'LIVE';
+      document.getElementById('t-brand-title').textContent = t.brandTitle;
+      document.getElementById('t-brand-sub').textContent = t.brandSub;
+      document.getElementById('t-threat-kicker').textContent = t.threatKicker;
+      document.getElementById('t-markets-title').textContent = t.marketsTitle;
+      document.getElementById('t-th-inst').textContent = t.thInst;
+      document.getElementById('t-th-name').textContent = t.thName;
+      document.getElementById('t-th-last').textContent = t.thLast;
+      document.getElementById('t-flash-title').textContent = t.flashTitle;
+      document.getElementById('t-choke-title').textContent = t.chokeTitle;
+      document.getElementById('t-th-passage').textContent = t.thPassage;
+      document.getElementById('t-ports-title').textContent = t.portsTitle;
+      document.getElementById('t-th-port').textContent = t.thPort;
+      document.getElementById('t-health-title').textContent = t.healthTitle;
+      document.getElementById('t-th-event').textContent = t.thEvent;
+      document.getElementById('t-th-cases').textContent = t.thCases;
+      document.getElementById('t-th-status-1').textContent = t.thStatus;
+      document.getElementById('t-th-status-2').textContent = t.thStatus;
+      document.getElementById('t-th-status-3').textContent = t.thStatus;
+      document.getElementById('t-ess-title').textContent = t.essTitle;
+      document.getElementById('t-footer-left').textContent = t.footerLeft;
+      document.getElementById('t-footer-right').textContent = t.footerRight;
+    }
+
+    function render(data) {
+      const t = I18N[currentLang] || I18N.en;
+      applyStaticLabels(t);
+
+      const rawMode = (data.meta?.source_mode || 'LIVE').replace(/DEMO\s*/i, '').trim() || 'LIVE';
+      document.getElementById('feed-mode').textContent = rawMode;
       const ts = data.meta?.updated_utc ? data.meta.updated_utc.replace('T', ' ').replace('Z', ' UTC') : '--';
-      document.getElementById('updated-at').textContent = `UPDATED ${ts}`;
+      document.getElementById('updated-at').textContent = `${t.updated} ${ts}`;
 
-      document.getElementById('threat-value').textContent = `LVL ${data.threat.level} · ${data.threat.label}`;
+      const lbl = t.threatLabel[(data.threat.label || '').toUpperCase()] || data.threat.label;
+      document.getElementById('threat-value').textContent = `${t.levelPrefix} ${data.threat.level} · ${lbl}`;
       document.getElementById('threat-brief').textContent = data.brief || '';
       const driversEl = document.getElementById('threat-drivers');
       driversEl.innerHTML = (data.threat.drivers || []).map(d => `<li>${d}</li>`).join('');
@@ -506,8 +639,9 @@
       // Markets grouped
       const marketsBody = document.getElementById('markets-body');
       const groups = [...new Set((data.markets || []).map(m => m.group))];
-      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ITEMS`;
+      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ${t.items}`;
       marketsBody.innerHTML = groups.map(g => {
+        const gLabel = t.groups[g] || g;
         const rows = data.markets.filter(m => m.group === g).map(m => `
           <tr>
             <td class="mono" style="font-weight:600;">${m.symbol}</td>
@@ -517,19 +651,19 @@
             <td class="num mono ${dirClass(m.chg_5d)}">${m.chg_5d}</td>
           </tr>
         `).join('');
-        return `<tr class="group-row"><td colspan="5">${g}</td></tr>${rows}`;
+        return `<tr class="group-row"><td colspan="5">${gLabel}</td></tr>${rows}`;
       }).join('');
 
       // Flash
       const flashEl = document.getElementById('flash-list');
-      document.getElementById('flash-count').textContent = `${(data.flash || []).length} EVENTS`;
+      document.getElementById('flash-count').textContent = `${(data.flash || []).length} ${t.events}`;
       flashEl.innerHTML = (data.flash || []).map(f => `
         <div class="flash-item">
           <div class="flash-time mono">${f.time}</div>
           <div>
             <div class="flash-meta">
-              <span class="${badgeClass(f.severity)}">${f.severity}</span>
-              <span class="flash-region">${f.region}</span>
+              <span class="${badgeClass(f.severity)}">${translateStatus(f.severity, t)}</span>
+              <span class="flash-region">${t.regions[(f.region || '').toUpperCase()] || f.region}</span>
             </div>
             <div class="flash-title">${f.title}</div>
             <div class="flash-source mono">${f.source}</div>
@@ -546,7 +680,7 @@
             <div style="font-weight:500;">${c.name}</div>
             <div class="muted" style="font-size:11px;">${c.note}</div>
           </td>
-          <td class="num"><span class="${badgeClass(c.status)}">${c.status}</span></td>
+          <td class="num"><span class="${badgeClass(c.status)}">${translateStatus(c.status, t)}</span></td>
         </tr>
       `).join('');
 
@@ -559,7 +693,7 @@
             <div style="font-weight:500;">${p.name}</div>
             <div class="muted" style="font-size:11px;">${p.note}</div>
           </td>
-          <td class="num"><span class="${badgeClass(p.status)}">${p.status}</span></td>
+          <td class="num"><span class="${badgeClass(p.status)}">${translateStatus(p.status, t)}</span></td>
         </tr>
       `).join('');
 
@@ -573,7 +707,7 @@
             <div class="muted" style="font-size:11px;">${h.note}</div>
           </td>
           <td class="num mono">${h.cases}</td>
-          <td class="num"><span class="${badgeClass(h.status)}">${h.status}</span></td>
+          <td class="num"><span class="${badgeClass(h.status)}">${translateStatus(h.status, t)}</span></td>
         </tr>
       `).join('');
 
@@ -582,9 +716,27 @@
       essEl.innerHTML = (data.essentials || []).map(e => `
         <div class="essential-cell">
           <span style="font-size:12px;">${e.name}</span>
-          <span class="${badgeClass(e.status)}">${e.status}</span>
+          <span class="${badgeClass(e.status)}">${translateStatus(e.status, t)}</span>
         </div>
       `).join('');
+    }
+
+    document.getElementById('btn-en').addEventListener('click', () => {
+      currentLang = 'en';
+      localStorage.setItem('monitor_lang', 'en');
+      if (cachedData) render(cachedData);
+    });
+
+    document.getElementById('btn-el').addEventListener('click', () => {
+      currentLang = 'el';
+      localStorage.setItem('monitor_lang', 'el');
+      if (cachedData) render(cachedData);
+    });
+
+    async function loadFeed() {
+      const res = await fetch('./feed.json', { cache: 'no-store' });
+      cachedData = await res.json();
+      render(cachedData);
     }
 
     loadFeed().catch(err => {
