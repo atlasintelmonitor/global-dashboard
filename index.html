@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Risk &amp; Macro Monitor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #111419;
+      --surface-alt: #161a21;
+      --border: #232832;
+      --border-strong: #323946;
+      --text: #e6e9ef;
+      --text-muted: #8b95a5;
+      --text-dim: #5d6675;
+      --red: #e5484d;
+      --red-bg: rgba(229, 72, 77, 0.12);
+      --amber: #e5a93c;
+      --amber-bg: rgba(229, 169, 60, 0.12);
+      --green: #30a46c;
+      --green-bg: rgba(48, 164, 108, 0.12);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top utility bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      border-left: 1px solid var(--border-strong);
+      padding-left: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* Layout container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 20px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Threat Banner */
+    .threat-bar {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+    }
+
+    .threat-level-box {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .threat-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    .threat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .threat-details {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .threat-brief {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .driver-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      list-style: none;
+    }
+
+    .driver-list li::before {
+      content: "— ";
+      color: var(--text-dim);
+    }
+
+    /* Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .panel-count {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .group-row td {
+      background: rgba(255, 255, 255, 0.015);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 5px 14px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .badge-disrupted { color: var(--red); background: var(--red-bg); border: 1px solid rgba(229, 72, 77, 0.28); }
+    .badge-tightening { color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(229, 169, 60, 0.28); }
+    .badge-stable { color: var(--green); background: var(--green-bg); border: 1px solid rgba(48, 164, 108, 0.28); }
+
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .muted { color: var(--text-muted); }
+
+    /* Flash feed items */
+    .flash-item {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+    }
+
+    .flash-item:last-child { border-bottom: none; }
+
+    .flash-time {
+      font-size: 11px;
+      color: var(--text-dim);
+      padding-top: 2px;
+    }
+
+    .flash-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .flash-region {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .flash-title {
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .flash-source {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    /* Essentials compact grid */
+    .essentials-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: none;
+    }
+
+    .essential-cell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .essential-cell:nth-child(2n) { border-right: none; }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-dim);
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-main { grid-template-columns: 1fr; }
+      .grid-bottom { grid-template-columns: 1fr; }
+      .threat-bar { grid-template-columns: 1fr; }
+      .threat-level-box { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Global Risk Monitor</span>
+      <span class="brand-sub mono">MACRO / GEOPOLITICS / LOGISTICS</span>
+    </div>
+    <div class="topbar-meta mono">
+      <span><span class="live-dot"></span><span id="feed-mode">LOADING</span></span>
+      <span id="updated-at">--</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="threat-bar" id="threat-bar">
+      <div class="threat-level-box">
+        <span class="threat-kicker">Threat Assessment</span>
+        <span class="threat-value mono" id="threat-value">--</span>
+      </div>
+      <div class="threat-details">
+        <p class="threat-brief" id="threat-brief">Loading situation brief…</p>
+        <ul class="driver-list" id="threat-drivers"></ul>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <!-- Markets -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Markets &amp; Benchmarks</span>
+          <span class="panel-count mono" id="markets-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Name</th>
+              <th class="num">Last</th>
+              <th class="num">1D</th>
+              <th class="num">5D</th>
+            </tr>
+          </thead>
+          <tbody id="markets-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Flash Events -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Flash &amp; Event Log</span>
+          <span class="panel-count mono" id="flash-count"></span>
+        </div>
+        <div id="flash-list"></div>
+      </div>
+    </section>
+
+    <section class="grid-bottom">
+      <!-- Chokepoints -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Maritime Chokepoints</span>
+          <span class="panel-count mono" id="choke-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Passage</th>
+              <th class="num">Status</th>
+            </tr>
+          </thead>
+          <tbody id="choke-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Ports & Health -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Ports Under Watch</span>
+          <span class="panel-count mono" id="ports-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Port</th>
+              <th class="num">Status</th>
+            </tr>
+          </thead>
+          <tbody id="ports-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Essentials & Health -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Health Alerts</span>
+          <span class="panel-count mono" id="health-count"></span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th class="num">Cases</th>
+              <th class="num">Status</th>
+            </tr>
+          </thead>
+          <tbody id="health-body"></tbody>
+        </table>
+        <div class="panel-head" style="border-top: 1px solid var(--border);">
+          <span class="panel-title">Commodities &amp; Essentials</span>
+        </div>
+        <div class="essentials-grid" id="essentials-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer mono">
+      <span>Public OSINT Dashboard — Static Client reading ./feed.json</span>
+      <span>Data intended for informational monitoring only</span>
+    </footer>
+  </main>
+
+  <script>
+    function badgeClass(status) {
+      const s = (status || '').toUpperCase();
+      if (s.includes('DISRUPT') || s.includes('SEVERE')) return 'badge badge-disrupted';
+      if (s.includes('TIGHT') || s.includes('PRESSURE')) return 'badge badge-tightening';
+      return 'badge badge-stable';
+    }
+
+    function dirClass(val) {
+      if (!val) return 'muted';
+      if (val.startsWith('+')) return 'up';
+      if (val.startsWith('-')) return 'down';
+      return 'muted';
+    }
+
+    async function loadFeed() {
+      const res = await fetch('./feed.json', { cache: 'no-store' });
+      const data = await res.json();
+
+      document.getElementById('feed-mode').textContent = data.meta?.source_mode || 'LIVE';
+      const ts = data.meta?.updated_utc ? data.meta.updated_utc.replace('T', ' ').replace('Z', ' UTC') : '--';
+      document.getElementById('updated-at').textContent = `UPDATED ${ts}`;
+
+      document.getElementById('threat-value').textContent = `LVL ${data.threat.level} · ${data.threat.label}`;
+      document.getElementById('threat-brief').textContent = data.brief || '';
+      const driversEl = document.getElementById('threat-drivers');
+      driversEl.innerHTML = (data.threat.drivers || []).map(d => `<li>${d}</li>`).join('');
+
+      // Markets grouped
+      const marketsBody = document.getElementById('markets-body');
+      const groups = [...new Set((data.markets || []).map(m => m.group))];
+      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ITEMS`;
+      marketsBody.innerHTML = groups.map(g => {
+        const rows = data.markets.filter(m => m.group === g).map(m => `
+          <tr>
+            <td class="mono" style="font-weight:600;">${m.symbol}</td>
+            <td class="muted">${m.name}</td>
+            <td class="num mono" style="font-weight:500;">${m.price}</td>
+            <td class="num mono ${dirClass(m.chg_1d)}">${m.chg_1d}</td>
+            <td class="num mono ${dirClass(m.chg_5d)}">${m.chg_5d}</td>
+          </tr>
+        `).join('');
+        return `<tr class="group-row"><td colspan="5">${g}</td></tr>${rows}`;
+      }).join('');
+
+      // Flash
+      const flashEl = document.getElementById('flash-list');
+      document.getElementById('flash-count').textContent = `${(data.flash || []).length} EVENTS`;
+      flashEl.innerHTML = (data.flash || []).map(f => `
+        <div class="flash-item">
+          <div class="flash-time mono">${f.time}</div>
+          <div>
+            <div class="flash-meta">
+              <span class="${badgeClass(f.severity)}">${f.severity}</span>
+              <span class="flash-region">${f.region}</span>
+            </div>
+            <div class="flash-title">${f.title}</div>
+            <div class="flash-source mono">${f.source}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Chokepoints
+      const chokeBody = document.getElementById('choke-body');
+      document.getElementById('choke-count').textContent = `${(data.chokepoints || []).length}`;
+      chokeBody.innerHTML = (data.chokepoints || []).map(c => `
+        <tr>
+          <td>
+            <div style="font-weight:500;">${c.name}</div>
+            <div class="muted" style="font-size:11px;">${c.note}</div>
+          </td>
+          <td class="num"><span class="${badgeClass(c.status)}">${c.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Ports
+      const portsBody = document.getElementById('ports-body');
+      document.getElementById('ports-count').textContent = `${(data.ports || []).length}`;
+      portsBody.innerHTML = (data.ports || []).map(p => `
+        <tr>
+          <td>
+            <div style="font-weight:500;">${p.name}</div>
+            <div class="muted" style="font-size:11px;">${p.note}</div>
+          </td>
+          <td class="num"><span class="${badgeClass(p.status)}">${p.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Health
+      const healthBody = document.getElementById('health-body');
+      document.getElementById('health-count').textContent = `${(data.health || []).length}`;
+      healthBody.innerHTML = (data.health || []).map(h => `
+        <tr>
+          <td>
+            <div style="font-weight:500;">${h.name}</div>
+            <div class="muted" style="font-size:11px;">${h.note}</div>
+          </td>
+          <td class="num mono">${h.cases}</td>
+          <td class="num"><span class="${badgeClass(h.status)}">${h.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Essentials
+      const essEl = document.getElementById('essentials-grid');
+      essEl.innerHTML = (data.essentials || []).map(e => `
+        <div class="essential-cell">
+          <span style="font-size:12px;">${e.name}</span>
+          <span class="${badgeClass(e.status)}">${e.status}</span>
+        </div>
+      `).join('');
+    }
+
+    loadFeed().catch(err => {
+      document.getElementById('threat-brief').textContent = 'Error loading ./feed.json — check that feed.json is in the same folder.';
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
