@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 20:03 UTC",
+  "updated_at": "2026-12-27 21:00 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,21 +16,21 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$50,065"
+      "value": "$49,717"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 21"
+      "summary": "Wire items: 20"
     },
     {
       "code": "US",
-      "summary": "Wire items: 3"
+      "summary": "Wire items: 5"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 44"
+      "summary": "Wire items: 42"
     },
     {
       "code": "RU",
@@ -50,6 +50,17 @@
         "alerts"
       ],
       "critical": true
+    },
+    {
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "20:57 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
     },
     {
       "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
@@ -96,23 +107,23 @@
       "critical": false
     },
     {
-      "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
-      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "09:13 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Historic Paris BHV department store closes after 170 years",
       "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "16:09 UTC",
       "country": "France",
       "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Scores injured as pro-Netanyahu protesters clash with Israeli police",
+      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "09:13 UTC",
+      "country": "Israel",
+      "region": "Middle East",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -195,17 +206,6 @@
       "critical": false
     },
     {
-      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "13:05 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
       "url": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -256,6 +256,17 @@
       "time": "00:03 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "13:05 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -354,28 +365,6 @@
       "source": "BBC Europe",
       "time": "12:57 UTC",
       "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
-      "url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:41 UTC",
-      "country": "Spain",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Alleged Serbian war criminal to be extradited from UK",
-      "url": "https://www.bbc.co.uk/news/articles/cx300l79q1zdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "17:48 UTC",
-      "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -481,10 +470,10 @@
       "critical": false
     },
     {
-      "title": "Two police motorcyclists seriously injured in M40 crash",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
+      "title": "'No basis' for border poll, reiterate UK officials, as Irish deputy PM says planning continues",
+      "url": "https://www.bbc.co.uk/news/articles/cm2kk5qw33g9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "19:55 UTC",
+      "time": "18:22 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -503,13 +492,13 @@
       "critical": false
     },
     {
-      "title": "Investigation launched after Royal Navy warship HMS Glasgow took on water",
-      "url": "https://www.bbc.co.uk/news/articles/cvrllk3l9598o?at_medium=RSS&at_campaign=rss",
+      "title": "Two police motorcyclists seriously injured in M40 crash",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "10:29 UTC",
+      "time": "19:55 UTC",
       "country": "United Kingdom",
       "region": "Europe",
-      "category": "Naval",
+      "category": "Wire",
       "tags": [],
       "critical": false
     },
@@ -536,32 +525,21 @@
       "critical": false
     },
     {
+      "title": "Investigation launched after Royal Navy warship HMS Glasgow took on water",
+      "url": "https://www.bbc.co.uk/news/articles/cvrllk3l9598o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "10:29 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Naval",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Man arrested in Christmas Day murder investigation",
       "url": "https://www.bbc.co.uk/news/articles/cmvggl8wzp8zo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "17:57 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man in his 30s dies after Christmas Eve house fire",
-      "url": "https://www.bbc.co.uk/news/articles/cqrmm7jl9x4ko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "18:52 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Darts ace, 13, 'buzzing' after skills land him share of £10k prize",
-      "url": "https://www.bbc.co.uk/news/articles/cwddd7vq50l4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:25 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -580,10 +558,32 @@
       "critical": false
     },
     {
+      "title": "Darts ace, 13, 'buzzing' after skills land him share of £10k prize",
+      "url": "https://www.bbc.co.uk/news/articles/cwddd7vq50l4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "07:25 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Rare The Hobbit book found in charity shop sells for £5,200",
       "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "18:01 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Man in his 30s dies after Christmas Eve house fire",
+      "url": "https://www.bbc.co.uk/news/articles/cqrmm7jl9x4ko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "18:52 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -668,17 +668,6 @@
       "critical": false
     },
     {
-      "title": "From 'raining gold coins' to Blue Peter - man relives finding treasure as a boy",
-      "url": "https://www.bbc.co.uk/news/articles/cmy49qxjpd0ko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:09 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
       "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
       "source": "Guardian World",
@@ -734,6 +723,17 @@
       "critical": false
     },
     {
+      "title": "Caribbean countries offer to mediate talks between Cuba and the US",
+      "url": "https://www.theguardian.com/world/2026/dec/27/caribbean-countries-mediate-talks-cuba-us",
+      "source": "Guardian World",
+      "time": "19:52 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Miami’s Cuban exiles pin hopes on Marco Rubio as speculation grows over 2028 run",
       "url": "https://www.theguardian.com/us-news/2026/dec/26/miami-cuban-exiles-marco-rubio",
       "source": "Guardian World",
@@ -771,17 +771,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
       "source": "Guardian World",
       "time": "05:27 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "26 Bolivian miners trapped by El Niño floods rescued after two days underground",
-      "url": "https://www.theguardian.com/world/2026/dec/24/bolivian-miners-trapped-by-el-nino-floods-rescued-after-two-days-underground",
-      "source": "Guardian World",
-      "time": "15:23 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -894,6 +883,39 @@
       "url": "https://www.theguardian.com/australia-news/2026/dec/26/more-wild-weather-on-way-for-australias-south-east-as-queensland-braces-for-cyclone",
       "source": "Guardian World",
       "time": "04:12 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Serbia’s student-backed Saicic projected to win presidential election",
+      "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:50 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
+      "url": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:45 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
+      "url": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:37 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1087,39 +1109,6 @@
       "time": "15:21 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "15:06 UTC",
-      "country": "Iran",
-      "region": "Middle East",
-      "category": "Naval",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Jerusalem Daily: Israel kills a Hezbollah leader as protests in Tel Aviv in",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/jerusalem-daily-israel-kills-a-hezbollah-leader-as-protests-in-tel-aviv-in?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "15:00 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "‘The first wish is to feel safe’: Gaza’s youth write their hopes for 2027",
-      "url": "https://www.aljazeera.com/features/longform/2026/12/27/the-first-wish-is-to-feel-safe-gazas-youth-write-their-hopes-for-2027?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "14:54 UTC",
-      "country": "Israel",
-      "region": "Middle East",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1338,7 +1327,7 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 21,
+      "count": 20,
       "alert": false
     },
     {
@@ -1350,7 +1339,7 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 9,
+      "count": 7,
       "alert": true
     },
     {
@@ -1360,15 +1349,15 @@
       "alert": false
     },
     {
-      "name": "China",
-      "region": "Asia-Pacific",
-      "count": 4,
+      "name": "United States",
+      "region": "Americas",
+      "count": 5,
       "alert": false
     },
     {
-      "name": "United States",
-      "region": "Americas",
-      "count": 3,
+      "name": "China",
+      "region": "Asia-Pacific",
+      "count": 4,
       "alert": false
     },
     {
@@ -1384,19 +1373,7 @@
       "alert": false
     },
     {
-      "name": "Iran",
-      "region": "Middle East",
-      "count": 2,
-      "alert": false
-    },
-    {
       "name": "Greece",
-      "region": "Europe",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Spain",
       "region": "Europe",
       "count": 1,
       "alert": false
@@ -1404,6 +1381,12 @@
     {
       "name": "Congo",
       "region": "Africa",
+      "count": 1,
+      "alert": false
+    },
+    {
+      "name": "Iran",
+      "region": "Middle East",
       "count": 1,
       "alert": false
     }
@@ -1477,7 +1460,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 48.0
+      "value": 78.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1616,12 +1599,6 @@
       "url": "https://www.bbc.co.uk/news/articles/cvrllk3l9598o?at_medium=RSS&at_campaign=rss",
       "zone": "United Kingdom",
       "source": "BBC UK"
-    },
-    {
-      "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
-      "zone": "Iran",
-      "source": "Al Jazeera"
     }
   ],
   "gov_alerts": [
@@ -1678,6 +1655,10 @@
   ],
   "hazards": [
     {
+      "title": "M4.7 · Banda Sea",
+      "severity": "MOD"
+    },
+    {
       "title": "M4.5 · 68 km ESE of Maleyevsk, Kazakhstan",
       "severity": "MOD"
     },
@@ -1711,10 +1692,6 @@
     },
     {
       "title": "M5.1 · 115 km E of Sarangani, Philippines",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.5 · 147 km NNE of Lospalos, Timor Leste",
       "severity": "MOD"
     }
   ],
