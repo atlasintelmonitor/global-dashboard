@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atlas — My Area</title>
+  <title>Atlas Intel Monitor — My Area</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -27,7 +27,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      line-height: 1.55;
+      line-height: 1.5;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -89,10 +89,10 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       font-family: inherit;
-      font-size: 0.82rem;
-      min-height: 38px;
+      font-size: 0.8rem;
+      min-height: 36px;
     }
     button { cursor: pointer; }
     button:hover { border-color: var(--accent); }
@@ -116,8 +116,8 @@
       padding: 14px;
     }
     h1 { margin: 0 0 6px; font-size: 1.2rem; }
-    h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; }
-    .meta { color: var(--muted); font-size: 0.8rem; }
+    h2 { margin: 0 0 10px; font-size: 0.92rem; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; }
+    .meta { color: var(--muted); font-size: 0.78rem; }
     .form-row {
       display: flex;
       flex-wrap: wrap;
@@ -190,7 +190,7 @@
 <body>
   <header>
     <div class="topbar">
-      <a class="brand" href="./index.html">ATLAS</a>
+      <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
       <nav aria-label="Main navigation">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -203,6 +203,7 @@
       </nav>
       <div class="controls">
         <button id="langBtn" type="button">EN / ΕΛ</button>
+        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
       </div>
     </div>
   </header>
@@ -262,9 +263,10 @@
       el: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: '📍 Η Περιοχή μου',
         subtitle: 'Τοπικές προειδοποιήσεις καιρού, νέα, διακοπές ρεύματος και συμβάντα για τον Τ.Κ. σου. Μένει εκτός κεντρικού dashboard για να είναι καθαρό.',
+        ph_zip: 'Τ.Κ. / Zip / Postcode (π.χ. 10001, EH15, 10557)',
         show_btn: 'Εμφάνιση περιοχής', clear_btn: 'Καθαρισμός',
         privacy_note: '🔒 Ο Τ.Κ. μένει μόνο σε αυτόν τον browser (localStorage). Δεν αποθηκεύουμε πού βρίσκεσαι.',
         weather_title: 'Προειδοποιήσεις Καιρού',
@@ -281,9 +283,10 @@
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         title: '📍 My Area',
         subtitle: 'Local weather alerts, news, power outages and incidents for your zip code. Stays off the main dashboard to keep it clean.',
+        ph_zip: 'Zip / Postcode (e.g. 10001, EH15, 10557)',
         show_btn: 'Show my area', clear_btn: 'Clear',
         privacy_note: '🔒 Your zip stays in this browser (localStorage). We do not store where you are.',
         weather_title: 'Weather Alerts',
@@ -308,6 +311,7 @@
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
+      document.getElementById('zipInput').placeholder = I18N[lang].ph_zip;
       const savedZip = localStorage.getItem('mw_zip') || '';
       if (savedZip) {
         renderLinks(savedZip, localStorage.getItem('mw_dist') || '25');
@@ -396,6 +400,16 @@
     document.getElementById('langBtn').addEventListener('click', () => {
       lang = lang === 'el' ? 'en' : 'el';
       applyLang();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      const savedZip = localStorage.getItem('mw_zip') || document.getElementById('zipInput').value.trim();
+      const savedDist = localStorage.getItem('mw_dist') || document.getElementById('distSelect').value;
+      if (savedZip) {
+        loadArea(savedZip, savedDist);
+      } else {
+        location.reload();
+      }
     });
 
     if ('serviceWorker' in navigator) {
