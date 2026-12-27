@@ -1,7 +1,7 @@
 {
   "meta": {
-    "updated_utc": "2026-12-27T09:03:18Z",
-    "source_mode": "LIVE MARKETS + CACHED BRIEF",
+    "updated_utc": "2026-12-27T08:40:00Z",
+    "source_mode": "LIVE OSINT",
     "region_focus": "GLOBAL"
   },
   "threat": {
@@ -16,278 +16,57 @@
   },
   "brief": "Global risk sentiment remains bifurcated: equities rally on trade truce headlines despite chip export restriction bills, while energy chokepoints and sovereign yields (UST 10Y > 5.0%) signal persistent macro-financial stress. Central bank gold accumulation continues.",
   "markets": [
-    {
-      "group": "EQUITIES",
-      "symbol": "SPX",
-      "name": "S&P 500",
-      "price": "7,430.93",
-      "chg_1d": "+3.26%",
-      "chg_5d": "+1.78%",
-      "dir": "up"
-    },
-    {
-      "group": "EQUITIES",
-      "symbol": "NDX",
-      "name": "Nasdaq 100",
-      "price": "28,003.51",
-      "chg_1d": "+2.18%",
-      "chg_5d": "+0.64%",
-      "dir": "up"
-    },
-    {
-      "group": "EQUITIES",
-      "symbol": "RUT",
-      "name": "Russell 2000",
-      "price": "2,701.40",
-      "chg_1d": "+1.26%",
-      "chg_5d": "+0.53%",
-      "dir": "up"
-    },
-    {
-      "group": "EQUITIES",
-      "symbol": "VIX",
-      "name": "Volatility Index",
-      "price": "14.82",
-      "chg_1d": "-12.82%",
-      "chg_5d": "-12.82%",
-      "dir": "down"
-    },
-    {
-      "group": "RATES & FX",
-      "symbol": "US10Y",
-      "name": "US 10Y Yield",
-      "price": "5.028%",
-      "chg_1d": "+0.98%",
-      "chg_5d": "+0.98%",
-      "dir": "up"
-    },
-    {
-      "group": "RATES & FX",
-      "symbol": "US03M",
-      "name": "US 3M Yield",
-      "price": "4.330%",
-      "chg_1d": "+0.93%",
-      "chg_5d": "+0.93%",
-      "dir": "up"
-    },
-    {
-      "group": "RATES & FX",
-      "symbol": "DXY",
-      "name": "US Dollar Index",
-      "price": "106.12",
-      "chg_1d": "-0.03%",
-      "chg_5d": "-0.03%",
-      "dir": "down"
-    },
-    {
-      "group": "COMMODITIES",
-      "symbol": "BRENT",
-      "name": "Brent Crude",
-      "price": "$87.94",
-      "chg_1d": "-2.95%",
-      "chg_5d": "-2.95%",
-      "dir": "down"
-    },
-    {
-      "group": "COMMODITIES",
-      "symbol": "WTI",
-      "name": "WTI Crude",
-      "price": "$80.63",
-      "chg_1d": "-1.60%",
-      "chg_5d": "-1.60%",
-      "dir": "down"
-    },
-    {
-      "group": "COMMODITIES",
-      "symbol": "XAU",
-      "name": "Gold Spot",
-      "price": "$3,651.50",
-      "chg_1d": "+0.43%",
-      "chg_5d": "+0.43%",
-      "dir": "up"
-    },
-    {
-      "group": "COMMODITIES",
-      "symbol": "XAG",
-      "name": "Silver Spot",
-      "price": "$42.81",
-      "chg_1d": "+2.11%",
-      "chg_5d": "+2.11%",
-      "dir": "up"
-    },
-    {
-      "group": "COMMODITIES",
-      "symbol": "BTC",
-      "name": "Bitcoin",
-      "price": "$49,709.00",
-      "chg_1d": "+1.19%",
-      "chg_5d": "N/A",
-      "dir": "up"
-    }
+    { "group": "EQUITIES", "symbol": "SPX", "name": "S&P 500", "price": "7,430.93", "chg_1d": "+0.71%", "chg_5d": "+3.26%", "dir": "up" },
+    { "group": "EQUITIES", "symbol": "NDX", "name": "Nasdaq 100", "price": "28,003.51", "chg_1d": "+0.50%", "chg_5d": "+2.81%", "dir": "up" },
+    { "group": "EQUITIES", "symbol": "RUT", "name": "Russell 2000", "price": "2,701.40", "chg_1d": "+0.47%", "chg_5d": "+1.94%", "dir": "up" },
+    { "group": "EQUITIES", "symbol": "VIX", "name": "Volatility Index", "price": "14.82", "chg_1d": "-5.48%", "chg_5d": "-27.28%", "dir": "down" },
+    { "group": "RATES & FX", "symbol": "US10Y", "name": "US 10Y Yield", "price": "5.028%", "chg_1d": "+0.03%", "chg_5d": "+0.11%", "dir": "up" },
+    { "group": "RATES & FX", "symbol": "US03M", "name": "US 3M Yield", "price": "4.460%", "chg_1d": "-0.01%", "chg_5d": "-0.02%", "dir": "down" },
+    { "group": "RATES & FX", "symbol": "DXY", "name": "US Dollar Index", "price": "106.06", "chg_1d": "-0.29%", "chg_5d": "-0.84%", "dir": "down" },
+    { "group": "COMMODITIES", "symbol": "BRENT", "name": "Brent Crude", "price": "$87.94", "chg_1d": "-2.99%", "chg_5d": "-4.12%", "dir": "down" },
+    { "group": "COMMODITIES", "symbol": "WTI", "name": "WTI Crude", "price": "$80.63", "chg_1d": "-0.81%", "chg_5d": "-2.40%", "dir": "down" },
+    { "group": "COMMODITIES", "symbol": "XAU", "name": "Gold Spot", "price": "$3,651.50", "chg_1d": "+0.91%", "chg_5d": "+3.10%", "dir": "up" },
+    { "group": "COMMODITIES", "symbol": "XAG", "name": "Silver Spot", "price": "$42.81", "chg_1d": "+3.25%", "chg_5d": "+5.40%", "dir": "up" },
+    { "group": "COMMODITIES", "symbol": "BTC", "name": "Bitcoin", "price": "$49,694.95", "chg_1d": "+0.81%", "chg_5d": "+4.15%", "dir": "up" }
   ],
   "flash": [
-    {
-      "time": "08:12 UTC",
-      "region": "MIDDLE EAST",
-      "severity": "DISRUPTED",
-      "title": "Strait of Hormuz: Tanker incidents and mine warnings trigger rerouting advisories",
-      "source": "UKMTO / Wire"
-    },
-    {
-      "time": "07:45 UTC",
-      "region": "EUROPE",
-      "severity": "DISRUPTED",
-      "title": "Kyiv missile strikes reported post-truce; freight vessel hit near Odesa port",
-      "source": "Reuters / AP"
-    },
-    {
-      "time": "06:30 UTC",
-      "region": "AFRICA",
-      "severity": "TIGHTENING",
-      "title": "Khartoum accuses Addis Ababa over cross-border RSF staging; Ethiopia denies",
-      "source": "Wire"
-    },
-    {
-      "time": "05:55 UTC",
-      "region": "CYBER",
-      "severity": "DISRUPTED",
-      "title": "Elevated GPS spoofing reports affecting civil aviation corridors in Eastern Med & UK",
-      "source": "GPSJAM / CISA"
-    },
-    {
-      "time": "04:20 UTC",
-      "region": "HEALTH",
-      "severity": "TIGHTENING",
-      "title": "WHO issues updated sitrep on DRC Ebola outbreak; neighboring border screening raised",
-      "source": "WHO"
-    }
+    { "time": "08:12 UTC", "region": "MIDDLE EAST", "severity": "DISRUPTED", "title": "Strait of Hormuz: Tanker incidents and mine warnings trigger rerouting advisories", "source": "UKMTO / Wire" },
+    { "time": "07:45 UTC", "region": "EUROPE", "severity": "DISRUPTED", "title": "Kyiv missile strikes reported post-truce; freight vessel hit near Odesa port", "source": "Reuters / AP" },
+    { "time": "06:30 UTC", "region": "AFRICA", "severity": "TIGHTENING", "title": "Khartoum accuses Addis Ababa over cross-border RSF staging; Ethiopia denies", "source": "Wire" },
+    { "time": "05:55 UTC", "region": "CYBER", "severity": "DISRUPTED", "title": "Elevated GPS spoofing reports affecting civil aviation corridors in Eastern Med & UK", "source": "GPSJAM / CISA" },
+    { "time": "04:20 UTC", "region": "HEALTH", "severity": "TIGHTENING", "title": "WHO issues updated sitrep on DRC Ebola outbreak; neighboring border screening raised", "source": "WHO" }
   ],
   "chokepoints": [
-    {
-      "name": "Strait of Hormuz",
-      "status": "DISRUPTED",
-      "note": "46 maritime security alerts (72h)"
-    },
-    {
-      "name": "Bab el-Mandeb",
-      "status": "DISRUPTED",
-      "note": "Persistent drone/missile threat"
-    },
-    {
-      "name": "Suez Canal",
-      "status": "TIGHTENING",
-      "note": "Continued Cape of Good Hope diversions"
-    },
-    {
-      "name": "Bosphorus Strait",
-      "status": "TIGHTENING",
-      "note": "Black Sea transit insurance elevated"
-    },
-    {
-      "name": "Panama Canal",
-      "status": "STABLE",
-      "note": "Normal draft and daily transit slots"
-    },
-    {
-      "name": "Strait of Malacca",
-      "status": "STABLE",
-      "note": "Uninterrupted commercial flow"
-    }
+    { "name": "Strait of Hormuz", "status": "DISRUPTED", "note": "46 maritime security alerts (72h)" },
+    { "name": "Bab el-Mandeb", "status": "DISRUPTED", "note": "Persistent drone/missile threat" },
+    { "name": "Suez Canal", "status": "TIGHTENING", "note": "Continued Cape of Good Hope diversions" },
+    { "name": "Bosphorus Strait", "status": "TIGHTENING", "note": "Black Sea transit insurance elevated" },
+    { "name": "Panama Canal", "status": "STABLE", "note": "Normal draft and daily transit slots" },
+    { "name": "Strait of Malacca", "status": "STABLE", "note": "Uninterrupted commercial flow" }
   ],
   "ports": [
-    {
-      "name": "Odesa (UA)",
-      "status": "DISRUPTED",
-      "note": "Vessel strike reported"
-    },
-    {
-      "name": "Basra (IQ)",
-      "status": "DISRUPTED",
-      "note": "Drone risk near terminals"
-    },
-    {
-      "name": "Hodeidah (YE)",
-      "status": "DISRUPTED",
-      "note": "Restricted access"
-    },
-    {
-      "name": "Rotterdam (NL)",
-      "status": "TIGHTENING",
-      "note": "Post-cyber incident review"
-    },
-    {
-      "name": "Manila (PH)",
-      "status": "TIGHTENING",
-      "note": "Berth congestion"
-    },
-    {
-      "name": "Durban (ZA)",
-      "status": "TIGHTENING",
-      "note": "Outer anchorage queues"
-    }
+    { "name": "Odesa (UA)", "status": "DISRUPTED", "note": "Vessel strike reported" },
+    { "name": "Basra (IQ)", "status": "DISRUPTED", "note": "Drone risk near terminals" },
+    { "name": "Hodeidah (YE)", "status": "DISRUPTED", "note": "Restricted access" },
+    { "name": "Rotterdam (NL)", "status": "TIGHTENING", "note": "Post-cyber incident review" },
+    { "name": "Manila (PH)", "status": "TIGHTENING", "note": "Berth congestion" },
+    { "name": "Durban (ZA)", "status": "TIGHTENING", "note": "Outer anchorage queues" }
   ],
   "health": [
-    {
-      "name": "Ebola (DRC)",
-      "status": "DISRUPTED",
-      "cases": "13,759",
-      "note": "6,917+ fatalities (~50.3% CFR)"
-    },
-    {
-      "name": "Avian Flu H5N1 (US)",
-      "status": "TIGHTENING",
-      "cases": "76",
-      "note": "Human cases monitored"
-    },
-    {
-      "name": "Measles (US)",
-      "status": "TIGHTENING",
-      "cases": "9,210",
-      "note": "Multi-state clusters"
-    },
-    {
-      "name": "Mpox (Toronto)",
-      "status": "TIGHTENING",
-      "cases": "113",
-      "note": "Localized outbreak"
-    }
+    { "name": "Ebola (DRC)", "status": "DISRUPTED", "cases": "13,759", "note": "6,917+ fatalities (~50.3% CFR)" },
+    { "name": "Avian Flu H5N1 (US)", "status": "TIGHTENING", "cases": "76", "note": "Human cases monitored" },
+    { "name": "Measles (US)", "status": "TIGHTENING", "cases": "9,210", "note": "Multi-state clusters" },
+    { "name": "Mpox (Toronto)", "status": "TIGHTENING", "cases": "113", "note": "Localized outbreak" }
   ],
   "essentials": [
-    {
-      "name": "Crude Oil",
-      "status": "DISRUPTED"
-    },
-    {
-      "name": "Natural Gas",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Uranium",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Fertilizers",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Wheat",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Rare Earths",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Silver / PGM",
-      "status": "TIGHTENING"
-    },
-    {
-      "name": "Lithium / Al",
-      "status": "STABLE"
-    },
-    {
-      "name": "Coffee / Cocoa",
-      "status": "STABLE"
-    }
+    { "name": "Crude Oil", "status": "DISRUPTED" },
+    { "name": "Natural Gas", "status": "TIGHTENING" },
+    { "name": "Uranium", "status": "TIGHTENING" },
+    { "name": "Fertilizers", "status": "TIGHTENING" },
+    { "name": "Wheat", "status": "TIGHTENING" },
+    { "name": "Rare Earths", "status": "TIGHTENING" },
+    { "name": "Silver / PGM", "status": "TIGHTENING" },
+    { "name": "Lithium / Al", "status": "STABLE" },
+    { "name": "Coffee / Cocoa", "status": "STABLE" }
   ]
 }
