@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macro Wire — Travel &amp; Expat Safety</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a.active, nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    button, input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-height: 38px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    button.danger {
+      border-color: var(--crit);
+      color: var(--crit);
+    }
+
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.2rem; }
+    h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .form-row input, .form-row select { flex: 1 1 160px; }
+    .trip-item {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .row:last-child { border-bottom: 0; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--ok);
+    }
+    footer {
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="./index.html">MACRO WIRE</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+        <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
+        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
+        <a class="active" href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+      </nav>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 data-i18n="title">Travel &amp; Expat Safety</h1>
+      <div class="meta" data-i18n="subtitle">
+        Αποθήκευσε τα ταξίδια σου τοπικά στον browser σου (localStorage). Δεν στέλνεται κανένα δεδομένο σε server.
+      </div>
+      <div class="form-row">
+        <input id="tripCountry" type="text" placeholder="Χώρα / Πόλη (π.χ. Greece, Athens)" />
+        <input id="tripDates" type="text" placeholder="Ημερομηνίες (π.χ. 10–15 May)" />
+        <input id="tripNote" type="text" placeholder="Σημείωση / Ξενοδοχείο" />
+        <button id="addTripBtn" class="primary" type="button" data-i18n="add_trip">+ Προσθήκη</button>
+      </div>
+      <div id="tripList" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="grid-3">
+      <article class="card">
+        <h2>UK · FCDO</h2>
+        <div class="meta" data-i18n="uk_desc">Επίσημες ταξιδιωτικές οδηγίες Ηνωμένου Βασιλείου.</div>
+        <div style="margin-top:10px;">
+          <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noopener noreferrer">gov.uk/foreign-travel-advice ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>US · State Dept</h2>
+        <div class="meta" data-i18n="us_desc">Ταξιδιωτικές προειδοποιήσεις και STEP registration.</div>
+        <div style="margin-top:10px;">
+          <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener noreferrer">travel.state.gov ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>CA · Gov Canada</h2>
+        <div class="meta" data-i18n="ca_desc">Επίσημες οδηγίες ασφαλείας Καναδά ανά χώρα.</div>
+        <div style="margin-top:10px;">
+          <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noopener noreferrer">travel.gc.ca ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 data-i18n="emergency_title">Τηλέφωνα Έκτακτης Ανάγκης</h2>
+        <div class="row"><span>🇪🇺 Europe / Greece (General)</span><span class="badge">112</span></div>
+        <div class="row"><span>🇬🇷 Greece (Police / Fire / Med)</span><span class="badge">100 / 199 / 166</span></div>
+        <div class="row"><span>🇬🇧 United Kingdom</span><span class="badge">999 / 112</span></div>
+        <div class="row"><span>🇺🇸 🇨🇦 US &amp; Canada</span><span class="badge">911</span></div>
+        <div class="row"><span>🇦🇺 Australia</span><span class="badge">000</span></div>
+        <div class="row"><span>🇯🇵 Japan (Police / Fire &amp; Med)</span><span class="badge">110 / 119</span></div>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="phrases_title">Χρήσιμες Φράσεις &amp; Checklist</h2>
+        <div class="row"><span data-i18n="ph_help">Βοήθεια!</span><span class="meta">Help! / ¡Ayuda! / Au secours!</span></div>
+        <div class="row"><span data-i18n="ph_doc">Χρειάζομαι γιατρό</span><span class="meta">I need a doctor / Necesito un médico</span></div>
+        <div class="row"><span data-i18n="ph_emb">Πού είναι η πρεσβεία;</span><span class="meta">Where is the embassy?</span></div>
+        <div class="row"><span data-i18n="chk_docs">Αντίγραφα διαβατηρίου offline</span><span class="badge">LOCAL</span></div>
+        <div class="row"><span data-i18n="chk_cash">Μικρό ποσό τοπικού μετρητού</span><span class="badge">CASH</span></div>
+        <div class="row"><span data-i18n="chk_ins">Ασφάλεια &amp; τηλέφωνο πρεσβείας</span><span class="badge">SAVE</span></div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
+    <span data-i18n="privacy">🔒 Τα αποθηκευμένα ταξίδια μένουν αποκλειστικά σε αυτόν τον browser (localStorage).</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      el: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'Ασφάλεια Ταξιδιών & Expats',
+        subtitle: 'Αποθήκευσε τα ταξίδια σου τοπικά στον browser σου (localStorage). Δεν στέλνεται κανένα δεδομένο σε server.',
+        add_trip: '+ Προσθήκη',
+        uk_desc: 'Επίσημες ταξιδιωτικές οδηγίες Ηνωμένου Βασιλείου.',
+        us_desc: 'Ταξιδιωτικές προειδοποιήσεις ΗΠΑ και STEP registration.',
+        ca_desc: 'Επίσημες οδηγίες ασφαλείας Καναδά ανά χώρα.',
+        emergency_title: 'Τηλέφωνα Έκτακτης Ανάγκης',
+        phrases_title: 'Χρήσιμες Φράσεις & Checklist',
+        ph_help: 'Βοήθεια!', ph_doc: 'Χρειάζομαι γιατρό', ph_emb: 'Πού είναι η πρεσβεία;',
+        chk_docs: 'Αντίγραφα διαβατηρίου offline',
+        chk_cash: 'Μικρό ποσό τοπικού μετρητού',
+        chk_ins: 'Ασφάλεια & τηλέφωνο πρεσβείας',
+        empty_trips: 'Δεν έχεις αποθηκεύσει ακόμα κάποιο ταξίδι.',
+        remove: 'Διαγραφή',
+        back_home: '← Επιστροφή στην αρχική',
+        privacy: '🔒 Τα αποθηκευμένα ταξίδια μένουν αποκλειστικά σε αυτόν τον browser (localStorage).'
+      },
+      en: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: 'Travel & Expat Safety',
+        subtitle: 'Save your trips locally in this browser (localStorage). Nothing is ever sent to a server.',
+        add_trip: '+ Add trip',
+        uk_desc: 'Official UK Foreign, Commonwealth & Development Office travel advice.',
+        us_desc: 'US Department of State travel advisories and STEP enrollment.',
+        ca_desc: 'Official Government of Canada travel advisories by country.',
+        emergency_title: 'Emergency Numbers',
+        phrases_title: 'Essential Phrases & Checklist',
+        ph_help: 'Help!', ph_doc: 'I need a doctor', ph_emb: 'Where is the embassy?',
+        chk_docs: 'Offline passport copies',
+        chk_cash: 'Small amount of local cash',
+        chk_ins: 'Insurance & embassy contact',
+        empty_trips: 'No trips saved yet.',
+        remove: 'Delete',
+        back_home: '← Back to dashboard',
+        privacy: '🔒 Saved trips stay exclusively in this browser (localStorage).'
+      }
+    };
+
+    let lang = localStorage.getItem('mw_lang') || 'el';
+    let trips = JSON.parse(localStorage.getItem('mw_trips') || '[]');
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      renderTrips();
+    }
+
+    function saveTrips() {
+      localStorage.setItem('mw_trips', JSON.stringify(trips));
+      renderTrips();
+    }
+
+    function renderTrips() {
+      const container = document.getElementById('tripList');
+      if (!trips.length) {
+        container.innerHTML = `<div class="meta">${I18N[lang].empty_trips}</div>`;
+        return;
+      }
+      container.innerHTML = trips.map((t, idx) => `
+        <div class="trip-item">
+          <div>
+            <strong>${t.country}</strong> ${t.dates ? `<span class="meta">· ${t.dates}</span>` : ''}
+            ${t.note ? `<div class="meta">${t.note}</div>` : ''}
+          </div>
+          <button class="danger" type="button" data-idx="${idx}">${I18N[lang].remove}</button>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('button[data-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trips.splice(Number(btn.getAttribute('data-idx')), 1);
+          saveTrips();
+        });
+      });
+    }
+
+    document.getElementById('addTripBtn').addEventListener('click', () => {
+      const country = document.getElementById('tripCountry').value.trim();
+      const dates = document.getElementById('tripDates').value.trim();
+      const note = document.getElementById('tripNote').value.trim();
+      if (!country) return;
+      trips.unshift({ country, dates, note });
+      document.getElementById('tripCountry').value = '';
+      document.getElementById('tripDates').value = '';
+      document.getElementById('tripNote').value = '';
+      saveTrips();
+    });
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      applyLang();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    applyLang();
+  </script>
+</body>
+</html>
