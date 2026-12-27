@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Atlas Doomsday Tracker</title>
+  <title>Atlas · Doomsday Tracker</title>
   <style>
     :root {
       --bg: #0f131a;
@@ -55,138 +55,143 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
-    .back-btn:hover { border-color: var(--accent); }
-    h1 { margin: 0; font-size: 1.15rem; }
-    .subtitle { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+    .back-btn:hover {
+      border-color: var(--accent);
+      background: rgba(59, 130, 246, 0.16);
+    }
+    .title-wrap h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .title-wrap p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
     main {
-      max-width: 1200px;
+      max-width: 1500px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px 20px 32px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
-    .card {
+    .panel {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 20px;
     }
-    .index-top {
+    .score-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
       justify-content: space-between;
     }
-    .score-pill {
-      font-size: 1.6rem;
+    .score-badge {
+      font-size: 1.5rem;
       font-weight: 700;
       color: var(--warn);
       background: rgba(234, 179, 8, 0.14);
       border: 1px solid rgba(234, 179, 8, 0.35);
-      border-radius: 12px;
-      padding: 10px 16px;
+      border-radius: 10px;
+      padding: 8px 14px;
     }
     .scale-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
       margin-top: 14px;
     }
-    .scale-item {
+    .scale-box {
       background: var(--panel-2);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 0.85rem;
     }
-    .scale-item strong { display: block; margin-bottom: 2px; }
+    .scale-box strong { display: block; margin-bottom: 2px; }
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 12px;
     }
-    .metric {
-      background: var(--panel-2);
+    .metric-card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 14px 16px;
     }
-    .metric .label { font-size: 0.82rem; color: var(--muted); }
-    .metric .value { font-size: 1.25rem; font-weight: 700; margin: 4px 0; }
-    .metric .note { font-size: 0.82rem; color: #c7d2e0; }
-    details {
-      margin-bottom: 10px;
+    .metric-label { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .metric-val { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
+    .metric-note { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .faq-item {
       background: var(--panel-2);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px 14px;
+      margin-bottom: 10px;
     }
-    details:last-child { margin-bottom: 0; }
+    .faq-item:last-child { margin-bottom: 0; }
     summary { cursor: pointer; font-weight: 600; }
-    details p { margin: 8px 0 0; color: #c7d2e0; line-height: 1.55; }
+    .faq-item p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-left">
       <a class="back-btn" href="index.html">← Dashboard</a>
-      <div>
-        <h1>Atlas Doomsday &amp; Flight Activity</h1>
-        <p class="subtitle">Ενδεικτική παρακολούθηση μοτίβων με απλούς όρους</p>
+      <div class="title-wrap">
+        <h1>Atlas Doomsday</h1>
+        <p>Aviation &amp; Activity Index · Κλίμακα 0–5</p>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="card">
-      <div class="index-top">
+    <section class="panel">
+      <div class="score-row">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.05rem;">Τρέχων Δείκτης Δραστηριότητας</h2>
-          <p style="margin:0;color:var(--muted);font-size:0.9rem;">
-            Κλίμακα 0–5: ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.
+          <h2 style="margin:0 0 4px;font-size:1.05rem;">Activity Score</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">
+            Ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.
           </p>
         </div>
-        <div class="score-pill" id="scoreDisplay">3 / 5</div>
+        <div class="score-badge">3 / 5</div>
       </div>
 
       <div class="scale-grid">
-        <div class="scale-item"><strong>0–1 · Ήρεμο</strong>Σχεδόν κανονική εικόνα.</div>
-        <div class="scale-item"><strong>2 · Ελαφρά αυξημένο</strong>Μικρές αποκλίσεις από το μέσο όρο.</div>
-        <div class="scale-item"><strong>3 · Μέτρια απόκλιση</strong>Περισσότερες πτήσεις ή κύκλοι αναμονής.</div>
-        <div class="scale-item"><strong>4–5 · Έντονη δραστηριότητα</strong>Απαιτεί διασταύρωση πηγών.</div>
+        <div class="scale-box"><strong>0–1 · Low</strong>Σχεδόν κανονική εικόνα.</div>
+        <div class="scale-box"><strong>2 · Elevated</strong>Μικρές αποκλίσεις από το μέσο όρο.</div>
+        <div class="scale-box"><strong>3 · Moderate</strong>Περισσότερες πτήσεις ή κύκλοι αναμονής.</div>
+        <div class="scale-box"><strong>4–5 · High</strong>Απαιτεί διασταύρωση πηγών.</div>
       </div>
     </section>
 
     <section class="metrics-grid" id="metricsGrid"></section>
 
-    <section id="doomsday-faq" class="card">
-      <h2 style="margin:0 0 12px;font-size:1.1rem;">Συχνές Ερωτήσεις &amp; Όροι με απλά λόγια</h2>
+    <section class="panel">
+      <h2 style="margin:0 0 12px;font-size:1.05rem;">F.A.Q. &amp; Terms</h2>
 
-      <details open>
-        <summary>Τι σημαίνει ο δείκτης (π.χ. 3/5) και γιατί μπορεί να διαφέρει από άλλες σελίδες;</summary>
+      <details class="faq-item" open>
+        <summary>3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;</summary>
         <p>
-          Είναι μια συνοπτική ένδειξη δραστηριότητας με βάση κανόνες (όπως ασυνήθιστη ώρα, κύκλοι αναμονής ή απόκλιση από το συνηθισμένο). Δεν είναι συναγερμός κρίσης. Διαφορές τύπου 3/5 έναντι 2/5 προκύπτουν συνήθως από διαφορετική βαρύτητα κριτηρίων, διαφορετικό χρονικό παράθυρο ή φίλτρα δεδομένων.
+          Διαφέρουν τα βάρη των κανόνων, το χρονικό παράθυρο ή τα φίλτρα αξιοπιστίας σήματος. Ένα 3/5 δεν σημαίνει αυτόματα κρίση.
         </p>
       </details>
 
-      <details>
-        <summary>Τι είναι το Baseline Delta;</summary>
+      <details class="faq-item">
+        <summary>Baseline Delta</summary>
         <p>
-          Η διαφορά σε σχέση με το «κανονικό» ιστορικό μέτρο (π.χ. ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απλώς απόκλιση από τη συνήθη εικόνα, όχι απαραίτητα έκτακτο περιστατικό.
+          Η διαφορά σε σχέση με το κανονικό ιστορικό μέτρο (ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απόκλιση, όχι απαραίτητα έκτακτο περιστατικό.
         </p>
       </details>
 
-      <details>
-        <summary>Σημαίνει ότι υπάρχει ενεργή απειλή ή απογείωση για πόλεμο;</summary>
+      <details class="faq-item">
+        <summary>Altitude / Heading / Orbit / Squawk</summary>
         <p>
-          Όχι. Τα δημόσια σήματα πτήσεων δείχνουν κίνηση και μοτίβα, όχι προθέσεις ή διαταγές. Εκπαιδευτικές πτήσεις, μετασταθμεύσεις, συντήρηση και ασκήσεις συχνά ανεβάζουν προσωρινά τους δείκτες.
+          <strong>Altitude:</strong> ύψος σε πόδια · <strong>Heading:</strong> κατεύθυνση μύτης · <strong>Orbit:</strong> κύκλοι αναμονής · <strong>Squawk:</strong> κωδικός ταυτότητας πομπού.
         </p>
       </details>
 
-      <details>
-        <summary>Γιατί μερικές φορές λείπουν αεροσκάφη ή «εξαφανίζονται» από τον χάρτη;</summary>
+      <details class="faq-item">
+        <summary>Ενεργή απειλή ή κενό ραντάρ;</summary>
         <p>
-          Λόγω κάλυψης σταθμών λήψης, χαμηλού ύψους, παρεμβολών ή επιλογής μη μετάδοσης θέσης σε συγκεκριμένες φάσεις πτήσης.
+          Τα δημόσια σήματα δείχνουν κίνηση (συχνά ασκήσεις, μετασταθμεύσεις ή συντήρηση). Οι «εξαφανίσεις» οφείλονται συνήθως σε κάλυψη σταθμών ή χαμηλό ύψος.
         </p>
       </details>
     </section>
@@ -194,38 +199,22 @@
 
   <script>
     const METRICS = [
-      {
-        label: "Baseline Delta (Απόκλιση βάσης)",
-        value: "+18%",
-        note: "Πόσο διαφέρει η σημερινή εικόνα από το συνηθισμένο ιστορικό μέτρο."
-      },
-      {
-        label: "Altitude / Υψόμετρο",
-        value: "28.000 ft",
-        note: "Πόσο ψηλά πετάει ένα αεροσκάφος σε σχέση με τη θάλασσα."
-      },
-      {
-        label: "Orbit / Κύκλοι αναμονής",
-        value: "2 ενεργοί",
-        note: "Επαναλαμβανόμενοι κύκλοι πάνω από συγκεκριμένη περιοχή."
-      },
-      {
-        label: "Squawk / Κωδικός πομπού",
-        value: "Κανονικός",
-        note: "Ο σύντομος αριθμός ταυτότητας που εκπέμπει στα ραντάρ."
-      }
+      { label: "Baseline Delta", value: "+18%", note: "Διαφορά από το συνηθισμένο ιστορικό μέτρο." },
+      { label: "Altitude", value: "28.000 ft", note: "Ύψος πτήσης σε σχέση με τη θάλασσα." },
+      { label: "Orbit", value: "2 active", note: "Επαναλαμβανόμενοι κύκλοι αναμονής." },
+      { label: "Squawk", value: "Normal", note: "Κωδικός ταυτότητας πομπού στα ραντάρ." }
     ];
 
     const grid = document.getElementById("metricsGrid");
     METRICS.forEach((m) => {
-      const box = document.createElement("div");
-      box.className = "metric";
-      box.innerHTML = `
-        <div class="label">${m.label}</div>
-        <div class="value">${m.value}</div>
-        <div class="note">${m.note}</div>
+      const card = document.createElement("div");
+      card.className = "metric-card";
+      card.innerHTML = `
+        <div class="metric-label">${m.label}</div>
+        <div class="metric-val">${m.value}</div>
+        <div class="metric-note">${m.note}</div>
       `;
-      grid.appendChild(box);
+      grid.appendChild(card);
     });
   </script>
 </body>
