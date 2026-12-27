@@ -142,6 +142,11 @@
       text-transform: uppercase;
       color: var(--accent);
     }
+    .card-note {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin: -4px 0 10px;
+    }
     .kpi-label { color: var(--muted); font-size: 0.75rem; }
     .kpi-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
     .dot {
@@ -266,7 +271,14 @@
         </div>
         <div class="card">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
+          <div class="card-note" data-i18n="mil_note">
+            Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).
+          </div>
           <div id="milList"></div>
+          <div class="meta" style="margin-top:8px;">
+            <span data-i18n="mil_source">Πηγή: adsb.fi ·</span>
+            <a href="./doomsday.html" data-i18n="mil_more">Αναλυτικό Doomsday snapshot →</a>
+          </div>
         </div>
         <div class="card">
           <h2 data-i18n="naval_title">Naval Watch</h2>
@@ -301,7 +313,11 @@
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
         brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)', wire_title: 'Τελευταίες ειδήσεις',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
-        mil_title: 'Στρατιωτικά Αεροσκάφη', naval_title: 'Ναυτική Παρακολούθηση',
+        mil_title: 'Στρατιωτικά Αεροσκάφη',
+        mil_note: 'Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).',
+        mil_source: 'Πηγή: adsb.fi ·',
+        mil_more: 'Αναλυτικό Doomsday snapshot →',
+        naval_title: 'Ναυτική Παρακολούθηση',
         gov_title: 'Κυβερνητικές Ειδοποιήσεις', haz_title: 'Κίνδυνοι & Σεισμοί',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
@@ -314,7 +330,11 @@
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
         brief_title: 'Country Brief (UK / US / EU / RU)', wire_title: 'Latest from the wire',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
-        mil_title: 'Military Aircraft', naval_title: 'Naval Watch',
+        mil_title: 'Military Aircraft',
+        mil_note: 'Public ADS-B snapshot (no full radar coverage or history log). FL = Flight Level (altitude × 100 ft).',
+        mil_source: 'Source: adsb.fi ·',
+        mil_more: 'Detailed Doomsday snapshot →',
+        naval_title: 'Naval Watch',
         gov_title: 'Government Alerts', haz_title: 'Hazards & Quakes',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
@@ -406,7 +426,7 @@
       );
 
       renderList('milList', feedData.military, (a) =>
-        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || ''}</span><span class="badge">FL${a.alt || '—'}</span></div>`
+        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || 'type n/a'}</span><span class="badge">FL${a.alt || '—'}</span></div>`
       );
 
       renderList('navalList', feedData.naval, (n) =>
