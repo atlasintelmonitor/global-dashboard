@@ -42,7 +42,7 @@
       gap: 14px;
       flex-wrap: wrap;
     }
-    .back-btn {
+    .back-btn, .lang-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -54,8 +54,9 @@
       padding: 8px 12px;
       font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
     }
-    .back-btn:hover {
+    .back-btn:hover, .lang-btn:hover {
       border-color: var(--accent);
       background: rgba(59, 130, 246, 0.16);
     }
@@ -134,63 +135,59 @@
 <body>
   <header>
     <div class="header-left">
-      <a class="back-btn" href="index.html">← Dashboard</a>
+      <a class="back-btn" href="index.html" data-i18n="back">← Dashboard</a>
       <div class="title-wrap">
-        <h1>Atlas Doomsday</h1>
-        <p>Aviation &amp; Activity Index · Κλίμακα 0–5</p>
+        <h1 data-i18n="title">Atlas Doomsday</h1>
+        <p data-i18n="subtitle">Aviation &amp; Activity Index · Κλίμακα 0–5</p>
       </div>
     </div>
+    <button id="langBtn" class="lang-btn" type="button">EN / ΕΛ</button>
   </header>
 
   <main>
     <section class="panel">
       <div class="score-row">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.05rem;">Activity Score</h2>
-          <p style="margin:0;color:var(--muted);font-size:0.88rem;">
+          <h2 style="margin:0 0 4px;font-size:1.05rem;" data-i18n="score_title">Activity Score</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;" data-i18n="score_desc">
             Ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.
           </p>
         </div>
         <div class="score-badge">3 / 5</div>
       </div>
 
-      <div class="scale-grid">
-        <div class="scale-box"><strong>0–1 · Low</strong>Σχεδόν κανονική εικόνα.</div>
-        <div class="scale-box"><strong>2 · Elevated</strong>Μικρές αποκλίσεις από το μέσο όρο.</div>
-        <div class="scale-box"><strong>3 · Moderate</strong>Περισσότερες πτήσεις ή κύκλοι αναμονής.</div>
-        <div class="scale-box"><strong>4–5 · High</strong>Απαιτεί διασταύρωση πηγών.</div>
-      </div>
+      <div class="scale-grid" id="scaleGrid"></div>
     </section>
 
     <section class="metrics-grid" id="metricsGrid"></section>
 
     <section class="panel">
-      <h2 style="margin:0 0 12px;font-size:1.05rem;">F.A.Q. &amp; Terms</h2>
+      <h2 style="margin:0 0 12px;font-size:1.05rem;" data-i18n="faq_title">F.A.Q. &amp; Terms</h2>
 
       <details class="faq-item" open>
-        <summary>3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;</summary>
-        <p>
+        <summary data-i18n="faq1_q">3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;</summary>
+        <p data-i18n="faq1_a">
           Διαφέρουν τα βάρη των κανόνων, το χρονικό παράθυρο ή τα φίλτρα αξιοπιστίας σήματος. Ένα 3/5 δεν σημαίνει αυτόματα κρίση.
         </p>
       </details>
 
       <details class="faq-item">
-        <summary>Baseline Delta</summary>
-        <p>
+        <summary data-i18n="faq2_q">Baseline Delta</summary>
+        <p data-i18n="faq2_a">
           Η διαφορά σε σχέση με το κανονικό ιστορικό μέτρο (ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απόκλιση, όχι απαραίτητα έκτακτο περιστατικό.
         </p>
       </details>
 
       <details class="faq-item">
-        <summary>Altitude / Heading / Orbit / Squawk</summary>
-        <p>
+        <summary data-i18n="faq3_q">Altitude / Heading / Orbit / Squawk</summary>
+        <p data-i18n="faq3_a">
           <strong>Altitude:</strong> ύψος σε πόδια · <strong>Heading:</strong> κατεύθυνση μύτης · <strong>Orbit:</strong> κύκλοι αναμονής · <strong>Squawk:</strong> κωδικός ταυτότητας πομπού.
         </p>
       </details>
 
       <details class="faq-item">
-        <summary>Ενεργή απειλή ή κενό ραντάρ;</summary>
-        <p>
+        <summary data-i18n="faq4_q">Ενεργή απειλή ή κενό ραντάρ;</summary>
+        <p data-i18n="faq4_a">
           Τα δημόσια σήματα δείχνουν κίνηση (συχνά ασκήσεις, μετασταθμεύσεις ή συντήρηση). Οι «εξαφανίσεις» οφείλονται συνήθως σε κάλυψη σταθμών ή χαμηλό ύψος.
         </p>
       </details>
@@ -198,24 +195,101 @@
   </main>
 
   <script>
-    const METRICS = [
-      { label: "Baseline Delta", value: "+18%", note: "Διαφορά από το συνηθισμένο ιστορικό μέτρο." },
-      { label: "Altitude", value: "28.000 ft", note: "Ύψος πτήσης σε σχέση με τη θάλασσα." },
-      { label: "Orbit", value: "2 active", note: "Επαναλαμβανόμενοι κύκλοι αναμονής." },
-      { label: "Squawk", value: "Normal", note: "Κωδικός ταυτότητας πομπού στα ραντάρ." }
-    ];
+    const I18N = {
+      el: {
+        back: '← Dashboard',
+        title: 'Atlas Doomsday',
+        subtitle: 'Aviation & Activity Index · Κλίμακα 0–5',
+        score_title: 'Activity Score',
+        score_desc: 'Ενδεικτική απόκλιση από το σύνηθες μοτίβο, όχι επιβεβαίωση συμβάντος.',
+        faq_title: 'F.A.Q. & Terms',
+        scale: [
+          ['0–1 · Low', 'Σχεδόν κανονική εικόνα.'],
+          ['2 · Elevated', 'Μικρές αποκλίσεις από το μέσο όρο.'],
+          ['3 · Moderate', 'Περισσότερες πτήσεις ή κύκλοι αναμονής.'],
+          ['4–5 · High', 'Απαιτεί διασταύρωση πηγών.']
+        ],
+        metrics: [
+          { label: 'Baseline Delta', value: '+18%', note: 'Διαφορά από το συνηθισμένο ιστορικό μέτρο.' },
+          { label: 'Altitude', value: '28.000 ft', note: 'Ύψος πτήσης σε σχέση με τη θάλασσα.' },
+          { label: 'Orbit', value: '2 active', note: 'Επαναλαμβανόμενοι κύκλοι αναμονής.' },
+          { label: 'Squawk', value: 'Normal', note: 'Κωδικός ταυτότητας πομπού στα ραντάρ.' }
+        ],
+        faq1_q: '3/5 vs 2/5 — Γιατί διαφέρει ο δείκτης από του Kyle;',
+        faq1_a: 'Διαφέρουν τα βάρη των κανόνων, το χρονικό παράθυρο ή τα φίλτρα αξιοπιστίας σήματος. Ένα 3/5 δεν σημαίνει αυτόματα κρίση.',
+        faq2_q: 'Baseline Delta',
+        faq2_a: 'Η διαφορά σε σχέση με το κανονικό ιστορικό μέτρο (ώρα, ύψος ή διαδρομή). Θετική ή αρνητική τιμή δείχνει απόκλιση, όχι απαραίτητα έκτακτο περιστατικό.',
+        faq3_q: 'Altitude / Heading / Orbit / Squawk',
+        faq3_a: '<strong>Altitude:</strong> ύψος σε πόδια · <strong>Heading:</strong> κατεύθυνση μύτης · <strong>Orbit:</strong> κύκλοι αναμονής · <strong>Squawk:</strong> κωδικός ταυτότητας πομπού.',
+        faq4_q: 'Ενεργή απειλή ή κενό ραντάρ;',
+        faq4_a: 'Τα δημόσια σήματα δείχνουν κίνηση (συχνά ασκήσεις, μετασταθμεύσεις ή συντήρηση). Οι «εξαφανίσεις» οφείλονται συνήθως σε κάλυψη σταθμών ή χαμηλό ύψος.'
+      },
+      en: {
+        back: '← Dashboard',
+        title: 'Atlas Doomsday',
+        subtitle: 'Aviation & Activity Index · 0–5 Scale',
+        score_title: 'Activity Score',
+        score_desc: 'Indicative deviation from the usual baseline, not confirmation of an event.',
+        faq_title: 'F.A.Q. & Terms',
+        scale: [
+          ['0–1 · Low', 'Near-normal baseline.'],
+          ['2 · Elevated', 'Minor deviations from average.'],
+          ['3 · Moderate', 'More flights or holding orbits.'],
+          ['4–5 · High', 'Requires cross-checking sources.']
+        ],
+        metrics: [
+          { label: 'Baseline Delta', value: '+18%', note: 'Difference from the usual historical baseline.' },
+          { label: 'Altitude', value: '28,000 ft', note: 'Flight altitude above sea level.' },
+          { label: 'Orbit', value: '2 active', note: 'Repeating holding patterns.' },
+          { label: 'Squawk', value: 'Normal', note: 'Transponder identification code on radar.' }
+        ],
+        faq1_q: '3/5 vs 2/5 — Why does the index differ from Kyle’s?',
+        faq1_a: 'Rule weights, time windows, or signal reliability filters differ. A 3/5 does not automatically mean a crisis.',
+        faq2_q: 'Baseline Delta',
+        faq2_a: 'Difference relative to the normal historical baseline (time, altitude, or route). Positive or negative values show deviation, not necessarily an emergency.',
+        faq3_q: 'Altitude / Heading / Orbit / Squawk',
+        faq3_a: '<strong>Altitude:</strong> height in feet · <strong>Heading:</strong> nose direction · <strong>Orbit:</strong> holding loops · <strong>Squawk:</strong> transponder code.',
+        faq4_q: 'Active threat or radar gap?',
+        faq4_a: 'Public signals show traffic (often drills, repositionings, or maintenance). "Disappearances" usually come from receiver coverage or low altitude.'
+      }
+    };
 
-    const grid = document.getElementById("metricsGrid");
-    METRICS.forEach((m) => {
-      const card = document.createElement("div");
-      card.className = "metric-card";
-      card.innerHTML = `
-        <div class="metric-label">${m.label}</div>
-        <div class="metric-val">${m.value}</div>
-        <div class="metric-note">${m.note}</div>
-      `;
-      grid.appendChild(card);
+    let lang = localStorage.getItem('mw_lang') || 'el';
+
+    function render() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          if (key === 'faq3_a') el.innerHTML = t[key];
+          else el.textContent = t[key];
+        }
+      });
+
+      document.getElementById('scaleGrid').innerHTML = t.scale
+        .map(([head, desc]) => `<div class="scale-box"><strong>${head}</strong>${desc}</div>`)
+        .join('');
+
+      document.getElementById('metricsGrid').innerHTML = t.metrics
+        .map((m) => `
+          <div class="metric-card">
+            <div class="metric-label">${m.label}</div>
+            <div class="metric-val">${m.value}</div>
+            <div class="metric-note">${m.note}</div>
+          </div>
+        `)
+        .join('');
+    }
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      render();
     });
+
+    render();
   </script>
 </body>
 </html>
