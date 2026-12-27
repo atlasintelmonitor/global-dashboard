@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 15:28 UTC",
+  "updated_at": "2026-12-27 15:40 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$49,905"
+      "value": "$49,869"
     }
   ],
   "briefs": [
@@ -118,10 +118,10 @@
       "critical": false
     },
     {
-      "title": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
+      "title": "More than 20 killed in crush at Cameroon stadium before Tiakola concert",
       "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "07:26 UTC",
+      "time": "15:37 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -506,7 +506,7 @@
       "title": "Two police motorcyclists seriously injured in M40 crash",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg7p8y42yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "15:07 UTC",
+      "time": "15:37 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -1245,6 +1245,10 @@
   ],
   "hazards": [
     {
+      "title": "M4.5 · 68 km ESE of Maleyevsk, Kazakhstan",
+      "severity": "MOD"
+    },
+    {
       "title": "M4.9 · 47 km NNE of Chamba, India",
       "severity": "MOD"
     },
@@ -1278,10 +1282,6 @@
     },
     {
       "title": "M4.5 · 147 km NNE of Lospalos, Timor Leste",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.6 · 250 km E of Kuril’sk, Russia",
       "severity": "MOD"
     }
   ],
