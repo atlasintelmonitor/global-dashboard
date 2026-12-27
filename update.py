@@ -26,25 +26,28 @@ GOV_FEEDS = [
     ("MARAD", "https://www.maritime.dot.gov/msci/rss.xml", "MARITIME"),
 ]
 
+# Μορφή: (name, region, pattern, ignore_case)
+# Το ignore_case=False σε US/EU αποτρέπει να πιάνει λέξεις όπως το "us" ("εμάς").
+# Η United States είναι στο τέλος ώστε να έχουν προτεραιότητα άλλες χώρες (π.χ. China vs US curbs).
 COUNTRY_RULES = [
-    ("United States", "Americas", r"\b(u\.?s\.?|united states|washington|pentagon|white house|america)\b"),
-    ("United Kingdom", "Europe", r"\b(u\.?k\.?|united kingdom|great britain|britain|british|england|scotland|wales|northern ireland|london|edinburgh|belfast|westminster|downing street)\b"),
-    ("Greece", "Europe", r"\b(greece|greek|athens|aegean|thessaloniki)\b"),
-    ("Ukraine", "Europe", r"\b(ukraine|ukrainian|kyiv|kiev|kharkiv|odessa|zelensky)\b"),
-    ("Russia", "Europe", r"\b(russia|russian|moscow|kremlin)\b"),
-    ("France", "Europe", r"\b(france|french|paris)\b"),
-    ("Germany", "Europe", r"\b(germany|german|berlin)\b"),
-    ("Italy", "Europe", r"\b(italy|italian|rome)\b"),
-    ("Spain", "Europe", r"\b(spain|spanish|madrid)\b"),
-    ("Poland", "Europe", r"\b(poland|polish|warsaw)\b"),
-    ("Finland", "Europe", r"\b(finland|finnish|helsinki)\b"),
-    ("Sweden", "Europe", r"\b(sweden|swedish|stockholm)\b"),
-    ("European Union", "Europe", r"\b(eu|european union|brussels|european commission)\b"),
-    ("Israel", "Middle East", r"\b(israel|israeli|tel aviv|jerusalem|gaza|hezbollah)\b"),
-    ("Iran", "Middle East", r"\b(iran|iranian|tehran)\b"),
-    ("China", "Asia-Pacific", r"\b(china|chinese|beijing|taiwan|hong kong)\b"),
-    ("Japan", "Asia-Pacific", r"\b(japan|japanese|tokyo)\b"),
-    ("Congo", "Africa", r"\b(congo|drc|kinshasa)\b"),
+    ("United Kingdom", "Europe", r"\b(?:U\.?K\.?|United Kingdom|Great Britain|Britain|British|England|Scotland|Wales|Northern Ireland|London|Edinburgh|Belfast|Westminster|Downing Street)\b", True),
+    ("Greece", "Europe", r"\b(greece|greek|athens|aegean|thessaloniki)\b", True),
+    ("Ukraine", "Europe", r"\b(ukraine|ukrainian|kyiv|kiev|kharkiv|odessa|zelensky)\b", True),
+    ("Russia", "Europe", r"\b(russia|russian|moscow|kremlin)\b", True),
+    ("France", "Europe", r"\b(france|french|paris)\b", True),
+    ("Germany", "Europe", r"\b(germany|german|berlin)\b", True),
+    ("Italy", "Europe", r"\b(italy|italian|rome)\b", True),
+    ("Spain", "Europe", r"\b(spain|spanish|madrid)\b", True),
+    ("Poland", "Europe", r"\b(poland|polish|warsaw)\b", True),
+    ("Finland", "Europe", r"\b(finland|finnish|helsinki)\b", True),
+    ("Sweden", "Europe", r"\b(sweden|swedish|stockholm)\b", True),
+    ("Israel", "Middle East", r"\b(israel|israeli|tel aviv|jerusalem|gaza|hezbollah)\b", True),
+    ("Iran", "Middle East", r"\b(iran|iranian|tehran)\b", True),
+    ("China", "Asia-Pacific", r"\b(china|chinese|beijing|taiwan|hong kong)\b", True),
+    ("Japan", "Asia-Pacific", r"\b(japan|japanese|tokyo)\b", True),
+    ("Congo", "Africa", r"\b(congo|drc|kinshasa)\b", True),
+    ("United States", "Americas", r"\b(?:U\.?S\.?|United States|Washington|Pentagon|White House|America)\b", False),
+    ("European Union", "Europe", r"\b(?:EU|European Union|Brussels|European Commission)\b", False),
 ]
 
 NAVAL_KEYWORDS = re.compile(
@@ -119,9 +122,9 @@ def format_time(raw: str) -> str:
 
 
 def detect_country(text: str, source: str = ""):
-    low = text.lower()
-    for name, region, pattern in COUNTRY_RULES:
-        if re.search(pattern, low):
+    for name, region, pattern, ignore_case in COUNTRY_RULES:
+        flags = re.I if ignore_case else 0
+        if re.search(pattern, text, flags):
             return name, region
     if source == "BBC UK":
         return "United Kingdom", "Europe"
@@ -162,6 +165,7 @@ def parse_rss_items(xml_data: str, limit: int = 20):
 def load_wire_and_countries():
     wire = []
     naval = []
+    seen_titles = set()
     country_counts = Counter()
     country_regions = {}
     country_alerts = Counter()
@@ -174,6 +178,12 @@ def load_wire_and_countries():
             continue
 
         for title, link, pub_time in items:
+            # Αποφυγή διπλότυπων άρθρων (π.χ. κοινά μεταξύ BBC World και BBC Europe)
+            title_key = title.strip().lower()
+            if title_key in seen_titles:
+                continue
+            seen_titles.add(title_key)
+
             country, region = detect_country(title, source=source)
             is_alert = bool(re.search(r"\b(alert|advisory|warning|emergency|evacuat|cve|critical|sanction|strike|attack)\b", title.lower()))
             tags = ["alerts"] if is_alert else []
@@ -215,7 +225,7 @@ def load_wire_and_countries():
         }
         for name, count in country_counts.most_common(40)
     ]
-    return wire[:80], countries, naval
+    return wire[:140], countries, naval
 
 
 def load_gov_alerts(wire):
