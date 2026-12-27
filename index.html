@@ -1,498 +1,429 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global Risk &amp; Macro Monitor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macro Wire — OSINT Terminal</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #0b0d10;
-      --surface: #111419;
-      --surface-alt: #161a21;
-      --border: #232832;
-      --border-strong: #323946;
-      --text: #e6e9ef;
-      --text-muted: #8b95a5;
-      --text-dim: #5d6675;
-      --red: #e5484d;
-      --red-bg: rgba(229, 72, 77, 0.12);
-      --amber: #e5a93c;
-      --amber-bg: rgba(229, 169, 60, 0.12);
-      --green: #30a46c;
-      --green-bg: rgba(48, 164, 108, 0.12);
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font-sans);
-      font-size: 13px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.5;
     }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+    header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      gap: 16px;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
       flex-wrap: wrap;
     }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a.active, nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      min-height: 36px;
+    }
+    button:hover { border-color: var(--accent); }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .brand-sub { font-size: 11px; color: var(--text-dim); border-left: 1px solid var(--border-strong); padding-left: 10px; letter-spacing: 0.04em; }
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .threat-banner {
+      background: var(--panel);
+      border: 1px solid var(--crit);
+      border-left: 5px solid var(--crit);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .kpi-label { color: var(--muted); font-size: 0.75rem; }
+    .kpi-val { font-size: 1.05rem; font-weight: 700; margin-top: 2px; }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .dot-ok { background: var(--ok); }
+    .dot-warn { background: var(--warn); }
+    .dot-crit { background: var(--crit); }
 
-    .topbar-meta { display: flex; align-items: center; gap: 16px; font-size: 11px; color: var(--text-muted); }
-    .live-dot { display: inline-block; width: 6px; height: 6px; background: var(--green); border-radius: 50%; margin-right: 6px; }
-
-    .lang-switch { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 2px; overflow: hidden; }
-    .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 3px 8px; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; }
-    .lang-btn + .lang-btn { border-left: 1px solid var(--border-strong); }
-    .lang-btn.active { background: var(--surface-alt); color: var(--text); }
-
-    .container { max-width: 1440px; margin: 0 auto; padding: 16px 20px 32px; display: flex; flex-direction: column; gap: 16px; }
-
-    .threat-bar { display: grid; grid-template-columns: 220px 1fr; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--red); }
-    .threat-level-box { padding: 14px 16px; border-right: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; }
-    .threat-kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; }
-    .threat-value { font-size: 19px; font-weight: 700; color: var(--red); letter-spacing: 0.04em; margin-top: 2px; }
-    .threat-details { padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
-    .threat-brief { color: var(--text); font-size: 13px; }
-    .driver-list { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 11px; color: var(--text-muted); list-style: none; }
-    .driver-list li::before { content: "— "; color: var(--text-dim); }
-
-    .grid-main { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; align-items: start; }
-    .grid-bottom { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-    .panel { background: var(--surface); border: 1px solid var(--border); }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: var(--surface-alt); border-bottom: 1px solid var(--border); }
-    .panel-title { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
-    .panel-count { font-size: 11px; color: var(--text-dim); }
-
-    table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-dim); padding: 8px 14px; border-bottom: 1px solid var(--border); }
-    th.num, td.num { text-align: right; }
-    td { padding: 8px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
-    .group-row td { background: rgba(255, 255, 255, 0.015); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: var(--text-dim); padding: 5px 14px; }
-
-    .badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; padding: 2px 6px; border-radius: 2px; white-space: nowrap; }
-    .badge-disrupted { color: var(--red); background: var(--red-bg); border: 1px solid rgba(229, 72, 77, 0.28); }
-    .badge-tightening { color: var(--amber); background: var(--amber-bg); border: 1px solid rgba(229, 169, 60, 0.28); }
-    .badge-stable { color: var(--green); background: var(--green-bg); border: 1px solid rgba(48, 164, 108, 0.28); }
-
-    .up { color: var(--green); }
-    .down { color: var(--red); }
-    .muted { color: var(--text-muted); }
-
-    .flash-item { padding: 10px 14px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 76px 1fr; gap: 10px; }
-    .flash-item:last-child { border-bottom: none; }
-    .flash-time { font-size: 11px; color: var(--text-dim); padding-top: 2px; }
-    .flash-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
-    .flash-region { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-muted); }
-    .flash-title { font-size: 12.5px; color: var(--text); font-weight: 500; }
-    .flash-source { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
-
-    .essentials-grid { display: grid; grid-template-columns: 1fr 1fr; }
-    .essential-cell { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); gap: 8px; }
-    .essential-cell:nth-child(2n) { border-right: none; }
-
-    /* Methodology / Explanatory Note */
-    .guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-    .guide-cell { padding: 12px 14px; border-right: 1px solid var(--border); }
-    .guide-cell:last-child { border-right: none; }
-    .guide-heading { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 5px; letter-spacing: 0.04em; text-transform: uppercase; }
-    .guide-text { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
-
-    .footer { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-dim); padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
+    .wire-list {
+      display: grid;
+      gap: 8px;
+    }
+    .wire-item {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .wire-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .meta { color: var(--muted); font-size: 0.76rem; }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .row:last-child { border-bottom: 0; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
 
     @media (max-width: 1024px) {
-      .grid-main, .grid-bottom, .guide-grid { grid-template-columns: 1fr; }
-      .guide-cell { border-right: none; border-bottom: 1px solid var(--border); }
-      .guide-cell:last-child { border-bottom: none; }
-      .threat-bar { grid-template-columns: 1fr; }
-      .threat-level-box { border-right: none; border-bottom: 1px solid var(--border); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-title" id="t-brand-title">Global Risk Monitor</span>
-      <span class="brand-sub mono" id="t-brand-sub">MACRO / GEOPOLITICS / LOGISTICS</span>
-    </div>
-    <div class="topbar-meta mono">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button class="lang-btn" id="btn-en" type="button">EN</button>
-        <button class="lang-btn" id="btn-el" type="button">ΕΛ</button>
+  <header>
+    <div class="topbar">
+      <div class="brand">MACRO WIRE</div>
+      <nav aria-label="Main navigation">
+        <a class="active" href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+        <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
+        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
+        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+        <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+      </nav>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+        <button id="refreshBtn" type="button" data-i18n="refresh">REFRESH</button>
       </div>
-      <span><span class="live-dot"></span><span id="feed-mode">LIVE</span></span>
-      <span id="updated-at">--</span>
     </div>
   </header>
 
-  <main class="container">
-    <section class="threat-bar" id="threat-bar">
-      <div class="threat-level-box">
-        <span class="threat-kicker" id="t-threat-kicker">Threat Assessment</span>
-        <span class="threat-value mono" id="threat-value">--</span>
+  <main>
+    <section class="threat-banner">
+      <div>
+        <div class="meta" data-i18n="threat_label">WORLD THREAT LEVEL</div>
+        <div id="threatText" style="font-size:1.1rem;font-weight:700;">5 · SEVERE</div>
       </div>
-      <div class="threat-details">
-        <p class="threat-brief" id="threat-brief">Loading situation brief…</p>
-        <ul class="driver-list" id="threat-drivers"></ul>
-      </div>
+      <div id="updatedMeta" class="meta">feed.json</div>
     </section>
 
-    <section class="grid-main">
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title" id="t-markets-title">Markets &amp; Benchmarks</span>
-          <span class="panel-count mono" id="markets-count"></span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th id="t-th-inst">Instrument</th>
-              <th id="t-th-name">Name</th>
-              <th class="num" id="t-th-last">Last</th>
-              <th class="num">1D</th>
-              <th class="num">5D</th>
-            </tr>
-          </thead>
-          <tbody id="markets-body"></tbody>
-        </table>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title" id="t-flash-title">Flash &amp; Event Log</span>
-          <span class="panel-count mono" id="flash-count"></span>
-        </div>
-        <div id="flash-list"></div>
-      </div>
+    <section class="card">
+      <h2 data-i18n="mkt_title">Markets &amp; Fuel Snapshot</h2>
+      <div id="mktGrid" class="grid-4"></div>
     </section>
 
-    <section class="grid-bottom">
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title" id="t-choke-title">Maritime Chokepoints</span>
-          <span class="panel-count mono" id="choke-count"></span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th id="t-th-passage">Passage</th>
-              <th class="num" id="t-th-status-1">Status</th>
-            </tr>
-          </thead>
-          <tbody id="choke-body"></tbody>
-        </table>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title" id="t-ports-title">Ports Under Watch</span>
-          <span class="panel-count mono" id="ports-count"></span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th id="t-th-port">Port</th>
-              <th class="num" id="t-th-status-2">Status</th>
-            </tr>
-          </thead>
-          <tbody id="ports-body"></tbody>
-        </table>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title" id="t-health-title">Health Alerts</span>
-          <span class="panel-count mono" id="health-count"></span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th id="t-th-event">Event</th>
-              <th class="num" id="t-th-cases">Cases</th>
-              <th class="num" id="t-th-status-3">Status</th>
-            </tr>
-          </thead>
-          <tbody id="health-body"></tbody>
-        </table>
-        <div class="panel-head" style="border-top: 1px solid var(--border);">
-          <span class="panel-title" id="t-ess-title">Commodities &amp; Essentials</span>
-        </div>
-        <div class="essentials-grid" id="essentials-grid"></div>
-      </div>
+    <section class="card">
+      <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
+      <div id="briefGrid" class="grid-4"></div>
     </section>
 
-    <!-- Explanatory Guide / Methodology -->
-    <section class="panel">
-      <div class="panel-head">
-        <span class="panel-title" id="t-guide-title">Methodology &amp; Reading Guide</span>
-        <span class="panel-count mono" id="t-guide-sub">OSINT / FREE TIER</span>
+    <section class="grid-2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="wire_title">Latest from the wire</h2>
+          <button id="toggleWireBtn" type="button">Show all</button>
+        </div>
+        <div id="wireList" class="wire-list"></div>
       </div>
-      <div class="guide-grid">
-        <div class="guide-cell">
-          <div class="guide-heading" id="t-g1-h">Threat Scale (1–5)</div>
-          <p class="guide-text" id="t-g1-t">Levels 1–2 indicate baseline or guarded conditions; 3–4 indicate elevated/high regional friction; 5 (SEVERE) signals multi-theater conflict, chokepoint disruptions, or systemic macro stress.</p>
+
+      <div style="display:grid;gap:14px;">
+        <div class="card">
+          <h2 data-i18n="sys_title">Critical Systems Watch</h2>
+          <div id="sysList"></div>
         </div>
-        <div class="guide-cell">
-          <div class="guide-heading" id="t-g2-h">Status Tags</div>
-          <p class="guide-text" id="t-g2-t">STABLE: normal flow. TIGHTENING: insurance spikes, queues, or early warnings. DISRUPTED: active strikes, blockades, outages, or verified supply halts.</p>
+        <div class="card">
+          <h2 data-i18n="rad_title">Radiation</h2>
+          <div id="radList"></div>
         </div>
-        <div class="guide-cell">
-          <div class="guide-heading" id="t-g3-h">Sources &amp; Cadence</div>
-          <p class="guide-text" id="t-g3-t">Market quotes use delayed public feeds (Yahoo Finance / CoinGecko). Events and alerts aggregate public RSS &amp; advisories (BBC, Al Jazeera, CISA, WHO) on a scheduled cycle.</p>
+        <div class="card">
+          <h2 data-i18n="mil_title">Military Aircraft</h2>
+          <div id="milList"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="gov_title">Government Alerts</h2>
+          <div id="govList"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
+          <div id="hazList"></div>
         </div>
       </div>
     </section>
-
-    <footer class="footer mono">
-      <span id="t-footer-left">Public OSINT Dashboard — Free &amp; Open Monitoring Feed</span>
-      <span id="t-footer-right">Data intended for informational monitoring only</span>
-    </footer>
   </main>
+
+  <footer>
+    <span data-i18n="sources">Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, public RSS.</span>
+    · <a href="./doomsday.html">Doomsday credits</a>
+  </footer>
 
   <script>
     const I18N = {
-      en: {
-        brandTitle: "Global Risk Monitor",
-        brandSub: "MACRO / GEOPOLITICS / LOGISTICS",
-        updated: "UPDATED",
-        threatKicker: "Threat Assessment",
-        levelPrefix: "LVL",
-        marketsTitle: "Markets & Benchmarks",
-        thInst: "Instrument", thName: "Name", thLast: "Last", items: "ITEMS",
-        flashTitle: "Flash & Event Log", events: "EVENTS",
-        chokeTitle: "Maritime Chokepoints", thPassage: "Passage",
-        portsTitle: "Ports Under Watch", thPort: "Port",
-        healthTitle: "Health Alerts", thEvent: "Event", thCases: "Cases", thStatus: "Status",
-        essTitle: "Commodities & Essentials",
-        guideTitle: "Methodology & Reading Guide", guideSub: "OSINT / FREE TIER",
-        g1h: "Threat Scale (1–5)",
-        g1t: "Levels 1–2 indicate baseline or guarded conditions; 3–4 indicate elevated/high regional friction; 5 (SEVERE) signals multi-theater conflict, chokepoint disruptions, or systemic macro stress.",
-        g2h: "Status Tags",
-        g2t: "STABLE: normal flow. TIGHTENING: insurance spikes, queues, or early warnings. DISRUPTED: active strikes, blockades, outages, or verified supply halts.",
-        g3h: "Sources & Cadence",
-        g3t: "Market quotes use delayed public feeds (Yahoo Finance / CoinGecko). Events and alerts aggregate public RSS & advisories (BBC, Al Jazeera, CISA, WHO) on a scheduled cycle.",
-        footerLeft: "Public OSINT Dashboard — Free & Open Monitoring Feed",
-        footerRight: "Data intended for informational monitoring only",
-        status: { DISRUPTED: "DISRUPTED", TIGHTENING: "TIGHTENING", STABLE: "STABLE" },
-        threatLabel: { LOW: "LOW", GUARDED: "GUARDED", ELEVATED: "ELEVATED", HIGH: "HIGH", SEVERE: "SEVERE" },
-        groups: { EQUITIES: "EQUITIES", "RATES & FX": "RATES & FX", COMMODITIES: "COMMODITIES" },
-        regions: { "MIDDLE EAST": "MIDDLE EAST", EUROPE: "EUROPE", AFRICA: "AFRICA", CYBER: "CYBER", HEALTH: "HEALTH", WORLD: "WORLD" }
-      },
       el: {
-        brandTitle: "Παγκόσμια Παρακολούθηση Κινδύνου",
-        brandSub: "ΜΑΚΡΟ / ΓΕΩΠΟΛΙΤΙΚΗ / ΕΦΟΔΙΑΣΜΟΣ",
-        updated: "ΕΝΗΜΕΡΩΣΗ",
-        threatKicker: "Εκτίμηση Απειλής",
-        levelPrefix: "ΕΠΙΠ.",
-        marketsTitle: "Αγορές & Δείκτες",
-        thInst: "Κωδικός", thName: "Όνομα", thLast: "Τελευταία", items: "ΣΤΟΙΧΕΙΑ",
-        flashTitle: "Έκτακτα & Καταγραφή Γεγονότων", events: "ΓΕΓΟΝΟΤΑ",
-        chokeTitle: "Θαλάσσια Στενά", thPassage: "Δίαυλος",
-        portsTitle: "Λιμάνια υπό Παρακολούθηση", thPort: "Λιμάνι",
-        healthTitle: "Υγειονομικές Ειδοποιήσεις", thEvent: "Γεγονός", thCases: "Κρούσματα", thStatus: "Κατάσταση",
-        essTitle: "Εμπορεύματα & Βασικά",
-        guideTitle: "Μεθοδολογία & Οδηγός Ανάγνωσης", guideSub: "OSINT / ΔΩΡΕΑΝ ΡΟΗ",
-        g1h: "Κλίμακα Απειλής (1–5)",
-        g1t: "Τα επίπεδα 1–2 δείχνουν βασική ή επιφυλακτική κατάσταση· τα 3–4 αυξημένη/υψηλή τριβή· το 5 (ΣΟΒΑΡΟ) υποδηλώνει πολλαπλές εστίες, διαταραχές σε στενά ή έντονη μακροοικονομική πίεση.",
-        g2h: "Ετικέτες Κατάστασης",
-        g2t: "ΣΤΑΘΕΡΟ: ομαλή ροή. ΠΙΕΣΗ: αυξήσεις ασφαλίστρων, ουρές ή προειδοποιήσεις. ΔΙΑΤΑΡΑΧΗ: ενεργά πλήγματα, αποκλεισμοί, διακοπές ή επιβεβαιωμένη παύση εφοδιασμού.",
-        g3h: "Πηγές & Συχνότητα",
-        g3t: "Οι τιμές αγορών προέρχονται από δημόσιες ροές με καθυστέρηση (Yahoo Finance / CoinGecko). Τα γεγονότα συγκεντρώνουν ανοιχτά RSS & δελτία (BBC, Al Jazeera, CISA, WHO) ανά τακτά διαστήματα.",
-        footerLeft: "Δημόσιο OSINT Dashboard — Δωρεάν & Ανοιχτή Ροή",
-        footerRight: "Δεδομένα αποκλειστικά για ενημερωτική παρακολούθηση",
-        status: { DISRUPTED: "ΔΙΑΤΑΡΑΧΗ", TIGHTENING: "ΠΙΕΣΗ", STABLE: "ΣΤΑΘΕΡΟ" },
-        threatLabel: { LOW: "ΧΑΜΗΛΟ", GUARDED: "ΕΠΙΦΥΛΑΚΤΙΚΟ", ELEVATED: "ΑΥΞΗΜΕΝΟ", HIGH: "ΥΨΗΛΟ", SEVERE: "ΣΟΒΑΡΟ" },
-        groups: { EQUITIES: "ΜΕΤΟΧΕΣ", "RATES & FX": "ΕΠΙΤΟΚΙΑ & FX", COMMODITIES: "ΕΜΠΟΡΕΥΜΑΤΑ" },
-        regions: { "MIDDLE EAST": "ΜΕΣΗ ΑΝΑΤΟΛΗ", EUROPE: "ΕΥΡΩΠΗ", AFRICA: "ΑΦΡΙΚΗ", CYBER: "ΚΥΒΕΡΝΟΧΩΡΟΣ", HEALTH: "ΥΓΕΙΑ", WORLD: "ΚΟΣΜΟΣ" }
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
+        threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
+        brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)', wire_title: 'Τελευταίες ειδήσεις',
+        sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
+        mil_title: 'Στρατιωτικά Αεροσκάφη', gov_title: 'Κυβερνητικές Ειδοποιήσεις',
+        haz_title: 'Κίνδυνοι & Σεισμοί', show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
+        sources: 'Πηγές: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, δημόσια RSS.'
+      },
+      en: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
+        threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
+        brief_title: 'Country Brief (UK / US / EU / RU)', wire_title: 'Latest from the wire',
+        sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
+        mil_title: 'Military Aircraft', gov_title: 'Government Alerts',
+        haz_title: 'Hazards & Quakes', show_all: 'Show all', show_less: 'Show less',
+        sources: 'Sources: USGS, GDACS, MeteoAlarm, NWS, adsb.fi, EIA, Yahoo Finance, CoinGecko, public RSS.'
       }
     };
 
-    let currentLang = localStorage.getItem('monitor_lang') || 'en';
-    let cachedData = null;
+    const FALLBACK_FEED = {
+      updated_at: 'local-cache',
+      threat_level: '5 · SEVERE',
+      markets: [
+        { label: 'GOLD', value: '$3,651.50' },
+        { label: 'S&P 500', value: '7,430.93' },
+        { label: 'OIL · BRENT', value: '$87.94' },
+        { label: 'BITCOIN', value: '$49,802' }
+      ],
+      briefs: [
+        { code: 'UK', summary: 'Weather & civil alerts active' },
+        { code: 'US', summary: 'NWS & CISA feeds nominal' },
+        { code: 'EU', summary: 'MeteoAlarm regional notices' },
+        { code: 'RU', summary: 'Wire monitoring active' }
+      ],
+      wire: [],
+      systems: [],
+      radiation: [],
+      military: [],
+      gov_alerts: [],
+      hazards: []
+    };
 
-    function badgeClass(status) {
-      const s = (status || '').toUpperCase();
-      if (s.includes('DISRUPT') || s.includes('SEVERE')) return 'badge badge-disrupted';
-      if (s.includes('TIGHT') || s.includes('PRESSURE')) return 'badge badge-tightening';
-      return 'badge badge-stable';
+    let lang = localStorage.getItem('mw_lang') || 'el';
+    let showAllWire = false;
+    let feedData = FALLBACK_FEED;
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[lang][key]) el.textContent = I18N[lang][key];
+      });
+      document.getElementById('toggleWireBtn').textContent = showAllWire ? I18N[lang].show_less : I18N[lang].show_all;
+      renderFeed();
     }
 
-    function translateStatus(status, t) {
-      const s = (status || '').toUpperCase();
-      return t.status[s] || status;
-    }
-
-    function dirClass(val) {
-      if (!val) return 'muted';
-      if (val.startsWith('+')) return 'up';
-      if (val.startsWith('-')) return 'down';
-      return 'muted';
-    }
-
-    function pickLang(obj, key) {
-      if (currentLang === 'el' && obj && obj[key + '_el']) return obj[key + '_el'];
-      return obj ? obj[key] : '';
-    }
-
-    function applyStaticLabels(t) {
-      document.documentElement.lang = currentLang;
-      document.getElementById('btn-en').classList.toggle('active', currentLang === 'en');
-      document.getElementById('btn-el').classList.toggle('active', currentLang === 'el');
-
-      const map = {
-        't-brand-title': t.brandTitle, 't-brand-sub': t.brandSub, 't-threat-kicker': t.threatKicker,
-        't-markets-title': t.marketsTitle, 't-th-inst': t.thInst, 't-th-name': t.thName, 't-th-last': t.thLast,
-        't-flash-title': t.flashTitle, 't-choke-title': t.chokeTitle, 't-th-passage': t.thPassage,
-        't-ports-title': t.portsTitle, 't-th-port': t.thPort, 't-health-title': t.healthTitle,
-        't-th-event': t.thEvent, 't-th-cases': t.thCases, 't-th-status-1': t.thStatus,
-        't-th-status-2': t.thStatus, 't-th-status-3': t.thStatus, 't-ess-title': t.essTitle,
-        't-guide-title': t.guideTitle, 't-guide-sub': t.guideSub,
-        't-g1-h': t.g1h, 't-g1-t': t.g1t, 't-g2-h': t.g2h, 't-g2-t': t.g2t, 't-g3-h': t.g3h, 't-g3-t': t.g3t,
-        't-footer-left': t.footerLeft, 't-footer-right': t.footerRight
-      };
-      for (const [id, val] of Object.entries(map)) {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val;
+    function renderList(elId, rows, formatter) {
+      const el = document.getElementById(elId);
+      if (!rows || !rows.length) {
+        el.innerHTML = '<div class="meta">—</div>';
+        return;
       }
+      el.innerHTML = rows.map(formatter).join('');
     }
 
-    function render(data) {
-      const t = I18N[currentLang] || I18N.en;
-      applyStaticLabels(t);
+    function renderFeed() {
+      document.getElementById('threatText').textContent = feedData.threat_level || '—';
+      document.getElementById('updatedMeta').textContent = `feed.json · ${feedData.updated_at || ''}`;
 
-      const rawMode = (data.meta?.source_mode || 'LIVE').replace(/DEMO\s*/i, '').trim() || 'LIVE';
-      document.getElementById('feed-mode').textContent = rawMode;
-      const ts = data.meta?.updated_utc ? data.meta.updated_utc.replace('T', ' ').replace('Z', ' UTC') : '--';
-      document.getElementById('updated-at').textContent = `${t.updated} ${ts}`;
-
-      const lbl = t.threatLabel[(data.threat.label || '').toUpperCase()] || data.threat.label;
-      document.getElementById('threat-value').textContent = `${t.levelPrefix} ${data.threat.level} · ${lbl}`;
-
-      const briefText = (currentLang === 'el' && data.brief_el) ? data.brief_el : (data.brief || '');
-      document.getElementById('threat-brief').textContent = briefText;
-
-      const driversArr = (currentLang === 'el' && data.threat.drivers_el?.length)
-        ? data.threat.drivers_el
-        : (data.threat.drivers || []);
-      document.getElementById('threat-drivers').innerHTML = driversArr.map(d => `<li>${d}</li>`).join('');
-
-      const marketsBody = document.getElementById('markets-body');
-      const groups = [...new Set((data.markets || []).map(m => m.group))];
-      document.getElementById('markets-count').textContent = `${(data.markets || []).length} ${t.items}`;
-      marketsBody.innerHTML = groups.map(g => {
-        const gLabel = t.groups[g] || g;
-        const rows = data.markets.filter(m => m.group === g).map(m => `
-          <tr>
-            <td class="mono" style="font-weight:600;">${m.symbol}</td>
-            <td class="muted">${m.name}</td>
-            <td class="num mono" style="font-weight:500;">${m.price}</td>
-            <td class="num mono ${dirClass(m.chg_1d)}">${m.chg_1d}</td>
-            <td class="num mono ${dirClass(m.chg_5d)}">${m.chg_5d}</td>
-          </tr>
-        `).join('');
-        return `<tr class="group-row"><td colspan="5">${gLabel}</td></tr>${rows}`;
-      }).join('');
-
-      const flashEl = document.getElementById('flash-list');
-      document.getElementById('flash-count').textContent = `${(data.flash || []).length} ${t.events}`;
-      flashEl.innerHTML = (data.flash || []).map(f => `
-        <div class="flash-item">
-          <div class="flash-time mono">${f.time}</div>
-          <div>
-            <div class="flash-meta">
-              <span class="${badgeClass(f.severity)}">${translateStatus(f.severity, t)}</span>
-              <span class="flash-region">${t.regions[(f.region || '').toUpperCase()] || f.region}</span>
-            </div>
-            <div class="flash-title">${pickLang(f, 'title')}</div>
-            <div class="flash-source mono">${f.source}</div>
-          </div>
+      renderList('mktGrid', feedData.markets, (m) => `
+        <div class="card" style="padding:10px;">
+          <div class="kpi-label">${m.label}</div>
+          <div class="kpi-val">${m.value}</div>
         </div>
-      `).join('');
+      `);
 
-      const renderStatusList = (items, targetId, countId) => {
-        document.getElementById(countId).textContent = `${(items || []).length}`;
-        document.getElementById(targetId).innerHTML = (items || []).map(item => `
-          <tr>
-            <td>
-              <div style="font-weight:500;">${item.name}</div>
-              <div class="muted" style="font-size:11px;">${pickLang(item, 'note')}</div>
-            </td>
-            <td class="num"><span class="${badgeClass(item.status)}">${translateStatus(item.status, t)}</span></td>
-          </tr>
-        `).join('');
-      };
-
-      renderStatusList(data.chokepoints, 'choke-body', 'choke-count');
-      renderStatusList(data.ports, 'ports-body', 'ports-count');
-
-      document.getElementById('health-count').textContent = `${(data.health || []).length}`;
-      document.getElementById('health-body').innerHTML = (data.health || []).map(h => `
-        <tr>
-          <td>
-            <div style="font-weight:500;">${h.name}</div>
-            <div class="muted" style="font-size:11px;">${pickLang(h, 'note')}</div>
-          </td>
-          <td class="num mono">${h.cases}</td>
-          <td class="num"><span class="${badgeClass(h.status)}">${translateStatus(h.status, t)}</span></td>
-        </tr>
-      `).join('');
-
-      document.getElementById('essentials-grid').innerHTML = (data.essentials || []).map(e => `
-        <div class="essential-cell">
-          <span style="font-size:12px;">${e.name}</span>
-          <span class="${badgeClass(e.status)}">${translateStatus(e.status, t)}</span>
+      renderList('briefGrid', feedData.briefs, (b) => `
+        <div class="card" style="padding:10px;">
+          <div class="kpi-label">${b.code}</div>
+          <div style="font-size:0.84rem;margin-top:4px;">${b.summary}</div>
         </div>
-      `).join('');
+      `);
+
+      const wireRows = showAllWire ? (feedData.wire || []) : (feedData.wire || []).slice(0, 12);
+      renderList('wireList', wireRows, (item) => `
+        <div class="wire-item">
+          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.title || ''}</a>
+          <div class="meta">${item.source || ''} · ${item.time || ''}</div>
+        </div>
+      `);
+
+      renderList('sysList', feedData.systems, (s) => {
+        const cls = s.status === 'down' ? 'dot-crit' : s.status === 'degraded' ? 'dot-warn' : 'dot-ok';
+        return `<div class="row"><span><span class="dot ${cls}"></span>${s.name}</span><span class="badge">${s.status}</span></div>`;
+      });
+
+      renderList('radList', feedData.radiation, (r) =>
+        `<div class="row"><span>${r.station}</span><span>${r.value} nSv/h</span></div>`
+      );
+
+      renderList('milList', feedData.military, (a) =>
+        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || ''}</span><span class="badge">FL${a.alt || '—'}</span></div>`
+      );
+
+      renderList('govList', feedData.gov_alerts, (g) =>
+        `<div class="row"><a href="${g.url || '#'}" target="_blank" rel="noopener noreferrer">${g.title}</a><span class="badge">${g.level || 'OFFICIAL'}</span></div>`
+      );
+
+      renderList('hazList', feedData.hazards, (h) =>
+        `<div class="row"><span>${h.title}</span><span class="badge">${h.severity || ''}</span></div>`
+      );
     }
-
-    document.getElementById('btn-en').addEventListener('click', () => {
-      currentLang = 'en';
-      localStorage.setItem('monitor_lang', 'en');
-      if (cachedData) render(cachedData);
-    });
-
-    document.getElementById('btn-el').addEventListener('click', () => {
-      currentLang = 'el';
-      localStorage.setItem('monitor_lang', 'el');
-      if (cachedData) render(cachedData);
-    });
 
     async function loadFeed() {
-      const res = await fetch('./feed.json', { cache: 'no-store' });
-      cachedData = await res.json();
-      render(cachedData);
+      try {
+        const res = await fetch('./feed.json?t=' + Date.now());
+        if (res.ok) feedData = await res.json();
+      } catch (_) {}
+      renderFeed();
     }
 
-    loadFeed().catch(err => {
-      document.getElementById('threat-brief').textContent = 'Error loading ./feed.json — check that feed.json is in the same folder.';
-      console.error(err);
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      applyLang();
     });
+    document.getElementById('refreshBtn').addEventListener('click', loadFeed);
+    document.getElementById('toggleWireBtn').addEventListener('click', () => {
+      showAllWire = !showAllWire;
+      applyLang();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    applyLang();
+    loadFeed();
   </script>
 </body>
 </html>
