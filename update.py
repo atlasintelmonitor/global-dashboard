@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.6)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.7)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
@@ -307,12 +307,31 @@ def load_radiation():
 
 def load_markets():
     markets = []
+    yahoo_items = [
+        ("GOLD", "GC=F", "$"),
+        ("S&P 500", "^GSPC", ""),
+        ("OIL · BRENT", "BZ=F", "$"),
+    ]
+    for label, sym, prefix in yahoo_items:
+        try:
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d"
+            data = fetch_json(url, timeout=10)
+            meta = data["chart"]["result"][0]["meta"]
+            val = meta.get("regularMarketPrice")
+            if val is not None:
+                markets.append({"label": label, "value": f"{prefix}{float(val):,.2f}"})
+        except Exception:
+            continue
+
+    have = {m["label"] for m in markets}
     stooq_items = [
         ("GOLD", "xauusd", "$"),
         ("S&P 500", "^spx", ""),
         ("OIL · BRENT", "cb.f", "$"),
     ]
     for label, sym, prefix in stooq_items:
+        if label in have:
+            continue
         try:
             csv_text = fetch_text(f"https://stooq.com/q/l/?s={sym}&f=sd2t2ohlcv&h&e=csv", timeout=10)
             lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip()]
