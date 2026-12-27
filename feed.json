@@ -1,10 +1,22 @@
 {
-  "updated_at": "2026-12-27 15:18 UTC",
+  "updated_at": "2026-12-27 15:28 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
+      "label": "GOLD",
+      "value": "$3,651.50"
+    },
+    {
+      "label": "S&P 500",
+      "value": "7,430.93"
+    },
+    {
+      "label": "OIL · BRENT",
+      "value": "$87.94"
+    },
+    {
       "label": "BITCOIN",
-      "value": "$49,810"
+      "value": "$49,905"
     }
   ],
   "briefs": [
@@ -84,10 +96,10 @@
       "critical": false
     },
     {
-      "title": "Beirut flights to resume after street protests stopped air travel",
-      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
+      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "09:18 UTC",
+      "time": "15:04 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -95,10 +107,10 @@
       "critical": false
     },
     {
-      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
+      "title": "Beirut flights to resume after street protests stopped air travel",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "15:04 UTC",
+      "time": "09:18 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -513,10 +525,10 @@
       "critical": false
     },
     {
-      "title": "Rare The Hobbit book found in charity shop sells for £5,200",
-      "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o?at_medium=RSS&at_campaign=rss",
+      "title": "Man charged with murder of teen stabbed in Eltham",
+      "url": "https://www.bbc.co.uk/news/articles/cv8eedpjkle5o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "09:59 UTC",
+      "time": "15:14 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -550,6 +562,17 @@
       "url": "https://www.bbc.co.uk/news/articles/cwddd7vq50l4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "07:25 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Rare The Hobbit book found in charity shop sells for £5,200",
+      "url": "https://www.bbc.co.uk/news/articles/c5n44x07mrx8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "09:59 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -671,17 +694,6 @@
       "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "16:45 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Watch: Beaches covered by thousands of seals in pupping season",
-      "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:59 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -955,6 +967,12 @@
       "alert": false
     },
     {
+      "name": "Iran",
+      "region": "Middle East",
+      "count": 2,
+      "alert": false
+    },
+    {
       "name": "Japan",
       "region": "Asia-Pacific",
       "count": 1,
@@ -983,12 +1001,6 @@
       "region": "Africa",
       "count": 1,
       "alert": true
-    },
-    {
-      "name": "Iran",
-      "region": "Middle East",
-      "count": 1,
-      "alert": false
     }
   ],
   "systems": [
@@ -1026,7 +1038,7 @@
     },
     {
       "name": "ADSB.fi",
-      "status": "unknown"
+      "status": "operational"
     }
   ],
   "radiation": [
@@ -1171,6 +1183,12 @@
       "url": "https://www.bbc.co.uk/news/articles/cvrllk3l9598o?at_medium=RSS&at_campaign=rss",
       "zone": "United Kingdom",
       "source": "BBC UK"
+    },
+    {
+      "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
+      "zone": "Iran",
+      "source": "Al Jazeera"
     }
   ],
   "gov_alerts": [
