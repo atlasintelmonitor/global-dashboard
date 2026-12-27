@@ -1,15 +1,15 @@
-name: Update Feed
+name: Update Macro Wire Feed
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update:
+  update-feed:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,11 +18,9 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
 
-      - name: Run feed updater
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Fetch OSINT feeds into feed.json
         run: python update.py
 
       - name: Commit and push updated feed.json
