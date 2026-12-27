@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Macro Wire — My Area</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --panel-2: #18202c;
+      --text: #e6edf3;
+      --muted: #94a3b8;
+      --border: #263244;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --crit: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 15, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 1rem;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .brand:hover { text-decoration: none; color: var(--accent); }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1 1 auto;
+      padding-bottom: 2px;
+    }
+    nav::-webkit-scrollbar { display: none; }
+    nav a {
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--panel);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+    nav a.active, nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .controls { display: flex; gap: 6px; align-items: center; }
+    button, input, select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      min-height: 38px;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.2rem; }
+    h2 { margin: 0 0 10px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .form-row input { flex: 1 1 200px; }
+    .privacy-box {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ok);
+      border-radius: 6px;
+      background: rgba(34, 197, 94, 0.06);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .alert-box {
+      border: 1px solid var(--warn);
+      border-left: 4px solid var(--warn);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .alert-box.severe {
+      border-color: var(--crit);
+      border-left-color: var(--crit);
+      background: rgba(239, 68, 68, 0.08);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .row:last-child { border-bottom: 0; }
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    footer {
+      max-width: 1380px;
+      margin: 0 auto 28px;
+      padding: 0 14px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="./index.html">MACRO WIRE</a>
+      <nav aria-label="Main navigation">
+        <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+        <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+        <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
+        <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+        <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
+        <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+        <a class="active" href="./area.html" data-i18n="nav_area">MY AREA</a>
+      </nav>
+      <div class="controls">
+        <button id="langBtn" type="button">EN / ΕΛ</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h1 data-i18n="title">📍 My Area</h1>
+      <div class="meta" data-i18n="subtitle">
+        Τοπικές προειδοποιήσεις καιρού, νέα, διακοπές ρεύματος και συμβάντα για τον Τ.Κ. σου. Μένει εκτός κεντρικού dashboard για να είναι καθαρό.
+      </div>
+      <div class="form-row">
+        <input id="zipInput" type="text" placeholder="Τ.Κ. / Zip / Postcode (π.χ. 10001, EH15, 10557)" />
+        <select id="distSelect" aria-label="Distance">
+          <option value="10">10 miles (~16 km)</option>
+          <option value="25" selected>25 miles (~40 km)</option>
+          <option value="50">50 miles (~80 km)</option>
+        </select>
+        <button id="showBtn" class="primary" type="button" data-i18n="show_btn">Show my area</button>
+        <button id="clearBtn" type="button" data-i18n="clear_btn">Καθαρισμός</button>
+      </div>
+      <div class="privacy-box" data-i18n="privacy_note">
+        🔒 Ο Τ.Κ. μένει μόνο σε αυτόν τον browser (localStorage). Δεν αποθηκεύουμε πού βρίσκεσαι.
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 data-i18n="weather_title">Προειδοποιήσεις Καιρού</h2>
+        <div id="weatherArea" class="meta">—</div>
+      </article>
+
+      <article class="card">
+        <h2 data-i18n="links_title">Τοπικά Νέα &amp; Συμβάντα (Δημόσιες Αναζητήσεις)</h2>
+        <div id="linksArea" class="meta">—</div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="official_title">Επίσημες Υπηρεσίες Καιρού &amp; Έκτακτης Ανάγκης</h2>
+      <div class="row"><span>🇺🇸 United States (NWS Alerts)</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">weather.gov ↗</a></div>
+      <div class="row"><span>🇬🇧 United Kingdom (Met Office Warnings)</span><a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings" target="_blank" rel="noopener noreferrer">metoffice.gov.uk ↗</a></div>
+      <div class="row"><span>🇬🇷 Greece (ΕΜΥ / 112)</span><a href="https://www.emy.gr/" target="_blank" rel="noopener noreferrer">emy.gr ↗</a></div>
+      <div class="row"><span>🇪🇺 Europe (MeteoAlarm)</span><a href="https://meteoalarm.org/" target="_blank" rel="noopener noreferrer">meteoalarm.org ↗</a></div>
+      <div class="meta" style="margin-top:10px;" data-i18n="disclaimer">
+        Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν επιβεβαιώνονται από εμάς. Σε έκτακτη ανάγκη κάλεσε 911 / 112 / 999.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
+    <span data-i18n="credits">Sources: National Weather Service (NWS API), Met Office, MeteoAlarm, public news searches.</span>
+  </footer>
+
+  <script>
+    const I18N = {
+      el: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: '📍 Η Περιοχή μου',
+        subtitle: 'Τοπικές προειδοποιήσεις καιρού, νέα, διακοπές ρεύματος και συμβάντα για τον Τ.Κ. σου. Μένει εκτός κεντρικού dashboard για να είναι καθαρό.',
+        show_btn: 'Εμφάνιση περιοχής', clear_btn: 'Καθαρισμός',
+        privacy_note: '🔒 Ο Τ.Κ. μένει μόνο σε αυτόν τον browser (localStorage). Δεν αποθηκεύουμε πού βρίσκεσαι.',
+        weather_title: 'Προειδοποιήσεις Καιρού',
+        links_title: 'Τοπικά Νέα & Συμβάντα (Δημόσιες Αναζητήσεις)',
+        official_title: 'Επίσημες Υπηρεσίες Καιρού & Έκτακτης Ανάγκης',
+        disclaimer: 'Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν επιβεβαιώνονται από εμάς. Σε έκτακτη ανάγκη κάλεσε 911 / 112 / 999.',
+        enter_zip: 'Βάλε έναν Τ.Κ. (Zip / Postcode) και πάτα «Εμφάνιση περιοχής».',
+        loading: 'Ανάκτηση στοιχείων καιρού…',
+        no_alerts: 'Δεν υπάρχουν ενεργές προειδοποιήσεις NWS αυτή τη στιγμή.',
+        non_us_weather: 'Για περιοχές εκτός ΗΠΑ, έλεγξε τις επίσημες ειδοποιήσεις Met Office / MeteoAlarm / ΕΜΥ παρακάτω.',
+        back_home: '← Επιστροφή στην αρχική',
+        credits: 'Πηγές: National Weather Service (NWS API), Met Office, MeteoAlarm, δημόσιες αναζητήσεις.'
+      },
+      en: {
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
+        nav_travel: 'TRAVEL', nav_area: 'MY AREA',
+        title: '📍 My Area',
+        subtitle: 'Local weather alerts, news, power outages and incidents for your zip code. Stays off the main dashboard to keep it clean.',
+        show_btn: 'Show my area', clear_btn: 'Clear',
+        privacy_note: '🔒 Your zip stays in this browser (localStorage). We do not store where you are.',
+        weather_title: 'Weather Alerts',
+        links_title: 'Local Headlines & Incidents (Public Searches)',
+        official_title: 'Official Weather & Emergency Services',
+        disclaimer: 'Local headlines come from public news searches and are not confirmed by us. In an emergency call 911 / 112 / 999.',
+        enter_zip: 'Enter a zip / postcode and click "Show my area".',
+        loading: 'Checking weather alerts…',
+        no_alerts: 'No active NWS weather alerts right now.',
+        non_us_weather: 'For non-US postcodes, check official Met Office / MeteoAlarm / local alerts below.',
+        back_home: '← Back to dashboard',
+        credits: 'Sources: National Weather Service (NWS API), Met Office, MeteoAlarm, public news searches.'
+      }
+    };
+
+    let lang = localStorage.getItem('mw_lang') || 'el';
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      localStorage.setItem('mw_lang', lang);
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      const savedZip = localStorage.getItem('mw_zip') || '';
+      if (savedZip) {
+        renderLinks(savedZip, localStorage.getItem('mw_dist') || '25');
+      } else {
+        document.getElementById('weatherArea').textContent = I18N[lang].enter_zip;
+        document.getElementById('linksArea').textContent = I18N[lang].enter_zip;
+      }
+    }
+
+    function renderLinks(zip, dist) {
+      const q = encodeURIComponent(zip);
+      document.getElementById('linksArea').innerHTML = `
+        <div class="row">
+          <span>${lang === 'el' ? 'Τοπικά νέα' : 'Local news'} (${zip} · ${dist} mi)</span>
+          <a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Google News ↗</a>
+        </div>
+        <div class="row">
+          <span>${lang === 'el' ? 'Διακοπές ρεύματος' : 'Power outages'} (${zip})</span>
+          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' power outage')}" target="_blank" rel="noopener noreferrer">Search ↗</a>
+        </div>
+        <div class="row">
+          <span>${lang === 'el' ? 'Έκτακτα συμβάντα / καιρός' : 'Incidents / weather'} (${zip})</span>
+          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' weather alert OR emergency')}" target="_blank" rel="noopener noreferrer">Search ↗</a>
+        </div>
+      `;
+    }
+
+    async function loadArea(zip, dist) {
+      const weatherEl = document.getElementById('weatherArea');
+      renderLinks(zip, dist);
+
+      if (/^\d{5}$/.test(zip)) {
+        weatherEl.textContent = I18N[lang].loading;
+        try {
+          const geoRes = await fetch(`https://api.zippopotam.us/us/${zip}`);
+          if (!geoRes.ok) throw new Error('zip not found');
+          const geo = await geoRes.json();
+          const place = geo.places[0];
+          const lat = place.latitude;
+          const lon = place.longitude;
+          const label = `${place['place name']}, ${place['state abbreviation']}`;
+
+          const alertRes = await fetch(`https://api.weather.gov/alerts/active?point=${lat},${lon}`);
+          const alertData = await alertRes.json();
+          const features = alertData.features || [];
+
+          if (!features.length) {
+            weatherEl.innerHTML = `<div><strong>${label}</strong></div><div class="meta" style="margin-top:6px;">${I18N[lang].no_alerts}</div>`;
+            return;
+          }
+          weatherEl.innerHTML = `<div style="margin-bottom:8px;"><strong>${label}</strong></div>` + features.map((f) => {
+            const p = f.properties || {};
+            const sev = (p.severity || '').toLowerCase() === 'severe' || (p.severity || '').toLowerCase() === 'extreme' ? 'severe' : '';
+            return `
+              <div class="alert-box ${sev}">
+                <div><strong>${p.event || 'Alert'}</strong> <span class="badge">${p.severity || ''}</span></div>
+                <div class="meta" style="margin-top:4px;">${p.headline || ''}</div>
+              </div>
+            `;
+          }).join('');
+        } catch (_) {
+          weatherEl.textContent = I18N[lang].non_us_weather;
+        }
+      } else {
+        weatherEl.textContent = I18N[lang].non_us_weather;
+      }
+    }
+
+    document.getElementById('showBtn').addEventListener('click', () => {
+      const zip = document.getElementById('zipInput').value.trim();
+      const dist = document.getElementById('distSelect').value;
+      if (!zip) return;
+      localStorage.setItem('mw_zip', zip);
+      localStorage.setItem('mw_dist', dist);
+      loadArea(zip, dist);
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      localStorage.removeItem('mw_zip');
+      localStorage.removeItem('mw_dist');
+      document.getElementById('zipInput').value = '';
+      document.getElementById('weatherArea').textContent = I18N[lang].enter_zip;
+      document.getElementById('linksArea').textContent = I18N[lang].enter_zip;
+    });
+
+    document.getElementById('langBtn').addEventListener('click', () => {
+      lang = lang === 'el' ? 'en' : 'el';
+      applyLang();
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+
+    const savedZip = localStorage.getItem('mw_zip') || '';
+    const savedDist = localStorage.getItem('mw_dist') || '25';
+    document.getElementById('zipInput').value = savedZip;
+    document.getElementById('distSelect').value = savedDist;
+    applyLang();
+    if (savedZip) loadArea(savedZip, savedDist);
+  </script>
+</body>
+</html>
