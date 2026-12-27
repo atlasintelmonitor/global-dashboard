@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -8,7 +9,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.8)"
+USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.9)"
 CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
 
 RSS_FEEDS = [
@@ -97,7 +98,7 @@ def fetch_text(url: str, timeout: int = 15, extra_headers=None) -> str:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def check_http_ok(url: str, timeout: int = 8) -> bool:
+def check_http_ok(url: str, timeout: int = 15) -> bool:
     req = urllib.request.Request(
         url,
         headers={
@@ -268,13 +269,11 @@ def load_gov_alerts(wire):
     alerts = []
     seen = set()
 
-    # 1. Cloudflare Radar Outage Center (εφόσον υπάρχει CLOUDFLARE_API_TOKEN)
     for item in load_cloudflare_radar_outages():
         if item["title"] not in seen:
             seen.add(item["title"])
             alerts.append(item)
 
-    # 2. GDACS / CISA / MARAD RSS feeds
     for source, url, level in GOV_FEEDS:
         try:
             xml_data = fetch_text(url, timeout=12)
@@ -290,7 +289,6 @@ def load_gov_alerts(wire):
         except Exception:
             continue
 
-    # 3. NWS Severe/Extreme Alerts
     try:
         nws = fetch_json("https://api.weather.gov/alerts/active?severity=Severe,Extreme&limit=5", timeout=10)
         for feat in (nws.get("features") or [])[:5]:
@@ -449,28 +447,44 @@ def load_hazards():
     return hazards
 
 
+def check_statuspage(url: str) -> str:
+    last_err = None
+    for attempt in range(2):
+        try:
+            data = fetch_json(url, timeout=15)
+            ind = ((data.get("status") or {}).get("indicator") or "").lower()
+            if ind in ("major", "critical"):
+                return "down"
+            if ind in ("minor", "maintenance"):
+                return "degraded"
+            if ind in ("none", "operational", ""):
+                return "operational"
+            return "degraded"
+        except Exception as exc:
+            last_err = exc
+            if attempt == 0:
+                time.sleep(1)
+
+    # Fallback: απλός HTTP έλεγχος στη βασική σελίδα status αν το JSON δεν απάντησε
+    base_url = url.split("/api/v2/")[0]
+    try:
+        return "operational" if check_http_ok(base_url, timeout=15) else "down"
+    except Exception:
+        return "unknown"
+
+
 def load_systems():
     systems = []
     for entry in STATUS_CHECKS:
         name = entry[0]
         url = entry[1]
         kind = entry[2] if len(entry) > 2 else "statuspage"
-        status = "operational"
 
         try:
             if kind == "http":
                 status = "operational" if check_http_ok(url, timeout=15) else "down"
             else:
-                data = fetch_json(url, timeout=8)
-                ind = ((data.get("status") or {}).get("indicator") or "").lower()
-                if ind in ("major", "critical"):
-                    status = "down"
-                elif ind in ("minor", "maintenance"):
-                    status = "degraded"
-                elif ind in ("none", "operational", ""):
-                    status = "operational"
-                else:
-                    status = "degraded"
+                status = check_statuspage(url)
         except Exception:
             status = "unknown"
 
