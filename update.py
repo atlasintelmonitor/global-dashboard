@@ -8,13 +8,14 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
-USER_AGENT = "MacroWireBot/1.0 (static-osint-dashboard)"
+USER_AGENT = "Mozilla/5.0 (compatible; MacroWireBot/1.2)"
 
 RSS_FEEDS = [
     ("BBC World", "https://feeds.bbci.co.uk/news/world/rss.xml"),
     ("Guardian World", "https://www.theguardian.com/world/rss"),
     ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
     ("CISA Alerts", "https://www.cisa.gov/cybersecurity-advisories/all.xml"),
+    ("MARAD Advisories", "https://www.maritime.dot.gov/msci/rss.xml"),
 ]
 
 COUNTRY_RULES = [
@@ -30,6 +31,11 @@ COUNTRY_RULES = [
     ("Congo", "Africa", r"\b(congo|drc|kinshasa)\b"),
 ]
 
+NAVAL_KEYWORDS = re.compile(
+    r"\b(maritime|naval|navy|vessel|ship|tanker|cargo|piracy|strait|hormuz|red sea|bab el-mandeb|suez|malacca|bosphorus|aegean|coast guard|subsea|cable)\b",
+    re.I,
+)
+
 STATUS_CHECKS = [
     ("Cloudflare", "https://www.cloudflarestatus.com/api/v2/status.json"),
     ("GitHub", "https://www.githubstatus.com/api/v2/status.json"),
@@ -37,19 +43,19 @@ STATUS_CHECKS = [
 ]
 
 
-def fetch_text(url: str, timeout: int = 12) -> str:
+def fetch_text(url: str, timeout: int = 15) -> str:
     req = urllib.request.Request(
         url,
         headers={
             "User-Agent": USER_AGENT,
-            "Accept": "application/json, application/xml, text/xml, */*",
+            "Accept": "application/json, application/xml, text/xml, text/csv, */*",
         },
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
 
-def fetch_json(url: str, timeout: int = 12):
+def fetch_json(url: str, timeout: int = 15):
     return json.loads(fetch_text(url, timeout=timeout))
 
 
@@ -79,6 +85,7 @@ def detect_country(text: str):
 
 def load_wire_and_countries():
     wire = []
+    naval = []
     country_counts = Counter()
     country_regions = {}
     country_alerts = Counter()
@@ -90,11 +97,8 @@ def load_wire_and_countries():
         except Exception:
             continue
 
-        items = root.findall(".//item")
-        if not items:
-            items = root.findall(".//{http://www.w3.org/2005/Atom}entry")
-
-        for item in items[:15]:
+        items = root.findall(".//item") or root.findall(".//{http://www.w3.org/2005/Atom}entry")
+        for item in items[:20]:
             title_el = item.find("title")
             if title_el is None:
                 title_el = item.find("{http://www.w3.org/2005/Atom}title")
@@ -126,17 +130,26 @@ def load_wire_and_countries():
                 if is_alert:
                     country_alerts[country] += 1
 
-            wire.append({
+            entry = {
                 "title": title,
                 "url": link,
                 "source": source,
                 "time": pub_time,
                 "country": country,
                 "region": region,
-                "category": "Alert" if is_alert else "Wire",
+                "category": "Naval" if NAVAL_KEYWORDS.search(title) or source == "MARAD Advisories" else ("Alert" if is_alert else "Wire"),
                 "tags": tags,
                 "critical": is_alert,
-            })
+            }
+            wire.append(entry)
+
+            if entry["category"] == "Naval" and len(naval) < 15:
+                naval.append({
+                    "title": title,
+                    "url": link,
+                    "zone": country if country != "World" else region,
+                    "source": source,
+                })
 
     countries = [
         {
@@ -147,28 +160,30 @@ def load_wire_and_countries():
         }
         for name, count in country_counts.most_common(40)
     ]
-    return wire[:60], countries
+    return wire[:60], countries, naval
 
 
 def load_markets():
     markets = []
-    symbols = [
-        ("GOLD", "GC=F", "$"),
-        ("S&P 500", "%5EGSPC", ""),
-        ("OIL · BRENT", "BZ=F", "$"),
+    stooq_items = [
+        ("GOLD", "xauusd", "$"),
+        ("S&P 500", "^spx", ""),
+        ("OIL · BRENT", "cb.f", "$"),
     ]
-    for label, sym, prefix in symbols:
+    for label, sym, prefix in stooq_items:
         try:
-            data = fetch_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?range=1d&interval=1d")
-            meta = data["chart"]["result"][0]["meta"]
-            price = meta.get("regularMarketPrice")
-            if price is not None:
-                markets.append({"label": label, "value": f"{prefix}{price:,.2f}"})
+            csv_text = fetch_text(f"https://stooq.com/q/l/?s={sym}&f=sd2t2ohlcv&h&e=csv", timeout=10)
+            lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip()]
+            if len(lines) >= 2:
+                parts = lines[1].split(",")
+                if len(parts) >= 7 and parts[6] not in ("N/D", ""):
+                    val = float(parts[6])
+                    markets.append({"label": label, "value": f"{prefix}{val:,.2f}"})
         except Exception:
             continue
 
     try:
-        btc = fetch_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd")
+        btc = fetch_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd", timeout=10)
         price = btc.get("bitcoin", {}).get("usd")
         if price is not None:
             markets.append({"label": "BITCOIN", "value": f"${price:,.0f}"})
@@ -181,7 +196,7 @@ def load_markets():
 def load_hazards():
     hazards = []
     try:
-        data = fetch_json("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson")
+        data = fetch_json("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", timeout=12)
         for feat in (data.get("features") or [])[:10]:
             props = feat.get("properties") or {}
             mag = props.get("mag")
@@ -291,14 +306,11 @@ def main():
         except Exception:
             previous = {}
 
-    wire, countries = load_wire_and_countries()
+    wire, countries, naval = load_wire_and_countries()
     markets = load_markets() or previous.get("markets") or []
     hazards = load_hazards() or previous.get("hazards") or []
     systems = load_systems() or previous.get("systems") or []
     military, doomsday = load_aircraft_and_doomsday()
-
-    if not wire and not markets and not military and previous:
-        return
 
     gov_alerts = [
         {"title": item["title"], "url": item["url"], "level": "OFFICIAL"}
@@ -322,6 +334,7 @@ def main():
         "systems": systems,
         "radiation": previous.get("radiation") or [],
         "military": military,
+        "naval": naval or previous.get("naval") or [],
         "gov_alerts": gov_alerts,
         "hazards": hazards,
         "doomsday": doomsday,
