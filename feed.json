@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-27 23:58 UTC",
+  "updated_at": "2026-12-28 00:56 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,639.00"
+      "value": "$3,632.20"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$87.58"
+      "value": "$87.16"
     },
     {
       "label": "BITCOIN",
-      "value": "$49,229"
+      "value": "$49,098"
     }
   ],
   "briefs": [
@@ -30,7 +30,7 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 42"
+      "summary": "Wire items: 41"
     },
     {
       "code": "RU",
@@ -890,6 +890,61 @@
       "critical": true
     },
     {
+      "title": "Serbia’s Saicic set to win presidential vote",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/serbias-saicic-set-to-win-presidential-vote?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:37 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "After France, who will shape the Sahel?",
+      "url": "https://www.aljazeera.com/news/2026/12/28/after-france-who-will-shape-the-sahel?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:33 UTC",
+      "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
+      "url": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:17 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
+      "url": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:09 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iran war live: Tehran to boost defence spending, claims to down US drone",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/iran-war-live-tehran-to-boost-defence-spending-claims-to-down-us-drone?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:00 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Deadly riots rock Bangladesh ahead of Sheikh Hasina’s anticipated return",
       "url": "https://www.aljazeera.com/news/2026/12/27/deadly-riots-rock-bangladesh-ahead-of-sheikh-hasinas-anticipated-return?traffic_source=rss",
       "source": "Al Jazeera",
@@ -934,7 +989,7 @@
       "critical": false
     },
     {
-      "title": "Serbia’s student-backed Saicic projected to win presidential election",
+      "title": "Serbia’s student-backed Saicic declares victory in presidential election",
       "url": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "20:50 UTC",
@@ -1052,61 +1107,6 @@
       "time": "17:59 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Wartime budget leaves Iranian workers facing runaway inflation",
-      "url": "https://www.aljazeera.com/economy/2026/12/27/wartime-budget-leaves-iranian-workers-facing-runaway-inflation?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "17:54 UTC",
-      "country": "Iran",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Estonian FM Tsahkna: ‘Putin is boiling Europe like a frog’",
-      "url": "https://www.aljazeera.com/video/the-bottom-line/2026/12/27/estonian-fm-tsahkna-putin-is-boiling-europe-like-a?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "17:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Anti-drone netting installed on Kharkiv’s outdoor ice rink",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/anti-drone-netting-installed-on-kharkivs-outdoor-ice-rink?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:36 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Gaza’s displaced children share their wishes for 2027",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/gazas-displaced-children-share-their-wishes-for-2027?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:31 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Russian attacks kill at least 13 across Ukraine",
-      "url": "https://www.aljazeera.com/news/2026/12/27/russian-attacks-kill-at-least-12-across-ukraine?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:30 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1337,13 +1337,13 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 7,
+      "count": 6,
       "alert": true
     },
     {
-      "name": "Ukraine",
-      "region": "Europe",
-      "count": 6,
+      "name": "China",
+      "region": "Asia-Pacific",
+      "count": 5,
       "alert": false
     },
     {
@@ -1353,9 +1353,15 @@
       "alert": false
     },
     {
-      "name": "China",
-      "region": "Asia-Pacific",
+      "name": "Ukraine",
+      "region": "Europe",
       "count": 4,
+      "alert": false
+    },
+    {
+      "name": "France",
+      "region": "Europe",
+      "count": 3,
       "alert": false
     },
     {
@@ -1365,26 +1371,20 @@
       "alert": false
     },
     {
-      "name": "France",
-      "region": "Europe",
-      "count": 2,
-      "alert": false
-    },
-    {
       "name": "Greece",
       "region": "Europe",
       "count": 1,
       "alert": false
     },
     {
-      "name": "Congo",
-      "region": "Africa",
+      "name": "Iran",
+      "region": "Middle East",
       "count": 1,
       "alert": false
     },
     {
-      "name": "Iran",
-      "region": "Middle East",
+      "name": "Congo",
+      "region": "Africa",
       "count": 1,
       "alert": false
     }
@@ -1663,11 +1663,15 @@
   ],
   "hazards": [
     {
-      "title": "M5 · 30 km SW of Ashkāsham, Afghanistan",
+      "title": "M4.9 · 31 km WNW of Fry, Greece",
       "severity": "MOD"
     },
     {
-      "title": "M5.3 · 39 km NW of Fry, Greece",
+      "title": "M5 · 31 km SW of Ashkāsham, Afghanistan",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5.3 · 43 km NW of Fry, Greece",
       "severity": "MOD"
     },
     {
@@ -1696,10 +1700,6 @@
     },
     {
       "title": "M4.9 · 47 km NNE of Chamba, India",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5 · Reykjanes Ridge",
       "severity": "MOD"
     }
   ],
