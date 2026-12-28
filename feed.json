@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28 08:41 UTC",
+  "updated_at": "2026-12-28 09:52 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,612.10"
+      "value": "$3,613.10"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$88.30"
+      "value": "$88.70"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,046"
+      "value": "$48,319"
     }
   ],
   "briefs": [
@@ -26,7 +26,7 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 4"
+      "summary": "Wire items: 6"
     },
     {
       "code": "EU",
@@ -230,6 +230,17 @@
       "critical": false
     },
     {
+      "title": "Why has the US struck Cuba and what do we know so far?",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "09:26 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
       "url": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -245,17 +256,6 @@
       "url": "https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "23:05 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Cockroaches, memes and cricket: What got India talking in 2026",
-      "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "02:46 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -453,7 +453,7 @@
       "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
       "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "05:25 UTC",
+      "time": "09:09 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -648,10 +648,10 @@
       "critical": false
     },
     {
-      "title": "Surprise sisters and epic adventures - five remarkable stories we heard this year",
+      "title": "Five remarkable stories we heard this year - from surprise sisters to epic journeys",
       "url": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "02:36 UTC",
+      "time": "09:35 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -838,7 +838,7 @@
       "title": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
       "url": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
       "source": "Guardian World",
-      "time": "06:14 UTC",
+      "time": "09:07 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -885,6 +885,39 @@
       "time": "14:00 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China",
+      "url": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:06 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Sudan recalls ambassador to Ethiopia as border tensions escalate",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:55 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Smoke rises and explosions heard above Cuba after US strikes",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:35 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1074,39 +1107,6 @@
       "url": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "02:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Three blasts rock Lebanon’s Beirut suburbs",
-      "url": "https://www.aljazeera.com/news/2026/12/28/three-blasts-destroy-buildings-in-lebanons-beirut-suburbs?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "01:52 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Third Christmas stampede in Nigeria kills 12",
-      "url": "https://www.aljazeera.com/news/2026/12/28/third-christmas-stampede-in-nigeria-kills-12?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "01:29 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Key Malaysian political coalition heeds king, agrees to stay in government",
-      "url": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "00:52 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1343,21 +1343,21 @@
       "alert": true
     },
     {
-      "name": "Ukraine",
-      "region": "Europe",
-      "count": 5,
+      "name": "United States",
+      "region": "Americas",
+      "count": 6,
       "alert": true
     },
     {
       "name": "China",
       "region": "Asia-Pacific",
-      "count": 5,
+      "count": 6,
       "alert": false
     },
     {
-      "name": "United States",
-      "region": "Americas",
-      "count": 4,
+      "name": "Ukraine",
+      "region": "Europe",
+      "count": 5,
       "alert": true
     },
     {
