@@ -1,22 +1,22 @@
 {
-  "updated_at": "2026-12-28 15:41 UTC",
+  "updated_at": "2026-12-28 16:43 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,607.70"
+      "value": "$3,601.80"
     },
     {
       "label": "S&P 500",
-      "value": "7,398.60"
+      "value": "7,397.86"
     },
     {
       "label": "OIL · BRENT",
-      "value": "$87.23"
+      "value": "$87.46"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,731"
+      "value": "$48,365"
     }
   ],
   "briefs": [
@@ -248,7 +248,7 @@
       "title": "Why has the US struck Cuba and what do we know so far?",
       "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "14:23 UTC",
+      "time": "16:36 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -731,32 +731,45 @@
       "critical": false
     },
     {
+      "title": "Democratic ‘gang of eight’ members say they weren’t briefed before Cuba strikes",
+      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
+      "source": "Guardian World",
+      "time": "15:54 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Cuban Americans in Miami hail Trump and celebrate US strikes on the island",
       "url": "https://www.theguardian.com/us-news/2026/dec/28/cuban-americans-miami-strike-reaction",
       "source": "Guardian World",
-      "time": "15:13 UTC",
+      "time": "15:49 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
+    },
+    {
+      "title": "‘Finally the Americans came – and I slept through it’: limited attack baffles and angers Cubans",
+      "url": "https://www.theguardian.com/world/2026/dec/28/us-limited-attack-baffles-cubans",
+      "source": "Guardian World",
+      "time": "15:38 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Trump claims Cuban drones posed a threat to the US. Not everyone is convinced",
       "url": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
       "source": "Guardian World",
       "time": "15:06 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Democratic and Republican lawmakers condemn ‘unprovoked’ US airstrikes on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-military-strike-us-congress-reaction",
-      "source": "Guardian World",
-      "time": "14:04 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -775,17 +788,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "Why has the US attacked Cuba, and what might happen next?",
-      "url": "https://www.theguardian.com/world/2026/dec/28/why-has-the-us-attacked-cuba-and-what-might-happen-next",
-      "source": "Guardian World",
-      "time": "12:15 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Extreme snowfall kills at least nine in Kashmir region",
@@ -843,23 +845,23 @@
       "critical": false
     },
     {
+      "title": "Two arrested after man and teenage girl die in jetski incident at Melbourne beach",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
+      "source": "Guardian World",
+      "time": "16:16 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
       "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
       "source": "Guardian World",
       "time": "12:18 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Arrest made as man and girl die after being hit by jetski at Melbourne beach",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
-      "source": "Guardian World",
-      "time": "12:07 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -893,6 +895,41 @@
       "time": "05:03 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+      "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "16:35 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+      "url": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "16:06 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+      "url": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "15:34 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1056,15 +1093,17 @@
       "critical": false
     },
     {
-      "title": "Cuba cuts diplomatic ties with US after attacks, vows to respond forcefully",
+      "title": "Cuba cuts diplomatic ties with US after attack, vows to respond forcefully",
       "url": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:03 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "The slow death of media freedom in Pakistan",
@@ -1084,41 +1123,6 @@
       "time": "12:30 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Death toll in Israel’s genocidal war on Gaza rises to 75,000",
-      "url": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:53 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "World reacts to US military attack on Cuba",
-      "url": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:43 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Who is Radomir Saicic, Serbia’s new president?",
-      "url": "https://www.aljazeera.com/news/2026/12/28/who-is-radomir-saicic-serbias-new-president?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:40 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1359,12 +1363,6 @@
       "alert": true
     },
     {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 4,
-      "alert": true
-    },
-    {
       "name": "Russia",
       "region": "Europe",
       "count": 4,
@@ -1375,6 +1373,12 @@
       "region": "Asia-Pacific",
       "count": 4,
       "alert": false
+    },
+    {
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 3,
+      "alert": true
     },
     {
       "name": "France",
