@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28 21:30 UTC",
+  "updated_at": "2026-12-28 22:32 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,608.10"
+      "value": "$3,607.00"
     },
     {
       "label": "S&P 500",
@@ -12,17 +12,17 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$88.18"
+      "value": "$88.07"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,801"
+      "value": "$48,562"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 20"
+      "summary": "Wire items: 19"
     },
     {
       "code": "US",
@@ -30,7 +30,7 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 42"
+      "summary": "Wire items: 41"
     },
     {
       "code": "RU",
@@ -454,12 +454,12 @@
       "critical": false
     },
     {
-      "title": "UK 'concerned' after US military strike on Cuba",
+      "title": "Cross-party MPs urge Burnham to condemn US strike on Cuba",
       "url": "https://www.bbc.co.uk/news/articles/cm1wweylqrpvo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "19:40 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
+      "time": "21:49 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Alert",
       "tags": [
         "alerts"
@@ -467,10 +467,21 @@
       "critical": true
     },
     {
-      "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
-      "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss",
+      "title": "British couple in Iran sign letter appealing for help",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "09:09 UTC",
+      "time": "18:24 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "One of the few dogs in the world to wear contact lenses qualifies for Crufts",
+      "url": "https://www.bbc.co.uk/news/articles/ck0jxxxdny65o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "21:34 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -500,6 +511,17 @@
       "critical": false
     },
     {
+      "title": "Former fetish club site could reopen as church",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgg0r1gg5vo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "19:53 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Parents urged to swap screens for balls and bats or risk skills crisis",
       "url": "https://www.bbc.co.uk/news/articles/cqrmm2492pgeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -522,10 +544,10 @@
       "critical": false
     },
     {
-      "title": "British couple in Iran sign letter appealing for help",
-      "url": "https://www.bbc.co.uk/news/articles/c63ee1yv4gy0o?at_medium=RSS&at_campaign=rss",
+      "title": "Hibs hit with double stand closure over pyro displays",
+      "url": "https://www.bbc.co.uk/sport/football/articles/cqkgg05yk2k8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "18:24 UTC",
+      "time": "15:30 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -533,32 +555,10 @@
       "critical": false
     },
     {
-      "title": "Public sector workers can't afford pay cuts - TUC",
-      "url": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&at_campaign=rss",
+      "title": "Brilliant Bedingham leaves England needing history",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cqx22p5z2161o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "04:29 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Don't miss vaccine deadline, say parents of uni student who died from meningitis",
-      "url": "https://www.bbc.co.uk/news/articles/ckzd9dpdq9y6o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:20 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Greaves makes history with win to reach last 16",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/cvj665rwz70wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "23:45 UTC",
+      "time": "16:06 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -577,10 +577,10 @@
       "critical": false
     },
     {
-      "title": "Colder air to return to UK this week with chances for snow",
-      "url": "https://www.bbc.co.uk/weather/articles/cm788w68y0vdo?at_medium=RSS&at_campaign=rss",
+      "title": "Sunderland great Kerr dies aged 79",
+      "url": "https://www.bbc.co.uk/sport/football/articles/c3j448758708o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "03:12 UTC",
+      "time": "15:41 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -588,10 +588,10 @@
       "critical": false
     },
     {
-      "title": "Rail passengers in parts of UK urged not to travel due to disruption and 'extremely busy' services",
-      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+      "title": "Alcohol-related liver disease surges in over-60s in England, requiring more hospital care",
+      "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "19:16 UTC",
+      "time": "09:09 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -599,68 +599,13 @@
       "critical": false
     },
     {
-      "title": "Tributes to men killed in Christmas Day house fire",
-      "url": "https://www.bbc.co.uk/news/articles/c68005drrme8o?at_medium=RSS&at_campaign=rss",
+      "title": "Public sector workers can't afford pay cuts - TUC",
+      "url": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "19:27 UTC",
+      "time": "04:29 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "'No basis' for border poll, reiterate UK officials, as Irish deputy PM says planning continues",
-      "url": "https://www.bbc.co.uk/news/articles/cm2kk5qw33g9o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "18:22 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Ruth Jones rules out return of Gavin and Stacey to screens",
-      "url": "https://www.bbc.co.uk/news/articles/cwd00jjkvlgpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:45 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man arrested in Christmas Day murder investigation",
-      "url": "https://www.bbc.co.uk/news/articles/cmvggl8wzp8zo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "17:57 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Rashford ends two-year wait for Man Utd goal - but no corner turned yet",
-      "url": "https://www.bbc.co.uk/sport/football/articles/cqn44m149vjro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "21:11 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Investigation launched after Royal Navy warship HMS Glasgow took on water",
-      "url": "https://www.bbc.co.uk/news/articles/cvrllk3l9598o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "10:29 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Naval",
       "tags": [],
       "critical": false
     },
@@ -669,6 +614,61 @@
       "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "16:45 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Beaches covered by thousands of seals in pupping season",
+      "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:59 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Thousands gather on beaches for festive swims",
+      "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "14:02 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: The King's Christmas message in full",
+      "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "15:10 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Why the pressure on Burnham to deliver will ratchet up in 2027",
+      "url": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "14:56 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Surprise sisters to epic journeys - five remarkable stories we heard this year",
+      "url": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "10:02 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -742,6 +742,17 @@
       "critical": false
     },
     {
+      "title": "Pro-Cuba rallies planned across Australia and calls to end Aukus after US strikes on Havana",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
+      "source": "Guardian World",
+      "time": "20:02 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
       "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
       "source": "Guardian World",
@@ -773,19 +784,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Brazil leads leftwing Latin America in denouncing Trump’s Cuba attack",
-      "url": "https://www.theguardian.com/world/2026/dec/28/brazil-leftwing-latin-america-denounce-trump-cuba-attack",
-      "source": "Guardian World",
-      "time": "18:00 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "Extreme snowfall kills at least nine in Kashmir region",
@@ -854,17 +852,6 @@
       "critical": false
     },
     {
-      "title": "Pro-Cuba rallies planned across Australia after US strikes on Havana amid calls to end Aukus in retaliation",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
-      "source": "Guardian World",
-      "time": "20:02 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Two arrested after man and teenage girl die in jetski incident at Melbourne beach",
       "url": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
       "source": "Guardian World",
@@ -893,6 +880,50 @@
       "time": "12:00 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Extreme heat and catastrophic fire danger forecast in parts of Australia with Melbourne to hit 40C",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/28/extreme-heat-catastrophic-fire-danger-weather-forecast-australia",
+      "source": "Guardian World",
+      "time": "09:07 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:59 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
+      "url": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:57 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "World reacts to US strikes on Cuba",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:54 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1089,43 +1120,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:45 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Naval",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US Congress reacts to Trump’s military attack on Cuba",
-      "url": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:39 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "US markets dip amid geopolitical tensions and Cuba military strike",
-      "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:35 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
@@ -1341,8 +1335,8 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 20,
-      "alert": true
+      "count": 19,
+      "alert": false
     },
     {
       "name": "United States",
@@ -1365,7 +1359,7 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 3,
+      "count": 4,
       "alert": true
     },
     {
