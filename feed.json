@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 09:21 UTC",
+  "updated_at": "2026-12-29 10:19 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,630.90"
+      "value": "$3,622.40"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$89.02"
+      "value": "$88.83"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,730"
+      "value": "$48,537"
     }
   ],
   "briefs": [
@@ -533,10 +533,10 @@
       "critical": false
     },
     {
-      "title": "The 86-year-old explorer rescuing cavers since the sixties",
-      "url": "https://www.bbc.co.uk/news/articles/cvglrwjx2wk8o?at_medium=RSS&at_campaign=rss",
+      "title": "Man charged with Christmas Day stabbing murder",
+      "url": "https://www.bbc.co.uk/news/articles/cmzxxkwnzdxro?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "06:29 UTC",
+      "time": "08:19 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -555,10 +555,10 @@
       "critical": false
     },
     {
-      "title": "Man accused of teen's murder appears in court",
-      "url": "https://www.bbc.co.uk/news/articles/c94gg365ge5eo?at_medium=RSS&at_campaign=rss",
+      "title": "Man arrested after woman found dead in Dulwich",
+      "url": "https://www.bbc.co.uk/news/articles/c6ewwkd04rq4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "12:02 UTC",
+      "time": "09:33 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -621,6 +621,17 @@
       "critical": false
     },
     {
+      "title": "Man accused of teen's murder appears in court",
+      "url": "https://www.bbc.co.uk/news/articles/c94gg365ge5eo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "12:02 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Watch: Are Boxing Day sales as popular as they used to be?",
       "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -658,17 +669,6 @@
       "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "15:10 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
-      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "04:56 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -731,6 +731,17 @@
       "critical": false
     },
     {
+      "title": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
+      "url": "https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war",
+      "source": "Guardian World",
+      "time": "10:00 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "UK ‘can’t support’ US strikes against Cuba, Ed Miliband says",
       "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
       "source": "Guardian World",
@@ -772,17 +783,6 @@
       "time": "00:42 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
-      "source": "Guardian World",
-      "time": "22:24 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -843,6 +843,17 @@
       "critical": false
     },
     {
+      "title": "Widespread power outages in Victorian tourism hotspots as bushfire danger makes way for wild winds",
+      "url": "https://www.theguardian.com/environment/2026/dec/29/fire-victoria-south-australia-catastrophic-danger-hot-windy-conditions",
+      "source": "Guardian World",
+      "time": "09:24 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Witnesses describe ‘war zone-like’ moment jetski ploughed into swimmers at Melbourne beach, killing two",
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
       "source": "Guardian World",
@@ -865,17 +876,6 @@
       "critical": false
     },
     {
-      "title": "Out-of-control bushfires rage in Victoria and SA as Melbourne bakes through hottest Boxing Day Test",
-      "url": "https://www.theguardian.com/environment/2026/dec/29/fire-victoria-south-australia-catastrophic-danger-hot-windy-conditions",
-      "source": "Guardian World",
-      "time": "07:27 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Hawthorn AFL player Jarman Impey dies in boating accident on Murray River",
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb",
       "source": "Guardian World",
@@ -891,6 +891,52 @@
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
       "source": "Guardian World",
       "time": "04:57 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
+      "url": "https://www.aljazeera.com/opinions/2026/12/29/africas-cocoa-farmers-should-not-foot-europes-green-bill?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:03 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
+      "url": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:43 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Black Sun, Crusader cross: How far-right symbols spread across borders",
+      "url": "https://www.aljazeera.com/features/longform/2026/12/29/black-sun-crusader-cross-how-far-right-symbols-spread-across-borders?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:38 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Seven killed as ethnic violence flares in India’s Manipur",
+      "url": "https://www.aljazeera.com/news/2026/12/29/seven-killed-as-ethnic-violence-flares-in-indias-manipur?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:17 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1069,50 +1115,6 @@
       "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "02:11 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "01:57 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "What does the US stand to gain from attacking Cuba?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "01:54 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Southern Australia warned of ‘catastrophic’ bushfire risk",
-      "url": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "00:56 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Trump blames Cuba for funding Black Lives Matter protests",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "00:18 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1385,6 +1387,12 @@
       "alert": false
     },
     {
+      "name": "Iran",
+      "region": "Middle East",
+      "count": 2,
+      "alert": true
+    },
+    {
       "name": "Italy",
       "region": "Europe",
       "count": 1,
@@ -1399,12 +1407,6 @@
     {
       "name": "Greece",
       "region": "Europe",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Iran",
-      "region": "Middle East",
       "count": 1,
       "alert": false
     }
@@ -1689,6 +1691,10 @@
   ],
   "hazards": [
     {
+      "title": "M4.6 · 167 km SSW of Severo-Kuril’sk, Russia",
+      "severity": "MOD"
+    },
+    {
       "title": "M4.6 · 6 km NNW of Cepitá, Colombia",
       "severity": "MOD"
     },
@@ -1722,10 +1728,6 @@
     },
     {
       "title": "M5 · 29 km W of Fry, Greece",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.5 · 289 km ESE of Attu Station, Alaska",
       "severity": "MOD"
     }
   ],
