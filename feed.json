@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 23:03 UTC",
+  "updated_at": "2026-12-29 23:59 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,556.20"
+      "value": "$3,552.70"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.92"
+      "value": "$86.80"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,142"
+      "value": "$48,033"
     }
   ],
   "briefs": [
@@ -34,7 +34,7 @@
     },
     {
       "code": "RU",
-      "summary": "Wire items: 6"
+      "summary": "Wire items: 7"
     }
   ],
   "wire": [
@@ -110,7 +110,7 @@
       "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
       "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "22:06 UTC",
+      "time": "23:46 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -452,10 +452,10 @@
       "critical": false
     },
     {
-      "title": "Electric Cross ends Greaves' dream run",
+      "title": "Cross ends Greaves' dream run as Littler marches on",
       "url": "https://www.bbc.co.uk/sport/darts/articles/c9zrrnp8zl7yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "22:29 UTC",
+      "time": "23:45 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -821,6 +821,17 @@
       "critical": false
     },
     {
+      "title": "Driver dies after car erupts in flames on Sydney Habour Bridge",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/30/driver-dead-car-fire-flames-sydney-habour-bridge-closed-police",
+      "source": "Guardian World",
+      "time": "23:05 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
       "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
       "source": "Guardian World",
@@ -865,12 +876,25 @@
       "critical": false
     },
     {
-      "title": "Hawthorn AFL player Jarman Impey dies in boating accident on Murray River",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/missing-man-boat-capsize-murray-river-torrumbarry-victoria-nsw-border-ntwnfb",
-      "source": "Guardian World",
-      "time": "05:53 UTC",
-      "country": "World",
-      "region": "Global",
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:24 UTC",
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Palestinian-American father held in Israel’s Ofer prison without charge",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/palestinian-american-father-held-in-israels-ofer-prison-without-charge?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:12 UTC",
+      "country": "Israel",
+      "region": "Middle East",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1080,30 +1104,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Why is Trump doubling down on the Monroe Doctrine now?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/why-is-trump-doubling-down-on-the-monroe-doctrine-now?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:47 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Russian attack on Ukraine kills three people",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:44 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1320,13 +1320,7 @@
     {
       "name": "Russia",
       "region": "Europe",
-      "count": 6,
-      "alert": true
-    },
-    {
-      "name": "Ukraine",
-      "region": "Europe",
-      "count": 6,
+      "count": 7,
       "alert": true
     },
     {
@@ -1336,9 +1330,15 @@
       "alert": false
     },
     {
+      "name": "Ukraine",
+      "region": "Europe",
+      "count": 5,
+      "alert": true
+    },
+    {
       "name": "Israel",
       "region": "Middle East",
-      "count": 3,
+      "count": 4,
       "alert": true
     },
     {
@@ -1447,7 +1447,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 48.0
+      "value": 66.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1646,6 +1646,10 @@
     }
   ],
   "hazards": [
+    {
+      "title": "M4.9 · South Sandwich Islands region",
+      "severity": "MOD"
+    },
     {
       "title": "M5 · 103 km W of Lata, Solomon Islands",
       "severity": "MOD"
