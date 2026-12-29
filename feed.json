@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 03:22 UTC",
+  "updated_at": "2026-12-29 05:25 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,619.00"
+      "value": "$3,618.30"
     },
     {
       "label": "S&P 500",
@@ -12,17 +12,17 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$88.94"
+      "value": "$89.02"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,933"
+      "value": "$49,129"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 20"
+      "summary": "Wire items: 21"
     },
     {
       "code": "US",
@@ -30,11 +30,11 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 40"
+      "summary": "Wire items: 44"
     },
     {
       "code": "RU",
-      "summary": "Wire items: 3"
+      "summary": "Wire items: 4"
     }
   ],
   "wire": [
@@ -50,39 +50,37 @@
       "critical": false
     },
     {
-      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
-      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss",
+      "title": "Putin admits Russian cruise missile entered Finnish airspace",
+      "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "08:29 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
-      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "03:37 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "23:05 UTC",
-      "country": "Ukraine",
+      "time": "20:03 UTC",
+      "country": "Russia",
       "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "05:11 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "How a tragic crash bonded an outback cop and an Italian dog named Grinch McFly",
+      "url": "https://www.bbc.co.uk/news/articles/c81dvdnxgwelo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "19:00 UTC",
+      "country": "Italy",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
     },
     {
       "title": "Serbia's student-led movement declares victory in presidential election",
@@ -248,7 +246,7 @@
       "title": "Why has the US struck Cuba and what do we know so far?",
       "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "02:58 UTC",
+      "time": "05:18 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -265,6 +263,19 @@
       "category": "Wire",
       "tags": [],
       "critical": false
+    },
+    {
+      "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "23:05 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Zelensky warns of potential 'massive' Russian strikes ahead of next ceasefire",
@@ -454,6 +465,19 @@
       "critical": false
     },
     {
+      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "03:21 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
       "title": "Special educational needs reform rollout 'patchy', minister says",
       "url": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -577,17 +601,6 @@
       "critical": false
     },
     {
-      "title": "Parents urged to swap screens for balls and bats or risk skills crisis",
-      "url": "https://www.bbc.co.uk/news/articles/cqrmm2492pgeo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:33 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Sunderland great Kerr dies aged 79",
       "url": "https://www.bbc.co.uk/sport/football/articles/c3j448758708o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -654,10 +667,10 @@
       "critical": false
     },
     {
-      "title": "I travelled six hours a day to watch my husband die",
-      "url": "https://www.bbc.co.uk/news/articles/cvze72gk09n2o?at_medium=RSS&at_campaign=rss",
+      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "21:34 UTC",
+      "time": "04:56 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -665,10 +678,10 @@
       "critical": false
     },
     {
-      "title": "Why the pressure on Burnham to deliver will ratchet up in 2027",
-      "url": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o?at_medium=RSS&at_campaign=rss",
+      "title": "The Papers: Trump's 'Cuban missile crisis' condemned",
+      "url": "https://www.bbc.co.uk/news/articles/c62334k5g27yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "14:56 UTC",
+      "time": "03:46 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -841,7 +854,29 @@
       "critical": false
     },
     {
-      "title": "Man charged with murder after body found in freezer in NSW Snowy Mountains",
+      "title": "Temperatures soar past 40C as Victoria and SA face catastrophic fire conditions ahead of cool change",
+      "url": "https://www.theguardian.com/environment/2026/dec/29/fire-victoria-south-australia-catastrophic-danger-hot-windy-conditions",
+      "source": "Guardian World",
+      "time": "04:09 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Witnesses describe ‘war zone-like’ moment jetski ploughed into swimmers at Melbourne beach, killing two",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
+      "source": "Guardian World",
+      "time": "03:55 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Steven Rogers-Irvine, 52, charged with murder after 92-year-old’s body found in freezer in NSW Snowy Mountains",
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/cooma-man-charged-murder-body-found-freezer-nsw-police-say-ntwnfb",
       "source": "Guardian World",
       "time": "02:40 UTC",
@@ -863,34 +898,45 @@
       "critical": false
     },
     {
-      "title": "‘Loved by everyone’: man and girl killed by jetski at Melbourne beach mourned as police investigate deaths",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
-      "source": "Guardian World",
-      "time": "01:33 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Catastrophic fire danger in Victoria and South Australia as Melbourne forecast to hit 41C",
-      "url": "https://www.theguardian.com/environment/2026/dec/29/fire-victoria-south-australia-catastrophic-danger-hot-windy-conditions",
-      "source": "Guardian World",
-      "time": "00:40 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Two arrested after man and teenage girl die in jetski incident at Melbourne beach",
       "url": "https://www.theguardian.com/australia-news/2026/dec/28/arrest-made-after-man-and-girl-die-in-jetski-collision-at-melbourne-beach-ntnfb",
       "source": "Guardian World",
       "time": "22:36 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Storm kills at least three on US East Coast, strands drivers in heavy snow",
+      "url": "https://www.aljazeera.com/news/2026/12/29/storm-kills-at-least-three-on-us-east-coast-strands-drivers-in-heavy-snow?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "04:38 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "UK watchdog warns consumers against sharing bank logins with AI agents",
+      "url": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "03:57 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least two dead, several missing in western Germany building collapse",
+      "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "03:20 UTC",
+      "country": "Germany",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1085,43 +1131,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "One dead, five injured in ‘targeted’ attack at a Sikh temple in California",
-      "url": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:28 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
-      "url": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:23 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Experts say US strike on Cuba violates domestic and international law",
-      "url": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:02 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
@@ -1337,8 +1346,8 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 20,
-      "alert": false
+      "count": 21,
+      "alert": true
     },
     {
       "name": "United States",
@@ -1359,16 +1368,16 @@
       "alert": true
     },
     {
+      "name": "Russia",
+      "region": "Europe",
+      "count": 4,
+      "alert": false
+    },
+    {
       "name": "Israel",
       "region": "Middle East",
       "count": 4,
       "alert": true
-    },
-    {
-      "name": "Russia",
-      "region": "Europe",
-      "count": 3,
-      "alert": false
     },
     {
       "name": "China",
@@ -1383,6 +1392,12 @@
       "alert": false
     },
     {
+      "name": "Italy",
+      "region": "Europe",
+      "count": 1,
+      "alert": false
+    },
+    {
       "name": "Japan",
       "region": "Asia-Pacific",
       "count": 1,
@@ -1390,6 +1405,12 @@
     },
     {
       "name": "Greece",
+      "region": "Europe",
+      "count": 1,
+      "alert": false
+    },
+    {
+      "name": "Germany",
       "region": "Europe",
       "count": 1,
       "alert": false
@@ -1464,7 +1485,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 81.0
+      "value": 45.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1613,36 +1634,6 @@
   ],
   "gov_alerts": [
     {
-      "title": "Green earthquake (Magnitude 5.6M, Depth:618.708km) in Fiji 28/12/2026 07:08 UTC, 2 thousand in 100km.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green earthquake (Magnitude 5.7M, Depth:10km) in Papua New Guinea 27/12/2026 21:43 UTC, Few people affected in MMI III.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584679",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green earthquake (Magnitude 5.8M, Depth:10km) in Bismarck Sea 27/12/2026 21:29 UTC, [unknown].",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584676",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green flood alert in Brazil",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104332",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green earthquake (Magnitude 5.5M, Depth:639.433km) in Indonesia 26/12/2026 21:08 UTC, Few people affected in 100km.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584496",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Orange earthquake (Magnitude 5.1M, Depth:10km) in China 26/12/2026 08:58 UTC, 20 million in 100km.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584449",
-      "level": "GLOBAL"
-    },
-    {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "level": "CYBER"
@@ -1674,6 +1665,10 @@
     }
   ],
   "hazards": [
+    {
+      "title": "M5 · southern Mid-Atlantic Ridge",
+      "severity": "MOD"
+    },
     {
       "title": "M4.7 · Southwest Indian Ridge",
       "severity": "MOD"
@@ -1708,10 +1703,6 @@
     },
     {
       "title": "M5 · 37 km WNW of Fry, Greece",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.5 · 27 km NNW of Coquimbo, Chile",
       "severity": "MOD"
     }
   ],
