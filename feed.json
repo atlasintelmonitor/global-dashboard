@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 10:19 UTC",
+  "updated_at": "2026-12-29 11:16 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,622.40"
+      "value": "$3,606.20"
     },
     {
       "label": "S&P 500",
@@ -12,17 +12,17 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$88.83"
+      "value": "$88.50"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,537"
+      "value": "$48,193"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 21"
+      "summary": "Wire items: 20"
     },
     {
       "code": "US",
@@ -30,7 +30,7 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 44"
+      "summary": "Wire items: 42"
     },
     {
       "code": "RU",
@@ -503,7 +503,7 @@
       "title": "Firefighters tackle blaze in derelict hotel",
       "url": "https://www.bbc.co.uk/news/articles/creddlygvpvxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "09:12 UTC",
+      "time": "10:58 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -526,6 +526,17 @@
       "url": "https://www.bbc.co.uk/news/articles/c65yyv74y2vqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "20:00 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "BBC faces probe over claims £9m cuts could breach Welsh language standards",
+      "url": "https://www.bbc.co.uk/news/articles/cxg55y535y61o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "11:00 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -665,17 +676,6 @@
       "critical": false
     },
     {
-      "title": "Watch: The King's Christmas message in full",
-      "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:10 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
       "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
       "source": "Guardian World",
@@ -731,6 +731,17 @@
       "critical": false
     },
     {
+      "title": "First Thing: Cuba says ‘nobody here surrenders’ as Trump threatens further attacks",
+      "url": "https://www.theguardian.com/us-news/2026/dec/29/first-thing-cuba-says-nobody-here-surrenders-as-trump-threatens-further-attacks",
+      "source": "Guardian World",
+      "time": "11:09 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
       "url": "https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war",
       "source": "Guardian World",
@@ -775,17 +786,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "US ‘may go all the way’, says Trump as world leaders condemn strikes on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
-      "source": "Guardian World",
-      "time": "00:42 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Extreme snowfall kills at least nine in Kashmir region",
@@ -896,6 +896,56 @@
       "category": "Wire",
       "tags": [],
       "critical": false
+    },
+    {
+      "title": "Gaza tents flooded as officials warn storm poses ‘extreme danger’",
+      "url": "https://www.aljazeera.com/news/2026/12/29/gaza-tents-flooded-as-officials-warn-storm-poses-extreme-danger?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:59 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "The Cuba attack: A desperate attempt to distract",
+      "url": "https://www.aljazeera.com/opinions/2026/12/29/the-cuba-attack-a-desperate-attempt-to-distract?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:53 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Fight, submit or rise up? What are Cuba’s options after US attack?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:41 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Cubans describe shrapnel falling on homes during US attack",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cubans-describe-shrapnel-falling-on-homes-during-us-attack?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:18 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
@@ -1073,50 +1123,6 @@
       "time": "04:38 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "UK watchdog warns consumers against sharing bank logins with AI agents",
-      "url": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "03:57 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "At least two dead, several missing in western Germany building collapse",
-      "url": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "03:20 UTC",
-      "country": "Germany",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
-      "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "02:30 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
-      "url": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "02:11 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1335,7 +1341,7 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 21,
+      "count": 20,
       "alert": true
     },
     {
@@ -1363,25 +1369,19 @@
       "alert": false
     },
     {
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 4,
+      "alert": true
+    },
+    {
       "name": "China",
       "region": "Asia-Pacific",
       "count": 4,
       "alert": true
     },
     {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 3,
-      "alert": true
-    },
-    {
       "name": "France",
-      "region": "Europe",
-      "count": 2,
-      "alert": false
-    },
-    {
-      "name": "Germany",
       "region": "Europe",
       "count": 2,
       "alert": false
@@ -1406,6 +1406,12 @@
     },
     {
       "name": "Greece",
+      "region": "Europe",
+      "count": 1,
+      "alert": false
+    },
+    {
+      "name": "Germany",
       "region": "Europe",
       "count": 1,
       "alert": false
