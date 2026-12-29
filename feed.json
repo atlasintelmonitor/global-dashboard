@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 21:33 UTC",
+  "updated_at": "2026-12-29 22:28 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,553.40"
+      "value": "$3,556.20"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.84"
+      "value": "$86.92"
     },
     {
       "label": "BITCOIN",
-      "value": "$47,971"
+      "value": "$48,196"
     }
   ],
   "briefs": [
@@ -30,11 +30,11 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 45"
+      "summary": "Wire items: 44"
     },
     {
       "code": "RU",
-      "summary": "Wire items: 7"
+      "summary": "Wire items: 6"
     }
   ],
   "wire": [
@@ -52,17 +52,15 @@
       "critical": true
     },
     {
-      "title": "US strike on Havana in maps and images",
-      "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "13:34 UTC",
+      "time": "21:34 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
+      "category": "Wire",
+      "tags": [],
+      "critical": false
     },
     {
       "title": "Democrats push war powers measure after Trump's strikes on Cuba",
@@ -109,10 +107,10 @@
       "critical": false
     },
     {
-      "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
       "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "18:33 UTC",
+      "time": "22:06 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -454,78 +452,10 @@
       "critical": false
     },
     {
-      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
-      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo?at_medium=RSS&at_campaign=rss",
+      "title": "'Giant of Northern Soul' DJ Russ Winstanley dies",
+      "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "03:21 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Discount retailer Poundstretcher on brink of administration",
-      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "16:18 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Snow and ice warnings for parts of UK as colder weather set to arrive",
-      "url": "https://www.bbc.co.uk/weather/articles/cwe88v2qr2y5o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "16:09 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Tribute to dad stabbed outside home on Christmas Day",
-      "url": "https://www.bbc.co.uk/news/articles/crd6653ew5eno?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "16:06 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Appeal for women sexually assaulted in Canary Wharf",
-      "url": "https://www.bbc.co.uk/news/articles/cmx22epywlv9o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "12:49 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Special educational needs reform rollout 'patchy', minister says",
-      "url": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "03:11 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Co-op ram-raid gang sentenced for shop attacks",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0k7pkd4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:14 UTC",
+      "time": "22:12 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -544,10 +474,10 @@
       "critical": false
     },
     {
-      "title": "BBC faces probe over claims £9m cuts could breach Welsh language standards",
-      "url": "https://www.bbc.co.uk/news/articles/cxg55y535y61o?at_medium=RSS&at_campaign=rss",
+      "title": "Cyber attacks are a question of 'when, not if', expert warns",
+      "url": "https://www.bbc.co.uk/news/articles/crx277q3d048o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "11:00 UTC",
+      "time": "21:39 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -555,8 +485,30 @@
       "critical": false
     },
     {
-      "title": "Mayfair club closed over drugs and spiking fears",
-      "url": "https://www.bbc.co.uk/news/articles/cmqlldq25kn4o?at_medium=RSS&at_campaign=rss",
+      "title": "Tribute to dad stabbed outside home on Christmas Day",
+      "url": "https://www.bbc.co.uk/news/articles/crd6653ew5eno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "16:06 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Snow and ice warnings for parts of UK as colder weather set to arrive",
+      "url": "https://www.bbc.co.uk/weather/articles/cwe88v2qr2y5o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "16:09 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Discount retailer Poundstretcher on brink of administration",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "16:18 UTC",
       "country": "United Kingdom",
@@ -566,10 +518,10 @@
       "critical": false
     },
     {
-      "title": "Extra blankets for patients as hospital heating fails on Christmas Day",
-      "url": "https://www.bbc.co.uk/news/articles/cmvgg1pxe84no?at_medium=RSS&at_campaign=rss",
+      "title": "Mum killed at Christmas was kind friend, say family",
+      "url": "https://www.bbc.co.uk/news/articles/cv8ee76r02g9o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "14:37 UTC",
+      "time": "16:19 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -577,10 +529,10 @@
       "critical": false
     },
     {
-      "title": "Harry Potter series reaches 46.8m global viewers, Skydance says",
-      "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo?at_medium=RSS&at_campaign=rss",
+      "title": "Well-known English cricket figure linked to spiking and sexual assault allegations",
+      "url": "https://www.bbc.co.uk/sport/cricket/articles/cwvgge0d2jvpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "11:27 UTC",
+      "time": "13:57 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -588,37 +540,17 @@
       "critical": false
     },
     {
-      "title": "Man dies in west Belfast house fire",
-      "url": "https://www.bbc.co.uk/news/articles/c6j44nxg4gd8o?at_medium=RSS&at_campaign=rss",
+      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "18:49 UTC",
+      "time": "03:21 UTC",
       "country": "United Kingdom",
       "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man in court charged with Christmas Day murder",
-      "url": "https://www.bbc.co.uk/news/articles/cmzxxkwnzdxro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "11:53 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "One of the few dogs in the world to wear contact lenses qualifies for Crufts",
-      "url": "https://www.bbc.co.uk/news/articles/ck0jxxxdny65o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:13 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Watch: Are Boxing Day sales as popular as they used to be?",
@@ -647,6 +579,72 @@
       "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "14:02 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: The King's Christmas message in full",
+      "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "15:10 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
+      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "04:56 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "The 86-year-old explorer rescuing cavers since the 1960s",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrwjx2wk8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:29 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "They left the UK for a better life abroad – how did it work out?",
+      "url": "https://www.bbc.co.uk/news/articles/c3vg2d0d59pwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:43 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "How my childhood inspired me to become a magistrate",
+      "url": "https://www.bbc.co.uk/news/articles/cmx27q23v55eo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:18 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "I travelled six hours a day by bus to watch my husband die",
+      "url": "https://www.bbc.co.uk/news/articles/cvze72gk09n2o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "07:10 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -709,6 +707,19 @@
       "critical": false
     },
     {
+      "title": "US isolated as UN security council members condemn attack on Cuba",
+      "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
+      "source": "Guardian World",
+      "time": "21:44 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
       "title": "Astronauts restore ISS functionality on third spacewalk to repair station’s cooling system",
       "url": "https://www.theguardian.com/science/2026/dec/29/international-space-station-repairs-spacewalk",
       "source": "Guardian World",
@@ -718,19 +729,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "US isolated as UN security council members condemn attack on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
-      "source": "Guardian World",
-      "time": "20:52 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
@@ -823,6 +821,17 @@
       "critical": false
     },
     {
+      "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
+      "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
+      "source": "Guardian World",
+      "time": "22:09 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Widespread power outages in Victorian tourism hotspots as bushfire danger makes way for wild winds",
       "url": "https://www.theguardian.com/environment/2026/dec/29/fire-victoria-south-australia-catastrophic-danger-hot-windy-conditions",
       "source": "Guardian World",
@@ -867,10 +876,32 @@
       "critical": false
     },
     {
-      "title": "‘Extremely dangerous’ drug cocktail known as Happy Water seized for first time in Australia",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
-      "source": "Guardian World",
-      "time": "04:57 UTC",
+      "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:44 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:39 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Driver rescued alive after four days buried under snow in Kashmir",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "21:17 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1073,39 +1104,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:39 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
-      "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "16:15 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Finland boosts air defences after shooting down Russian missile",
-      "url": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "15:53 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1322,7 +1320,7 @@
     {
       "name": "Russia",
       "region": "Europe",
-      "count": 7,
+      "count": 6,
       "alert": true
     },
     {
