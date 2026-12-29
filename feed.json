@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-29 19:43 UTC",
+  "updated_at": "2026-12-29 20:37 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,551.90"
+      "value": "$3,555.90"
     },
     {
       "label": "S&P 500",
-      "value": "7,386.42"
+      "value": "7,395.43"
     },
     {
       "label": "OIL · BRENT",
@@ -16,17 +16,17 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$47,753"
+      "value": "$47,894"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 22"
+      "summary": "Wire items: 21"
     },
     {
       "code": "US",
-      "summary": "Wire items: 14"
+      "summary": "Wire items: 13"
     },
     {
       "code": "EU",
@@ -34,10 +34,23 @@
     },
     {
       "code": "RU",
-      "summary": "Wire items: 6"
+      "summary": "Wire items: 7"
     }
   ],
   "wire": [
+    {
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "19:53 UTC",
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
     {
       "title": "US strike on Havana in maps and images",
       "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
@@ -252,17 +265,6 @@
       "critical": false
     },
     {
-      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "16:44 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Putin admits Russian cruise missile entered Finnish airspace",
       "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
@@ -401,6 +403,17 @@
       "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
       "time": "18:35 UTC",
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "16:44 UTC",
       "country": "Russia",
       "region": "Europe",
       "category": "Wire",
@@ -696,6 +709,17 @@
       "critical": false
     },
     {
+      "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
+      "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
+      "source": "Guardian World",
+      "time": "20:16 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "US isolated as UN security council members condemn attack on Cuba",
       "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
       "source": "Guardian World",
@@ -737,19 +761,6 @@
       "url": "https://www.theguardian.com/world/2026/dec/29/us-allies-response-cuba-attack-divided-wary-diplomatic-offence-analysis",
       "source": "Guardian World",
       "time": "13:28 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Misinformation quickly circulates online in hours after US attack on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba",
-      "source": "Guardian World",
-      "time": "13:00 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Alert",
@@ -862,6 +873,39 @@
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
       "source": "Guardian World",
       "time": "04:57 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Argentina raises price of ‘golden passport’ offering investors citizenship",
+      "url": "https://www.aljazeera.com/news/2026/12/29/argentina-raises-price-of-golden-passport-offering-investors-citizenship?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:10 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘Hands off Cuba’: Protests continue over US air strikes",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:01 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "MSF suspends South Sudan clinics after staff attacks",
+      "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "20:01 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1061,43 +1105,6 @@
       "time": "15:32 UTC",
       "country": "Iran",
       "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Protests erupt across US against attack on Cuba",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "15:07 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "What’s driving Marco Rubio, mastermind behind US strike on Cuba?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/whats-driving-marco-rubio-mastermind-behind-us-strike-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "14:41 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "South Africa beat England by 191 runs in second Test to level the series",
-      "url": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "14:39 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1305,13 +1312,19 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 22,
+      "count": 21,
       "alert": true
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 14,
+      "count": 13,
+      "alert": true
+    },
+    {
+      "name": "Russia",
+      "region": "Europe",
+      "count": 7,
       "alert": true
     },
     {
@@ -1319,12 +1332,6 @@
       "region": "Europe",
       "count": 6,
       "alert": true
-    },
-    {
-      "name": "Russia",
-      "region": "Europe",
-      "count": 6,
-      "alert": false
     },
     {
       "name": "Europe",
@@ -1592,6 +1599,11 @@
       "level": "GLOBAL"
     },
     {
+      "title": "Green forest fire notification in Central African Republic",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794",
+      "level": "GLOBAL"
+    },
+    {
       "title": "Green earthquake (Magnitude 5.7M, Depth:10km) in Papua New Guinea 27/12/2026 21:43 UTC, Few people affected in MMI III.",
       "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584679",
       "level": "GLOBAL"
@@ -1609,11 +1621,6 @@
     {
       "title": "Green flood alert in Türkiye",
       "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104340",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green forest fire notification in South Sudan",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034785",
       "level": "GLOBAL"
     },
     {
@@ -1669,10 +1676,6 @@
     },
     {
       "title": "M4.7 · Southwest Indian Ridge",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5.3 · 86 km SSW of Acajutla, El Salvador",
       "severity": "MOD"
     }
   ],
