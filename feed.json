@@ -1,32 +1,32 @@
 {
-  "updated_at": "2026-12-29 18:41 UTC",
+  "updated_at": "2026-12-29 19:43 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,562.60"
+      "value": "$3,551.90"
     },
     {
       "label": "S&P 500",
-      "value": "7,380.28"
+      "value": "7,386.42"
     },
     {
       "label": "OIL · BRENT",
-      "value": "$87.23"
+      "value": "$87.03"
     },
     {
       "label": "BITCOIN",
-      "value": "$47,853"
+      "value": "$47,753"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 21"
+      "summary": "Wire items: 22"
     },
     {
       "code": "US",
-      "summary": "Wire items: 11"
+      "summary": "Wire items: 14"
     },
     {
       "code": "EU",
@@ -567,7 +567,7 @@
       "title": "Man dies in west Belfast house fire",
       "url": "https://www.bbc.co.uk/news/articles/c6j44nxg4gd8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "17:35 UTC",
+      "time": "18:49 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -696,6 +696,30 @@
       "critical": false
     },
     {
+      "title": "US isolated as UN security council members condemn attack on Cuba",
+      "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
+      "source": "Guardian World",
+      "time": "19:06 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
+      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
+      "source": "Guardian World",
+      "time": "18:57 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
       "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
       "source": "Guardian World",
@@ -707,17 +731,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "Burnham stops short of saying US breached international law with strikes on Cuba",
-      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-      "source": "Guardian World",
-      "time": "14:57 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Divided and evasive: US allies’ response to Cuba attack fails credibility test again",
@@ -744,17 +757,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "Experts and officials question what’s next after Trump’s strikes on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba",
-      "source": "Guardian World",
-      "time": "13:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Extreme snowfall kills at least nine in Kashmir region",
@@ -860,6 +862,76 @@
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/extremely-dangerous-drug-cocktail-happy-water-seized-for-first-time-australia-ntwnfb",
       "source": "Guardian World",
       "time": "04:57 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "UN Security Council members spar over US strike on Cuba, international law",
+      "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "19:15 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Israel joining UNICEF board despite killing over 20,000 children",
+      "url": "https://www.aljazeera.com/news/2026/12/29/israel-joining-unicef-board-despite-killing-over-20000-children?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "19:13 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/us-envoy-likens-cuba-to-houthis-at-emergency-un-meeting?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "18:52 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
+      "url": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "18:51 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "US expands Tesla door handle probe to almost all vehicles in the country",
+      "url": "https://www.aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "18:48 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+      "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "18:43 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1031,74 +1103,8 @@
       "critical": false
     },
     {
-      "title": "Sudan’s army should choose dialogue over confrontation with Ethiopia",
-      "url": "https://www.aljazeera.com/opinions/2026/12/29/sudans-army-should-choose-dialogue-over-confrontation-with-ethiopia?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "14:24 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "13:49 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Aston Villa vs Liverpool: Premier League – Predictions, teams and form",
-      "url": "https://www.aljazeera.com/sports/2026/12/29/aston-villa-liverpool-premier-league-predictions-teams-form?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "13:49 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Russian attacks kill three in Ukraine’s Zaporizhzhia before prisoner swap",
-      "url": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "13:11 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
-      "url": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "13:03 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Avalanche kills four soldiers in Indian-administered Kashmir",
-      "url": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "13:01 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
       "country": "World",
@@ -1108,8 +1114,8 @@
       "critical": false
     },
     {
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
       "country": "World",
@@ -1293,36 +1299,25 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Siemens SIMATIC S7-1500",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15",
-      "source": "CISA Alerts",
-      "time": "12:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     }
   ],
   "countries": [
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 21,
+      "count": 22,
       "alert": true
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 11,
+      "count": 14,
       "alert": true
     },
     {
       "name": "Ukraine",
       "region": "Europe",
-      "count": 7,
+      "count": 6,
       "alert": true
     },
     {
@@ -1346,7 +1341,7 @@
     {
       "name": "China",
       "region": "Asia-Pacific",
-      "count": 4,
+      "count": 3,
       "alert": false
     },
     {
@@ -1449,7 +1444,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 30.0
+      "value": 48.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1622,13 +1617,13 @@
       "level": "GLOBAL"
     },
     {
-      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "level": "CYBER"
     },
     {
-      "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
-      "url": "https://www.cisa.gov/news-events/alerts/2026/12/23/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "level": "CYBER"
     },
     {
@@ -1644,11 +1639,6 @@
     {
       "title": "Inductive Automation Ignition",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "level": "CYBER"
-    },
-    {
-      "title": "Lantronix Inc. EDS5000",
-      "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
       "level": "CYBER"
     }
   ],
@@ -1683,14 +1673,6 @@
     },
     {
       "title": "M5.3 · 86 km SSW of Acajutla, El Salvador",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.7 · 153 km NNW of Caluula, Somalia",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5.1 · 61 km WSW of Ternate, Indonesia",
       "severity": "MOD"
     }
   ],
