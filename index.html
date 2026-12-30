@@ -326,6 +326,13 @@
           <div id="hazList"></div>
           <div id="hazMeta" class="section-meta"></div>
         </div>
+        <div class="card">
+          <h2 data-i18n="fire_title">Active Fires · NASA FIRMS</h2>
+          <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass.</div>
+          <div id="fireSummary" class="meta" style="margin-bottom:6px;"></div>
+          <div id="fireList"></div>
+          <div id="fireMeta" class="section-meta"></div>
+        </div>
       </div>
 
       <div style="display:grid;gap:14px;align-content:start;">
@@ -364,7 +371,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./doomsday.html">Doomsday credits</a>
@@ -394,9 +401,16 @@
         naval_title: 'Ναυτική Παρακολούθηση',
         gov_title: 'Κυβερνητικές Ειδοποιήσεις', haz_title: 'Κίνδυνοι & Σεισμοί',
         haz_note: 'Σεισμοί USGS M4.5+ τελευταίας ημέρας. MOD = μέτριος (M4.5–5.9), HIGH = M6.0+.',
+        fire_title: 'Ενεργές Πυρκαγιές · NASA FIRMS',
+        fire_note: 'Δορυφορικές θερμικές ανιχνεύσεις (VIIRS) ομαδοποιημένες ανά περιοχή, ισχυρότερες πρώτα. Περιλαμβάνουν καύσεις αγρών και gas flares, όχι μόνο δασικές πυρκαγιές· καθυστέρηση ~3 ώρες από τη διέλευση του δορυφόρου.',
+        fire_total: '{n} ανιχνεύσεις (μέτρια/υψηλή εμπιστοσύνη) τις τελευταίες {h} ώρες παγκοσμίως· ισχυρότερες συστάδες:',
+        fire_detections: 'ανιχνεύσεις', fire_latest: 'τελευταία', fire_map: 'χάρτης',
+        fire_unavailable: 'Τα δεδομένα πυρκαγιών δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
+        fire_empty: 'Καμία ισχυρή συστάδα πυρκαγιάς στο τελευταίο 24ωρο.',
+        threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
         feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
@@ -405,10 +419,10 @@
         naval_empty: 'Καμία ναυτική ειδοποίηση στο τρέχον στιγμιότυπο ειδήσεων.',
         threat_basis: 'Άτυπος δείκτης από δημόσιο ADS-B (adsb.fi): {tracked} αεροσκάφη στο στρατιωτικό στιγμιότυπο, {jets} business/VIP jets. Δεν είναι επίσημη προειδοποίηση.',
         threat_basis_generic: 'Άτυπος δείκτης από δημόσια δεδομένα ADS-B (adsb.fi), όχι επίσημη προειδοποίηση. Αναλυτικά στο Doomsday.',
-        threat_composite_note: 'Σύνθετος άτυπος δείκτης: νέα 30%, Doomsday/αεροσκάφη 30%, κυβερνητικές ειδοποιήσεις 20%, σεισμοί 10%, κρίσιμα συστήματα 10%. Η ραδιενέργεια δεν συμμετέχει. Δεν είναι επίσημη προειδοποίηση.',
+        threat_composite_note: 'Σύνθετος άτυπος δείκτης: νέα 30%, Doomsday/αεροσκάφη 30%, κυβερνητικές ειδοποιήσεις 20%, κίνδυνοι 10% (σεισμοί + πυρκαγιές NASA FIRMS όταν υπάρχουν), κρίσιμα συστήματα 10%. Η ραδιενέργεια δεν συμμετέχει. Δεν είναι επίσημη προειδοποίηση.',
         threat_how: 'Πώς βγαίνει το σκορ',
         threat_comp_news: 'Νέα', threat_comp_aircraft: 'Doomsday / αεροσκάφη',
-        threat_comp_alerts: 'Ειδοποιήσεις', threat_comp_hazards: 'Σεισμοί & κίνδυνοι',
+        threat_comp_alerts: 'Ειδοποιήσεις', threat_comp_hazards: 'Κίνδυνοι (σεισμοί & πυρκαγιές)',
         threat_comp_systems: 'Κρίσιμα συστήματα',
         threat_unavailable: 'μη διαθέσιμο — εξαιρέθηκε, τα βάρη ανακατανεμήθηκαν',
         threat_coverage: 'Κάλυψη δεδομένων {n}% ({conf}). Τα μη διαθέσιμα κομμάτια εξαιρούνται αντί να μετρούν ως μηδέν.',
@@ -443,9 +457,16 @@
         naval_title: 'Naval Watch',
         gov_title: 'Government Alerts', haz_title: 'Hazards & Quakes',
         haz_note: 'USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.',
+        fire_title: 'Active Fires · NASA FIRMS',
+        fire_note: 'Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass.',
+        fire_total: '{n} detections (nominal/high confidence) in the last {h} hours worldwide; strongest clusters:',
+        fire_detections: 'detections', fire_latest: 'latest', fire_map: 'map',
+        fire_unavailable: 'Fire data is not available in this snapshot.',
+        fire_empty: 'No strong fire clusters in the last 24 hours.',
+        threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
         feed_stale: 'STALE FEED — data may not be current',
         feed_unavailable: 'Feed unavailable — old values are not shown as current.',
@@ -454,10 +475,10 @@
         naval_empty: 'No naval alerts in the current news snapshot.',
         threat_basis: 'Informal indicator from public ADS-B (adsb.fi): {tracked} aircraft in the military snapshot, {jets} business/VIP jets. Not an official warning.',
         threat_basis_generic: 'Informal indicator from public ADS-B data (adsb.fi), not an official warning. Details on the Doomsday page.',
-        threat_composite_note: 'Informal composite indicator: news 30%, Doomsday/aircraft 30%, government alerts 20%, hazards/quakes 10%, critical systems 10%. Radiation is not included. Not an official warning.',
+        threat_composite_note: 'Informal composite indicator: news 30%, Doomsday/aircraft 30%, government alerts 20%, hazards 10% (quakes + NASA FIRMS fires when available), critical systems 10%. Radiation is not included. Not an official warning.',
         threat_how: 'How this score is made',
         threat_comp_news: 'News', threat_comp_aircraft: 'Doomsday / aircraft',
-        threat_comp_alerts: 'Government alerts', threat_comp_hazards: 'Hazards & quakes',
+        threat_comp_alerts: 'Government alerts', threat_comp_hazards: 'Hazards (quakes & fires)',
         threat_comp_systems: 'Critical systems',
         threat_unavailable: 'unavailable — excluded, weights renormalised',
         threat_coverage: 'Data coverage {n}% ({conf}). Unavailable components are excluded rather than scored as zero.',
@@ -478,7 +499,7 @@
     const EMPTY_FEED = {
       updated_at: '', threat_level: '', threat: null, markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
-      hazards: [], doomsday: {}, section_status: {}
+      hazards: [], fires: null, doomsday: {}, section_status: {}
     };
 
     let lang = localStorage.getItem('mw_lang') ||
@@ -616,6 +637,16 @@
               .replace('{tracked}', a.tracked_total ?? '—')
               .replace('{jets}', a.business_jets ?? '—')
               .replace('{level}', a.doomsday_level || '—');
+          } else if (d.top && d.top.frp_sum != null) {
+            const text = t().threat_fire_driver
+              .replace('{frp}', d.top.frp_sum)
+              .replace('{n}', d.top.detections ?? '—')
+              .replace('{lat}', d.top.lat ?? '—')
+              .replace('{lon}', d.top.lon ?? '—');
+            const linked = d.top.url
+              ? `<a href="${safeUrl(d.top.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
+              : esc(text);
+            extra = ` — ${linked} (NASA FIRMS)`;
           } else if (d.top && d.top.title) {
             const title = d.top.url
               ? `<a href="${safeUrl(d.top.url)}" target="_blank" rel="noopener noreferrer">${esc(d.top.title)}</a>`
@@ -724,6 +755,32 @@
           <span class="badge">${esc(h.severity || '')}</span></div>`;
       });
       sectionMeta('hazMeta', 'hazards', 'USGS');
+
+      const fires = feedData.fires;
+      const fireSummary = document.getElementById('fireSummary');
+      if (fires && Array.isArray(fires.clusters)) {
+        fireSummary.textContent = t().fire_total
+          .replace('{n}', (fires.total_detections ?? 0).toLocaleString())
+          .replace('{h}', fires.window_hours ?? 24);
+        renderList('fireList', fires.clusters, (c) => {
+          const lat = typeof c.lat === 'number' ? `${Math.abs(c.lat).toFixed(2)}°${c.lat >= 0 ? 'N' : 'S'}` : '—';
+          const lon = typeof c.lon === 'number' ? `${Math.abs(c.lon).toFixed(2)}°${c.lon >= 0 ? 'E' : 'W'}` : '—';
+          const when = c.latest_at ? fmtDate({ published_at: c.latest_at }) : '';
+          const sub = [
+            `${c.detections ?? '—'} ${t().fire_detections}`,
+            when ? `${t().fire_latest} ${when}` : '',
+          ].filter(Boolean).join(' · ');
+          const coords = c.map_url
+            ? `<a href="${safeUrl(c.map_url)}" target="_blank" rel="noopener noreferrer">${esc(lat)}, ${esc(lon)} (${esc(t().fire_map)})</a>`
+            : `${esc(lat)}, ${esc(lon)}`;
+          return `<div class="row"><span>${coords}<div class="meta">${esc(sub)}</div></span>
+            <span class="badge">${esc(c.frp_sum ?? '—')} MW FRP</span></div>`;
+        }, t().fire_empty);
+      } else {
+        fireSummary.textContent = '';
+        renderList('fireList', [], null, t().fire_unavailable);
+      }
+      sectionMeta('fireMeta', 'fires', 'NASA FIRMS · VIIRS NOAA-20/21');
 
       renderList('sysList', feedData.systems, (s) => {
         const st = (s.status || 'unknown').toLowerCase();

@@ -1,4 +1,7 @@
+import csv
+import io
 import json
+import math
 import os
 import re
 import time
@@ -560,6 +563,142 @@ def load_hazards():
     return hazards
 
 
+FIRMS_SENSORS = ("VIIRS_NOAA20_NRT", "VIIRS_NOAA21_NRT")
+FIRMS_AREA_URL = (
+    "https://firms.modaps.eosdis.nasa.gov/api/area/csv/"
+    "{key}/{sensor}/world/1"
+)
+
+
+def _parse_firms_csv(text):
+    """Parse one FIRMS area CSV response into kept detections.
+
+    Returns None when the response is not a FIRMS CSV at all (e.g. the
+    plain-text "Invalid MAP_KEY." error), else a list (possibly empty)
+    of nominal/high-confidence detections.
+    """
+    if not text or "latitude" not in text[:512]:
+        return None
+    detections = []
+    try:
+        reader = csv.DictReader(io.StringIO(text))
+        if not reader.fieldnames or "latitude" not in reader.fieldnames:
+            return None
+        for row in reader:
+            confidence = (row.get("confidence") or "").strip().lower()
+            if confidence not in ("n", "h", "nominal", "high"):
+                continue
+            try:
+                lat = float(row["latitude"])
+                lon = float(row["longitude"])
+                frp = float(row.get("frp") or 0)
+            except (TypeError, ValueError, KeyError):
+                continue
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180) or frp < 0:
+                continue
+            acquired = None
+            acq_date = (row.get("acq_date") or "").strip()
+            # acq_time is HHMM with leading zeros dropped ("1", "631").
+            acq_time = (row.get("acq_time") or "").strip().zfill(4)
+            try:
+                acquired = datetime.strptime(
+                    f"{acq_date} {acq_time}", "%Y-%m-%d %H%M"
+                ).replace(tzinfo=timezone.utc)
+            except ValueError:
+                acquired = None
+            detections.append({
+                "lat": lat, "lon": lon, "frp": frp, "acquired": acquired,
+            })
+    except Exception:
+        return None
+    return detections
+
+
+def _cluster_fires(detections):
+    """Aggregate detections into 0.5-degree grid clusters, strongest first."""
+    cells = {}
+    for det in detections:
+        key = (math.floor(det["lat"] * 2) / 2, math.floor(det["lon"] * 2) / 2)
+        cell = cells.setdefault(key, {
+            "detections": 0, "frp_sum": 0.0, "frp_max": 0.0,
+            "latest": None, "w_lat": 0.0, "w_lon": 0.0,
+            "sum_lat": 0.0, "sum_lon": 0.0,
+        })
+        cell["detections"] += 1
+        cell["frp_sum"] += det["frp"]
+        cell["frp_max"] = max(cell["frp_max"], det["frp"])
+        cell["w_lat"] += det["lat"] * det["frp"]
+        cell["w_lon"] += det["lon"] * det["frp"]
+        cell["sum_lat"] += det["lat"]
+        cell["sum_lon"] += det["lon"]
+        if det["acquired"] and (cell["latest"] is None or det["acquired"] > cell["latest"]):
+            cell["latest"] = det["acquired"]
+
+    clusters = []
+    for cell in cells.values():
+        if cell["frp_sum"] > 0:
+            lat = cell["w_lat"] / cell["frp_sum"]
+            lon = cell["w_lon"] / cell["frp_sum"]
+        else:
+            lat = cell["sum_lat"] / cell["detections"]
+            lon = cell["sum_lon"] / cell["detections"]
+        lat, lon = round(lat, 3), round(lon, 3)
+        clusters.append({
+            "lat": lat,
+            "lon": lon,
+            "detections": cell["detections"],
+            "frp_sum": round(cell["frp_sum"], 1),
+            "frp_max": round(cell["frp_max"], 1),
+            "latest_at": (
+                cell["latest"].isoformat().replace("+00:00", "Z")
+                if cell["latest"] else None
+            ),
+            "map_url": (
+                f"https://www.openstreetmap.org/?mlat={lat:.4f}&mlon={lon:.4f}"
+                f"#map=8/{lat:.4f}/{lon:.4f}"
+            ),
+        })
+    clusters.sort(key=lambda c: c["frp_sum"], reverse=True)
+    return clusters[:10]
+
+
+def load_fires():
+    """NASA FIRMS active-fire clusters for the last 24h, or None.
+
+    Returns None when no FIRMS_MAP_KEY is configured or every sensor
+    failed; one working sensor is enough. Raw detections (tens of
+    thousands worldwide) are aggregated here and never written to the
+    feed. The key travels in the URL path, so URLs are never logged.
+    """
+    key = os.environ.get("FIRMS_MAP_KEY", "").strip()
+    if not key:
+        return None
+    detections = []
+    sensors_ok = []
+    for sensor in FIRMS_SENSORS:
+        try:
+            text = fetch_text(
+                FIRMS_AREA_URL.format(key=key, sensor=sensor), timeout=60
+            )
+        except Exception:
+            continue
+        parsed = _parse_firms_csv(text)
+        if parsed is None:
+            continue
+        sensors_ok.append(sensor)
+        detections.extend(parsed)
+    if not sensors_ok:
+        return None
+    return {
+        "source": "NASA FIRMS (VIIRS NOAA-20/21)",
+        "sensors": sensors_ok,
+        "window_hours": 24,
+        "total_detections": len(detections),
+        "clusters": _cluster_fires(detections),
+        "generated_at": iso_now(),
+    }
+
+
 def check_statuspage(url: str):
     """Return (status, detail) from a Statuspage-style JSON endpoint."""
     last_err = None
@@ -722,7 +861,8 @@ def load_aircraft_and_doomsday():
 # The Doomsday page level stays aircraft-only with its original thresholds.
 # The dashboard headline is a weighted composite of five components, each
 # scored 0-100: News 30%, Doomsday/aircraft 30%, Government alerts 20%,
-# Hazards & quakes 10%, Critical systems 10%. Radiation is deliberately not
+# Hazards 10% (earthquakes + NASA FIRMS active fires), Critical systems
+# 10%. Radiation is deliberately not
 # part of the composite. Missing/stale components are excluded and the
 # remaining weights renormalised, with coverage reported — missing data is
 # never silently scored as zero.
@@ -1041,7 +1181,64 @@ def score_alerts(gov_alerts, reference):
     return score, drivers, len(scored)
 
 
-def score_hazards(hazards, reference):
+def score_fires(fires, reference):
+    """0-100 fire score from FIRMS clusters, or (None, None, 0).
+
+    Per-cluster points follow total FRP (fire radiative power, MW):
+    50 MW -> 2, 200 -> 6, 500 -> 14, 1500 -> 28, 5000 -> 50,
+    10000 -> 65, with a mild age decay on the cluster's latest
+    detection. Points are summed with strong diminishing returns
+    (rank decay 0.65) and saturated, so widespread routine
+    agricultural burning (many small clusters) stays low while one
+    extreme cluster (~5000 MW) scores ~76 and several extreme
+    clusters approach 100. A single notable ~500 MW cluster scores
+    ~33 before the hazards blend.
+    """
+    if not fires:
+        return None, None, 0
+    clusters = fires.get("clusters") or []
+    points = []
+    strong = 0
+    for cluster in clusters:
+        frp = cluster.get("frp_sum")
+        if not isinstance(frp, (int, float)) or frp <= 0:
+            continue
+        if frp >= 500:
+            strong += 1
+        base = _piecewise(frp, [
+            (0, 0), (50, 2), (200, 6), (500, 14),
+            (1500, 28), (5000, 50), (10000, 65),
+        ])
+        latest = cluster.get("latest_at")
+        if latest:
+            age_h = (reference - _parse_ref_time(latest)).total_seconds() / 3600.0
+            decay = 0.5 ** (max(0.0, age_h) / 36.0) if age_h <= 48 else 0.0
+        else:
+            decay = 0.8
+        if decay > 0:
+            points.append(base * decay)
+    if not points:
+        return 0.0, None, strong
+    score = _saturating(_diminishing_sum(points, rank_decay=0.65), scale=35.0)
+    top = max(clusters, key=lambda c: c.get("frp_sum") or 0)
+    driver = {
+        "title": (
+            f"Active fires (NASA FIRMS): top cluster "
+            f"{top.get('frp_sum')} MW FRP, {top.get('detections')} detections "
+            f"at {top.get('lat')}, {top.get('lon')}"
+        ),
+        "url": top.get("map_url"),
+        "source": "NASA FIRMS",
+        "frp_sum": top.get("frp_sum"),
+        "detections": top.get("detections"),
+        "lat": top.get("lat"),
+        "lon": top.get("lon"),
+        "points": round(score, 1),
+    }
+    return score, driver, strong
+
+
+def score_hazards(hazards, reference, fires=None, quakes_available=True):
     scored = []
     for item in hazards or []:
         mag = item.get("magnitude")
@@ -1065,13 +1262,37 @@ def score_hazards(hazards, reference):
             "magnitude": mag, "points": base * decay,
         })
     raw = _diminishing_sum([s["points"] for s in scored], rank_decay=0.7)
-    score = _saturating(raw, scale=50.0)
+    quake_score = _saturating(raw, scale=50.0)
     drivers = [
         {"title": s["title"], "url": s["url"], "magnitude": s["magnitude"],
          "points": round(s["points"], 1)}
         for s in sorted(scored, key=lambda x: x["points"], reverse=True)[:3]
     ]
-    return score, drivers, len(scored)
+
+    # Fires live inside the existing Hazards 10%: 65% quakes, 35% fires
+    # when FIRMS data is available. Without fires the score is exactly
+    # the previous quake-only value; without quakes it is fires-only
+    # rather than scoring the missing source as zero.
+    fire_score, fire_driver, strong_clusters = score_fires(fires, reference)
+    detail = {
+        "quake_score": round(quake_score, 1) if quakes_available else None,
+        "fire_score": round(fire_score, 1) if fire_score is not None else None,
+        "fires_available": fire_score is not None,
+        "strong_fire_clusters": strong_clusters,
+    }
+    if fire_score is None:
+        return quake_score, drivers, len(scored), detail
+    if not quakes_available:
+        score = fire_score
+    else:
+        score = 0.65 * quake_score + 0.35 * fire_score
+    if fire_driver:
+        # Whichever side contributes more to the blend leads the drivers.
+        if not quakes_available or 0.35 * fire_score >= 0.65 * quake_score:
+            drivers = [fire_driver] + drivers[:2]
+        else:
+            drivers = drivers[:2] + [fire_driver]
+    return score, drivers, len(scored), detail
 
 
 def score_systems(systems, reference):
@@ -1102,7 +1323,7 @@ def score_systems(systems, reference):
 
 
 def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
-                   availability=None, reference=None):
+                   availability=None, reference=None, fires=None):
     """Composite threat score with renormalisation over available parts.
 
     availability maps component name -> bool. When omitted, a component is
@@ -1117,7 +1338,7 @@ def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
             "aircraft": bool((doomsday or {}).get("tracked_total")
                              or (doomsday or {}).get("military")),
             "alerts": bool(gov_alerts),
-            "hazards": bool(hazards),
+            "hazards": hazards is not None or fires is not None,
             "systems": bool(systems),
         }
 
@@ -1136,9 +1357,14 @@ def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
         raw_scores["alerts"] = score
         details["alerts"] = {"drivers": drivers, "alerts_scored": count}
     if availability.get("hazards"):
-        score, drivers, count = score_hazards(hazards, reference)
+        score, drivers, count, hazard_detail = score_hazards(
+            hazards, reference, fires=fires,
+            quakes_available=hazards is not None,
+        )
         raw_scores["hazards"] = score
-        details["hazards"] = {"drivers": drivers, "hazards_scored": count}
+        details["hazards"] = {
+            "drivers": drivers, "hazards_scored": count, **hazard_detail,
+        }
     if availability.get("systems"):
         score, drivers, count = score_systems(systems, reference)
         raw_scores["systems"] = score
@@ -1219,7 +1445,8 @@ def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
         "methodology": (
             "Composite of news severity (30%), Doomsday/aircraft incl. "
             "seasonally adjusted business/VIP jets (30%), government alerts "
-            "(20%), hazards/quakes (10%) and critical systems (10%). "
+            "(20%), hazards (10%: earthquakes 65% + NASA FIRMS active "
+            "fires 35% when available) and critical systems (10%). "
             "Radiation is not included. Missing/stale components are "
             "excluded and weights renormalised, with the score capped "
             "below Level 4 under 70% coverage and below Level 3 under 40%. "
@@ -1293,6 +1520,14 @@ def main():
         hazards, hazards_status = hazards_raw, {"as_of": generated_at, "stale": False}
     else:
         hazards, hazards_status = choose(None, "hazards")
+    fires_raw = load_fires()
+    if fires_raw is not None:
+        fires, fires_status = fires_raw, {"as_of": generated_at, "stale": False}
+    elif previous.get("fires"):
+        fires = previous["fires"]
+        fires_status = {"as_of": prev_at, "stale": True}
+    else:
+        fires, fires_status = None, {"as_of": prev_at, "stale": True}
     systems_raw = load_systems()
     systems, systems_status = choose(systems_raw, "systems")
     radiation, radiation_status = choose(load_radiation(), "radiation")
@@ -1314,12 +1549,13 @@ def main():
     # failed this run are excluded (weights renormalised), not scored
     # from stale previous data.
     threat = compute_threat(
-        wire, gov_alerts, hazards, systems, doomsday,
+        wire, gov_alerts, hazards_raw, systems, doomsday,
+        fires=fires_raw,
         availability={
             "news": bool(wire_raw),
             "aircraft": mil_ok,
             "alerts": bool(gov_raw),
-            "hazards": hazards_raw is not None,
+            "hazards": hazards_raw is not None or fires_raw is not None,
             "systems": bool(systems_raw) and any(
                 (s.get("status") or "").lower() != "unknown" for s in systems_raw
             ),
@@ -1357,6 +1593,7 @@ def main():
         "naval": naval,
         "gov_alerts": gov_alerts,
         "hazards": hazards,
+        "fires": fires,
         "doomsday": doomsday,
         "section_status": {
             "wire": wire_status,
@@ -1367,6 +1604,7 @@ def main():
             "naval": naval_status,
             "gov_alerts": gov_status,
             "hazards": hazards_status,
+            "fires": fires_status,
         },
     }
 
