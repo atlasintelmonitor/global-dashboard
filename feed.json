@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 16:29 UTC",
-  "generated_at": "2026-12-30T16:29:47.925733Z",
+  "updated_at": "2026-12-30 16:39 UTC",
+  "generated_at": "2026-12-30T16:38:49.967265Z",
   "threat_level": "LEVEL 2 · ELEVATED",
   "threat": {
-    "score": 39.2,
+    "score": 35.7,
     "level_number": 2,
     "level": "LEVEL 2 · ELEVATED",
     "weights": {
@@ -17,20 +17,20 @@
       "news": {
         "weight": 30,
         "available": true,
-        "score": 51.1,
-        "contribution": 15.3,
+        "score": 50.8,
+        "contribution": 21.8,
         "drivers": [
           {
             "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
             "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
             "source": "BBC World",
-            "points": 13.9
+            "points": 13.8
           },
           {
             "title": "Germany questions legality of US strikes on Cuba",
             "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
             "source": "Al Jazeera",
-            "points": 11.0
+            "points": 10.9
           },
           {
             "title": "Israel joining UNICEF board despite killing more than 20,000 children",
@@ -43,41 +43,33 @@
       },
       "aircraft": {
         "weight": 30,
-        "available": true,
-        "score": 46.9,
-        "contribution": 14.1,
-        "tracked_total": 208,
-        "business_jets": 4,
-        "tracked_score": 66.6,
-        "jets_score_raw": 41.7,
-        "jets_score_adjusted": 22.9,
-        "seasonal_factor": 0.55,
-        "seasonal_window": "christmas_new_year",
-        "doomsday_level": "LEVEL 3 · GUARDED"
+        "available": false,
+        "score": null,
+        "contribution": 0.0
       },
       "alerts": {
         "weight": 20,
         "available": true,
-        "score": 20.5,
-        "contribution": 4.1,
+        "score": 20.4,
+        "contribution": 5.8,
         "drivers": [
           {
             "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
             "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
             "source": "CISA",
-            "points": 5.3
+            "points": 5.2
           },
           {
             "title": "Green forest fire notification in Central African Republic",
             "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034798",
             "source": "GDACS",
-            "points": 3.0
+            "points": 2.9
           },
           {
             "title": "Green forest fire notification in Australia",
             "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796",
             "source": "GDACS",
-            "points": 3.0
+            "points": 2.9
           }
         ],
         "alerts_scored": 6
@@ -85,14 +77,14 @@
       "hazards": {
         "weight": 10,
         "available": true,
-        "score": 43.1,
-        "contribution": 4.3,
+        "score": 42.9,
+        "contribution": 6.1,
         "drivers": [
           {
             "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
             "magnitude": 6,
-            "points": 19.3
+            "points": 19.2
           },
           {
             "title": "M5.1 · 88 km S of Lata, Solomon Islands",
@@ -113,7 +105,7 @@
         "weight": 10,
         "available": true,
         "score": 14.0,
-        "contribution": 1.4,
+        "contribution": 2.0,
         "drivers": [
           {
             "title": "Cloudflare",
@@ -128,45 +120,40 @@
     "drivers": [
       {
         "component": "news",
-        "contribution": 15.3,
-        "score": 51.1,
+        "contribution": 21.8,
+        "score": 50.8,
         "top": {
           "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
           "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
           "source": "BBC World",
-          "points": 13.9
+          "points": 13.8
         }
       },
       {
-        "component": "aircraft",
-        "contribution": 14.1,
-        "score": 46.9
-      },
-      {
         "component": "hazards",
-        "contribution": 4.3,
-        "score": 43.1,
+        "contribution": 6.1,
+        "score": 42.9,
         "top": {
           "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
           "magnitude": 6,
-          "points": 19.3
+          "points": 19.2
         }
       },
       {
         "component": "alerts",
-        "contribution": 4.1,
-        "score": 20.5,
+        "contribution": 5.8,
+        "score": 20.4,
         "top": {
           "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
           "source": "CISA",
-          "points": 5.3
+          "points": 5.2
         }
       },
       {
         "component": "systems",
-        "contribution": 1.4,
+        "contribution": 2.0,
         "score": 14.0,
         "top": {
           "title": "Cloudflare",
@@ -176,19 +163,19 @@
         }
       }
     ],
-    "coverage_pct": 100,
-    "confidence": "high",
+    "coverage_pct": 70,
+    "confidence": "medium",
     "capped_by_coverage": false,
     "seasonal": {
-      "window": "christmas_new_year",
-      "factor": 0.55,
-      "business_jets": 4,
-      "jets_score_raw": 41.7,
-      "jets_score_adjusted": 22.9,
+      "window": null,
+      "factor": 1.0,
+      "business_jets": null,
+      "jets_score_raw": null,
+      "jets_score_adjusted": null,
       "note": "Calendar adjustment only (Christmas/New Year travel dampening); no historical jet-count baseline exists yet."
     },
     "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards/quakes (10%) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
-    "generated_at": "2026-12-30T16:29:47.925733Z"
+    "generated_at": "2026-12-30T16:38:49.967265Z"
   },
   "markets": [
     {
@@ -200,10 +187,10 @@
     },
     {
       "label": "S&P 500",
-      "value": "7,351.86",
+      "value": "7,349.83",
       "source": "Yahoo Finance",
-      "change_pct": -0.56,
-      "as_of": "2026-12-30T16:29:48Z"
+      "change_pct": -0.59,
+      "as_of": "2026-12-30T16:38:49Z"
     },
     {
       "label": "OIL · BRENT",
@@ -214,11 +201,11 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$48,809",
+      "value": "$48,765",
       "source": "CoinGecko",
-      "change_pct": 1.44,
+      "change_pct": 1.42,
       "change_basis": "24h",
-      "as_of": "2026-12-30T16:29:25Z"
+      "as_of": "2026-12-30T16:38:29Z"
     }
   ],
   "briefs": [
@@ -1858,112 +1845,112 @@
       "name": "Cloudflare",
       "status": "degraded",
       "url": "https://www.cloudflarestatus.com",
-      "checked_at": "2026-12-30T16:29:49.355961Z",
+      "checked_at": "2026-12-30T16:38:52.322587Z",
       "detail": "Partially Degraded Service"
     },
     {
       "name": "GitHub",
       "status": "operational",
       "url": "https://www.githubstatus.com",
-      "checked_at": "2026-12-30T16:29:49.536290Z",
+      "checked_at": "2026-12-30T16:38:52.608818Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "OpenAI",
       "status": "operational",
       "url": "https://status.openai.com",
-      "checked_at": "2026-12-30T16:29:49.728916Z",
+      "checked_at": "2026-12-30T16:38:52.859492Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Discord",
       "status": "operational",
       "url": "https://discordstatus.com",
-      "checked_at": "2026-12-30T16:29:49.958946Z",
+      "checked_at": "2026-12-30T16:38:53.140426Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Reddit",
       "status": "operational",
       "url": "https://www.redditstatus.com",
-      "checked_at": "2026-12-30T16:29:50.148576Z",
+      "checked_at": "2026-12-30T16:38:53.466660Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "DigitalOcean",
       "status": "operational",
       "url": "https://status.digitalocean.com",
-      "checked_at": "2026-12-30T16:29:50.393153Z",
+      "checked_at": "2026-12-30T16:38:53.700513Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Atlassian",
       "status": "operational",
       "url": "https://status.atlassian.com",
-      "checked_at": "2026-12-30T16:29:50.565120Z",
+      "checked_at": "2026-12-30T16:38:53.969266Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Zoom",
       "status": "operational",
       "url": "https://status.zoom.us",
-      "checked_at": "2026-12-30T16:29:51.009043Z",
+      "checked_at": "2026-12-30T16:38:54.501198Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Vercel",
       "status": "operational",
       "url": "https://www.vercel-status.com",
-      "checked_at": "2026-12-30T16:29:51.243617Z",
+      "checked_at": "2026-12-30T16:38:54.875072Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Microsoft 365",
       "status": "operational",
       "url": "https://status.cloud.microsoft/",
-      "checked_at": "2026-12-30T16:29:51.286169Z",
+      "checked_at": "2026-12-30T16:38:55.043017Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Microsoft Azure",
       "status": "operational",
       "url": "https://azure.status.microsoft/",
-      "checked_at": "2026-12-30T16:29:51.574807Z",
+      "checked_at": "2026-12-30T16:38:55.247271Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Meta",
       "status": "operational",
       "url": "https://metastatus.com/",
-      "checked_at": "2026-12-30T16:29:51.603694Z",
+      "checked_at": "2026-12-30T16:38:55.354410Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Google Workspace",
       "status": "operational",
       "url": "https://www.google.com/appsstatus/dashboard/",
-      "checked_at": "2026-12-30T16:29:51.627038Z",
+      "checked_at": "2026-12-30T16:38:55.420173Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "AWS",
       "status": "operational",
       "url": "https://health.aws.amazon.com/health/status",
-      "checked_at": "2026-12-30T16:29:51.703852Z",
+      "checked_at": "2026-12-30T16:38:55.701445Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "USGS Quakes",
       "status": "operational",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
-      "checked_at": "2026-12-30T16:29:51.721695Z",
+      "checked_at": "2026-12-30T16:38:55.752697Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "ADSB.fi",
       "status": "operational",
       "url": "https://opendata.adsb.fi/api/v2/mil",
-      "checked_at": "2026-12-30T16:29:51.871085Z",
+      "checked_at": "2026-12-30T16:38:55.950874Z",
       "detail": "HTTP reachability check only"
     }
   ],
@@ -2897,35 +2884,35 @@
   },
   "section_status": {
     "wire": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "markets": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "systems": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "radiation": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "military": {
       "as_of": "2026-12-30T16:29:47.925733Z",
-      "stale": false
+      "stale": true
     },
     "naval": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "gov_alerts": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     },
     "hazards": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": false
     }
   }
