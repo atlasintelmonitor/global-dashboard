@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30 12:43 UTC",
+  "updated_at": "2026-12-30 13:52 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,539.50"
+      "value": "$3,537.30"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$85.10"
+      "value": "$85.49"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,668"
+      "value": "$48,677"
     }
   ],
   "briefs": [
@@ -30,11 +30,11 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 40"
+      "summary": "Wire items: 43"
     },
     {
       "code": "RU",
-      "summary": "Wire items: 6"
+      "summary": "Wire items: 5"
     }
   ],
   "wire": [
@@ -64,9 +64,20 @@
       "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "11:29 UTC",
+      "time": "13:14 UTC",
       "country": "Ukraine",
       "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Gucci owner shares fall after its boss said they 'milk' big spenders 'like cows'",
+      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "13:27 UTC",
+      "country": "World",
+      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -83,12 +94,12 @@
       "critical": false
     },
     {
-      "title": "Resident investigated after eight killed in German building collapse",
-      "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+      "title": "New Dune film to be released in China despite cancellation of premiere",
+      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "11:30 UTC",
-      "country": "Germany",
-      "region": "Europe",
+      "time": "12:51 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -105,10 +116,10 @@
       "critical": false
     },
     {
-      "title": "The end of the world? Why some experts are worried - and others aren't",
-      "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
+      "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "01:03 UTC",
+      "time": "11:56 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -116,12 +127,12 @@
       "critical": false
     },
     {
-      "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+      "title": "Resident investigated after eight killed in German building collapse",
+      "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "11:56 UTC",
-      "country": "World",
-      "region": "Global",
+      "time": "11:30 UTC",
+      "country": "Germany",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -149,10 +160,10 @@
       "critical": false
     },
     {
-      "title": "Adoption rights campaigner Philomena Lee dies",
+      "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
       "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "09:54 UTC",
+      "time": "13:03 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -237,23 +248,12 @@
       "critical": false
     },
     {
-      "title": "Serbia's student-led movement declares victory in presidential election",
-      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "title": "Watch: Combining life on Kyiv's front line and backstage at the ballet",
+      "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "03:10 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "11:22 UTC",
-      "country": "World",
-      "region": "Global",
+      "time": "13:02 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -308,6 +308,17 @@
       "source": "BBC Europe",
       "time": "16:09 UTC",
       "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "03:10 UTC",
+      "country": "Europe",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -393,6 +404,17 @@
       "critical": false
     },
     {
+      "title": "A Ukrainian's double life as a stage director and air defence volunteer",
+      "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "13:02 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
       "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
@@ -415,17 +437,6 @@
       "critical": false
     },
     {
-      "title": "'We wish it could last longer' - Ukrainians enjoy calm during ceasefire",
-      "url": "https://www.bbc.co.uk/news/videos/c8e33y26x5ezo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "12:22 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "New UK-funded French task force to target small boat crossings from remote spots",
       "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -437,10 +448,10 @@
       "critical": false
     },
     {
-      "title": "Man charged with murder of woman in Dulwich",
+      "title": "Man charged with murder of his mother in Dulwich",
       "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "10:28 UTC",
+      "time": "13:12 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -690,15 +701,30 @@
       "critical": false
     },
     {
-      "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+      "title": "Germany joins growing international criticism of US attack on Cuba, warns against dividing world into ‘spheres of influence’ – live updates",
       "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
       "source": "Guardian World",
-      "time": "12:12 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
+      "time": "13:38 UTC",
+      "country": "Germany",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Pope raises concern over welfare of Cuban people after US attack",
+      "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+      "source": "Guardian World",
+      "time": "13:02 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say",
@@ -731,17 +757,6 @@
       "time": "21:03 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
-      "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
-      "source": "Guardian World",
-      "time": "20:16 UTC",
-      "country": "United States",
-      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -852,6 +867,50 @@
       "time": "08:56 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Train crashes into SUV stuck on railway tracks in New York",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/train-crashes-into-suv-stuck-on-railway-tracks-in-new-york?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "13:13 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Santos goalkeeper Diogenes dies aged 25 after speedboat accident in Brazil",
+      "url": "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "13:10 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "How 2027 will be ‘year of the machines’ with fewer jobs for Brits: Report",
+      "url": "https://www.aljazeera.com/news/2026/12/30/how-2027-will-be-year-of-the-machines-with-fewer-jobs-for-brits-report?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "12:53 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "German police suspect Leverkusen explosion that killed eight was deliberate",
+      "url": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "12:49 UTC",
+      "country": "Germany",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1011,7 +1070,7 @@
       "critical": false
     },
     {
-      "title": "Two US fighter jets collide on airport runway",
+      "title": "Fire breaks out as fighter jets collide on US airport runway",
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/two-fighter-jets-collide-on-airport-runway?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "08:43 UTC",
@@ -1028,50 +1087,6 @@
       "time": "08:23 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "In 2026, everyone could block and no one could build",
-      "url": "https://www.aljazeera.com/opinions/2026/12/30/in-2026-everyone-could-block-and-no-one-could-build?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "08:09 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Dune to show in China after premiere cancelled over Dalai Lama row",
-      "url": "https://www.aljazeera.com/news/2026/12/30/dune-to-show-in-china-after-premiere-cancelled-over-dalai-lama-row?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "08:07 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Turkiye says Russian-made S-400 missile systems have left the country",
-      "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "08:06 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Israel considers 427 new settlement homes in occupied West Bank",
-      "url": "https://www.aljazeera.com/news/2026/12/30/israel-considers-427-new-settlement-homes-in-occupied-west-bank?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:59 UTC",
-      "country": "Israel",
-      "region": "Middle East",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1291,14 +1306,8 @@
     {
       "name": "Ukraine",
       "region": "Europe",
-      "count": 6,
+      "count": 8,
       "alert": true
-    },
-    {
-      "name": "Russia",
-      "region": "Europe",
-      "count": 6,
-      "alert": false
     },
     {
       "name": "China",
@@ -1307,10 +1316,16 @@
       "alert": false
     },
     {
-      "name": "Israel",
-      "region": "Middle East",
+      "name": "Russia",
+      "region": "Europe",
       "count": 5,
       "alert": false
+    },
+    {
+      "name": "Germany",
+      "region": "Europe",
+      "count": 4,
+      "alert": true
     },
     {
       "name": "Europe",
@@ -1319,15 +1334,15 @@
       "alert": false
     },
     {
-      "name": "France",
-      "region": "Europe",
-      "count": 3,
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 4,
       "alert": false
     },
     {
-      "name": "Germany",
+      "name": "France",
       "region": "Europe",
-      "count": 2,
+      "count": 3,
       "alert": false
     },
     {
@@ -1549,6 +1564,11 @@
   ],
   "gov_alerts": [
     {
+      "title": "Green earthquake (Magnitude 6M, Depth:186.875km) in Argentina 30/12/2026 13:08 UTC, Few people affected in MMI IV.",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1585181",
+      "level": "GLOBAL"
+    },
+    {
       "title": "Green forest fire notification in Australia",
       "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796",
       "level": "GLOBAL"
@@ -1571,11 +1591,6 @@
     {
       "title": "Green earthquake (Magnitude 5.7M, Depth:10km) in Papua New Guinea 27/12/2026 21:43 UTC, Few people affected in MMI III.",
       "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584679",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green earthquake (Magnitude 5.8M, Depth:10km) in Bismarck Sea 27/12/2026 21:29 UTC, [unknown].",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584676",
       "level": "GLOBAL"
     },
     {
@@ -1606,6 +1621,10 @@
   ],
   "hazards": [
     {
+      "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
+      "severity": "HIGH"
+    },
+    {
       "title": "M5.1 · 88 km S of Lata, Solomon Islands",
       "severity": "MOD"
     },
@@ -1627,10 +1646,6 @@
     },
     {
       "title": "M4.5 · Bonin Islands, Japan region",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5.3 · 48 km E of ‘Ohonua, Tonga",
       "severity": "MOD"
     }
   ],
