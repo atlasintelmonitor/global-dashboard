@@ -240,6 +240,32 @@
       justify-content: space-between;
     }
 
+    .brief-lines { margin: 0; padding-left: 18px; font-size: 0.86rem; }
+    .brief-lines li { margin-bottom: 5px; overflow-wrap: anywhere; }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .panel-head h2 { margin: 0; }
+    .near-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .near-controls input, .near-controls select {
+      background: var(--panel-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 7px 9px; font-family: inherit; font-size: 0.8rem; min-height: 40px;
+    }
+    .near-controls input:focus-visible, .near-controls select:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    .near-name { flex: 1 1 130px; min-width: 0; }
+    .near-coord { width: 104px; }
+    .near-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .near-chip { display: inline-flex; align-items: stretch; }
+    .near-chip button { border-radius: 6px 0 0 6px; }
+    .near-chip button.near-del { border-radius: 0 6px 6px 0; border-left: 0; padding: 7px 8px; color: var(--muted); }
+    .near-chip.active button { border-color: var(--accent); color: var(--accent); }
+    .near-msg { color: var(--warn); font-size: 0.8rem; margin-bottom: 8px; }
+    .near-dist { font-weight: 700; white-space: nowrap; }
+
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -283,6 +309,43 @@
       <div class="meta" style="text-align:right;">
         <a href="./feed.json">feed.json</a>
         <div id="updatedMeta"></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card" id="dailyBriefCard">
+        <div class="panel-head">
+          <h2 data-i18n="daily_title">Daily Brief</h2>
+          <button id="copyBriefBtn" type="button" data-i18n="daily_copy">Copy brief</button>
+        </div>
+        <div class="card-note" data-i18n="daily_note">Auto-generated from the current snapshot. Free, no account — the same kind of summary paid hazard apps charge for.</div>
+        <ul id="briefLines" class="brief-lines"></ul>
+        <div id="briefMeta2" class="section-meta"></div>
+      </div>
+
+      <div class="card" id="nearCard">
+        <h2 data-i18n="near_title">Near Me</h2>
+        <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards — free, no account, no subscription. Your locations stay in this browser and are never sent anywhere.</div>
+        <div id="nearChips" class="near-chips"></div>
+        <div class="near-controls">
+          <button id="nearGeoBtn" type="button" data-i18n="near_use_location">Use my location</button>
+          <select id="nearPreset" aria-label="Preset city"></select>
+          <select id="nearRadius" aria-label="Radius">
+            <option value="100">100 km</option>
+            <option value="300">300 km</option>
+            <option value="500" selected>500 km</option>
+            <option value="1000">1000 km</option>
+          </select>
+        </div>
+        <div class="near-controls">
+          <input id="nearName" class="near-name" type="text" maxlength="40" autocomplete="off" />
+          <input id="nearLat" class="near-coord" type="number" step="any" min="-90" max="90" inputmode="decimal" />
+          <input id="nearLon" class="near-coord" type="number" step="any" min="-180" max="180" inputmode="decimal" />
+          <button id="nearAddBtn" type="button" data-i18n="near_add">Add</button>
+        </div>
+        <div id="nearMsg" class="near-msg" role="status"></div>
+        <div id="nearResults"></div>
+        <div id="nearMeta" class="section-meta"></div>
       </div>
     </section>
 
@@ -434,6 +497,35 @@
         checked: 'έλεγχος', http_only: 'μόνο έλεγχος προσβασιμότητας HTTP',
         below_range: 'κάτω από το τυπικό εύρος', above_range: 'πάνω από το τυπικό εύρος',
         showing_aircraft: 'Εμφανίζονται {n} αναγνωρίσιμα αεροσκάφη από το στιγμιότυπο.',
+        daily_title: 'Ημερήσια Σύνοψη', daily_copy: 'Αντιγραφή σύνοψης', daily_copied: 'Αντιγράφηκε ✓',
+        daily_note: 'Αυτόματη σύνοψη από το τρέχον στιγμιότυπο. Δωρεάν, χωρίς λογαριασμό — το είδος σύνοψης που χρεώνουν οι εφαρμογές κινδύνων.',
+        daily_threat: 'Επίπεδο απειλής: {level} — {score}/100',
+        daily_threat_legacy: 'Επίπεδο απειλής: {level}',
+        daily_drivers: 'Κύριοι παράγοντες: {list}',
+        daily_quake: 'Ισχυρότερος σεισμός: {title} ({when})',
+        daily_fire: 'Ισχυρότερη συστάδα πυρκαγιάς: {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon} (NASA FIRMS, τελευταία {when})',
+        daily_systems_bad: 'Κρίσιμα συστήματα με πρόβλημα: {list}',
+        daily_systems_ok: 'Κανένα επιβεβαιωμένο πρόβλημα στα παρακολουθούμενα κρίσιμα συστήματα.',
+        daily_systems_unknown: 'Κανένα επιβεβαιωμένο πρόβλημα στα κρίσιμα συστήματα· {n} σε άγνωστη κατάσταση.',
+        daily_news: 'Κορυφαία είδηση: {title} ({source})',
+        daily_footer: 'Στιγμιότυπο {when}. Άτυπος δείκτης από δημόσια δεδομένα, όχι επίσημη προειδοποίηση.',
+        daily_empty: 'Δεν υπάρχει διαθέσιμο στιγμιότυπο για σύνοψη.',
+        near_title: 'Κοντά μου',
+        near_note: 'Αποθηκευμένες τοποθεσίες και κοντινοί κίνδυνοι — δωρεάν, χωρίς λογαριασμό ή συνδρομή. Οι τοποθεσίες μένουν σε αυτόν τον browser και δεν στέλνονται πουθενά.',
+        near_use_location: 'Χρήση τοποθεσίας μου', near_add: 'Προσθήκη',
+        near_preset: 'Έτοιμη πόλη…', near_my_location: 'Η τοποθεσία μου',
+        near_name_ph: 'Όνομα (π.χ. Σπίτι)', near_lat_ph: 'Πλάτος', near_lon_ph: 'Μήκος',
+        near_delete: 'Διαγραφή τοποθεσίας {name}',
+        near_explain: 'Πρόσθεσε μια τοποθεσία για να δεις σεισμούς, συστάδες πυρκαγιάς και επίσημες ειδοποιήσεις κοντά της, με απόσταση σε km. Μέχρι 5 τοποθεσίες, αποθηκευμένες μόνο σε αυτή τη συσκευή.',
+        near_empty: 'Τίποτα σε ακτίνα {r} km από {name} στο τρέχον στιγμιότυπο. Το στιγμιότυπο καλύπτει μόνο τα κορυφαία γεγονότα, όχι εξαντλητική τοπική παρακολούθηση· δεν είναι επίσημη προειδοποίηση.',
+        near_fire: 'Συστάδα πυρκαγιάς {lat}, {lon} · {frp} MW FRP · {n} ανιχνεύσεις',
+        near_kind_quake: 'ΣΕΙΣΜΟΣ', near_kind_fire: 'ΠΥΡΚΑΓΙΑ', near_kind_alert: 'ΕΙΔΟΠΟΙΗΣΗ',
+        near_no_coords: 'Οι συντεταγμένες σεισμών δεν υπάρχουν ακόμα σε αυτό το στιγμιότυπο· εμφανίζονται μόνο όσα γεγονότα έχουν θέση.',
+        near_meta: 'Αποστάσεις ευθείας γραμμής από {name} ({lat}, {lon}), ακτίνα {r} km. Πηγές: USGS, NASA FIRMS, GDACS.',
+        near_err_geo: 'Δεν ήταν δυνατός ο εντοπισμός τοποθεσίας. Έλεγξε την άδεια του browser ή βάλε συντεταγμένες χειροκίνητα.',
+        near_err_geo_unsupported: 'Ο browser δεν υποστηρίζει εντοπισμό τοποθεσίας.',
+        near_err_invalid: 'Βάλε έγκυρες συντεταγμένες: πλάτος −90 έως 90, μήκος −180 έως 180.',
+        near_err_full: 'Μέχρι 5 τοποθεσίες — διέγραψε μία για να προσθέσεις άλλη.',
         lang_switch: 'Switch to English'
       },
       en: {
@@ -490,6 +582,35 @@
         checked: 'checked', http_only: 'HTTP reachability check only',
         below_range: 'below typical range', above_range: 'above typical range',
         showing_aircraft: 'Showing {n} identifiable aircraft from the snapshot.',
+        daily_title: 'Daily Brief', daily_copy: 'Copy brief', daily_copied: 'Copied ✓',
+        daily_note: 'Auto-generated from the current snapshot. Free, no account — the same kind of summary paid hazard apps charge for.',
+        daily_threat: 'Threat level: {level} — {score}/100',
+        daily_threat_legacy: 'Threat level: {level}',
+        daily_drivers: 'Main drivers: {list}',
+        daily_quake: 'Strongest quake: {title} ({when})',
+        daily_fire: 'Strongest fire cluster: {frp} MW FRP, {n} detections at {lat}, {lon} (NASA FIRMS, latest {when})',
+        daily_systems_bad: 'Critical systems with problems: {list}',
+        daily_systems_ok: 'No confirmed problems in monitored critical systems.',
+        daily_systems_unknown: 'No confirmed critical-system problems; {n} in unknown state.',
+        daily_news: 'Top headline: {title} ({source})',
+        daily_footer: 'Snapshot {when}. Informal indicator from public data, not an official warning.',
+        daily_empty: 'No snapshot available for a brief.',
+        near_title: 'Near Me',
+        near_note: 'Saved locations and nearby hazards — free, no account, no subscription. Your locations stay in this browser and are never sent anywhere.',
+        near_use_location: 'Use my location', near_add: 'Add',
+        near_preset: 'Preset city…', near_my_location: 'My location',
+        near_name_ph: 'Name (e.g. Home)', near_lat_ph: 'Latitude', near_lon_ph: 'Longitude',
+        near_delete: 'Delete location {name}',
+        near_explain: 'Add a location to see earthquakes, fire clusters and official alerts near it, with distance in km. Up to 5 locations, stored only on this device.',
+        near_empty: 'Nothing within {r} km of {name} in the current snapshot. The snapshot covers top events only, not exhaustive local monitoring; not an official warning.',
+        near_fire: 'Fire cluster {lat}, {lon} · {frp} MW FRP · {n} detections',
+        near_kind_quake: 'QUAKE', near_kind_fire: 'FIRE', near_kind_alert: 'ALERT',
+        near_no_coords: 'Earthquake coordinates are not in this snapshot yet; only events with a position are shown.',
+        near_meta: 'Straight-line distances from {name} ({lat}, {lon}), radius {r} km. Sources: USGS, NASA FIRMS, GDACS.',
+        near_err_geo: 'Could not get your location. Check the browser permission or enter coordinates manually.',
+        near_err_geo_unsupported: 'This browser does not support geolocation.',
+        near_err_invalid: 'Enter valid coordinates: latitude −90 to 90, longitude −180 to 180.',
+        near_err_full: 'Up to 5 locations — delete one to add another.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
@@ -685,8 +806,229 @@
         : t().threat_basis_generic;
     }
 
+    // ---- Daily Brief (client-side, from the current snapshot) ----
+    function truncate(text, max) {
+      const s = String(text ?? '');
+      return s.length > max ? s.slice(0, max - 1).trimEnd() + '…' : s;
+    }
+
+    function briefLines() {
+      if (feedStatus === 'unavailable') return [t().daily_empty];
+      const lines = [];
+      const threat = feedData.threat;
+      if (threat && typeof threat.score === 'number') {
+        lines.push(t().daily_threat
+          .replace('{level}', threat.level || feedData.threat_level || '—')
+          .replace('{score}', threat.score));
+        if (typeof threat.coverage_pct === 'number' && threat.coverage_pct < 100) {
+          const conf = t()['threat_conf_' + (threat.confidence || 'low')] || threat.confidence || '';
+          lines.push(t().threat_coverage
+            .replace('{n}', threat.coverage_pct).replace('{conf}', conf));
+        }
+        const drivers = (threat.drivers || []).slice(0, 3).map((d) => {
+          const label = t()['threat_comp_' + d.component] || d.component;
+          const top = d.top && d.top.title ? ` (${truncate(d.top.title, 80)})` : '';
+          return `${label} +${d.contribution}${top}`;
+        });
+        if (drivers.length) lines.push(t().daily_drivers.replace('{list}', drivers.join('; ')));
+      } else if (feedData.threat_level) {
+        lines.push(t().daily_threat_legacy.replace('{level}', feedData.threat_level));
+      }
+      const quakes = (feedData.hazards || []).filter((h) => typeof h.magnitude === 'number');
+      if (quakes.length) {
+        const q = quakes.reduce((a, b) => (b.magnitude > a.magnitude ? b : a));
+        lines.push(t().daily_quake.replace('{title}', q.title || '')
+          .replace('{when}', fmtDate(q) || '—'));
+      }
+      const clusters = (feedData.fires && feedData.fires.clusters) || [];
+      if (clusters.length) {
+        const c = clusters.reduce((a, b) => ((b.frp_sum || 0) > (a.frp_sum || 0) ? b : a));
+        lines.push(t().daily_fire
+          .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—')
+          .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
+          .replace('{when}', c.latest_at ? fmtDate({ published_at: c.latest_at }) : '—'));
+      }
+      const systems = feedData.systems || [];
+      if (systems.length) {
+        const bad = systems.filter((s) => ['degraded', 'down'].includes((s.status || '').toLowerCase()));
+        const unknown = systems.filter((s) => (s.status || '').toLowerCase() === 'unknown').length;
+        if (bad.length) {
+          lines.push(t().daily_systems_bad.replace('{list}',
+            bad.map((s) => `${s.name} (${(s.status || '').toLowerCase()})`).join(', ')));
+        } else if (unknown) {
+          lines.push(t().daily_systems_unknown.replace('{n}', unknown));
+        } else {
+          lines.push(t().daily_systems_ok);
+        }
+      }
+      const top = sortedWire()[0];
+      if (top) {
+        lines.push(t().daily_news.replace('{title}', truncate(top.title, 120))
+          .replace('{source}', top.source || ''));
+      }
+      const fd = feedDate();
+      if (fd) {
+        lines.push(t().daily_footer.replace('{when}',
+          fd.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'));
+      }
+      return lines.length ? lines : [t().daily_empty];
+    }
+
+    function renderBrief() {
+      document.getElementById('briefLines').innerHTML =
+        briefLines().map((line) => `<li>${esc(line)}</li>`).join('');
+    }
+
+    // ---- Near Me (locations in localStorage only, never sent anywhere) ----
+    const NEAR_KEY = 'atlas_near_locations';
+    const NEAR_MAX = 5;
+    const NEAR_RADII = [100, 300, 500, 1000];
+    const NEAR_PRESETS = [
+      { en: 'Athens', el: 'Αθήνα', lat: 37.984, lon: 23.727 },
+      { en: 'Thessaloniki', el: 'Θεσσαλονίκη', lat: 40.64, lon: 22.944 },
+      { en: 'Nicosia', el: 'Λευκωσία', lat: 35.186, lon: 33.382 },
+      { en: 'London', el: 'Λονδίνο', lat: 51.507, lon: -0.128 },
+      { en: 'Berlin', el: 'Βερολίνο', lat: 52.52, lon: 13.405 },
+      { en: 'Paris', el: 'Παρίσι', lat: 48.857, lon: 2.352 },
+    ];
+
+    const validCoord = (lat, lon) =>
+      Number.isFinite(lat) && Number.isFinite(lon) &&
+      lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+
+    function loadNearState() {
+      const fallback = { locations: [], active: 0, radius: 500 };
+      try {
+        const raw = JSON.parse(localStorage.getItem(NEAR_KEY) || 'null');
+        if (!raw || !Array.isArray(raw.locations)) return fallback;
+        const locations = raw.locations
+          .filter((l) => l && typeof l.name === 'string' && validCoord(Number(l.lat), Number(l.lon)))
+          .slice(0, NEAR_MAX)
+          .map((l) => ({ name: l.name.slice(0, 40), lat: Number(l.lat), lon: Number(l.lon) }));
+        return {
+          locations,
+          active: Math.min(Math.max(0, raw.active | 0), Math.max(0, locations.length - 1)),
+          radius: NEAR_RADII.includes(raw.radius) ? raw.radius : 500,
+        };
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    let nearState = loadNearState();
+
+    function saveNearState() {
+      try { localStorage.setItem(NEAR_KEY, JSON.stringify(nearState)); } catch (_) {}
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const rad = Math.PI / 180;
+      const dLat = (lat2 - lat1) * rad;
+      const dLon = (lon2 - lon1) * rad;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLon / 2) ** 2;
+      return 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function nearMsg(text) {
+      document.getElementById('nearMsg').textContent = text || '';
+    }
+
+    function addNearLocation(name, lat, lon) {
+      if (!validCoord(lat, lon)) { nearMsg(t().near_err_invalid); return false; }
+      const clean = String(name || '').trim().slice(0, 40) ||
+        `${lat.toFixed(3)}, ${lon.toFixed(3)}`;
+      const existing = nearState.locations.findIndex(
+        (l) => l.name.toLowerCase() === clean.toLowerCase());
+      if (existing >= 0) {
+        nearState.locations[existing] = { name: clean, lat, lon };
+        nearState.active = existing;
+      } else if (nearState.locations.length >= NEAR_MAX) {
+        nearMsg(t().near_err_full);
+        return false;
+      } else {
+        nearState.locations.push({ name: clean, lat, lon });
+        nearState.active = nearState.locations.length - 1;
+      }
+      nearMsg('');
+      saveNearState();
+      renderNearMe();
+      return true;
+    }
+
+    function nearEvents(loc) {
+      const events = [];
+      const push = (kind, title, url, lat, lon, whenItem) => {
+        if (!validCoord(lat, lon)) return;
+        const dist = haversineKm(loc.lat, loc.lon, lat, lon);
+        if (dist <= nearState.radius) events.push({ kind, title, url, dist, whenItem });
+      };
+      (feedData.hazards || []).forEach((h) =>
+        push('quake', h.title, h.url, h.lat, h.lon, h));
+      ((feedData.fires && feedData.fires.clusters) || []).forEach((c) =>
+        push('fire', t().near_fire
+          .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
+          .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—'),
+          c.map_url, c.lat, c.lon,
+          c.latest_at ? { published_at: c.latest_at } : {}));
+      (feedData.gov_alerts || []).forEach((g) =>
+        push('alert', g.title, g.url, g.lat, g.lon, g));
+      return events.sort((a, b) => a.dist - b.dist).slice(0, 20);
+    }
+
+    function renderNearMe() {
+      document.getElementById('nearName').placeholder = t().near_name_ph;
+      document.getElementById('nearLat').placeholder = t().near_lat_ph;
+      document.getElementById('nearLon').placeholder = t().near_lon_ph;
+      const preset = document.getElementById('nearPreset');
+      if (preset.dataset.lang !== lang) {
+        preset.dataset.lang = lang;
+        preset.innerHTML = `<option value="">${esc(t().near_preset)}</option>` +
+          NEAR_PRESETS.map((p, i) => `<option value="${i}">${esc(p[lang] || p.en)}</option>`).join('');
+      }
+      document.getElementById('nearRadius').value = String(nearState.radius);
+
+      const chips = document.getElementById('nearChips');
+      chips.innerHTML = nearState.locations.map((l, i) => `
+        <span class="near-chip${i === nearState.active ? ' active' : ''}">
+          <button type="button" data-near-idx="${i}" aria-pressed="${i === nearState.active}">${esc(l.name)}</button><button type="button" class="near-del" data-near-del="${i}" aria-label="${esc(t().near_delete.replace('{name}', l.name))}">×</button>
+        </span>`).join('');
+
+      const results = document.getElementById('nearResults');
+      const meta = document.getElementById('nearMeta');
+      const loc = nearState.locations[nearState.active];
+      if (!loc) {
+        results.innerHTML = `<div class="meta">${esc(t().near_explain)}</div>`;
+        meta.textContent = '';
+        return;
+      }
+      const events = nearEvents(loc);
+      if (!events.length) {
+        results.innerHTML = `<div class="meta">${esc(t().near_empty
+          .replace('{r}', nearState.radius).replace('{name}', loc.name))}</div>`;
+      } else {
+        results.innerHTML = events.map((e) => {
+          const title = e.url
+            ? `<a href="${safeUrl(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.title)}</a>`
+            : esc(e.title);
+          const sub = [t()['near_kind_' + e.kind], fmtDate(e.whenItem)].filter(Boolean).join(' · ');
+          return `<div class="row"><span>${title}<div class="meta">${esc(sub)}</div></span>
+            <span class="near-dist">${Math.round(e.dist)} km</span></div>`;
+        }).join('');
+      }
+      const hazards = feedData.hazards || [];
+      if (hazards.length && !hazards.some((h) => validCoord(h.lat, h.lon))) {
+        results.innerHTML += `<div class="meta" style="margin-top:6px;">${esc(t().near_no_coords)}</div>`;
+      }
+      meta.textContent = t().near_meta
+        .replace('{name}', loc.name).replace('{lat}', loc.lat.toFixed(3))
+        .replace('{lon}', loc.lon.toFixed(3)).replace('{r}', nearState.radius);
+    }
+
     function renderFeed() {
       renderThreat();
+      renderBrief();
+      renderNearMe();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');
@@ -858,6 +1200,79 @@
     document.getElementById('toggleWireBtn').addEventListener('click', () => {
       showAllWire = !showAllWire;
       applyLang();
+    });
+
+    document.getElementById('copyBriefBtn').addEventListener('click', async (ev) => {
+      const fd = feedDate();
+      const header = `Atlas Intel Monitor — ${t().daily_title}` +
+        (fd ? ` ${fd.toISOString().slice(0, 10)}` : '');
+      const text = [header, ...briefLines()].join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        ta.remove();
+      }
+      const btn = ev.currentTarget;
+      btn.textContent = t().daily_copied;
+      setTimeout(() => { btn.textContent = t().daily_copy; }, 1500);
+    });
+
+    document.getElementById('nearGeoBtn').addEventListener('click', (ev) => {
+      if (!navigator.geolocation) { nearMsg(t().near_err_geo_unsupported); return; }
+      const btn = ev.currentTarget;
+      btn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          btn.disabled = false;
+          addNearLocation(t().near_my_location,
+            Math.round(pos.coords.latitude * 10000) / 10000,
+            Math.round(pos.coords.longitude * 10000) / 10000);
+        },
+        () => { btn.disabled = false; nearMsg(t().near_err_geo); },
+        { timeout: 10000, maximumAge: 600000 }
+      );
+    });
+    document.getElementById('nearAddBtn').addEventListener('click', () => {
+      const lat = parseFloat(document.getElementById('nearLat').value);
+      const lon = parseFloat(document.getElementById('nearLon').value);
+      if (addNearLocation(document.getElementById('nearName').value, lat, lon)) {
+        document.getElementById('nearName').value = '';
+        document.getElementById('nearLat').value = '';
+        document.getElementById('nearLon').value = '';
+      }
+    });
+    document.getElementById('nearPreset').addEventListener('change', (ev) => {
+      const p = NEAR_PRESETS[Number(ev.target.value)];
+      ev.target.value = '';
+      if (p) addNearLocation(p[lang] || p.en, p.lat, p.lon);
+    });
+    document.getElementById('nearRadius').addEventListener('change', (ev) => {
+      const r = Number(ev.target.value);
+      if (NEAR_RADII.includes(r)) {
+        nearState.radius = r;
+        saveNearState();
+        renderNearMe();
+      }
+    });
+    document.getElementById('nearChips').addEventListener('click', (ev) => {
+      const del = ev.target.closest('[data-near-del]');
+      const sel = ev.target.closest('[data-near-idx]');
+      if (del) {
+        nearState.locations.splice(Number(del.dataset.nearDel), 1);
+        nearState.active = Math.min(nearState.active,
+          Math.max(0, nearState.locations.length - 1));
+        saveNearState();
+        renderNearMe();
+      } else if (sel) {
+        nearState.active = Number(sel.dataset.nearIdx);
+        saveNearState();
+        renderNearMe();
+      }
     });
 
     if ('serviceWorker' in navigator) {

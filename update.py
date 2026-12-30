@@ -210,8 +210,32 @@ def parse_rss_items(xml_data: str, limit: int = 20):
         raw_date = pub_el.text.strip() if pub_el is not None and pub_el.text else ""
         published_at, date_only = parse_datetime(raw_date)
         pub_time = "" if date_only else format_time(raw_date)
-        parsed.append((title, link, pub_time, published_at, date_only))
+        parsed.append((title, link, pub_time, published_at, date_only, _rss_geo(item)))
     return parsed
+
+
+def _rss_geo(item):
+    """(lat, lon) from geo RSS elements (GDACS), or (None, None)."""
+    lat = lon = None
+    point = item.find("{http://www.georss.org/georss}point")
+    if point is not None and point.text:
+        parts = point.text.split()
+        if len(parts) >= 2:
+            try:
+                lat, lon = float(parts[0]), float(parts[1])
+            except ValueError:
+                lat = lon = None
+    if lat is None:
+        lat_el = item.find("{http://www.w3.org/2003/01/geo/wgs84_pos#}lat")
+        lon_el = item.find("{http://www.w3.org/2003/01/geo/wgs84_pos#}long")
+        if lat_el is not None and lon_el is not None and lat_el.text and lon_el.text:
+            try:
+                lat, lon = float(lat_el.text), float(lon_el.text)
+            except ValueError:
+                lat = lon = None
+    if lat is not None and lon is not None and -90 <= lat <= 90 and -180 <= lon <= 180:
+        return round(lat, 4), round(lon, 4)
+    return None, None
 
 
 def load_wire_and_countries():
@@ -229,7 +253,7 @@ def load_wire_and_countries():
         except Exception:
             continue
 
-        for title, link, pub_time, published_at, date_only in items:
+        for title, link, pub_time, published_at, date_only, _geo in items:
             title_key = title.strip().lower()
             if title_key in seen_titles:
                 continue
@@ -332,11 +356,11 @@ def load_gov_alerts(wire):
     for source, url, level in GOV_FEEDS:
         try:
             xml_data = fetch_text(url, timeout=12)
-            for title, link, pub_time, published_at, date_only in parse_rss_items(xml_data, limit=6):
+            for title, link, pub_time, published_at, date_only, geo in parse_rss_items(xml_data, limit=6):
                 if title in seen:
                     continue
                 seen.add(title)
-                alerts.append({
+                entry = {
                     "title": title,
                     "url": link or "#",
                     "level": level,
@@ -344,7 +368,10 @@ def load_gov_alerts(wire):
                     "time": pub_time,
                     "published_at": published_at,
                     "date_only": date_only,
-                })
+                }
+                if geo[0] is not None:
+                    entry["lat"], entry["lon"] = geo
+                alerts.append(entry)
         except Exception:
             continue
 
@@ -561,6 +588,13 @@ def load_hazards():
                 ).isoformat().replace("+00:00", "Z")
             if len(coords) >= 3 and isinstance(coords[2], (int, float)):
                 entry["depth_km"] = round(float(coords[2]), 1)
+            # GeoJSON order is [lon, lat, depth]; extra fields only, so
+            # older frontends ignore them. Used by the Near Me panel.
+            if len(coords) >= 2 and all(isinstance(c, (int, float)) for c in coords[:2]):
+                lon, lat = float(coords[0]), float(coords[1])
+                if -90 <= lat <= 90 and -180 <= lon <= 180:
+                    entry["lat"] = round(lat, 4)
+                    entry["lon"] = round(lon, 4)
             hazards.append(entry)
     except Exception:
         return None  # source failed; [] means "loaded, no M4.5+ quakes"
