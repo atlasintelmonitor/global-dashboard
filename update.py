@@ -1184,20 +1184,30 @@ def score_alerts(gov_alerts, reference):
 def score_fires(fires, reference):
     """0-100 fire score from FIRMS clusters, or (None, None, 0).
 
-    Per-cluster points follow total FRP (fire radiative power, MW):
-    50 MW -> 2, 200 -> 6, 500 -> 14, 1500 -> 28, 5000 -> 50,
-    10000 -> 65, with a mild age decay on the cluster's latest
-    detection. Points are summed with strong diminishing returns
-    (rank decay 0.65) and saturated, so widespread routine
-    agricultural burning (many small clusters) stays low while one
-    extreme cluster (~5000 MW) scores ~76 and several extreme
-    clusters approach 100. A single notable ~500 MW cluster scores
-    ~33 before the hazards blend.
+    Calibration (revised after the first real run, 2026-12-30):
+    routine December African savanna/agricultural burning produced
+    top-10 clusters of ~3,000-5,600 MW total FRP (67,672
+    detections) on an ordinary day, which the original anchors
+    scored 97.4/100. Seasonal burning at that scale is the
+    baseline, not an emergency, so the score is now anchored on
+    the single strongest cluster's FRP (MW):
+    200 -> 3, 500 -> 7, 1000 -> 15, 3000 -> 28, 5565 -> 38,
+    10000 -> 55, 20000 -> 75, 40000 -> 88, 80000 -> 96,
+    plus a breadth bonus capped at +10 for additional strong
+    clusters (each adds min(3, FRP/4000)), with a mild age decay
+    (36h half-life) on each cluster's latest detection. That puts
+    the 2026-12-30 ordinary burning day at ~47, a single
+    exceptional 15,000-25,000 MW wildfire complex at ~65-78, and
+    reserves 85+ for a 50,000+ MW complex or several 20,000+ MW
+    clusters. Many small clusters stay low (ten 200 MW clusters
+    score ~3). No historical FIRMS baseline exists yet; these
+    anchors are judgement calls against one real day and should
+    be recalibrated once stored history allows a seasonal norm.
     """
     if not fires:
         return None, None, 0
     clusters = fires.get("clusters") or []
-    points = []
+    scored = []
     strong = 0
     for cluster in clusters:
         frp = cluster.get("frp_sum")
@@ -1206,8 +1216,9 @@ def score_fires(fires, reference):
         if frp >= 500:
             strong += 1
         base = _piecewise(frp, [
-            (0, 0), (50, 2), (200, 6), (500, 14),
-            (1500, 28), (5000, 50), (10000, 65),
+            (0, 0), (200, 3), (500, 7), (1000, 15), (3000, 28),
+            (5565, 38), (10000, 55), (20000, 75), (40000, 88),
+            (80000, 96),
         ])
         latest = cluster.get("latest_at")
         if latest:
@@ -1216,10 +1227,14 @@ def score_fires(fires, reference):
         else:
             decay = 0.8
         if decay > 0:
-            points.append(base * decay)
-    if not points:
+            scored.append((base * decay, frp, decay))
+    if not scored:
         return 0.0, None, strong
-    score = _saturating(_diminishing_sum(points, rank_decay=0.65), scale=35.0)
+    scored.sort(reverse=True)
+    breadth = min(10.0, sum(
+        min(3.0, frp / 4000.0) * decay for _, frp, decay in scored[1:]
+    ))
+    score = _clamp100(scored[0][0] + breadth)
     top = max(clusters, key=lambda c: c.get("frp_sum") or 0)
     driver = {
         "title": (
