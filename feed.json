@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-29 23:59 UTC",
+  "updated_at": "2026-12-30 00:56 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,552.70"
+      "value": "$3,556.50"
     },
     {
       "label": "S&P 500",
@@ -12,25 +12,25 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.80"
+      "value": "$86.93"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,033"
+      "value": "$48,089"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 21"
+      "summary": "Wire items: 20"
     },
     {
       "code": "US",
-      "summary": "Wire items: 12"
+      "summary": "Wire items: 11"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 44"
+      "summary": "Wire items: 43"
     },
     {
       "code": "RU",
@@ -619,6 +619,17 @@
       "critical": false
     },
     {
+      "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
+      "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "00:28 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
       "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -634,17 +645,6 @@
       "url": "https://www.bbc.co.uk/news/articles/cvglrwjx2wk8o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "06:29 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "They left the UK for a better life abroad – how did it work out?",
-      "url": "https://www.bbc.co.uk/news/articles/c3vg2d0d59pwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "06:43 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -876,6 +876,72 @@
       "critical": false
     },
     {
+      "title": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
+      "url": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:01 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:00 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Astronauts complete spacewalk to repair ISS cooling system",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:58 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Manchester City draw at Everton to stumble in Premier League title race",
+      "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:52 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+      "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:44 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+      "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "23:42 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Naval",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
       "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
       "source": "Al Jazeera",
@@ -1034,76 +1100,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
-      "url": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "18:51 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US expands Tesla door handle probe to almost all vehicles in the country",
-      "url": "https://www.aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "18:48 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
-      "url": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "18:43 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
-      "url": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "18:01 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
-      "url": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "17:43 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Why has Trump accused Cuba of funding Black Lives Matter?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/why-has-trump-accused-cuba-of-funding-black-lives-matter?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "17:04 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1308,13 +1304,13 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 21,
+      "count": 20,
       "alert": true
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 12,
+      "count": 11,
       "alert": true
     },
     {
@@ -1350,6 +1346,12 @@
     {
       "name": "France",
       "region": "Europe",
+      "count": 2,
+      "alert": false
+    },
+    {
+      "name": "Iran",
+      "region": "Middle East",
       "count": 2,
       "alert": false
     },
@@ -1582,9 +1584,9 @@
   ],
   "naval": [
     {
-      "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
-      "url": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
-      "zone": "Global",
+      "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+      "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+      "zone": "Iran",
       "source": "Al Jazeera"
     }
   ],
