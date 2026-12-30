@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30 11:36 UTC",
+  "updated_at": "2026-12-30 12:43 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,552.00"
+      "value": "$3,539.50"
     },
     {
       "label": "S&P 500",
@@ -12,25 +12,25 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$85.20"
+      "value": "$85.10"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,875"
+      "value": "$48,668"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 20"
+      "summary": "Wire items: 19"
     },
     {
       "code": "US",
-      "summary": "Wire items: 9"
+      "summary": "Wire items: 8"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 41"
+      "summary": "Wire items: 40"
     },
     {
       "code": "RU",
@@ -61,12 +61,34 @@
       "critical": false
     },
     {
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:29 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "10:47 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Resident investigated after eight killed in German building collapse",
+      "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:30 UTC",
+      "country": "Germany",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -94,6 +116,17 @@
       "critical": false
     },
     {
+      "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:56 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
       "url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -105,12 +138,12 @@
       "critical": false
     },
     {
-      "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
-      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "title": "Corsican crime figure shot dead in French Riviera",
+      "url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "02:28 UTC",
-      "country": "United States",
-      "region": "Americas",
+      "time": "11:50 UTC",
+      "country": "France",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -155,6 +188,17 @@
       "time": "05:02 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:01 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -215,63 +259,6 @@
       "critical": false
     },
     {
-      "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
-      "url": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "01:13 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "17:51 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
-      "url": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "00:02 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Japan executes man who stabbed 19 people to death in a care home",
-      "url": "https://www.bbc.co.uk/news/articles/cv5yyewknr3go?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "07:15 UTC",
-      "country": "Japan",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "11:29 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
       "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
@@ -305,22 +292,22 @@
       "critical": false
     },
     {
-      "title": "Historic Paris BHV department store closes after 170 years",
-      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
-      "time": "16:09 UTC",
-      "country": "France",
+      "time": "16:48 UTC",
+      "country": "Russia",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
-      "time": "16:48 UTC",
-      "country": "Russia",
+      "time": "16:09 UTC",
+      "country": "France",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -349,28 +336,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "Sale of Meta smart glasses banned in Netherlands",
-      "url": "https://www.bbc.co.uk/news/articles/cqdrrd642v36o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:40 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Belgium's king uses Christmas message to call for end to political crisis",
-      "url": "https://www.bbc.co.uk/news/articles/c65yyrjn18vno?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:58 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Small boat arrivals fell in 2026 - what might be behind the drop?",
@@ -538,6 +503,17 @@
       "critical": false
     },
     {
+      "title": "Vikings lead thousands in torchlight procession through Edinburgh",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrzk1dlkno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "11:54 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Stolen Christmas presents returned to family",
       "url": "https://www.bbc.co.uk/news/articles/cm79982l7r3yo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -659,17 +635,6 @@
       "critical": false
     },
     {
-      "title": "Watch: Thousands gather on beaches for festive swims",
-      "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "14:02 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
       "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
       "source": "Guardian World",
@@ -728,7 +693,7 @@
       "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
       "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
       "source": "Guardian World",
-      "time": "11:20 UTC",
+      "time": "12:12 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -892,6 +857,72 @@
       "critical": false
     },
     {
+      "title": "Why is Israel joining UNICEF’s board despite killing 21,000 children?",
+      "url": "https://www.aljazeera.com/news/2026/12/30/why-is-israel-joining-unicefs-board-despite-killing-21000-children?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "12:23 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Tensions flare in Beirut as Hezbollah supporters block major roads",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tensions-flare-in-beirut-as-hezbollah-supporters-block-major-roads?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "12:18 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Giant hailstones pelt Argentina during severe storm",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/giant-hailstones-pelt-argentina-during-severe-storm?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:59 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
+      "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:51 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Fan violence halts football game in Mogadishu",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/fan-violence-halts-football-game-in-mogadishu?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:33 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Iraq says progress made in al-Zaidi’s talks with Iran-aligned armed group",
+      "url": "https://www.aljazeera.com/news/2026/12/30/iraq-says-progress-made-in-al-zaidis-talks-with-iran-aligned-armed-group?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "11:28 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Bangladesh launches security crackdown after Sheikh Hasina’s failed return",
       "url": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return?traffic_source=rss",
       "source": "Al Jazeera",
@@ -936,7 +967,7 @@
       "critical": false
     },
     {
-      "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
+      "title": "Russian attacks on Ukraine kill at least one person, trap miners underground",
       "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "09:10 UTC",
@@ -1041,72 +1072,6 @@
       "time": "07:59 UTC",
       "country": "Israel",
       "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US mother arrested for leaving baby alone in car while shopping",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/us-mother-arrested-for-leaving-baby-alone-in-car-while-shopping?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:40 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
-      "url": "https://www.aljazeera.com/features/longform/2026/12/30/as-a-crypto-millionaire-eyes-its-coast-nevis-debates-its-future?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:29 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
-      "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:24 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Peru deploys helicopters to rescue people amid record El Nino rains",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/peru-deploys-helicopters-to-rescue-people-amid-record-el-nino-rains?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:20 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Vikings lead traditional torchlight procession in Scotland",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/vikings-lead-traditional-torchlight-procession-in-scotland?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "07:19 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "New Zealand denied historic Test series win over Australia by rain",
-      "url": "https://www.aljazeera.com/sports/2026/12/30/new-zealand-australia-third-test-drawn-rain-melbourne-cricket?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "06:56 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1314,13 +1279,13 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 20,
+      "count": 19,
       "alert": false
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 9,
+      "count": 8,
       "alert": true
     },
     {
@@ -1336,45 +1301,39 @@
       "alert": false
     },
     {
-      "name": "Europe",
-      "region": "Europe",
-      "count": 6,
-      "alert": false
-    },
-    {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 5,
-      "alert": true
-    },
-    {
       "name": "China",
       "region": "Asia-Pacific",
       "count": 5,
       "alert": false
     },
     {
-      "name": "France",
-      "region": "Europe",
-      "count": 2,
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 5,
       "alert": false
     },
     {
-      "name": "Japan",
-      "region": "Asia-Pacific",
-      "count": 1,
+      "name": "Europe",
+      "region": "Europe",
+      "count": 4,
+      "alert": false
+    },
+    {
+      "name": "France",
+      "region": "Europe",
+      "count": 3,
       "alert": false
     },
     {
       "name": "Germany",
       "region": "Europe",
-      "count": 1,
+      "count": 2,
       "alert": false
     },
     {
       "name": "Iran",
       "region": "Middle East",
-      "count": 1,
+      "count": 2,
       "alert": false
     }
   ],
@@ -1385,7 +1344,7 @@
     },
     {
       "name": "GitHub",
-      "status": "operational"
+      "status": "degraded"
     },
     {
       "name": "OpenAI",
@@ -1447,7 +1406,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 81.0
+      "value": 33.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1590,6 +1549,11 @@
   ],
   "gov_alerts": [
     {
+      "title": "Green forest fire notification in Australia",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796",
+      "level": "GLOBAL"
+    },
+    {
       "title": "Green earthquake (Magnitude 5.6M, Depth:618.708km) in Fiji 28/12/2026 07:08 UTC, 2 thousand in 100km.",
       "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752",
       "level": "GLOBAL"
@@ -1612,11 +1576,6 @@
     {
       "title": "Green earthquake (Magnitude 5.8M, Depth:10km) in Bismarck Sea 27/12/2026 21:29 UTC, [unknown].",
       "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584676",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green flood alert in Brazil",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104332",
       "level": "GLOBAL"
     },
     {
