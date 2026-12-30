@@ -556,7 +556,7 @@ def load_hazards():
                 entry["depth_km"] = round(float(coords[2]), 1)
             hazards.append(entry)
     except Exception:
-        pass
+        return None  # source failed; [] means "loaded, no M4.5+ quakes"
     return hazards
 
 
@@ -716,6 +716,519 @@ def load_aircraft_and_doomsday():
     return military, doomsday, len(ac_list) > 0
 
 
+# ---------------------------------------------------------------------------
+# Composite World Threat Level (dashboard headline)
+#
+# The Doomsday page level stays aircraft-only with its original thresholds.
+# The dashboard headline is a weighted composite of five components, each
+# scored 0-100: News 30%, Doomsday/aircraft 30%, Government alerts 20%,
+# Hazards & quakes 10%, Critical systems 10%. Radiation is deliberately not
+# part of the composite. Missing/stale components are excluded and the
+# remaining weights renormalised, with coverage reported — missing data is
+# never silently scored as zero.
+# ---------------------------------------------------------------------------
+
+THREAT_WEIGHTS = {
+    "news": 30,
+    "aircraft": 30,
+    "alerts": 20,
+    "hazards": 10,
+    "systems": 10,
+}
+
+THREAT_LEVELS = [
+    (80, 5, "LEVEL 5 · SEVERE"),
+    (60, 4, "LEVEL 4 · HIGH"),
+    (40, 3, "LEVEL 3 · GUARDED"),
+    (20, 2, "LEVEL 2 · ELEVATED"),
+    (0, 1, "LEVEL 1 · NORMAL"),
+]
+
+# News severity tiers: (points, pattern). Highest matching tier wins per
+# headline, plus a small bonus for additional distinct severe terms.
+# Word boundaries throughout to avoid substring false positives; ambiguous
+# words ("strike", "dead") only count in clearly violent contexts.
+NEWS_TIERS = [
+    (20, re.compile(
+        r"\b(nuclear|atomic bomb|invasion|invades|invaded|declaration of war|"
+        r"war declared|missile (?:strike|attack|launch)|air ?strikes?|airstrikes?|"
+        r"bombing|bombed|mass casualt\w*|chemical weapons?|biological weapons?|"
+        r"coup d'etat|military coup|martial law|ethnic cleansing|genocide)\b", re.I)),
+    (12, re.compile(
+        r"\b(war|warfare|deadly (?:strikes?|attacks?|clashes|violence)|"
+        r"(?:drone|rocket|artillery|missile) attacks?|attacks? (?:on|against)|"
+        r"shelling|offensive|hostages?|terrorists?|"
+        r"terror (?:attack|threat)|troops? (?:deployed|deploying)|mobilisation|"
+        r"mobilization|strikes? (?:on|against)|launched (?:strikes?|attacks?|missiles?)|"
+        r"missiles? (?:entered|violated|shot down|downed))\b", re.I)),
+    # Deaths/shootings/explosions without a geopolitical frame are often
+    # local crime or accidents, so they sit in the medium tier, not high.
+    (7, re.compile(
+        r"\b(tensions?|warnings?|warns|threatens?|threats?|military (?:exercises?|drills?|buildup|build-up)|"
+        r"border (?:clash|tensions?)|unrest|protests?|emergency|evacuat\w*|"
+        r"cyber ?attacks?|sanctions?|blockade|standoff|stand-off|alert|"
+        r"killed|killing|deaths?|casualties|explosions?|blasts?|shooting|"
+        r"gunman|gunmen|attacked|missiles?)\b", re.I)),
+    (3, re.compile(
+        r"\b(crisis|dispute|ceasefire|talks|summit|naval|drones?)\b", re.I)),
+]
+
+HTTP_ONLY_SYSTEMS = {
+    "Microsoft 365", "Microsoft Azure", "Meta", "Google Workspace",
+    "AWS", "USGS Quakes", "ADSB.fi",
+}
+
+
+def _clamp100(value):
+    return max(0.0, min(100.0, float(value)))
+
+
+def _piecewise(value, points):
+    """Linear interpolation over sorted (x, y) points, clamped at the ends."""
+    if value <= points[0][0]:
+        return float(points[0][1])
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        if value <= x1:
+            if x1 == x0:
+                return float(y1)
+            return y0 + (y1 - y0) * (value - x0) / (x1 - x0)
+    return float(points[-1][1])
+
+
+def _parse_ref_time(raw):
+    if isinstance(raw, datetime):
+        return raw if raw.tzinfo else raw.replace(tzinfo=timezone.utc)
+    if not raw:
+        return datetime.now(timezone.utc)
+    text = str(raw).replace(" UTC", "Z").replace(" ", "T")
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        return datetime.now(timezone.utc)
+    return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+
+
+def _item_datetime(item, reference):
+    """Best-effort item time for scoring, handling legacy feed fields."""
+    for key in ("published_at", "captured_at", "as_of", "checked_at"):
+        if item.get(key):
+            return _parse_ref_time(item[key])
+    # Legacy gov alerts embed DD/MM/YYYY in the title.
+    m = re.search(r"\b(\d{2})/(\d{2})/(\d{4})(?:\s+(\d{2}):(\d{2}))?", item.get("title") or "")
+    if m:
+        try:
+            return datetime(
+                int(m.group(3)), int(m.group(2)), int(m.group(1)),
+                int(m.group(4) or 0), int(m.group(5) or 0), tzinfo=timezone.utc,
+            )
+        except ValueError:
+            pass
+    # Legacy wire: only "HH:MM UTC", anchored to the reference date; a time
+    # later than the reference belongs to the previous day.
+    m = re.match(r"^(\d{2}):(\d{2})", item.get("time") or "")
+    if m:
+        dt = reference.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0)
+        if dt > reference:
+            dt -= timedelta(days=1)
+        return dt
+    return None
+
+
+def _age_decay(item, reference, half_life_hours, max_age_hours):
+    dt = _item_datetime(item, reference)
+    if dt is None:
+        return 0.6  # undated: count it, but discounted
+    age_h = (reference - dt).total_seconds() / 3600.0
+    if age_h < 0:
+        age_h = 0.0
+    if age_h > max_age_hours:
+        return 0.0
+    factor = 0.5 ** (age_h / half_life_hours)
+    if item.get("date_only"):
+        factor *= 0.7
+    return factor
+
+
+def _diminishing_sum(values, rank_decay=0.88):
+    return sum(v * (rank_decay ** i) for i, v in enumerate(sorted(values, reverse=True)))
+
+
+def _saturating(raw, scale):
+    """Map an unbounded raw sum to 0-100 with diminishing returns."""
+    import math
+    return _clamp100(100.0 * (1.0 - math.exp(-max(0.0, raw) / scale)))
+
+
+def _title_tokens(title):
+    stop = {"the", "a", "an", "of", "to", "in", "on", "for", "and", "after",
+            "over", "with", "as", "at", "by", "says", "say"}
+    return {w for w in re.findall(r"[a-z0-9]+", (title or "").lower())
+            if len(w) > 2 and w not in stop}
+
+
+def score_news(wire, reference):
+    """Severity-tiered headline score with decay, dedupe and source caps."""
+    scored = []
+    for item in wire or []:
+        source = item.get("source") or ""
+        if source in ("CISA Alerts", "MARAD Advisories"):
+            continue  # counted under government alerts, not news
+        title = item.get("title") or ""
+        points = 0
+        matched_tiers = 0
+        for tier_points, pattern in NEWS_TIERS:
+            if pattern.search(title):
+                matched_tiers += 1
+                points = max(points, tier_points)
+        if not points:
+            continue
+        if matched_tiers > 1:
+            points += min(4, 2 * (matched_tiers - 1))
+        decay = _age_decay(item, reference, half_life_hours=12, max_age_hours=72)
+        if decay <= 0:
+            continue
+        scored.append({
+            "title": title, "url": item.get("url"), "source": source,
+            "points": points * decay, "tokens": _title_tokens(title),
+        })
+
+    # Dedupe near-identical stories: keep the strongest version only, so the
+    # same event reported by many outlets cannot stack without limit.
+    scored.sort(key=lambda x: x["points"], reverse=True)
+    kept = []
+    for cand in scored:
+        duplicate = False
+        for other in kept:
+            union = cand["tokens"] | other["tokens"]
+            if union and len(cand["tokens"] & other["tokens"]) / len(union) >= 0.6:
+                duplicate = True
+                break
+        if not duplicate:
+            kept.append(cand)
+
+    # Per-source cap, then diminishing returns across stories.
+    by_source = {}
+    for entry in kept:
+        by_source.setdefault(entry["source"], []).append(entry["points"])
+    capped = []
+    for values in by_source.values():
+        total = _diminishing_sum(values)
+        capped.append(min(total, 30.0))
+    raw = _diminishing_sum(capped, rank_decay=0.8)
+    score = _saturating(raw, scale=75.0)
+    drivers = [
+        {"title": e["title"], "url": e["url"], "source": e["source"],
+         "points": round(e["points"], 1)}
+        for e in kept[:3]
+    ]
+    return score, drivers, len(kept)
+
+
+def seasonal_jet_factor(moment):
+    """Christmas/New Year travel dampening for the private-jet signal.
+
+    Around Christmas and New Year many business/VIP jets are expected
+    holiday travel, so the same count is a weaker anomaly signal than on
+    an ordinary day. This is a simple calendar rule, not a historical
+    baseline — no jet-count history exists yet to compute a real deviation.
+    Returns (factor, window_name_or_None).
+    """
+    month, day = moment.month, moment.day
+    if (month == 12 and day >= 20) or (month == 1 and day <= 2):
+        return 0.55, "christmas_new_year"
+    return 1.0, None
+
+
+def score_aircraft(doomsday, reference):
+    """Doomsday component: tracked count + extra-weighted VIP jets."""
+    d = doomsday or {}
+    tracked = d.get("tracked_total")
+    if tracked is None:
+        # Legacy feed: "military" held the whole snapshot total.
+        tracked = d.get("military") or 0
+    jets = d.get("business_jets") or 0
+    tracked_score = _piecewise(tracked, [
+        (0, 0), (25, 18), (60, 32), (120, 50), (200, 65),
+        (250, 75), (400, 90), (600, 100),
+    ])
+    jets_raw = _piecewise(jets, [
+        (0, 0), (2, 25), (5, 50), (10, 75), (15, 90), (25, 100),
+    ])
+    factor, window = seasonal_jet_factor(reference)
+    jets_score = jets_raw * factor
+    # Jets carry almost half the component: unusual private-jet movement is
+    # the novelty signal the user wants emphasised.
+    score = _clamp100(0.55 * tracked_score + 0.45 * jets_score)
+    detail = {
+        "tracked_total": tracked,
+        "business_jets": jets,
+        "tracked_score": round(tracked_score, 1),
+        "jets_score_raw": round(jets_raw, 1),
+        "jets_score_adjusted": round(jets_score, 1),
+        "seasonal_factor": factor,
+        "seasonal_window": window,
+        "doomsday_level": d.get("level"),
+    }
+    return score, detail
+
+
+def _alert_base_points(item):
+    title = (item.get("title") or "")
+    low = title.lower()
+    source = (item.get("source") or "").upper()
+    level = (item.get("level") or "").upper()
+    if low.startswith("red ") or "red alert" in low:
+        return 80.0
+    if low.startswith("orange ") or "orange alert" in low:
+        return 40.0
+    if low.startswith("green ") or "green alert" in low:
+        return 3.0
+    if source == "NWS" or level == "NWS":
+        if "extreme" in low:
+            return 70.0
+        if "severe" in low:
+            return 45.0
+        return 30.0
+    if source == "CISA" or level == "CYBER":
+        if "emergency directive" in low or "actively exploited" in low:
+            return 45.0
+        if "known exploited" in low:
+            return 12.0  # frequent catalog updates, not an emergency
+        if "critical" in low:
+            return 18.0
+        return 5.0  # routine advisories
+    if source == "MARAD" or level == "MARITIME":
+        if re.search(r"\b(attack|piracy|hijack|warning)\b", low):
+            return 40.0
+        return 15.0
+    if source == "CLOUDFLARE RADAR" or level == "RADAR":
+        return 30.0
+    return 12.0
+
+
+def score_alerts(gov_alerts, reference):
+    scored = []
+    for item in gov_alerts or []:
+        decay = _age_decay(item, reference, half_life_hours=24, max_age_hours=168)
+        if decay <= 0:
+            continue
+        scored.append({
+            "title": item.get("title") or "", "url": item.get("url"),
+            "source": item.get("source") or item.get("level") or "",
+            "points": _alert_base_points(item) * decay,
+            "tokens": _title_tokens(item.get("title") or ""),
+        })
+    # Dedupe near-identical recurring alerts (e.g. repeated CISA catalog
+    # updates) so routine repetition cannot stack into a high score.
+    scored.sort(key=lambda x: x["points"], reverse=True)
+    kept = []
+    for cand in scored:
+        if any(
+            (cand["tokens"] | other["tokens"])
+            and len(cand["tokens"] & other["tokens"]) / len(cand["tokens"] | other["tokens"]) >= 0.6
+            for other in kept
+        ):
+            continue
+        kept.append(cand)
+    scored = kept
+    raw = _diminishing_sum([s["points"] for s in scored])
+    score = _saturating(raw, scale=60.0)
+    drivers = [
+        {"title": s["title"], "url": s["url"], "source": s["source"],
+         "points": round(s["points"], 1)}
+        for s in sorted(scored, key=lambda x: x["points"], reverse=True)[:3]
+    ]
+    return score, drivers, len(scored)
+
+
+def score_hazards(hazards, reference):
+    scored = []
+    for item in hazards or []:
+        mag = item.get("magnitude")
+        if not isinstance(mag, (int, float)):
+            m = re.match(r"M(\d+(?:\.\d+)?)", item.get("title") or "")
+            mag = float(m.group(1)) if m else None
+        if mag is None:
+            base = 12.0 if (item.get("severity") or "").upper() == "HIGH" else 5.0
+        else:
+            base = _piecewise(mag, [
+                (4.5, 4), (5.0, 6), (5.5, 12), (6.0, 22),
+                (6.5, 40), (7.0, 65), (7.5, 85), (8.0, 100),
+            ])
+        if "tsunami" in (item.get("title") or "").lower():
+            base += 25.0
+        decay = _age_decay(item, reference, half_life_hours=18, max_age_hours=72)
+        if decay <= 0:
+            continue
+        scored.append({
+            "title": item.get("title") or "", "url": item.get("url"),
+            "magnitude": mag, "points": base * decay,
+        })
+    raw = _diminishing_sum([s["points"] for s in scored], rank_decay=0.7)
+    score = _saturating(raw, scale=50.0)
+    drivers = [
+        {"title": s["title"], "url": s["url"], "magnitude": s["magnitude"],
+         "points": round(s["points"], 1)}
+        for s in sorted(scored, key=lambda x: x["points"], reverse=True)[:3]
+    ]
+    return score, drivers, len(scored)
+
+
+def score_systems(systems, reference):
+    scored = []
+    for item in systems or []:
+        status = (item.get("status") or "").lower()
+        if status not in ("down", "degraded", "unknown"):
+            continue
+        detail = (item.get("detail") or "").lower()
+        http_only = "http" in detail or item.get("name") in HTTP_ONLY_SYSTEMS
+        if status == "down":
+            points = 10.0 if http_only else 28.0
+        elif status == "degraded":
+            points = 6.0 if http_only else 14.0
+        else:
+            points = 5.0
+        scored.append({
+            "title": item.get("name") or "", "status": status,
+            "http_only": http_only, "points": points,
+        })
+    score = _clamp100(_diminishing_sum([s["points"] for s in scored], rank_decay=0.75))
+    drivers = [
+        {"title": s["title"], "status": s["status"],
+         "http_only": s["http_only"], "points": round(s["points"], 1)}
+        for s in sorted(scored, key=lambda x: x["points"], reverse=True)[:3]
+    ]
+    return score, drivers, len(scored)
+
+
+def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
+                   availability=None, reference=None):
+    """Composite threat score with renormalisation over available parts.
+
+    availability maps component name -> bool. When omitted, a component is
+    available if it has any data. Unavailable components are excluded and
+    the remaining weights renormalised; coverage reports how much of the
+    total weight was actually available.
+    """
+    reference = _parse_ref_time(reference)
+    if availability is None:
+        availability = {
+            "news": bool(wire),
+            "aircraft": bool((doomsday or {}).get("tracked_total")
+                             or (doomsday or {}).get("military")),
+            "alerts": bool(gov_alerts),
+            "hazards": bool(hazards),
+            "systems": bool(systems),
+        }
+
+    raw_scores = {}
+    details = {}
+    if availability.get("news"):
+        score, drivers, count = score_news(wire, reference)
+        raw_scores["news"] = score
+        details["news"] = {"drivers": drivers, "stories_scored": count}
+    if availability.get("aircraft"):
+        score, detail = score_aircraft(doomsday, reference)
+        raw_scores["aircraft"] = score
+        details["aircraft"] = detail
+    if availability.get("alerts"):
+        score, drivers, count = score_alerts(gov_alerts, reference)
+        raw_scores["alerts"] = score
+        details["alerts"] = {"drivers": drivers, "alerts_scored": count}
+    if availability.get("hazards"):
+        score, drivers, count = score_hazards(hazards, reference)
+        raw_scores["hazards"] = score
+        details["hazards"] = {"drivers": drivers, "hazards_scored": count}
+    if availability.get("systems"):
+        score, drivers, count = score_systems(systems, reference)
+        raw_scores["systems"] = score
+        details["systems"] = {"drivers": drivers, "systems_affected": count}
+
+    available_weight = sum(THREAT_WEIGHTS[k] for k in raw_scores)
+    if not available_weight:
+        return None
+
+    total = sum(raw_scores[k] * THREAT_WEIGHTS[k] for k in raw_scores) / available_weight
+    # Partial data must not manufacture a high level purely through
+    # renormalisation: below 70% coverage the score cannot reach Level 4,
+    # below 40% it cannot reach Level 3.
+    coverage_cap = 100.0
+    if available_weight < 40:
+        coverage_cap = 39.0
+    elif available_weight < 70:
+        coverage_cap = 59.0
+    capped_by_coverage = total > coverage_cap
+    total = round(min(_clamp100(total), coverage_cap), 1)
+    level_number, level_label = 1, THREAT_LEVELS[-1][2]
+    for threshold, number, label in THREAT_LEVELS:
+        if total >= threshold:
+            level_number, level_label = number, label
+            break
+
+    components = {}
+    for name, weight in THREAT_WEIGHTS.items():
+        if name in raw_scores:
+            components[name] = {
+                "weight": weight,
+                "available": True,
+                "score": round(raw_scores[name], 1),
+                "contribution": round(raw_scores[name] * weight / available_weight, 1),
+                **details.get(name, {}),
+            }
+        else:
+            components[name] = {
+                "weight": weight, "available": False,
+                "score": None, "contribution": 0.0,
+            }
+
+    coverage = round(available_weight)  # weights already sum to 100
+    confidence = "high" if coverage >= 90 else ("medium" if coverage >= 60 else "low")
+
+    drivers = []
+    for name in sorted(raw_scores, key=lambda k: components[k]["contribution"], reverse=True):
+        comp = components[name]
+        entry = {
+            "component": name,
+            "contribution": comp["contribution"],
+            "score": comp["score"],
+        }
+        if comp.get("drivers"):
+            entry["top"] = comp["drivers"][0]
+        drivers.append(entry)
+
+    aircraft_detail = details.get("aircraft") or {}
+    return {
+        "score": total,
+        "level_number": level_number,
+        "level": level_label,
+        "weights": dict(THREAT_WEIGHTS),
+        "components": components,
+        "drivers": drivers,
+        "coverage_pct": coverage,
+        "confidence": confidence,
+        "capped_by_coverage": capped_by_coverage,
+        "seasonal": {
+            "window": aircraft_detail.get("seasonal_window"),
+            "factor": aircraft_detail.get("seasonal_factor", 1.0),
+            "business_jets": aircraft_detail.get("business_jets"),
+            "jets_score_raw": aircraft_detail.get("jets_score_raw"),
+            "jets_score_adjusted": aircraft_detail.get("jets_score_adjusted"),
+            "note": ("Calendar adjustment only (Christmas/New Year travel "
+                     "dampening); no historical jet-count baseline exists yet."),
+        },
+        "methodology": (
+            "Composite of news severity (30%), Doomsday/aircraft incl. "
+            "seasonally adjusted business/VIP jets (30%), government alerts "
+            "(20%), hazards/quakes (10%) and critical systems (10%). "
+            "Radiation is not included. Missing/stale components are "
+            "excluded and weights renormalised, with the score capped "
+            "below Level 4 under 70% coverage and below Level 3 under 40%. "
+            "Informal indicator, not an official warning."
+        ),
+        "generated_at": reference.isoformat().replace("+00:00", "Z"),
+    }
+
+
 def build_briefs(wire):
     """Counts + top headlines per region from the current wire snapshot.
 
@@ -775,21 +1288,49 @@ def main():
     wire, wire_status = choose(wire_raw, "wire")
     countries, _ = choose(countries_raw, "countries")
     markets, markets_status = choose(load_markets(), "markets")
-    hazards, hazards_status = choose(load_hazards(), "hazards")
-    systems, systems_status = choose(load_systems(), "systems")
+    hazards_raw = load_hazards()
+    if hazards_raw is not None:
+        hazards, hazards_status = hazards_raw, {"as_of": generated_at, "stale": False}
+    else:
+        hazards, hazards_status = choose(None, "hazards")
+    systems_raw = load_systems()
+    systems, systems_status = choose(systems_raw, "systems")
     radiation, radiation_status = choose(load_radiation(), "radiation")
     military_raw, doomsday, mil_ok = load_aircraft_and_doomsday()
-    gov_alerts, gov_status = choose(load_gov_alerts(wire_raw), "gov_alerts")
+    gov_raw = load_gov_alerts(wire_raw)
+    gov_alerts, gov_status = choose(gov_raw, "gov_alerts")
 
     if mil_ok:
         military = military_raw
-        threat_level = doomsday["level"]
         mil_status = {"as_of": generated_at, "stale": False}
     else:
         military = previous.get("military") or []
         doomsday = previous.get("doomsday") or doomsday
-        threat_level = previous.get("threat_level") or doomsday["level"]
         mil_status = {"as_of": prev_at, "stale": True}
+
+    # Composite dashboard threat level. The Doomsday level inside
+    # doomsday["level"] stays aircraft-only; only the headline composite
+    # mixes in news, alerts, hazards and systems. Components whose source
+    # failed this run are excluded (weights renormalised), not scored
+    # from stale previous data.
+    threat = compute_threat(
+        wire, gov_alerts, hazards, systems, doomsday,
+        availability={
+            "news": bool(wire_raw),
+            "aircraft": mil_ok,
+            "alerts": bool(gov_raw),
+            "hazards": hazards_raw is not None,
+            "systems": bool(systems_raw) and any(
+                (s.get("status") or "").lower() != "unknown" for s in systems_raw
+            ),
+        },
+        reference=generated_at,
+    )
+    if threat:
+        threat_level = threat["level"]
+    else:
+        threat = previous.get("threat")
+        threat_level = previous.get("threat_level") or doomsday["level"]
 
     # Naval comes from the same wire snapshot: if the wire loaded and no
     # naval items matched, that is a real empty state, not a reason to
@@ -805,6 +1346,7 @@ def main():
         "updated_at": now_str,
         "generated_at": generated_at,
         "threat_level": threat_level,
+        "threat": threat,
         "markets": markets,
         "briefs": build_briefs(wire),
         "wire": wire,

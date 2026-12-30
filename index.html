@@ -133,6 +133,16 @@
     .threat-banner.level-warn { border-color: var(--warn); border-left-color: var(--warn); }
     .threat-banner.level-crit { border-color: var(--crit); border-left-color: var(--crit); }
     .threat-note { color: var(--muted); font-size: 0.8rem; margin-top: 4px; max-width: 720px; }
+    .threat-details { margin-top: 8px; max-width: 720px; font-size: 0.8rem; }
+    .threat-details summary { cursor: pointer; color: var(--accent); min-height: 32px; }
+    .threat-comp { display: grid; grid-template-columns: 130px 1fr 118px; gap: 8px; align-items: center; padding: 3px 0; }
+    .threat-bar { height: 8px; background: var(--panel-2); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .threat-bar > div { height: 100%; background: var(--accent); }
+    .threat-drivers { margin: 6px 0 0; padding-left: 16px; color: var(--muted); }
+    .threat-drivers li { margin-bottom: 3px; overflow-wrap: anywhere; }
+    @media (max-width: 560px) {
+      .threat-comp { grid-template-columns: 96px 1fr 104px; }
+    }
     .stale { color: var(--warn); font-weight: 700; }
     .section-meta { color: var(--muted); font-size: 0.76rem; margin-top: 8px; }
     .brief-headlines { margin: 6px 0 0; padding-left: 16px; font-size: 0.8rem; }
@@ -265,6 +275,10 @@
         <h2 class="meta" style="margin:0;font-size:0.8rem;" data-i18n="threat_label">WORLD THREAT LEVEL</h2>
         <div id="threatText" style="font-size:1.1rem;font-weight:700;">—</div>
         <div id="threatNote" class="threat-note"></div>
+        <details id="threatDetails" class="threat-details" hidden>
+          <summary id="threatSummary"></summary>
+          <div id="threatBreakdown"></div>
+        </details>
       </div>
       <div class="meta" style="text-align:right;">
         <a href="./feed.json">feed.json</a>
@@ -391,6 +405,17 @@
         naval_empty: 'Καμία ναυτική ειδοποίηση στο τρέχον στιγμιότυπο ειδήσεων.',
         threat_basis: 'Άτυπος δείκτης από δημόσιο ADS-B (adsb.fi): {tracked} αεροσκάφη στο στρατιωτικό στιγμιότυπο, {jets} business/VIP jets. Δεν είναι επίσημη προειδοποίηση.',
         threat_basis_generic: 'Άτυπος δείκτης από δημόσια δεδομένα ADS-B (adsb.fi), όχι επίσημη προειδοποίηση. Αναλυτικά στο Doomsday.',
+        threat_composite_note: 'Σύνθετος άτυπος δείκτης: νέα 30%, Doomsday/αεροσκάφη 30%, κυβερνητικές ειδοποιήσεις 20%, σεισμοί 10%, κρίσιμα συστήματα 10%. Η ραδιενέργεια δεν συμμετέχει. Δεν είναι επίσημη προειδοποίηση.',
+        threat_how: 'Πώς βγαίνει το σκορ',
+        threat_comp_news: 'Νέα', threat_comp_aircraft: 'Doomsday / αεροσκάφη',
+        threat_comp_alerts: 'Ειδοποιήσεις', threat_comp_hazards: 'Σεισμοί & κίνδυνοι',
+        threat_comp_systems: 'Κρίσιμα συστήματα',
+        threat_unavailable: 'μη διαθέσιμο — εξαιρέθηκε, τα βάρη ανακατανεμήθηκαν',
+        threat_coverage: 'Κάλυψη δεδομένων {n}% ({conf}). Τα μη διαθέσιμα κομμάτια εξαιρούνται αντί να μετρούν ως μηδέν.',
+        threat_conf_high: 'υψηλή εμπιστοσύνη', threat_conf_medium: 'μέτρια εμπιστοσύνη', threat_conf_low: 'χαμηλή εμπιστοσύνη',
+        threat_seasonal: 'Εποχική διόρθωση Χριστουγέννων/Πρωτοχρονιάς: {jets} business/VIP jets, σκορ jets {raw} → {adj} (×{factor}), γιατί η εορταστική κίνηση είναι αναμενόμενη. Απλός ημερολογιακός κανόνας, όχι ιστορική βάση.',
+        threat_jets: '{tracked} αεροσκάφη στο στιγμιότυπο, {jets} business/VIP jets. Ο δείκτης Doomsday παραμένει μόνο αεροπορικός: {level}.',
+        threat_top_drivers: 'Κύριοι παράγοντες:',
         date_only: 'μόνο ημερομηνία', depth: 'βάθος', on_ground: 'στο έδαφος',
         checked: 'έλεγχος', http_only: 'μόνο έλεγχος προσβασιμότητας HTTP',
         below_range: 'κάτω από το τυπικό εύρος', above_range: 'πάνω από το τυπικό εύρος',
@@ -429,6 +454,17 @@
         naval_empty: 'No naval alerts in the current news snapshot.',
         threat_basis: 'Informal indicator from public ADS-B (adsb.fi): {tracked} aircraft in the military snapshot, {jets} business/VIP jets. Not an official warning.',
         threat_basis_generic: 'Informal indicator from public ADS-B data (adsb.fi), not an official warning. Details on the Doomsday page.',
+        threat_composite_note: 'Informal composite indicator: news 30%, Doomsday/aircraft 30%, government alerts 20%, hazards/quakes 10%, critical systems 10%. Radiation is not included. Not an official warning.',
+        threat_how: 'How this score is made',
+        threat_comp_news: 'News', threat_comp_aircraft: 'Doomsday / aircraft',
+        threat_comp_alerts: 'Government alerts', threat_comp_hazards: 'Hazards & quakes',
+        threat_comp_systems: 'Critical systems',
+        threat_unavailable: 'unavailable — excluded, weights renormalised',
+        threat_coverage: 'Data coverage {n}% ({conf}). Unavailable components are excluded rather than scored as zero.',
+        threat_conf_high: 'high confidence', threat_conf_medium: 'medium confidence', threat_conf_low: 'low confidence',
+        threat_seasonal: 'Christmas/New Year seasonal adjustment: {jets} business/VIP jets, jet score {raw} → {adj} (×{factor}), because holiday travel is expected. A simple calendar rule, not a historical baseline.',
+        threat_jets: '{tracked} aircraft in the snapshot, {jets} business/VIP jets. The Doomsday indicator itself stays aircraft-only: {level}.',
+        threat_top_drivers: 'Top drivers:',
         date_only: 'date only', depth: 'depth', on_ground: 'on ground',
         checked: 'checked', http_only: 'HTTP reachability check only',
         below_range: 'below typical range', above_range: 'above typical range',
@@ -440,7 +476,7 @@
     // No fabricated fallback values: if the feed cannot be loaded the
     // dashboard says so instead of showing invented prices/threat levels.
     const EMPTY_FEED = {
-      updated_at: '', threat_level: '', markets: [], briefs: [], wire: [],
+      updated_at: '', threat_level: '', threat: null, markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
       hazards: [], doomsday: {}, section_status: {}
     };
@@ -547,8 +583,68 @@
       });
     }
 
-    function renderFeed() {
+    function renderThreat() {
       const banner = document.getElementById('threatBanner');
+      const threat = feedData.threat;
+      const details = document.getElementById('threatDetails');
+      if (threat && typeof threat.score === 'number' && threat.components) {
+        const level = threat.level_number || parseInt((threat.level || '').match(/[1-5]/)?.[0] || '0', 10);
+        document.getElementById('threatText').textContent =
+          `${threat.level || feedData.threat_level || '—'} — ${threat.score}/100`;
+        banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
+        document.getElementById('threatNote').textContent = t().threat_composite_note;
+        document.getElementById('threatSummary').textContent = t().threat_how;
+        const order = ['news', 'aircraft', 'alerts', 'hazards', 'systems'];
+        const rows = order.map((name) => {
+          const c = threat.components[name] || {};
+          const label = t()['threat_comp_' + name] || name;
+          if (!c.available) {
+            return `<div class="threat-comp"><span>${esc(label)} (${esc(c.weight)}%)</span>
+              <span class="meta">${esc(t().threat_unavailable)}</span><span></span></div>`;
+          }
+          const pct = Math.max(0, Math.min(100, Number(c.score) || 0));
+          return `<div class="threat-comp"><span>${esc(label)} (${esc(c.weight)}%)</span>
+            <span class="threat-bar" role="img" aria-label="${esc(label)} ${esc(c.score)}/100"><div style="width:${pct}%"></div></span>
+            <span>${esc(c.score)}/100 · +${esc(c.contribution)}</span></div>`;
+        }).join('');
+        const driverItems = (threat.drivers || []).slice(0, 4).map((d) => {
+          const label = t()['threat_comp_' + d.component] || d.component;
+          let extra = '';
+          if (d.component === 'aircraft') {
+            const a = threat.components.aircraft || {};
+            extra = ' — ' + t().threat_jets
+              .replace('{tracked}', a.tracked_total ?? '—')
+              .replace('{jets}', a.business_jets ?? '—')
+              .replace('{level}', a.doomsday_level || '—');
+          } else if (d.top && d.top.title) {
+            const title = d.top.url
+              ? `<a href="${safeUrl(d.top.url)}" target="_blank" rel="noopener noreferrer">${esc(d.top.title)}</a>`
+              : esc(d.top.title);
+            extra = ` — ${title}${d.top.source ? ` (${esc(d.top.source)})` : ''}${d.top.status ? ` (${esc(d.top.status)})` : ''}`;
+          }
+          return `<li><strong>${esc(label)}</strong> +${esc(d.contribution)}${extra}</li>`;
+        }).join('');
+        const seasonal = threat.seasonal || {};
+        const seasonalNote = seasonal.factor && seasonal.factor < 1
+          ? `<div class="threat-note">${esc(t().threat_seasonal
+              .replace('{jets}', seasonal.business_jets ?? '—')
+              .replace('{raw}', seasonal.jets_score_raw ?? '—')
+              .replace('{adj}', seasonal.jets_score_adjusted ?? '—')
+              .replace('{factor}', seasonal.factor))}</div>` : '';
+        const conf = t()['threat_conf_' + (threat.confidence || 'low')] || threat.confidence || '';
+        const coverageNote = typeof threat.coverage_pct === 'number' && threat.coverage_pct < 100
+          ? `<div class="threat-note">${esc(t().threat_coverage
+              .replace('{n}', threat.coverage_pct).replace('{conf}', conf))}</div>` : '';
+        document.getElementById('threatBreakdown').innerHTML =
+          rows +
+          (driverItems ? `<div class="threat-note"><strong>${esc(t().threat_top_drivers)}</strong></div><ul class="threat-drivers">${driverItems}</ul>` : '') +
+          seasonalNote + coverageNote;
+        details.hidden = false;
+        return;
+      }
+      // Legacy feed without the composite object: show the old level and
+      // its aircraft-only basis, without inventing a score.
+      details.hidden = true;
       const level = parseInt((feedData.threat_level || '').match(/[1-5]/)?.[0] || '0', 10);
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
       banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
@@ -556,6 +652,10 @@
       document.getElementById('threatNote').textContent = !feedData.threat_level ? ''
         : drv ? t().threat_basis.replace('{tracked}', drv.tracked_total).replace('{jets}', drv.business_jets)
         : t().threat_basis_generic;
+    }
+
+    function renderFeed() {
+      renderThreat();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');

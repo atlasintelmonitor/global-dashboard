@@ -361,7 +361,7 @@
         about_title: 'Τι βλέπετε σε αυτή τη σελίδα',
         about_text: 'Στιγμιότυπο (snapshot) δημόσιων δεδομένων ADS-B από το adsb.fi, εμπνευσμένο από την ιδέα του Kyle McDonald. Μετράμε πόσα αεροσκάφη εμφανίζονται στο στρατιωτικό στιγμιότυπο και πόσα από αυτά είναι business/VIP jets. Απότομη αύξηση μπορεί να δείχνει αυξημένη κινητικότητα, αλλά είναι άτυπος δείκτης — όχι επίσημη στρατιωτική ή κρατική προειδοποίηση, και η κάλυψη ADS-B δεν είναι πλήρης.',
         title: 'Doomsday Tracker — Στρατιωτικό Στιγμιότυπο ADS-B',
-        subtitle: 'Πλήθη από το τρέχον feed.json. Το επίπεδο βγαίνει από απλά κατώφλια πλήθους (δες FAQ), όχι από στατιστική απόκλιση.',
+        subtitle: 'Πλήθη από το τρέχον feed.json. Το επίπεδο εδώ είναι μόνο αεροπορικό, από απλά κατώφλια πλήθους (δες FAQ) — ξεχωριστό από τον σύνθετο δείκτη World Threat Level του dashboard, όπου τα αεροσκάφη είναι ένα κομμάτι 30%.',
         last_update: 'Τελευταία ενημέρωση feed',
         level_prefix: 'Επίπεδο',
         kpi_airborne: 'Στο στιγμιότυπο',
@@ -400,7 +400,7 @@
           ['5/5 · Critical', 'Δεν παράγεται από το τρέχον μοντέλο — κρατημένο για μελλοντική χρήση.']
         ],
         faq: [
-          ['Πώς υπολογίζεται το επίπεδο;', 'Με απλά κατώφλια πάνω στο στιγμιότυπο adsb.fi: επίπεδο 4 αν υπάρχουν ≥250 αεροσκάφη ή ≥15 business/VIP jets, επίπεδο 3 αν ≥120 ή ≥5 jets, επίπεδο 2 αν υπάρχει οποιαδήποτε δραστηριότητα, αλλιώς 1. Το 5 δεν παράγεται ακόμη. Δεν υπάρχει ιστορική βάση ή στατιστική απόκλιση (σ) σε αυτό το μοντέλο.'],
+          ['Πώς υπολογίζεται το επίπεδο;', 'Με απλά κατώφλια πάνω στο στιγμιότυπο adsb.fi: επίπεδο 4 αν υπάρχουν ≥250 αεροσκάφη ή ≥15 business/VIP jets, επίπεδο 3 αν ≥120 ή ≥5 jets, επίπεδο 2 αν υπάρχει οποιαδήποτε δραστηριότητα, αλλιώς 1. Το 5 δεν παράγεται ακόμη. Δεν υπάρχει ιστορική βάση ή στατιστική απόκλιση (σ) σε αυτό το μοντέλο. Αυτός ο δείκτης είναι μόνο αεροπορικός και δεν αλλάζει· στο dashboard, το World Threat Level είναι σύνθετο (νέα, ειδοποιήσεις, σεισμοί, συστήματα και αεροσκάφη στο 30%, με εποχική διόρθωση στα jets), οπότε τα δύο επίπεδα μπορεί να διαφέρουν.'],
           ['Γιατί διαφέρουν τα νούμερα πίνακα και Top Models;', 'Ο πίνακας δείχνει υποσύνολο εγγραφών του feed, ενώ τα Top Models και τα KPI μετρούν ολόκληρο το στιγμιότυπο. Η γραμμή πάνω από τον πίνακα λέει πόσα εμφανίζονται από πόσα.'],
           ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Διαφέρουν οι πηγές, η κάλυψη ADS-B, τα φίλτρα και τα κατώφλια. Αυτός εδώ είναι ένας απλός, διαφανής κανόνας πλήθους.'],
           ['Altitude / FL / Squawk', 'FL = Flight Level, ύψος σε εκατοντάδες πόδια. «Στο έδαφος» σημαίνει ότι το ADS-B ανέφερε ground/μηδενικό ύψος.'],
@@ -416,7 +416,7 @@
         about_title: 'What you are seeing on this page',
         about_text: 'A snapshot of public ADS-B data from adsb.fi, inspired by Kyle McDonald. We count how many aircraft appear in the military snapshot and how many of them are business/VIP jets. A sharp rise can indicate heightened movement, but this is an informal indicator — not an official military or government warning, and ADS-B coverage is incomplete.',
         title: 'Doomsday Tracker — Military ADS-B Snapshot',
-        subtitle: 'Counts from the current feed.json. The level comes from simple count thresholds (see FAQ), not a statistical deviation.',
+        subtitle: 'Counts from the current feed.json. The level here is aircraft-only, from simple count thresholds (see FAQ) — distinct from the dashboard composite World Threat Level, where aircraft are one 30% component.',
         last_update: 'Feed last updated',
         level_prefix: 'Level',
         kpi_airborne: 'Tracked in Snapshot',
@@ -455,7 +455,7 @@
           ['5/5 · Critical', 'Not produced by the current model — reserved for future use.']
         ],
         faq: [
-          ['How is the level calculated?', 'With simple thresholds on the adsb.fi snapshot: level 4 at ≥250 tracked aircraft or ≥15 business/VIP jets, level 3 at ≥120 or ≥5 jets, level 2 for any activity, otherwise 1. Level 5 is not produced yet. There is no historical baseline or sigma (σ) deviation in this model.'],
+          ['How is the level calculated?', 'With simple thresholds on the adsb.fi snapshot: level 4 at ≥250 tracked aircraft or ≥15 business/VIP jets, level 3 at ≥120 or ≥5 jets, level 2 for any activity, otherwise 1. Level 5 is not produced yet. There is no historical baseline or sigma (σ) deviation in this model. This indicator is aircraft-only and unchanged; on the dashboard, the World Threat Level is a composite (news, alerts, hazards, systems and aircraft at 30%, with a seasonal jet adjustment), so the two levels can differ.'],
           ['Why do table and Top Models numbers differ?', 'The table shows a subset of feed rows, while Top Models and the KPIs count the whole snapshot. The line above the table says how many of how many are shown.'],
           ['Why does the score differ from other trackers?', 'Sources, ADS-B coverage, filters and thresholds all differ. This one is a simple, transparent count rule.'],
           ['Altitude / FL / Squawk', 'FL = Flight Level, altitude in hundreds of feet. “On ground” means ADS-B reported ground/zero altitude.'],
