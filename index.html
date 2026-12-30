@@ -423,6 +423,15 @@
           <div id="radMeta" class="section-meta"></div>
         </div>
         <div class="card">
+          <h2 data-i18n="sw_title">Space Weather · NOAA SWPC</h2>
+          <div class="card-note" data-i18n="sw_note">Geomagnetic activity, solar radiation and radio blackouts from NOAA — free, no account. Paid hazard apps charge for this; the data itself is public.</div>
+          <div id="swBody"></div>
+          <div class="meta" style="margin-top:8px;">
+            <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener noreferrer">swpc.noaa.gov</a>
+          </div>
+          <div id="swMeta" class="section-meta"></div>
+        </div>
+        <div class="card">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
           <div class="card-note" data-i18n="mil_note">
             Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).
@@ -444,7 +453,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./doomsday.html">Doomsday credits</a>
@@ -483,7 +492,7 @@
         threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
         feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
@@ -548,6 +557,25 @@
         daily_trend_24h: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} σε σχέση με 24 ώρες πριν.',
         daily_trend_hours: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} σε σχέση με {h} ώρες πριν.',
         daily_trend_since: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} από την πρώτη μέτρηση ({when})· το ιστορικό ακόμα χτίζεται.',
+        sw_title: 'Διαστημικός Καιρός · NOAA SWPC',
+        sw_note: 'Γεωμαγνητική δραστηριότητα, ηλιακή ακτινοβολία και διακοπές ραδιοεπικοινωνιών από τη NOAA — δωρεάν, χωρίς λογαριασμό. Οι εφαρμογές κινδύνων το χρεώνουν· τα δεδομένα είναι δημόσια.',
+        sw_unavailable: 'Τα δεδομένα διαστημικού καιρού δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
+        sw_kp: 'Δείκτης Kp τώρα', sw_kp_max24: 'μέγιστο τελευταίου 24ώρου {n}',
+        sw_kp_quiet: 'ήσυχη γεωμαγνητική δραστηριότητα',
+        sw_kp_unsettled: 'ασταθής γεωμαγνητική δραστηριότητα',
+        sw_kp_active: 'ενεργή γεωμαγνητική δραστηριότητα, κάτω από επίπεδο καταιγίδας',
+        sw_kp_storm: 'γεωμαγνητική καταιγίδα {g} ({text})',
+        sw_scale_none: 'κανένα', sw_scale_minor: 'ήπιο', sw_scale_moderate: 'μέτριο',
+        sw_scale_strong: 'ισχυρό', sw_scale_severe: 'σοβαρό', sw_scale_extreme: 'ακραίο',
+        sw_g: 'Γεωμαγνητική καταιγίδα (G)', sw_s: 'Ηλιακή ακτινοβολία (S)',
+        sw_r: 'Διακοπή ραδιοεπικοινωνιών (R)',
+        sw_forecast: 'Πρόβλεψη G: {list}',
+        sw_flare: 'Ηλιακή έκλαμψη τώρα {current}, μέγιστη πρόσφατη {max} ({when})',
+        sw_alerts: 'Πρόσφατες ειδοποιήσεις NOAA ({n})',
+        sw_no_alerts: 'Καμία πρόσφατη ειδοποίηση NOAA.',
+        sw_valid_until: 'ισχύει έως {when}',
+        daily_space_kp: 'Διαστημικός καιρός: Kp {kp} — {meaning}. Κυρίως επηρεάζει ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
+        daily_space_warn: 'Διαστημικός καιρός: {title}. Κυρίως αφορά ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         lang_switch: 'Switch to English'
       },
       en: {
@@ -580,7 +608,7 @@
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
         feed_stale: 'STALE FEED — data may not be current',
         feed_unavailable: 'Feed unavailable — old values are not shown as current.',
@@ -645,6 +673,25 @@
         daily_trend_24h: 'Trend: last hourly score {score}, {delta} vs 24h ago.',
         daily_trend_hours: 'Trend: last hourly score {score}, {delta} vs {h}h ago.',
         daily_trend_since: 'Trend: last hourly score {score}, {delta} since the first measurement ({when}); history still building.',
+        sw_title: 'Space Weather · NOAA SWPC',
+        sw_note: 'Geomagnetic activity, solar radiation and radio blackouts from NOAA — free, no account. Paid hazard apps charge for this; the data itself is public.',
+        sw_unavailable: 'Space weather data is not available in this snapshot.',
+        sw_kp: 'Kp index now', sw_kp_max24: 'max last 24h {n}',
+        sw_kp_quiet: 'quiet geomagnetic activity',
+        sw_kp_unsettled: 'unsettled geomagnetic activity',
+        sw_kp_active: 'active geomagnetic activity, below storm level',
+        sw_kp_storm: 'geomagnetic storm {g} ({text})',
+        sw_scale_none: 'none', sw_scale_minor: 'minor', sw_scale_moderate: 'moderate',
+        sw_scale_strong: 'strong', sw_scale_severe: 'severe', sw_scale_extreme: 'extreme',
+        sw_g: 'Geomagnetic storm (G)', sw_s: 'Solar radiation (S)',
+        sw_r: 'Radio blackout (R)',
+        sw_forecast: 'G forecast: {list}',
+        sw_flare: 'Solar flare now {current}, recent maximum {max} ({when})',
+        sw_alerts: 'Recent NOAA alerts ({n})',
+        sw_no_alerts: 'No recent NOAA alerts.',
+        sw_valid_until: 'valid until {when}',
+        daily_space_kp: 'Space weather: Kp {kp} — {meaning}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
+        daily_space_warn: 'Space weather: {title}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
@@ -654,7 +701,7 @@
     const EMPTY_FEED = {
       updated_at: '', threat_level: '', threat: null, history: [], markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
-      hazards: [], fires: null, doomsday: {}, section_status: {}
+      hazards: [], fires: null, space_weather: null, doomsday: {}, section_status: {}
     };
 
     let lang = localStorage.getItem('mw_lang') ||
@@ -942,6 +989,101 @@
       if (metaEl) metaEl.textContent = t().hist_meta;
     }
 
+    // ---- Space Weather (NOAA SWPC, informational only) ----
+    function swScaleText(entry) {
+      if (!entry || typeof entry.scale !== 'number') return null;
+      const word = t()['sw_scale_' + (entry.text || '')] || entry.text || '';
+      return { scale: entry.scale, word };
+    }
+
+    function kpMeaning(kp) {
+      if (typeof kp !== 'number') return '';
+      if (kp >= 5) {
+        const g = Math.min(5, Math.floor(kp) - 4);
+        const words = ['', 'minor', 'moderate', 'strong', 'severe', 'extreme'];
+        return t().sw_kp_storm.replace('{g}', 'G' + g)
+          .replace('{text}', t()['sw_scale_' + words[g]] || words[g]);
+      }
+      if (kp >= 4) return t().sw_kp_active;
+      if (kp >= 3) return t().sw_kp_unsettled;
+      return t().sw_kp_quiet;
+    }
+
+    function swActiveWarning(sw) {
+      const alerts = (sw && sw.alerts) || [];
+      return alerts.find((a) => {
+        if (!/WARNING|WATCH/.test(a.kind || '')) return false;
+        if (a.valid_until) return new Date(a.valid_until) > new Date();
+        const issued = a.issued_at ? new Date(a.issued_at) : null;
+        return issued && (Date.now() - issued) < 24 * 3600000;
+      }) || null;
+    }
+
+    function renderSpaceWeather() {
+      const el = document.getElementById('swBody');
+      if (!el) return;
+      const sw = feedData.space_weather;
+      if (!sw || typeof sw !== 'object') {
+        el.innerHTML = `<div class="meta">${esc(t().sw_unavailable)}</div>`;
+        sectionMeta('swMeta', 'space_weather', 'NOAA SWPC');
+        return;
+      }
+      const rows = [];
+      if (typeof sw.kp_current === 'number') {
+        const kpCls = sw.kp_current >= 7 ? 'badge-crit'
+          : sw.kp_current >= 5 ? 'badge-warn' : 'badge-ok';
+        const sub = [
+          kpMeaning(sw.kp_current),
+          typeof sw.kp_max_24h === 'number'
+            ? t().sw_kp_max24.replace('{n}', sw.kp_max_24h) : '',
+          sw.kp_time ? fmtDate({ published_at: sw.kp_time }) : '',
+        ].filter(Boolean).join(' · ');
+        rows.push(`<div class="row"><span>${esc(t().sw_kp)}` +
+          `<div class="meta">${esc(sub)}</div></span>` +
+          `<span class="badge ${kpCls}">Kp ${esc(sw.kp_current)}</span></div>`);
+      }
+      [['g_scale', 'G', 'sw_g'], ['s_scale', 'S', 'sw_s'], ['r_scale', 'R', 'sw_r']]
+        .forEach(([key, letter, labelKey]) => {
+          const s = swScaleText(sw[key]);
+          if (!s) return;
+          const cls = s.scale >= 3 ? 'badge-crit' : s.scale >= 1 ? 'badge-warn' : 'badge-ok';
+          rows.push(`<div class="row"><span>${esc(t()[labelKey])}</span>` +
+            `<span class="badge ${cls}">${letter}${s.scale}${s.word ? ' · ' + esc(s.word) : ''}</span></div>`);
+        });
+      if (Array.isArray(sw.forecast) && sw.forecast.length) {
+        const list = sw.forecast.map((f) =>
+          `${f.date ? esc(String(f.date).slice(5)) + ' ' : ''}G${esc(f.g)}`).join(' · ');
+        rows.push(`<div class="meta" style="margin-top:6px;">${esc(t().sw_forecast.replace('{list}', ''))}${list}</div>`);
+      }
+      if (sw.flare && (sw.flare.current_class || sw.flare.max_class)) {
+        rows.push(`<div class="meta" style="margin-top:4px;">${esc(t().sw_flare
+          .replace('{current}', sw.flare.current_class || '—')
+          .replace('{max}', sw.flare.max_class || '—')
+          .replace('{when}', sw.flare.max_at
+            ? fmtDate({ published_at: sw.flare.max_at }) : '—'))}</div>`);
+      }
+      const alerts = Array.isArray(sw.alerts) ? sw.alerts.slice(0, 3) : [];
+      if (alerts.length) {
+        const items = alerts.map((a) => {
+          const sub = [
+            a.issued_at ? fmtDate({ published_at: a.issued_at }) : '',
+            a.valid_until ? t().sw_valid_until.replace('{when}',
+              fmtDate({ published_at: a.valid_until })) : '',
+            a.excerpt || '',
+          ].filter(Boolean).join(' · ');
+          return `<div class="row"><span>${esc(a.title || '')}` +
+            (sub ? `<div class="meta">${esc(sub)}</div>` : '') + '</span></div>';
+        }).join('');
+        rows.push(`<details class="threat-details" style="max-width:none;">` +
+          `<summary>${esc(t().sw_alerts.replace('{n}', alerts.length))}</summary>${items}</details>`);
+      } else {
+        rows.push(`<div class="meta" style="margin-top:4px;">${esc(t().sw_no_alerts)}</div>`);
+      }
+      el.innerHTML = rows.length ? rows.join('')
+        : `<div class="meta">${esc(t().sw_unavailable)}</div>`;
+      sectionMeta('swMeta', 'space_weather', 'NOAA SWPC');
+    }
+
     // ---- Daily Brief (client-side, from the current snapshot) ----
     function truncate(text, max) {
       const s = String(text ?? '');
@@ -993,6 +1135,22 @@
           .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—')
           .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
           .replace('{when}', c.latest_at ? fmtDate({ published_at: c.latest_at }) : '—'));
+      }
+      // Space weather only when noteworthy — quiet days stay quiet.
+      const sw = feedData.space_weather;
+      if (sw && typeof sw === 'object') {
+        const scaleOf = (k) => sw[k] && typeof sw[k].scale === 'number'
+          ? sw[k].scale : null;
+        const gNow = scaleOf('g_scale');
+        // Calm threshold: brief mentions space weather only at Kp>=5,
+        // G1+, or S/R>=2. Routine K4 warnings stay in the panel only.
+        if ((typeof sw.kp_current === 'number' && sw.kp_current >= 5) ||
+            gNow >= 1 || scaleOf('s_scale') >= 2 || scaleOf('r_scale') >= 2) {
+          lines.push(t().daily_space_kp
+            .replace('{kp}', sw.kp_current ?? '—')
+            .replace('{meaning}', kpMeaning(sw.kp_current) ||
+              (gNow != null ? 'G' + gNow : '')));
+        }
       }
       const systems = feedData.systems || [];
       if (systems.length) {
@@ -1176,6 +1334,7 @@
       renderHistory();
       renderBrief();
       renderNearMe();
+      renderSpaceWeather();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');

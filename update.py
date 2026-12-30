@@ -737,6 +737,275 @@ def load_fires():
     }
 
 
+SWPC_KP_1M_URL = "https://services.swpc.noaa.gov/json/planetary_k_index_1m.json"
+SWPC_KP_3H_URL = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json"
+SWPC_SCALES_URL = "https://services.swpc.noaa.gov/products/noaa-scales.json"
+SWPC_ALERTS_URL = "https://services.swpc.noaa.gov/products/alerts.json"
+SWPC_FLARE_URL = (
+    "https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json"
+)
+
+
+def _sw_num(value):
+    """Finite float from a SWPC field, or None (bools/NaN rejected)."""
+    if isinstance(value, bool):
+        return None
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return None
+    return num if math.isfinite(num) else None
+
+
+def _sw_time(raw):
+    """SWPC timestamp -> aware UTC datetime, or None.
+
+    Handles ISO ("2026-12-30T17:18:00", optional Z) and the alerts
+    format ("2026-12-30 17:01:16.260"). All SWPC times are UTC.
+    """
+    if not isinstance(raw, str) or not raw.strip():
+        return None
+    text = raw.strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _sw_iso(dt):
+    return dt.isoformat().replace("+00:00", "Z") if dt else None
+
+
+def _parse_kp_1m(data):
+    """(kp, time) from the 1-minute estimated Kp feed, or (None, None)."""
+    if not isinstance(data, list):
+        return None, None
+    best = None
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        kp = _sw_num(row.get("estimated_kp"))
+        when = _sw_time(row.get("time_tag"))
+        if kp is None or when is None or not 0 <= kp <= 9:
+            continue
+        if best is None or when > best[1]:
+            best = (round(kp, 2), when)
+    return best if best else (None, None)
+
+
+def _parse_kp_3h(data, reference):
+    """(kp, time, max_24h) from the 3-hourly Kp feed.
+
+    max_24h covers entries in the 24h before `reference` (bin starts);
+    it is None when no entry falls in that window, so a stale feed
+    never presents an old maximum as "last 24h".
+    """
+    if not isinstance(data, list):
+        return None, None, None
+    entries = []
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        kp = _sw_num(row.get("Kp"))
+        when = _sw_time(row.get("time_tag"))
+        if kp is None or when is None or not 0 <= kp <= 9:
+            continue
+        entries.append((round(kp, 2), when))
+    if not entries:
+        return None, None, None
+    entries.sort(key=lambda e: e[1])
+    kp, when = entries[-1]
+    recent = [k for k, t in entries
+              if reference - timedelta(hours=24) <= t <= reference + timedelta(hours=3)]
+    return kp, when, (max(recent) if recent else None)
+
+
+def _parse_scale_entry(entry):
+    if not isinstance(entry, dict):
+        return None
+    scale = _sw_num(entry.get("Scale"))
+    if scale is None or not 0 <= scale <= 5:
+        return None
+    text = entry.get("Text")
+    return {
+        "scale": int(scale),
+        "text": text.strip().lower() if isinstance(text, str) and text.strip() else None,
+    }
+
+
+def _parse_scales(data):
+    """Current G/S/R scales + G forecast from noaa-scales.json.
+
+    Keys: "0" current, "1" rest of today, "2"/"3" next two days,
+    "-1" yesterday (ignored). Forecast entries carry only G scale
+    (R/S are probabilities), so the forecast is G-only.
+    """
+    if not isinstance(data, dict):
+        return None
+    current = data.get("0") if isinstance(data.get("0"), dict) else {}
+    result = {
+        "g_scale": _parse_scale_entry(current.get("G")),
+        "s_scale": _parse_scale_entry(current.get("S")),
+        "r_scale": _parse_scale_entry(current.get("R")),
+        "forecast": [],
+        "forecast_g_max": None,
+    }
+    for key in ("1", "2", "3"):
+        day = data.get(key)
+        if not isinstance(day, dict):
+            continue
+        g = _parse_scale_entry(day.get("G"))
+        if g is None:
+            continue
+        date = day.get("DateStamp")
+        result["forecast"].append({
+            "date": date if isinstance(date, str) else None,
+            "g": g["scale"],
+            "text": g["text"],
+        })
+    if result["forecast"]:
+        result["forecast_g_max"] = max(f["g"] for f in result["forecast"])
+    if not any(result[k] for k in ("g_scale", "s_scale", "r_scale", "forecast")):
+        return None
+    return result
+
+
+_SW_ALERT_TITLE = re.compile(
+    r"^(EXTENDED WARNING|CONTINUED ALERT|ALERT|WARNING|WATCH|SUMMARY|"
+    r"EXTENDED WATCH|CONTINUED WARNING)\s*:\s*(.+)$", re.I)
+_SW_VALID_UNTIL = re.compile(
+    r"^(?:Now Valid Until|Valid To|Valid Until)\s*:\s*"
+    r"(\d{4} [A-Za-z]{3} \d{1,2} \d{4}) UTC", re.M)
+
+
+def _parse_sw_alerts(data, reference, limit=3):
+    """Most recent SWPC alerts/warnings from the last 48h, compact.
+
+    The alerts file spans about a month; only recent items are kept.
+    Title is the ALERT/WARNING/WATCH line; excerpt is the next
+    meaningful lines, truncated. valid_until is parsed when present
+    so the UI can tell a live warning from an expired one.
+    """
+    if not isinstance(data, list):
+        return []
+    parsed = []
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        issued = _sw_time(row.get("issue_datetime"))
+        message = row.get("message")
+        if issued is None or not isinstance(message, str):
+            continue
+        if not (reference - timedelta(hours=48) <= issued
+                <= reference + timedelta(hours=1)):
+            continue
+        lines = [ln.strip() for ln in message.replace("\r", "").split("\n")]
+        title = kind = None
+        title_idx = None
+        for i, line in enumerate(lines):
+            m = _SW_ALERT_TITLE.match(line)
+            if m:
+                kind = m.group(1).upper()
+                title = f"{kind}: {m.group(2).strip()}"
+                title_idx = i
+                break
+        if not title:
+            continue
+        excerpt_lines = []
+        for line in lines[title_idx + 1:]:
+            if not line or line.startswith(("Serial Number", "Issue Time",
+                                             "Space Weather Message Code",
+                                             "NOAA Space Weather Scale",
+                                             "www.swpc.noaa.gov")):
+                continue
+            excerpt_lines.append(line)
+            if sum(len(x) for x in excerpt_lines) > 200:
+                break
+        excerpt = " ".join(excerpt_lines)[:240].strip()
+        valid_until = None
+        vm = _SW_VALID_UNTIL.search(message)
+        if vm:
+            try:
+                valid_until = datetime.strptime(
+                    vm.group(1), "%Y %b %d %H%M").replace(tzinfo=timezone.utc)
+            except ValueError:
+                valid_until = None
+        parsed.append({
+            "title": title[:180],
+            "kind": kind,
+            "issued_at": _sw_iso(issued),
+            "valid_until": _sw_iso(valid_until),
+            "excerpt": excerpt or None,
+            "_issued": issued,
+        })
+    parsed.sort(key=lambda a: a["_issued"], reverse=True)
+    for alert in parsed:
+        del alert["_issued"]
+    return parsed[:limit]
+
+
+def _parse_flare(data):
+    """Latest GOES X-ray flare classes, or None."""
+    if not isinstance(data, list) or not data or not isinstance(data[0], dict):
+        return None
+    row = data[0]
+    current = row.get("current_class")
+    maximum = row.get("max_class")
+    if not isinstance(current, str) and not isinstance(maximum, str):
+        return None
+    return {
+        "current_class": current if isinstance(current, str) else None,
+        "max_class": maximum if isinstance(maximum, str) else None,
+        "max_at": _sw_iso(_sw_time(row.get("max_time"))),
+    }
+
+
+def load_space_weather():
+    """NOAA SWPC space weather snapshot, or None if nothing loaded.
+
+    Each endpoint is independent: a partial result (e.g. Kp but no
+    alerts) is returned as-is with the missing parts None/empty, so
+    the caller only falls back to stale data when everything failed.
+    Informational only — space weather does not feed the composite
+    threat score.
+    """
+    reference = datetime.now(timezone.utc)
+
+    def grab(url):
+        try:
+            return fetch_json(url, timeout=15)
+        except Exception:
+            return None
+
+    kp_current, kp_time = _parse_kp_1m(grab(SWPC_KP_1M_URL))
+    kp_3h, kp_3h_time, kp_max_24h = _parse_kp_3h(grab(SWPC_KP_3H_URL), reference)
+    if kp_current is None:
+        kp_current, kp_time = kp_3h, kp_3h_time
+    scales = _parse_scales(grab(SWPC_SCALES_URL))
+    alerts = _parse_sw_alerts(grab(SWPC_ALERTS_URL), reference)
+    flare = _parse_flare(grab(SWPC_FLARE_URL))
+
+    if kp_current is None and scales is None and not alerts and flare is None:
+        return None
+    return {
+        "source": "NOAA Space Weather Prediction Center (SWPC)",
+        "kp_current": kp_current,
+        "kp_time": _sw_iso(kp_time),
+        "kp_max_24h": kp_max_24h,
+        "g_scale": scales["g_scale"] if scales else None,
+        "s_scale": scales["s_scale"] if scales else None,
+        "r_scale": scales["r_scale"] if scales else None,
+        "forecast": scales["forecast"] if scales else [],
+        "forecast_g_max": scales["forecast_g_max"] if scales else None,
+        "alerts": alerts,
+        "flare": flare,
+        "generated_at": iso_now(),
+    }
+
+
 def check_statuspage(url: str):
     """Return (status, detail) from a Statuspage-style JSON endpoint."""
     last_err = None
@@ -1715,6 +1984,15 @@ def main():
         fires_status = {"as_of": prev_at, "stale": True}
     else:
         fires, fires_status = None, {"as_of": prev_at, "stale": True}
+    space_raw = load_space_weather()
+    if space_raw is not None:
+        space_weather = space_raw
+        space_status = {"as_of": generated_at, "stale": False}
+    elif previous.get("space_weather"):
+        space_weather = previous["space_weather"]
+        space_status = {"as_of": prev_at, "stale": True}
+    else:
+        space_weather, space_status = None, {"as_of": prev_at, "stale": True}
     systems_raw = load_systems()
     systems, systems_status = choose(systems_raw, "systems")
     radiation, radiation_status = choose(load_radiation(), "radiation")
@@ -1791,6 +2069,7 @@ def main():
         "gov_alerts": gov_alerts,
         "hazards": hazards,
         "fires": fires,
+        "space_weather": space_weather,
         "doomsday": doomsday,
         "section_status": {
             "wire": wire_status,
@@ -1802,6 +2081,7 @@ def main():
             "gov_alerts": gov_status,
             "hazards": hazards_status,
             "fires": fires_status,
+            "space_weather": space_status,
         },
     }
 
