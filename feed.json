@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30 02:44 UTC",
+  "updated_at": "2026-12-30 03:45 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,561.80"
+      "value": "$3,559.50"
     },
     {
       "label": "S&P 500",
@@ -12,11 +12,11 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.29"
+      "value": "$86.46"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,043"
+      "value": "$48,102"
     }
   ],
   "briefs": [
@@ -77,7 +77,7 @@
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "02:07 UTC",
+      "time": "03:43 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -639,10 +639,10 @@
       "critical": false
     },
     {
-      "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
-      "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
+      "title": "'She's world class' - Greaves' historic run is just the start",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/c8lyywrkxzz3o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "00:28 UTC",
+      "time": "22:21 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -650,10 +650,10 @@
       "critical": false
     },
     {
-      "title": "The 86-year-old explorer rescuing cavers since the 1960s",
-      "url": "https://www.bbc.co.uk/news/articles/cvglrwjx2wk8o?at_medium=RSS&at_campaign=rss",
+      "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
+      "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "06:29 UTC",
+      "time": "00:28 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -885,6 +885,28 @@
       "critical": false
     },
     {
+      "title": "Trump says Rubio holding daily talks with Cuba after US strikes",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "02:59 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
+      "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "02:30 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Naval",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Nigerian presidential candidate pledges to restore fuel subsidies",
       "url": "https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies?traffic_source=rss",
       "source": "Al Jazeera",
@@ -940,7 +962,7 @@
       "critical": false
     },
     {
-      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "title": "Iran war live: Trump says US ‘not fighting very much, just hanging around’",
       "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "00:00 UTC",
@@ -1080,28 +1102,6 @@
       "time": "20:42 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Argentina raises price of ‘golden passport’ offering investors citizenship",
-      "url": "https://www.aljazeera.com/news/2026/12/29/argentina-raises-price-of-golden-passport-offering-investors-citizenship?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:10 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "‘Hands off Cuba’: Protests continue over US air strikes",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:01 UTC",
-      "country": "United States",
-      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1448,7 +1448,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 57.0
+      "value": 33.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1582,6 +1582,12 @@
     }
   ],
   "naval": [
+    {
+      "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
+      "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
+      "zone": "Global",
+      "source": "Al Jazeera"
+    },
     {
       "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
       "url": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
