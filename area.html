@@ -212,43 +212,43 @@
     <section class="card">
       <h1 data-i18n="title">📍 My Area</h1>
       <div class="meta" data-i18n="subtitle">
-        Τοπικές προειδοποιήσεις καιρού, νέα, διακοπές ρεύματος και συμβάντα για τον Τ.Κ. σου. Μένει εκτός κεντρικού dashboard για να είναι καθαρό.
+        Προειδοποιήσεις καιρού, τοπικά νέα, διακοπές ρεύματος και άλλα συμβάντα για τον ταχυδρομικό σου κώδικα. Είναι σε ξεχωριστή σελίδα, για να μένει καθαρή η κεντρική.
       </div>
       <div class="form-row">
-        <input id="zipInput" type="text" placeholder="Τ.Κ. / Zip / Postcode (π.χ. 10001, EH15, 10557)" />
+        <input id="zipInput" type="text" placeholder="Ταχυδρομικός κώδικας (π.χ. 10001, EH15, 10557)" />
         <select id="distSelect" aria-label="Distance">
           <option value="10">10 miles (~16 km)</option>
           <option value="25" selected>25 miles (~40 km)</option>
           <option value="50">50 miles (~80 km)</option>
         </select>
         <button id="showBtn" class="primary" type="button" data-i18n="show_btn">Show my area</button>
-        <button id="clearBtn" type="button" data-i18n="clear_btn">Καθαρισμός</button>
+        <button id="clearBtn" type="button" data-i18n="clear_btn">Σβήσε τον κώδικα</button>
       </div>
       <div class="privacy-box" data-i18n="privacy_note">
-        🔒 Ο Τ.Κ. μένει μόνο σε αυτόν τον browser (localStorage). Δεν αποθηκεύουμε πού βρίσκεσαι.
+        🔒 Ο ταχυδρομικός κώδικας μένει μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του). Δεν αποθηκεύουμε πού βρίσκεσαι.
       </div>
     </section>
 
     <section class="grid-2">
       <article class="card">
-        <h2 data-i18n="weather_title">Προειδοποιήσεις Καιρού</h2>
+        <h2 data-i18n="weather_title">Προειδοποιήσεις για τον καιρό</h2>
         <div id="weatherArea" class="meta">—</div>
       </article>
 
       <article class="card">
-        <h2 data-i18n="links_title">Τοπικά Νέα &amp; Συμβάντα (Δημόσιες Αναζητήσεις)</h2>
+        <h2 data-i18n="links_title">Τοπικά νέα και συμβάντα (από δημόσιες αναζητήσεις)</h2>
         <div id="linksArea" class="meta">—</div>
       </article>
     </section>
 
     <section class="card">
-      <h2 data-i18n="official_title">Επίσημες Υπηρεσίες Καιρού &amp; Έκτακτης Ανάγκης</h2>
-      <div class="row"><span>🇺🇸 United States (NWS Alerts)</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">weather.gov ↗</a></div>
-      <div class="row"><span>🇬🇧 United Kingdom (Met Office Warnings)</span><a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings" target="_blank" rel="noopener noreferrer">metoffice.gov.uk ↗</a></div>
-      <div class="row"><span>🇬🇷 Greece (ΕΜΥ / 112)</span><a href="https://www.emy.gr/" target="_blank" rel="noopener noreferrer">emy.gr ↗</a></div>
-      <div class="row"><span>🇪🇺 Europe (MeteoAlarm)</span><a href="https://meteoalarm.org/" target="_blank" rel="noopener noreferrer">meteoalarm.org ↗</a></div>
+      <h2 data-i18n="official_title">Επίσημες υπηρεσίες για καιρό και έκτακτη ανάγκη</h2>
+      <div class="row"><span data-i18n="row_us">🇺🇸 United States (NWS Alerts)</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">weather.gov ↗</a></div>
+      <div class="row"><span data-i18n="row_uk">🇬🇧 United Kingdom (Met Office Warnings)</span><a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings" target="_blank" rel="noopener noreferrer">metoffice.gov.uk ↗</a></div>
+      <div class="row"><span data-i18n="row_gr">🇬🇷 Greece (ΕΜΥ / 112)</span><a href="https://www.emy.gr/" target="_blank" rel="noopener noreferrer">emy.gr ↗</a></div>
+      <div class="row"><span data-i18n="row_eu">🇪🇺 Europe (MeteoAlarm)</span><a href="https://meteoalarm.org/" target="_blank" rel="noopener noreferrer">meteoalarm.org ↗</a></div>
       <div class="meta" style="margin-top:10px;" data-i18n="disclaimer">
-        Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν επιβεβαιώνονται από εμάς. Σε έκτακτη ανάγκη κάλεσε 911 / 112 / 999.
+        Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν τις έχουμε επιβεβαιώσει εμείς. Αν είναι έκτακτη ανάγκη, κάλεσε 911 / 112 / 999.
       </div>
     </section>
   </main>
@@ -262,27 +262,31 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
-        title: '📍 Η Περιοχή μου',
-        subtitle: 'Τοπικές προειδοποιήσεις καιρού, νέα, διακοπές ρεύματος και συμβάντα για τον Τ.Κ. σου. Μένει εκτός κεντρικού dashboard για να είναι καθαρό.',
-        ph_zip: 'Τ.Κ. / Zip / Postcode (π.χ. 10001, EH15, 10557)',
-        show_btn: 'Εμφάνιση περιοχής', clear_btn: 'Καθαρισμός',
-        privacy_note: '🔒 Ο Τ.Κ. μένει μόνο σε αυτόν τον browser (localStorage). Δεν αποθηκεύουμε πού βρίσκεσαι.',
-        weather_title: 'Προειδοποιήσεις Καιρού',
-        links_title: 'Τοπικά Νέα & Συμβάντα (Δημόσιες Αναζητήσεις)',
-        official_title: 'Επίσημες Υπηρεσίες Καιρού & Έκτακτης Ανάγκης',
-        disclaimer: 'Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν επιβεβαιώνονται από εμάς. Σε έκτακτη ανάγκη κάλεσε 911 / 112 / 999.',
-        enter_zip: 'Βάλε έναν Τ.Κ. (Zip / Postcode) και πάτα «Εμφάνιση περιοχής».',
-        loading: 'Ανάκτηση στοιχείων καιρού…',
-        no_alerts: 'Δεν υπάρχουν ενεργές προειδοποιήσεις NWS αυτή τη στιγμή.',
-        non_us_weather: 'Για περιοχές εκτός ΗΠΑ, έλεγξε τις επίσημες ειδοποιήσεις Met Office / MeteoAlarm / ΕΜΥ παρακάτω.',
+        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
+        nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', refresh: 'ΑΝΑΝΕΩΣΗ',
+        title: '📍 Η περιοχή μου',
+        subtitle: 'Προειδοποιήσεις καιρού, τοπικά νέα, διακοπές ρεύματος και άλλα συμβάντα για τον ταχυδρομικό σου κώδικα. Είναι σε ξεχωριστή σελίδα, για να μένει καθαρή η κεντρική.',
+        ph_zip: 'Ταχυδρομικός κώδικας (π.χ. 10001, EH15, 10557)',
+        show_btn: 'Δείξε την περιοχή μου', clear_btn: 'Σβήσε τον κώδικα',
+        privacy_note: '🔒 Ο ταχυδρομικός κώδικας μένει μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του). Δεν αποθηκεύουμε πού βρίσκεσαι.',
+        weather_title: 'Προειδοποιήσεις για τον καιρό',
+        links_title: 'Τοπικά νέα και συμβάντα (από δημόσιες αναζητήσεις)',
+        official_title: 'Επίσημες υπηρεσίες για καιρό και έκτακτη ανάγκη',
+        disclaimer: 'Οι τοπικές ειδήσεις προέρχονται από δημόσιες αναζητήσεις και δεν τις έχουμε επιβεβαιώσει εμείς. Αν είναι έκτακτη ανάγκη, κάλεσε 911 / 112 / 999.',
+        enter_zip: 'Γράψε τον ταχυδρομικό σου κώδικα και πάτα «Δείξε την περιοχή μου».',
+        loading: 'Ψάχνω για προειδοποιήσεις καιρού…',
+        no_alerts: 'Αυτή τη στιγμή δεν υπάρχουν προειδοποιήσεις καιρού από την αμερικανική μετεωρολογική υπηρεσία (NWS).',
+        non_us_weather: 'Αν ο κώδικας δεν είναι από τις ΗΠΑ, δες παρακάτω τις επίσημες προειδοποιήσεις από Met Office, MeteoAlarm ή ΕΜΥ.',
         back_home: '← Επιστροφή στην αρχική',
-        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να ξαναχρησιμοποιήσει τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
-        oss_code: 'Πηγαίος κώδικας',
-        oss_license: 'Άδεια',
-        credits: 'Πηγές: National Weather Service (NWS API), Met Office, MeteoAlarm, δημόσιες αναζητήσεις.'
+        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί να μένουν ανοιχτές και οι βελτιώσεις.',
+        oss_code: 'Δες τον κώδικα',
+        oss_license: 'Άδεια χρήσης',
+        credits: 'Πηγές: αμερικανική μετεωρολογική υπηρεσία (NWS), Met Office, MeteoAlarm και δημόσιες αναζητήσεις ειδήσεων.',
+        row_us: '🇺🇸 ΗΠΑ (προειδοποιήσεις NWS)',
+        row_uk: '🇬🇧 Ηνωμένο Βασίλειο (προειδοποιήσεις Met Office)',
+        row_gr: '🇬🇷 Ελλάδα (ΕΜΥ / 112)',
+        row_eu: '🇪🇺 Ευρώπη (MeteoAlarm)'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
@@ -305,7 +309,11 @@
         oss_note: 'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
         oss_code: 'Source code',
         oss_license: 'License',
-        credits: 'Sources: National Weather Service (NWS API), Met Office, MeteoAlarm, public news searches.'
+        credits: 'Sources: National Weather Service (NWS API), Met Office, MeteoAlarm, public news searches.',
+        row_us: '🇺🇸 United States (NWS Alerts)',
+        row_uk: '🇬🇧 United Kingdom (Met Office Warnings)',
+        row_gr: '🇬🇷 Greece (ΕΜΥ / 112)',
+        row_eu: '🇪🇺 Europe (MeteoAlarm)'
       }
     };
 
@@ -319,6 +327,8 @@
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
       document.getElementById('zipInput').placeholder = I18N[lang].ph_zip;
+      const distLabels = lang === 'el' ? ['10 μίλια (περίπου 16 χλμ.)', '25 μίλια (περίπου 40 χλμ.)', '50 μίλια (περίπου 80 χλμ.)'] : ['10 miles (~16 km)', '25 miles (~40 km)', '50 miles (~80 km)'];
+      document.querySelectorAll('#distSelect option').forEach((opt, i) => { opt.textContent = distLabels[i]; });
       const savedZip = localStorage.getItem('mw_zip') || '';
       if (savedZip) {
         renderLinks(savedZip, localStorage.getItem('mw_dist') || '25');
@@ -332,16 +342,16 @@
       const q = encodeURIComponent(zip);
       document.getElementById('linksArea').innerHTML = `
         <div class="row">
-          <span>${lang === 'el' ? 'Τοπικά νέα' : 'Local news'} (${zip} · ${dist} mi)</span>
+          <span>${lang === 'el' ? 'Τοπικά νέα' : 'Local news'} (${zip} · ${dist} ${lang === 'el' ? 'μίλια' : 'mi'})</span>
           <a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Google News ↗</a>
         </div>
         <div class="row">
           <span>${lang === 'el' ? 'Διακοπές ρεύματος' : 'Power outages'} (${zip})</span>
-          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' power outage')}" target="_blank" rel="noopener noreferrer">Search ↗</a>
+          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' power outage')}" target="_blank" rel="noopener noreferrer">${lang === 'el' ? 'Αναζήτηση' : 'Search'} ↗</a>
         </div>
         <div class="row">
-          <span>${lang === 'el' ? 'Έκτακτα συμβάντα / καιρός' : 'Incidents / weather'} (${zip})</span>
-          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' weather alert OR emergency')}" target="_blank" rel="noopener noreferrer">Search ↗</a>
+          <span>${lang === 'el' ? 'Έκτακτα συμβάντα και καιρός' : 'Incidents / weather'} (${zip})</span>
+          <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' weather alert OR emergency')}" target="_blank" rel="noopener noreferrer">${lang === 'el' ? 'Αναζήτηση' : 'Search'} ↗</a>
         </div>
       `;
     }

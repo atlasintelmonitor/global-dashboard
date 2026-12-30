@@ -209,35 +209,35 @@
     <section class="card">
       <h1 data-i18n="title">Travel &amp; Expat Safety</h1>
       <div class="meta" data-i18n="subtitle">
-        Αποθήκευσε τα ταξίδια σου τοπικά στον browser σου (localStorage). Δεν στέλνεται κανένα δεδομένο σε server.
+        Αποθήκευσε τα ταξίδια σου μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του). Δεν στέλνεται τίποτα σε κανέναν υπολογιστή (server).
       </div>
       <div class="form-row">
-        <input id="tripCountry" type="text" placeholder="Χώρα / Πόλη (π.χ. Greece, Athens)" />
-        <input id="tripDates" type="text" placeholder="Ημερομηνίες (π.χ. 10–15 May)" />
-        <input id="tripNote" type="text" placeholder="Σημείωση / Ξενοδοχείο" />
-        <button id="addTripBtn" class="primary" type="button" data-i18n="add_trip">+ Προσθήκη</button>
+        <input id="tripCountry" type="text" placeholder="Χώρα / πόλη (π.χ. Ελλάδα, Αθήνα)" />
+        <input id="tripDates" type="text" placeholder="Ημερομηνίες (π.χ. 10–15 Μαΐου)" />
+        <input id="tripNote" type="text" placeholder="Σημείωση / ξενοδοχείο" />
+        <button id="addTripBtn" class="primary" type="button" data-i18n="add_trip">+ Πρόσθεσε ταξίδι</button>
       </div>
       <div id="tripList" style="margin-top:12px;"></div>
     </section>
 
     <section class="grid-3">
       <article class="card">
-        <h2>UK · FCDO</h2>
-        <div class="meta" data-i18n="uk_desc">Επίσημες ταξιδιωτικές οδηγίες Ηνωμένου Βασιλείου.</div>
+        <h2 data-i18n="uk_heading">UK · FCDO</h2>
+        <div class="meta" data-i18n="uk_desc">Επίσημες οδηγίες του Ηνωμένου Βασιλείου για ταξίδια στο εξωτερικό (FCDO, το βρετανικό υπουργείο Εξωτερικών).</div>
         <div style="margin-top:10px;">
           <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noopener noreferrer">gov.uk/foreign-travel-advice ↗</a>
         </div>
       </article>
       <article class="card">
-        <h2>US · State Dept</h2>
-        <div class="meta" data-i18n="us_desc">Ταξιδιωτικές προειδοποιήσεις και STEP registration.</div>
+        <h2 data-i18n="us_heading">US · State Dept</h2>
+        <div class="meta" data-i18n="us_desc">Προειδοποιήσεις των ΗΠΑ για ταξίδια και εγγραφή στο STEP, το πρόγραμμα ενημέρωσης Αμερικανών ταξιδιωτών.</div>
         <div style="margin-top:10px;">
           <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener noreferrer">travel.state.gov ↗</a>
         </div>
       </article>
       <article class="card">
-        <h2>CA · Gov Canada</h2>
-        <div class="meta" data-i18n="ca_desc">Επίσημες οδηγίες ασφαλείας Καναδά ανά χώρα.</div>
+        <h2 data-i18n="ca_heading">CA · Gov Canada</h2>
+        <div class="meta" data-i18n="ca_desc">Επίσημες οδηγίες του Καναδά για την ασφάλεια σε κάθε χώρα.</div>
         <div style="margin-top:10px;">
           <a href="https://travel.gc.ca/travelling/advisories" target="_blank" rel="noopener noreferrer">travel.gc.ca ↗</a>
         </div>
@@ -246,61 +246,73 @@
 
     <section class="grid-2">
       <article class="card">
-        <h2 data-i18n="emergency_title">Τηλέφωνα Έκτακτης Ανάγκης</h2>
-        <div class="row"><span>🇪🇺 Europe / Greece (General)</span><span class="badge">112</span></div>
-        <div class="row"><span>🇬🇷 Greece (Police / Fire / Med)</span><span class="badge">100 / 199 / 166</span></div>
-        <div class="row"><span>🇬🇧 United Kingdom</span><span class="badge">999 / 112</span></div>
-        <div class="row"><span>🇺🇸 🇨🇦 US &amp; Canada</span><span class="badge">911</span></div>
-        <div class="row"><span>🇦🇺 Australia</span><span class="badge">000</span></div>
-        <div class="row"><span>🇯🇵 Japan (Police / Fire &amp; Med)</span><span class="badge">110 / 119</span></div>
+        <h2 data-i18n="emergency_title">Τηλέφωνα έκτακτης ανάγκης</h2>
+        <div class="row"><span data-i18n="em_eu">🇪🇺 Europe / Greece (General)</span><span class="badge">112</span></div>
+        <div class="row"><span data-i18n="em_gr">🇬🇷 Greece (Police / Fire / Med)</span><span class="badge">100 / 199 / 166</span></div>
+        <div class="row"><span data-i18n="em_uk">🇬🇧 United Kingdom</span><span class="badge">999 / 112</span></div>
+        <div class="row"><span data-i18n="em_usca">🇺🇸 🇨🇦 US &amp; Canada</span><span class="badge">911</span></div>
+        <div class="row"><span data-i18n="em_au">🇦🇺 Australia</span><span class="badge">000</span></div>
+        <div class="row"><span data-i18n="em_jp">🇯🇵 Japan (Police / Fire &amp; Med)</span><span class="badge">110 / 119</span></div>
       </article>
 
       <article class="card">
-        <h2 data-i18n="phrases_title">Χρήσιμες Φράσεις &amp; Checklist</h2>
+        <h2 data-i18n="phrases_title">Χρήσιμες φράσεις και λίστα ελέγχου</h2>
         <div class="row"><span data-i18n="ph_help">Βοήθεια!</span><span class="meta">Help! / ¡Ayuda! / Au secours!</span></div>
         <div class="row"><span data-i18n="ph_doc">Χρειάζομαι γιατρό</span><span class="meta">I need a doctor / Necesito un médico</span></div>
         <div class="row"><span data-i18n="ph_emb">Πού είναι η πρεσβεία;</span><span class="meta">Where is the embassy?</span></div>
-        <div class="row"><span data-i18n="chk_docs">Αντίγραφα διαβατηρίου offline</span><span class="badge">LOCAL</span></div>
-        <div class="row"><span data-i18n="chk_cash">Μικρό ποσό τοπικού μετρητού</span><span class="badge">CASH</span></div>
-        <div class="row"><span data-i18n="chk_ins">Ασφάλεια &amp; τηλέφωνο πρεσβείας</span><span class="badge">SAVE</span></div>
+        <div class="row"><span data-i18n="chk_docs">Αντίγραφα του διαβατηρίου αποθηκευμένα στη συσκευή</span><span class="badge" data-i18n="badge_local">LOCAL</span></div>
+        <div class="row"><span data-i18n="chk_cash">Λίγα μετρητά της χώρας που επισκέπτεσαι</span><span class="badge" data-i18n="badge_cash">CASH</span></div>
+        <div class="row"><span data-i18n="chk_ins">Στοιχεία ταξιδιωτικής ασφάλειας και τηλέφωνο πρεσβείας</span><span class="badge" data-i18n="badge_save">SAVE</span></div>
       </article>
     </section>
   </main>
 
   <footer>
     <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
-    <span data-i18n="privacy">🔒 Τα αποθηκευμένα ταξίδια μένουν αποκλειστικά σε αυτόν τον browser (localStorage).</span>
+    <span data-i18n="privacy">🔒 Τα ταξίδια που αποθηκεύεις μένουν μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του).</span>
       <span><span data-i18n="oss_note">Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.</span> <a href="https://github.com/atlasintelmonitor/global-dashboard" target="_blank" rel="noopener" data-i18n="oss_code">Source code</a> · <a href="https://github.com/atlasintelmonitor/global-dashboard/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="oss_license">License</a></span>
   </footer>
 
   <script>
     const I18N = {
       el: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
-        title: 'Ασφάλεια Ταξιδιών & Expats',
-        subtitle: 'Αποθήκευσε τα ταξίδια σου τοπικά στον browser σου (localStorage). Δεν στέλνεται κανένα δεδομένο σε server.',
-        ph_country: 'Χώρα / Πόλη (π.χ. Greece, Athens)',
-        ph_dates: 'Ημερομηνίες (π.χ. 10–15 May)',
-        ph_note: 'Σημείωση / Ξενοδοχείο',
-        add_trip: '+ Προσθήκη',
-        uk_desc: 'Επίσημες ταξιδιωτικές οδηγίες Ηνωμένου Βασιλείου.',
-        us_desc: 'Ταξιδιωτικές προειδοποιήσεις ΗΠΑ και STEP registration.',
-        ca_desc: 'Επίσημες οδηγίες ασφαλείας Καναδά ανά χώρα.',
-        emergency_title: 'Τηλέφωνα Έκτακτης Ανάγκης',
-        phrases_title: 'Χρήσιμες Φράσεις & Checklist',
+        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
+        nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', refresh: 'ΑΝΑΝΕΩΣΗ',
+        title: 'Ασφάλεια στα ταξίδια και για όσους ζουν στο εξωτερικό',
+        subtitle: 'Αποθήκευσε τα ταξίδια σου μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του). Δεν στέλνεται τίποτα σε κανέναν υπολογιστή (server).',
+        ph_country: 'Χώρα / πόλη (π.χ. Ελλάδα, Αθήνα)',
+        ph_dates: 'Ημερομηνίες (π.χ. 10–15 Μαΐου)',
+        ph_note: 'Σημείωση / ξενοδοχείο',
+        add_trip: '+ Πρόσθεσε ταξίδι',
+        uk_desc: 'Επίσημες οδηγίες του Ηνωμένου Βασιλείου για ταξίδια στο εξωτερικό (FCDO, το βρετανικό υπουργείο Εξωτερικών).',
+        us_desc: 'Προειδοποιήσεις των ΗΠΑ για ταξίδια και εγγραφή στο STEP, το πρόγραμμα ενημέρωσης Αμερικανών ταξιδιωτών.',
+        ca_desc: 'Επίσημες οδηγίες του Καναδά για την ασφάλεια σε κάθε χώρα.',
+        emergency_title: 'Τηλέφωνα έκτακτης ανάγκης',
+        phrases_title: 'Χρήσιμες φράσεις και λίστα ελέγχου',
         ph_help: 'Βοήθεια!', ph_doc: 'Χρειάζομαι γιατρό', ph_emb: 'Πού είναι η πρεσβεία;',
-        chk_docs: 'Αντίγραφα διαβατηρίου offline',
-        chk_cash: 'Μικρό ποσό τοπικού μετρητού',
-        chk_ins: 'Ασφάλεια & τηλέφωνο πρεσβείας',
-        empty_trips: 'Δεν έχεις αποθηκεύσει ακόμα κάποιο ταξίδι.',
-        remove: 'Διαγραφή',
+        chk_docs: 'Αντίγραφα του διαβατηρίου αποθηκευμένα στη συσκευή',
+        chk_cash: 'Λίγα μετρητά της χώρας που επισκέπτεσαι',
+        chk_ins: 'Στοιχεία ταξιδιωτικής ασφάλειας και τηλέφωνο πρεσβείας',
+        empty_trips: 'Δεν έχεις αποθηκεύσει ακόμη κανένα ταξίδι.',
+        remove: 'Σβήσε',
         back_home: '← Επιστροφή στην αρχική',
-        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να ξαναχρησιμοποιήσει τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
-        oss_code: 'Πηγαίος κώδικας',
-        oss_license: 'Άδεια',
-        privacy: '🔒 Τα αποθηκευμένα ταξίδια μένουν αποκλειστικά σε αυτόν τον browser (localStorage).'
+        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί να μένουν ανοιχτές και οι βελτιώσεις.',
+        oss_code: 'Δες τον κώδικα',
+        oss_license: 'Άδεια χρήσης',
+        privacy: '🔒 Τα ταξίδια που αποθηκεύεις μένουν μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του).',
+        uk_heading: 'Ηνωμένο Βασίλειο · FCDO',
+        us_heading: 'ΗΠΑ · Υπουργείο Εξωτερικών',
+        ca_heading: 'Καναδάς · Κυβέρνηση του Καναδά',
+        em_eu: '🇪🇺 Ευρώπη / Ελλάδα (γενικά)',
+        em_gr: '🇬🇷 Ελλάδα (αστυνομία / πυροσβεστική / ΕΚΑΒ)',
+        em_uk: '🇬🇧 Ηνωμένο Βασίλειο',
+        em_usca: '🇺🇸 🇨🇦 ΗΠΑ και Καναδάς',
+        em_au: '🇦🇺 Αυστραλία',
+        em_jp: '🇯🇵 Ιαπωνία (αστυνομία / πυροσβεστική και ασθενοφόρο)',
+        badge_local: 'ΣΤΗ ΣΥΣΚΕΥΗ',
+        badge_cash: 'ΜΕΤΡΗΤΑ',
+        badge_save: 'ΚΡΑΤΗΣΕ ΤΟ'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
@@ -327,7 +339,19 @@
         oss_note: 'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
         oss_code: 'Source code',
         oss_license: 'License',
-        privacy: '🔒 Saved trips stay exclusively in this browser (localStorage).'
+        privacy: '🔒 Saved trips stay exclusively in this browser (localStorage).',
+        uk_heading: 'UK · FCDO',
+        us_heading: 'US · State Dept',
+        ca_heading: 'CA · Gov Canada',
+        em_eu: '🇪🇺 Europe / Greece (General)',
+        em_gr: '🇬🇷 Greece (Police / Fire / Med)',
+        em_uk: '🇬🇧 United Kingdom',
+        em_usca: '🇺🇸 🇨🇦 US & Canada',
+        em_au: '🇦🇺 Australia',
+        em_jp: '🇯🇵 Japan (Police / Fire & Med)',
+        badge_local: 'LOCAL',
+        badge_cash: 'CASH',
+        badge_save: 'SAVE'
       }
     };
 

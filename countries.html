@@ -209,12 +209,12 @@
       <div class="filters">
         <input id="searchInput" type="text" placeholder="Search country..." />
         <select id="regionSelect" aria-label="Region">
-          <option value="ALL">All Regions</option>
-          <option value="Europe">Europe</option>
-          <option value="Americas">Americas</option>
-          <option value="Middle East">Middle East</option>
-          <option value="Asia-Pacific">Asia-Pacific</option>
-          <option value="Africa">Africa</option>
+          <option value="ALL" data-i18n="region_all">All Regions</option>
+          <option value="Europe" data-i18n="region_europe">Europe</option>
+          <option value="Americas" data-i18n="region_americas">Americas</option>
+          <option value="Middle East" data-i18n="region_middle_east">Middle East</option>
+          <option value="Asia-Pacific" data-i18n="region_asia_pacific">Asia-Pacific</option>
+          <option value="Africa" data-i18n="region_africa">Africa</option>
         </select>
         <button id="clearFilterBtn" type="button" data-i18n="clear">Clear</button>
       </div>
@@ -237,23 +237,25 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
-        nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
-        nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
-        title: 'Χώρες & Περιφερειακά Νέα',
-        intro_text: 'Με απλά λόγια: ο αριθμός άρθρων δείχνει πόση κάλυψη έχει μια χώρα στις ειδήσεις, όχι πόσο επικίνδυνη είναι. Το ALERT σημαίνει μόνο ότι ένας τίτλος είχε λέξεις όπως alert, warning ή attack. Άνοιξε τα άρθρα και έλεγξε πηγή και ημερομηνία.',
-        search_ph: 'Αναζήτηση χώρας...',
-        clear: 'Καθαρισμός',
-        wire_title: 'Σχετικά Άρθρα Ειδήσεων',
-        no_countries: 'Δεν βρέθηκαν χώρες στο τρέχον feed.json.',
-        no_wire: 'Δεν υπάρχουν σχετικά άρθρα για αυτή την επιλογή.',
+        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ',
+        nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
+        nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', refresh: 'ΑΝΑΝΕΩΣΗ',
+        title: 'Χώρες και ειδήσεις ανά περιοχή',
+        intro_text: 'Με απλά λόγια: ο αριθμός των άρθρων δείχνει πόσο γράφουν οι ειδήσεις για μια χώρα, όχι πόσο επικίνδυνη είναι. Η ένδειξη ALERT σημαίνει μόνο ότι ο τίτλος είχε λέξεις όπως alert, warning ή attack. Άνοιξε τα άρθρα και έλεγξε την πηγή και την ημερομηνία.',
+        search_ph: 'Γράψε χώρα για αναζήτηση...',
+        clear: 'Καθάρισε φίλτρα',
+        wire_title: 'Σχετικά άρθρα',
+        no_countries: 'Δεν βρέθηκαν χώρες στα τελευταία στοιχεία (feed.json).',
+        no_wire: 'Δεν υπάρχουν άρθρα για αυτή την επιλογή.',
         alert_lbl: 'ALERT',
         items_lbl: 'άρθρα',
         back_home: '← Επιστροφή στην αρχική',
-        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να ξαναχρησιμοποιήσει τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
-        oss_code: 'Πηγαίος κώδικας',
+        oss_note: 'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, με την προϋπόθεση ότι οι βελτιώσεις θα παραμένουν ανοιχτές.',
+        oss_code: 'Δες τον κώδικα',
         oss_license: 'Άδεια',
-        credits: 'Atlas Intel Monitor · Δεδομένα από δημόσια RSS feeds'
+        credits: 'Atlas Intel Monitor · Στοιχεία από δημόσιες ροές ειδήσεων (RSS)',
+        region_all: 'Όλες οι περιοχές', region_europe: 'Ευρώπη', region_americas: 'Αμερική',
+        region_middle_east: 'Μέση Ανατολή', region_asia_pacific: 'Ασία και Ειρηνικός', region_africa: 'Αφρική'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
@@ -272,7 +274,9 @@
         oss_note: 'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
         oss_code: 'Source code',
         oss_license: 'License',
-        credits: 'Atlas Intel Monitor · Powered by public RSS feeds'
+        credits: 'Atlas Intel Monitor · Powered by public RSS feeds',
+        region_all: 'All Regions', region_europe: 'Europe', region_americas: 'Americas',
+        region_middle_east: 'Middle East', region_asia_pacific: 'Asia-Pacific', region_africa: 'Africa'
       }
     };
 
@@ -287,6 +291,15 @@
       return item.time || '';
     };
     let selectedCountry = null;
+    const REGION_EL = { 'Europe': 'Ευρώπη', 'Americas': 'Αμερική', 'Middle East': 'Μέση Ανατολή',
+      'Asia-Pacific': 'Ασία και Ειρηνικός', 'Africa': 'Αφρική', 'Global': 'Παγκόσμια' };
+    const COUNTRY_EL = { 'United Kingdom': 'Ηνωμένο Βασίλειο', 'Greece': 'Ελλάδα', 'Ukraine': 'Ουκρανία',
+      'Russia': 'Ρωσία', 'France': 'Γαλλία', 'Germany': 'Γερμανία', 'Italy': 'Ιταλία', 'Spain': 'Ισπανία',
+      'Poland': 'Πολωνία', 'Finland': 'Φινλανδία', 'Sweden': 'Σουηδία', 'Israel': 'Ισραήλ', 'Iran': 'Ιράν',
+      'China': 'Κίνα', 'Japan': 'Ιαπωνία', 'Congo': 'Κονγκό', 'United States': 'ΗΠΑ',
+      'European Union': 'Ευρωπαϊκή Ένωση', 'Europe': 'Ευρώπη', 'World': 'Κόσμος' };
+    const regionName = (v) => (lang === 'el' ? (REGION_EL[v] || v || '') : (v || ''));
+    const countryName = (v) => (lang === 'el' ? (COUNTRY_EL[v] || v || '') : (v || ''));
 
     function applyLang() {
       document.documentElement.lang = lang;
@@ -296,6 +309,8 @@
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
       document.getElementById('searchInput').placeholder = I18N[lang].search_ph;
+      document.title = lang === 'el' ? 'Atlas Intel Monitor · Χώρες' : 'Atlas Intel Monitor · Countries';
+      document.getElementById('regionSelect').setAttribute('aria-label', lang === 'el' ? 'Περιοχή' : 'Region');
       render();
     }
 
@@ -305,7 +320,7 @@
       const region = document.getElementById('regionSelect').value;
 
       const filteredCountries = (feedData.countries || []).filter((c) => {
-        const matchName = !q || (c.name || '').toLowerCase().includes(q);
+        const matchName = !q || (c.name || '').toLowerCase().includes(q) || countryName(c.name).toLowerCase().includes(q);
         const matchRegion = region === 'ALL' || c.region === region;
         return matchName && matchRegion;
       });
@@ -317,10 +332,10 @@
         grid.innerHTML = filteredCountries.map((c) => `
           <div class="country-card ${selectedCountry === c.name ? 'selected' : ''}" data-country="${esc(c.name)}">
             <div class="country-head">
-              <span>${esc(c.name)}</span>
+              <span>${esc(countryName(c.name))}</span>
               ${c.alert ? `<span class="badge badge-alert">${I18N[lang].alert_lbl}</span>` : `<span class="badge">${esc(c.count)} ${I18N[lang].items_lbl}</span>`}
             </div>
-            <div class="meta" style="margin-top:4px;">${esc(c.region || '')} · ${esc(c.count)} ${I18N[lang].items_lbl}</div>
+            <div class="meta" style="margin-top:4px;">${esc(regionName(c.region))} · ${esc(c.count)} ${I18N[lang].items_lbl}</div>
           </div>
         `).join('');
 
@@ -343,7 +358,7 @@
       }).slice(0, 30);
 
       document.getElementById('wireHeading').textContent = selectedCountry
-        ? `${I18N[lang].wire_title} · ${selectedCountry}`
+        ? `${I18N[lang].wire_title} · ${countryName(selectedCountry)}`
         : I18N[lang].wire_title;
 
       const wireList = document.getElementById('wireList');
@@ -351,7 +366,7 @@
         ? wireRows.map((item) => `
             <div class="wire-item">
               <a href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '')}</a>
-              <div class="meta">${esc(item.source || '')} · ${esc(item.country || '')} · ${esc(itemTime(item))}</div>
+              <div class="meta">${esc(item.source || '')} · ${esc(countryName(item.country))} · ${esc(itemTime(item))}</div>
             </div>
           `).join('')
         : `<div class="meta">${I18N[lang].no_wire}</div>`;
