@@ -1106,6 +1106,74 @@ def load_air_quality():
     }
 
 
+# WHO Disease Outbreak News has no working RSS any more (the old
+# feeds/entity/csr/don URL returns an HTML page); the public OData
+# API behind who.int/emergencies/disease-outbreak-news serves the
+# same items as JSON, free and without a key. (ECDC's weekly
+# threats-report feed went stale in Oct 2026, so WHO only.)
+WHO_DON_URL = (
+    "https://www.who.int/api/news/diseaseoutbreaknews"
+    "?$top=8&$orderby=PublicationDate%20desc"
+    "&$select=Title,PublicationDate,UrlName,Summary"
+)
+
+
+def _excerpt(text, limit=240):
+    text = clean_html(text or "")
+    return text[:limit - 1].rstrip() + "…" if len(text) > limit else text
+
+
+def _parse_who_don(data):
+    """Outbreak items from the WHO DON OData payload, [] if unusable."""
+    values = data.get("value") if isinstance(data, dict) else None
+    if not isinstance(values, list):
+        return []
+    items = []
+    for v in values:
+        if not isinstance(v, dict):
+            continue
+        title = clean_html(v.get("Title") or "")
+        url_name = (v.get("UrlName") or "").strip()
+        if not title or not re.fullmatch(r"[\w\-]+", url_name):
+            continue
+        published_at, _ = parse_datetime(v.get("PublicationDate") or "")
+        items.append({
+            "title": title,
+            "url": f"https://www.who.int/emergencies/disease-outbreak-news/item/{url_name}",
+            "published_at": published_at,
+            "source": "WHO Disease Outbreak News",
+            "summary": _excerpt(v.get("Summary")),
+        })
+    return items
+
+
+def load_outbreaks():
+    """Latest WHO Disease Outbreak News items, or None on failure.
+
+    Informational only — does not feed the composite threat score.
+    """
+    try:
+        items = _parse_who_don(fetch_json(WHO_DON_URL, timeout=20))[:8]
+    except Exception:
+        items = []
+    seen = set()
+    unique = []
+    for item in items:
+        key = item["title"].strip().lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(item)
+    if not unique:
+        return None
+    unique.sort(key=lambda i: i["published_at"] or "", reverse=True)
+    return {
+        "source": "WHO Disease Outbreak News",
+        "generated_at": iso_now(),
+        "items": unique[:8],
+    }
+
+
 def check_statuspage(url: str):
     """Return (status, detail) from a Statuspage-style JSON endpoint."""
     last_err = None
@@ -2102,6 +2170,15 @@ def main():
         air_status = {"as_of": prev_at, "stale": True}
     else:
         air_quality, air_status = None, {"as_of": prev_at, "stale": True}
+    outbreaks_raw = load_outbreaks()
+    if outbreaks_raw is not None:
+        outbreaks = outbreaks_raw
+        outbreaks_status = {"as_of": generated_at, "stale": False}
+    elif previous.get("outbreaks"):
+        outbreaks = previous["outbreaks"]
+        outbreaks_status = {"as_of": prev_at, "stale": True}
+    else:
+        outbreaks, outbreaks_status = None, {"as_of": prev_at, "stale": True}
     systems_raw = load_systems()
     systems, systems_status = choose(systems_raw, "systems")
     radiation, radiation_status = choose(load_radiation(), "radiation")
@@ -2180,6 +2257,7 @@ def main():
         "fires": fires,
         "space_weather": space_weather,
         "air_quality": air_quality,
+        "outbreaks": outbreaks,
         "doomsday": doomsday,
         "section_status": {
             "wire": wire_status,
@@ -2193,6 +2271,7 @@ def main():
             "fires": fires_status,
             "space_weather": space_status,
             "air_quality": air_status,
+            "outbreaks": outbreaks_status,
         },
     }
 

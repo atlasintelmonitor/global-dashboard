@@ -448,6 +448,15 @@
           <div id="aqMeta" class="section-meta"></div>
         </div>
         <div class="card">
+          <h2 data-i18n="ob_title">Disease Outbreaks · WHO</h2>
+          <div class="card-note" data-i18n="ob_note">Official outbreak notices from WHO — free, no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.</div>
+          <div id="obBody"></div>
+          <div class="meta" style="margin-top:8px;">
+            <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener noreferrer">who.int</a>
+          </div>
+          <div id="obMeta" class="section-meta"></div>
+        </div>
+        <div class="card">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
           <div class="card-note" data-i18n="mil_note">
             Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).
@@ -469,7 +478,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./doomsday.html">Doomsday credits</a>
@@ -508,7 +517,7 @@
         threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
         feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
@@ -610,6 +619,10 @@
         aq_near_label: 'Η τοποθεσία σου',
         aq_near_loading: 'Φόρτωση ποιότητας αέρα για την τοποθεσία σου…',
         aq_near_failed: 'Δεν ήταν δυνατή η φόρτωση ποιότητας αέρα για την τοποθεσία σου τώρα.',
+        ob_title: 'Επιδημίες & Εξάρσεις · WHO',
+        ob_note: 'Επίσημες ανακοινώσεις εξάρσεων από τον WHO — δωρεάν, χωρίς λογαριασμό. Οι περισσότερες εξάρσεις είναι τοπικές και παρακολουθούνται από τις υγειονομικές αρχές· η αναφορά εδώ είναι ενημέρωση, όχι προειδοποίηση για την περιοχή σου.',
+        ob_unavailable: 'Τα δεδομένα εξάρσεων δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
+        daily_outbreak: 'Υγεία: {title} ({source}). Επίσημη ανακοίνωση· ακολούθησε τις οδηγίες των τοπικών υγειονομικών αρχών.',
         daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}) — μοντελοποιημένη εκτίμηση· οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση σε εξωτερικούς χώρους.',
         lang_switch: 'Switch to English'
       },
@@ -643,7 +656,7 @@
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
         feed_stale: 'STALE FEED — data may not be current',
         feed_unavailable: 'Feed unavailable — old values are not shown as current.',
@@ -745,6 +758,10 @@
         aq_near_label: 'Your location',
         aq_near_loading: 'Loading air quality for your location…',
         aq_near_failed: 'Could not load air quality for your location right now.',
+        ob_title: 'Disease Outbreaks · WHO',
+        ob_note: 'Official outbreak notices from WHO — free, no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.',
+        ob_unavailable: 'Outbreak data is not available in this snapshot.',
+        daily_outbreak: 'Health: {title} ({source}). Official notice; follow your local health authority guidance.',
         daily_air: 'Air quality: {city} US AQI {aqi} ({cat}) — modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
@@ -755,7 +772,7 @@
     const EMPTY_FEED = {
       updated_at: '', threat_level: '', threat: null, history: [], markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
-      hazards: [], fires: null, space_weather: null, air_quality: null, doomsday: {}, section_status: {}
+      hazards: [], fires: null, space_weather: null, air_quality: null, outbreaks: null, doomsday: {}, section_status: {}
     };
 
     let lang = localStorage.getItem('mw_lang') ||
@@ -1302,6 +1319,34 @@
       sectionMeta('aqMeta', 'air_quality', 'Open-Meteo · CAMS modelled');
     }
 
+    // ---- Disease Outbreaks (WHO DON, informational only) ----
+    function outbreakItems() {
+      const ob = feedData.outbreaks;
+      return (ob && Array.isArray(ob.items)) ? ob.items : [];
+    }
+
+    function renderOutbreaks() {
+      const el = document.getElementById('obBody');
+      if (!el) return;
+      const items = outbreakItems();
+      if (!items.length) {
+        el.innerHTML = `<div class="meta">${esc(t().ob_unavailable)}</div>`;
+        sectionMeta('obMeta', 'outbreaks', 'WHO');
+        return;
+      }
+      el.innerHTML = items.map((i) => {
+        const title = i.url
+          ? `<a href="${safeUrl(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title || '')}</a>`
+          : esc(i.title || '');
+        const sub = [i.source, fmtDate({ published_at: i.published_at })]
+          .filter(Boolean).join(' · ');
+        const summary = i.summary
+          ? `<div class="meta">${esc(truncate(i.summary, 180))}</div>` : '';
+        return `<div class="row"><span>${title}<div class="meta">${esc(sub)}</div>${summary}</span></div>`;
+      }).join('');
+      sectionMeta('obMeta', 'outbreaks', 'WHO');
+    }
+
     // ---- Daily Brief (client-side, from the current snapshot) ----
     function truncate(text, max) {
       const s = String(text ?? '');
@@ -1378,6 +1423,21 @@
           .replace('{city}', aqCityName(worstAir))
           .replace('{aqi}', worstAir.us_aqi)
           .replace('{cat}', cat ? t()[cat.key] : ''));
+      }
+      // Outbreaks reach the brief only on a PHEIC / pandemic
+      // declaration in the last 48h — routine notices stay in the
+      // panel, so the brief does not amplify fear.
+      const obCutoff = Date.now() - 48 * 3600 * 1000;
+      const obAlert = outbreakItems().find((i) => {
+        const when = Date.parse(i.published_at || '');
+        return Number.isFinite(when) && when >= obCutoff &&
+          /\bPHEIC\b|public health emergency of international concern|pandemic (?:declaration|declared|emergency)|declares? (?:a )?pandemic/i
+            .test(`${i.title || ''} ${i.summary || ''}`);
+      });
+      if (obAlert) {
+        lines.push(t().daily_outbreak
+          .replace('{title}', truncate(obAlert.title, 110))
+          .replace('{source}', obAlert.source || 'WHO'));
       }
       const systems = feedData.systems || [];
       if (systems.length) {
@@ -1631,6 +1691,7 @@
       renderNearMe();
       renderSpaceWeather();
       renderAirQuality();
+      renderOutbreaks();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');
