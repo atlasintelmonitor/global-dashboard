@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 16:39 UTC",
-  "generated_at": "2026-12-30T16:38:49.967265Z",
+  "updated_at": "2026-12-30 17:00 UTC",
+  "generated_at": "2026-12-30T17:00:07.354225Z",
   "threat_level": "LEVEL 2 · ELEVATED",
   "threat": {
-    "score": 35.7,
+    "score": 38.4,
     "level_number": 2,
     "level": "LEVEL 2 · ELEVATED",
     "weights": {
@@ -17,29 +17,29 @@
       "news": {
         "weight": 30,
         "available": true,
-        "score": 50.8,
+        "score": 50.9,
         "contribution": 21.8,
         "drivers": [
           {
             "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
             "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
             "source": "BBC World",
-            "points": 13.8
+            "points": 13.5
           },
           {
             "title": "Germany questions legality of US strikes on Cuba",
             "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
             "source": "Al Jazeera",
-            "points": 10.9
+            "points": 10.7
           },
           {
             "title": "Israel joining UNICEF board despite killing more than 20,000 children",
             "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
             "source": "Al Jazeera",
-            "points": 6.0
+            "points": 5.9
           }
         ],
-        "stories_scored": 16
+        "stories_scored": 17
       },
       "aircraft": {
         "weight": 30,
@@ -50,7 +50,7 @@
       "alerts": {
         "weight": 20,
         "available": true,
-        "score": 20.4,
+        "score": 20.2,
         "contribution": 5.8,
         "drivers": [
           {
@@ -77,29 +77,37 @@
       "hazards": {
         "weight": 10,
         "available": true,
-        "score": 42.9,
-        "contribution": 6.1,
+        "score": 61.7,
+        "contribution": 8.8,
         "drivers": [
+          {
+            "title": "Active fires (NASA FIRMS): top cluster 5565.0 MW FRP, 439 detections at 8.319, 5.312",
+            "url": "https://www.openstreetmap.org/?mlat=8.3190&mlon=5.3120#map=8/8.3190/5.3120",
+            "source": "NASA FIRMS",
+            "frp_sum": 5565.0,
+            "detections": 439,
+            "lat": 8.319,
+            "lon": 5.312,
+            "points": 97.4
+          },
           {
             "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
             "magnitude": 6,
-            "points": 19.2
+            "points": 19.0
           },
           {
             "title": "M5.1 · 88 km S of Lata, Solomon Islands",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay",
             "magnitude": 5.1,
-            "points": 4.5
-          },
-          {
-            "title": "M4.6 · 28 km S of Palaióchora, Greece",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9df",
-            "magnitude": 4.6,
-            "points": 4.2
+            "points": 4.4
           }
         ],
-        "hazards_scored": 9
+        "hazards_scored": 8,
+        "quake_score": 42.4,
+        "fire_score": 97.4,
+        "fires_available": true,
+        "strong_fire_clusters": 10
       },
       "systems": {
         "weight": 10,
@@ -121,29 +129,33 @@
       {
         "component": "news",
         "contribution": 21.8,
-        "score": 50.8,
+        "score": 50.9,
         "top": {
           "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
           "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
           "source": "BBC World",
-          "points": 13.8
+          "points": 13.5
         }
       },
       {
         "component": "hazards",
-        "contribution": 6.1,
-        "score": 42.9,
+        "contribution": 8.8,
+        "score": 61.7,
         "top": {
-          "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
-          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
-          "magnitude": 6,
-          "points": 19.2
+          "title": "Active fires (NASA FIRMS): top cluster 5565.0 MW FRP, 439 detections at 8.319, 5.312",
+          "url": "https://www.openstreetmap.org/?mlat=8.3190&mlon=5.3120#map=8/8.3190/5.3120",
+          "source": "NASA FIRMS",
+          "frp_sum": 5565.0,
+          "detections": 439,
+          "lat": 8.319,
+          "lon": 5.312,
+          "points": 97.4
         }
       },
       {
         "component": "alerts",
         "contribution": 5.8,
-        "score": 20.4,
+        "score": 20.2,
         "top": {
           "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
           "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
@@ -174,8 +186,8 @@
       "jets_score_adjusted": null,
       "note": "Calendar adjustment only (Christmas/New Year travel dampening); no historical jet-count baseline exists yet."
     },
-    "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards/quakes (10%) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
-    "generated_at": "2026-12-30T16:38:49.967265Z"
+    "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards (10%: earthquakes 65% + NASA FIRMS active fires 35% when available) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
+    "generated_at": "2026-12-30T17:00:07.354225Z"
   },
   "markets": [
     {
@@ -187,10 +199,10 @@
     },
     {
       "label": "S&P 500",
-      "value": "7,349.83",
+      "value": "7,348.38",
       "source": "Yahoo Finance",
-      "change_pct": -0.59,
-      "as_of": "2026-12-30T16:38:49Z"
+      "change_pct": -0.61,
+      "as_of": "2026-12-30T17:00:07Z"
     },
     {
       "label": "OIL · BRENT",
@@ -201,11 +213,11 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$48,765",
+      "value": "$48,661",
       "source": "CoinGecko",
-      "change_pct": 1.42,
+      "change_pct": 1.01,
       "change_basis": "24h",
-      "as_of": "2026-12-30T16:38:29Z"
+      "as_of": "2026-12-30T16:59:35Z"
     }
   ],
   "briefs": [
@@ -214,6 +226,13 @@
       "count": 20,
       "summary": "Wire items: 20",
       "headlines": [
+        {
+          "title": "Family sentenced for keeping 84 dogs in squalor",
+          "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC UK",
+          "published_at": "2026-12-30T16:55:03Z",
+          "date_only": false
+        },
         {
           "title": "'Giant of Northern Soul' Russ Winstanley dies",
           "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss",
@@ -227,13 +246,6 @@
           "source": "BBC UK",
           "published_at": "2026-12-30T15:34:27Z",
           "date_only": false
-        },
-        {
-          "title": "Teen who murdered ex-girlfriend with rock in woodland set for parole hearing",
-          "url": "https://www.bbc.co.uk/news/articles/cjy55n5xrlrxo?at_medium=RSS&at_campaign=rss",
-          "source": "BBC UK",
-          "published_at": "2026-12-30T13:58:13Z",
-          "date_only": false
         }
       ]
     },
@@ -246,7 +258,7 @@
           "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
           "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
           "source": "Guardian World",
-          "published_at": "2026-12-30T16:15:11Z",
+          "published_at": "2026-12-30T16:45:53Z",
           "date_only": false
         },
         {
@@ -324,6 +336,47 @@
   ],
   "wire": [
     {
+      "title": "Family sentenced for keeping 84 dogs in squalor",
+      "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "16:55 UTC",
+      "published_at": "2026-12-30T16:55:03Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump signals ‘extremely good talks’ between Rubio and unnamed officials in Cuba",
+      "url": "https://www.theguardian.com/us-news/2026/dec/30/trump-cuba-rubio-talks",
+      "source": "Guardian World",
+      "time": "16:48 UTC",
+      "published_at": "2026-12-30T16:48:18Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
+      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+      "source": "Guardian World",
+      "time": "16:45 UTC",
+      "published_at": "2026-12-30T16:45:53Z",
+      "date_only": false,
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
       "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
       "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -374,21 +427,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
-      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
-      "source": "Guardian World",
-      "time": "16:15 UTC",
-      "published_at": "2026-12-30T16:15:11Z",
-      "date_only": false,
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
@@ -664,19 +702,6 @@
       "critical": false
     },
     {
-      "title": "Family sentenced for keeping 84 dogs in squalor",
-      "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:37 UTC",
-      "published_at": "2026-12-30T13:37:22Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Mum gives birth on Christmas Day for second year running",
       "url": "https://www.bbc.co.uk/news/articles/ckn99v0r0z3go?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -822,7 +847,7 @@
       "critical": false
     },
     {
-      "title": "Deportation review hearing for mother of Henry Nowak killer",
+      "title": "Deportation review hearing for mum of Nowak killer",
       "url": "https://www.bbc.co.uk/news/articles/cm2dd4wnnnpko?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "12:45 UTC",
@@ -1022,19 +1047,6 @@
       "source": "BBC World",
       "time": "08:25 UTC",
       "published_at": "2026-12-30T08:25:19Z",
-      "date_only": false,
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say",
-      "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
-      "source": "Guardian World",
-      "time": "08:00 UTC",
-      "published_at": "2026-12-30T08:00:13Z",
       "date_only": false,
       "country": "World",
       "region": "Global",
@@ -1845,112 +1857,112 @@
       "name": "Cloudflare",
       "status": "degraded",
       "url": "https://www.cloudflarestatus.com",
-      "checked_at": "2026-12-30T16:38:52.322587Z",
+      "checked_at": "2026-12-30T17:00:12.002638Z",
       "detail": "Partially Degraded Service"
     },
     {
       "name": "GitHub",
       "status": "operational",
       "url": "https://www.githubstatus.com",
-      "checked_at": "2026-12-30T16:38:52.608818Z",
+      "checked_at": "2026-12-30T17:00:12.420528Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "OpenAI",
       "status": "operational",
       "url": "https://status.openai.com",
-      "checked_at": "2026-12-30T16:38:52.859492Z",
+      "checked_at": "2026-12-30T17:00:12.719772Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Discord",
       "status": "operational",
       "url": "https://discordstatus.com",
-      "checked_at": "2026-12-30T16:38:53.140426Z",
+      "checked_at": "2026-12-30T17:00:13.948067Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Reddit",
       "status": "operational",
       "url": "https://www.redditstatus.com",
-      "checked_at": "2026-12-30T16:38:53.466660Z",
+      "checked_at": "2026-12-30T17:00:15.197132Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "DigitalOcean",
       "status": "operational",
       "url": "https://status.digitalocean.com",
-      "checked_at": "2026-12-30T16:38:53.700513Z",
+      "checked_at": "2026-12-30T17:00:15.332401Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Atlassian",
       "status": "operational",
       "url": "https://status.atlassian.com",
-      "checked_at": "2026-12-30T16:38:53.969266Z",
+      "checked_at": "2026-12-30T17:00:15.748877Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Zoom",
       "status": "operational",
       "url": "https://status.zoom.us",
-      "checked_at": "2026-12-30T16:38:54.501198Z",
+      "checked_at": "2026-12-30T17:00:16.956670Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Vercel",
       "status": "operational",
       "url": "https://www.vercel-status.com",
-      "checked_at": "2026-12-30T16:38:54.875072Z",
+      "checked_at": "2026-12-30T17:00:17.418217Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Microsoft 365",
       "status": "operational",
       "url": "https://status.cloud.microsoft/",
-      "checked_at": "2026-12-30T16:38:55.043017Z",
+      "checked_at": "2026-12-30T17:00:17.557612Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Microsoft Azure",
       "status": "operational",
       "url": "https://azure.status.microsoft/",
-      "checked_at": "2026-12-30T16:38:55.247271Z",
+      "checked_at": "2026-12-30T17:00:17.861246Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Meta",
       "status": "operational",
       "url": "https://metastatus.com/",
-      "checked_at": "2026-12-30T16:38:55.354410Z",
+      "checked_at": "2026-12-30T17:00:18.083563Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Google Workspace",
       "status": "operational",
       "url": "https://www.google.com/appsstatus/dashboard/",
-      "checked_at": "2026-12-30T16:38:55.420173Z",
+      "checked_at": "2026-12-30T17:00:18.134446Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "AWS",
       "status": "operational",
       "url": "https://health.aws.amazon.com/health/status",
-      "checked_at": "2026-12-30T16:38:55.701445Z",
+      "checked_at": "2026-12-30T17:00:18.340676Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "USGS Quakes",
       "status": "operational",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
-      "checked_at": "2026-12-30T16:38:55.752697Z",
+      "checked_at": "2026-12-30T17:00:18.415058Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "ADSB.fi",
       "status": "operational",
       "url": "https://opendata.adsb.fi/api/v2/mil",
-      "checked_at": "2026-12-30T16:38:55.950874Z",
+      "checked_at": "2026-12-30T17:00:18.643059Z",
       "detail": "HTTP reachability check only"
     }
   ],
@@ -2279,17 +2291,110 @@
       "magnitude": 5,
       "published_at": "2026-12-29T17:01:53.715000Z",
       "depth_km": 77.2
-    },
-    {
-      "title": "M4.5 · Bonin Islands, Japan region",
-      "severity": "MOD",
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u984",
-      "magnitude": 4.5,
-      "published_at": "2026-12-29T16:59:05.709000Z",
-      "depth_km": 20.1
     }
   ],
+  "fires": {
+    "source": "NASA FIRMS (VIIRS NOAA-20/21)",
+    "sensors": [
+      "VIIRS_NOAA20_NRT",
+      "VIIRS_NOAA21_NRT"
+    ],
+    "window_hours": 24,
+    "total_detections": 67672,
+    "clusters": [
+      {
+        "lat": 8.319,
+        "lon": 5.312,
+        "detections": 439,
+        "frp_sum": 5565.0,
+        "frp_max": 136.8,
+        "latest_at": "2026-12-30T13:05:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=8.3190&mlon=5.3120#map=8/8.3190/5.3120"
+      },
+      {
+        "lat": 10.756,
+        "lon": 5.68,
+        "detections": 531,
+        "frp_sum": 5152.6,
+        "frp_max": 145.3,
+        "latest_at": "2026-12-30T13:08:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=10.7560&mlon=5.6800#map=8/10.7560/5.6800"
+      },
+      {
+        "lat": 7.719,
+        "lon": 19.792,
+        "detections": 449,
+        "frp_sum": 5146.2,
+        "frp_max": 359.1,
+        "latest_at": "2026-12-30T12:25:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=7.7190&mlon=19.7920#map=8/7.7190/19.7920"
+      },
+      {
+        "lat": 7.302,
+        "lon": 20.242,
+        "detections": 414,
+        "frp_sum": 4725.3,
+        "frp_max": 146.3,
+        "latest_at": "2026-12-30T12:23:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=7.3020&mlon=20.2420#map=8/7.3020/20.2420"
+      },
+      {
+        "lat": 7.66,
+        "lon": 24.096,
+        "detections": 339,
+        "frp_sum": 4329.6,
+        "frp_max": 281.9,
+        "latest_at": "2026-12-30T12:23:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=7.6600&mlon=24.0960#map=8/7.6600/24.0960"
+      },
+      {
+        "lat": 6.185,
+        "lon": 26.749,
+        "detections": 254,
+        "frp_sum": 3780.3,
+        "frp_max": 189.7,
+        "latest_at": "2026-12-30T12:23:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=6.1850&mlon=26.7490#map=8/6.1850/26.7490"
+      },
+      {
+        "lat": 8.35,
+        "lon": 33.763,
+        "detections": 171,
+        "frp_sum": 3392.1,
+        "frp_max": 132.5,
+        "latest_at": "2026-12-30T11:25:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=8.3500&mlon=33.7630#map=8/8.3500/33.7630"
+      },
+      {
+        "lat": 7.697,
+        "lon": 21.346,
+        "detections": 223,
+        "frp_sum": 3091.8,
+        "frp_max": 139.8,
+        "latest_at": "2026-12-30T12:23:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=7.6970&mlon=21.3460#map=8/7.6970/21.3460"
+      },
+      {
+        "lat": 8.657,
+        "lon": 5.352,
+        "detections": 239,
+        "frp_sum": 3081.7,
+        "frp_max": 84.8,
+        "latest_at": "2026-12-30T13:08:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=8.6570&mlon=5.3520#map=8/8.6570/5.3520"
+      },
+      {
+        "lat": 26.398,
+        "lon": 95.048,
+        "detections": 75,
+        "frp_sum": 2983.8,
+        "frp_max": 391.6,
+        "latest_at": "2026-12-30T07:24:00Z",
+        "map_url": "https://www.openstreetmap.org/?mlat=26.3980&mlon=95.0480#map=8/26.3980/95.0480"
+      }
+    ],
+    "generated_at": "2026-12-30T17:00:11.839232Z"
+  },
   "doomsday": {
     "level": "LEVEL 3 · GUARDED",
     "business_jets": 4,
@@ -2884,35 +2989,39 @@
   },
   "section_status": {
     "wire": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "markets": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "systems": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "radiation": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "military": {
-      "as_of": "2026-12-30T16:29:47.925733Z",
+      "as_of": "2026-12-30T16:38:49.967265Z",
       "stale": true
     },
     "naval": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "gov_alerts": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     },
     "hazards": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
+      "stale": false
+    },
+    "fires": {
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": false
     }
   }
