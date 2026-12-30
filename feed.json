@@ -1,22 +1,10 @@
 {
-  "updated_at": "2026-12-30 03:45 UTC",
+  "updated_at": "2026-12-30 04:50 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
-      "label": "GOLD",
-      "value": "$3,559.50"
-    },
-    {
-      "label": "S&P 500",
-      "value": "7,393.40"
-    },
-    {
-      "label": "OIL · BRENT",
-      "value": "$86.46"
-    },
-    {
       "label": "BITCOIN",
-      "value": "$48,102"
+      "value": "$47,922"
     }
   ],
   "briefs": [
@@ -26,7 +14,7 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 10"
+      "summary": "Wire items: 11"
     },
     {
       "code": "EU",
@@ -775,6 +763,17 @@
       "critical": true
     },
     {
+      "title": "China nearing completion of new military runway in disputed South China Sea",
+      "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
+      "source": "Guardian World",
+      "time": "04:00 UTC",
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Extreme snowfall kills at least nine in Kashmir region",
       "url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
       "source": "Guardian World",
@@ -819,21 +818,10 @@
       "critical": false
     },
     {
-      "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
-      "url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
-      "source": "Guardian World",
-      "time": "17:14 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Sydney swelters ahead of cool change as BoM forecasts chilly ‘jacket’ weather for many on New Year’s Eve",
       "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
       "source": "Guardian World",
-      "time": "00:59 UTC",
+      "time": "04:36 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -880,6 +868,28 @@
       "time": "08:56 UTC",
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least 41 killed in truck crash in central Nigeria",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "04:05 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Two F-16 fighter jets collide on tarmac at US airport in Arizona",
+      "url": "https://www.aljazeera.com/news/2026/12/30/two-f-16-fighter-jets-collide-on-tarmac-at-us-airport-in-arizona?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "04:01 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1080,28 +1090,6 @@
       "time": "21:06 UTC",
       "country": "Spain",
       "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Why a white man is fighting to keep a Caribbean island Black",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-a-white-man-is-fighting-to-keep-a-caribbean-island-black?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:45 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Why has Trump attacked Cuba now?",
-      "url": "https://www.aljazeera.com/video/inside-story/2026/12/29/why-has-trump-attacked-cuba-now?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:42 UTC",
-      "country": "World",
-      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1315,7 +1303,7 @@
     {
       "name": "United States",
       "region": "Americas",
-      "count": 10,
+      "count": 11,
       "alert": true
     },
     {
@@ -1654,6 +1642,14 @@
   ],
   "hazards": [
     {
+      "title": "M5.1 · 88 km S of Lata, Solomon Islands",
+      "severity": "MOD"
+    },
+    {
+      "title": "M5 · West Chile Rise",
+      "severity": "MOD"
+    },
+    {
       "title": "M5.1 · 13 km SSE of Aomori, Japan",
       "severity": "MOD"
     },
@@ -1679,10 +1675,6 @@
     },
     {
       "title": "M4.6 · 6 km NNW of Cepitá, Colombia",
-      "severity": "MOD"
-    },
-    {
-      "title": "M5 · southern Mid-Atlantic Ridge",
       "severity": "MOD"
     }
   ],
