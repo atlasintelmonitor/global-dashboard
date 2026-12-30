@@ -1,10 +1,22 @@
 {
-  "updated_at": "2026-12-30 04:50 UTC",
+  "updated_at": "2026-12-30 05:46 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
+      "label": "GOLD",
+      "value": "$3,575.80"
+    },
+    {
+      "label": "S&P 500",
+      "value": "7,393.40"
+    },
+    {
+      "label": "OIL · BRENT",
+      "value": "$86.27"
+    },
+    {
       "label": "BITCOIN",
-      "value": "$47,922"
+      "value": "$48,634"
     }
   ],
   "briefs": [
@@ -14,30 +26,28 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 11"
+      "summary": "Wire items: 12"
     },
     {
       "code": "EU",
-      "summary": "Wire items: 43"
+      "summary": "Wire items: 41"
     },
     {
       "code": "RU",
-      "summary": "Wire items: 7"
+      "summary": "Wire items: 6"
     }
   ],
   "wire": [
     {
-      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "01:21 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
+      "time": "05:08 UTC",
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
     },
     {
       "title": "Cuba backlash puts distance between US and European allies",
@@ -73,10 +83,10 @@
       "critical": false
     },
     {
-      "title": "Adoption rights campaigner Philomena Lee dies aged 93",
+      "title": "Adoption rights campaigner Philomena Lee dies",
       "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "00:47 UTC",
+      "time": "05:07 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -873,6 +883,28 @@
       "critical": false
     },
     {
+      "title": "US strikes Cuba live: Trump says Rubio in talks with Cuban leaders",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "05:30 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+      "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "04:59 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "At least 41 killed in truck crash in central Nigeria",
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
       "source": "Al Jazeera",
@@ -972,13 +1004,13 @@
       "critical": false
     },
     {
-      "title": "Iran war live: Trump says US ‘not fighting very much, just hanging around’",
+      "title": "Iran war live: Tehran says 2 tankers ablaze, slams S Korea’s Hormuz mission",
       "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "00:00 UTC",
       "country": "Iran",
       "region": "Middle East",
-      "category": "Wire",
+      "category": "Naval",
       "tags": [],
       "critical": false
     },
@@ -1068,28 +1100,6 @@
       "time": "21:39 UTC",
       "country": "Israel",
       "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Driver rescued alive after four days buried under snow in Kashmir",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/driver-rescued-alive-after-four-days-buried-under-snow-in-kashmir?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "21:17 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Over 5,700 people died trying to reach Spain this year, aid group says",
-      "url": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "21:06 UTC",
-      "country": "Spain",
-      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1303,13 +1313,13 @@
     {
       "name": "United States",
       "region": "Americas",
-      "count": 11,
+      "count": 12,
       "alert": true
     },
     {
       "name": "Russia",
       "region": "Europe",
-      "count": 7,
+      "count": 6,
       "alert": true
     },
     {
@@ -1323,6 +1333,12 @@
       "region": "Europe",
       "count": 5,
       "alert": true
+    },
+    {
+      "name": "Iran",
+      "region": "Middle East",
+      "count": 3,
+      "alert": false
     },
     {
       "name": "Israel",
@@ -1349,20 +1365,8 @@
       "alert": false
     },
     {
-      "name": "Iran",
-      "region": "Middle East",
-      "count": 2,
-      "alert": false
-    },
-    {
       "name": "Japan",
       "region": "Asia-Pacific",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Spain",
-      "region": "Europe",
       "count": 1,
       "alert": false
     }
@@ -1574,6 +1578,12 @@
       "title": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
       "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
       "zone": "Global",
+      "source": "Al Jazeera"
+    },
+    {
+      "title": "Iran war live: Tehran says 2 tankers ablaze, slams S Korea’s Hormuz mission",
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+      "zone": "Iran",
       "source": "Al Jazeera"
     },
     {
