@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atlas Intel Monitor — Gear</title>
+  <title>Gear · Atlas Intel Monitor</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -151,6 +151,32 @@
       gap: 10px;
       justify-content: space-between;
     }
+    .disclosure {
+      border: 1px solid var(--warn);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--panel);
+      font-size: 0.88rem;
+    }
+    .disclosure strong { color: var(--warn); }
+    .disclosure p { margin: 0 0 8px; }
+    .disclosure p:last-child { margin-bottom: 0; }
+    .products { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .products h3 { margin: 0 0 8px; font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .product { border: 1px solid var(--border); background: var(--panel-2); border-radius: 6px; padding: 10px; margin-bottom: 8px; }
+    .product:last-child { margin-bottom: 0; }
+    .product .store { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .product a.buy {
+      display: inline-block; margin-top: 6px; border: 1px solid var(--accent);
+      border-radius: 6px; padding: 6px 10px; font-size: 0.8rem; color: var(--accent);
+    }
+    .product a.buy:hover { text-decoration: none; background: var(--panel); }
+    .product .soon {
+      display: inline-block; margin-top: 6px; border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 10px; font-size: 0.8rem; color: var(--muted);
+    }
+    html[data-lang="en"] .lang-el { display: none; }
+    html[data-lang="el"] .lang-en { display: none; }
     @media (max-width: 860px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
@@ -169,6 +195,7 @@
         <a class="active" href="./gear.html" data-i18n="nav_gear">GEAR</a>
         <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
         <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+        <a href="./guides.html" data-i18n="nav_guides">GUIDES</a>
       </nav>
       <div class="controls">
         <button id="langBtn" type="button">EN / ΕΛ</button>
@@ -178,10 +205,21 @@
   </header>
 
   <main>
+    <section class="disclosure" aria-label="Affiliate disclosure">
+      <div class="lang-en" lang="en">
+        <p><strong>About the links on this page.</strong> Product links here are affiliate links to Amazon and AliExpress. If you buy something through one of them, I may earn a small commission, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+        <p>There is no obligation to use these links. Everything on this site, the dashboard, the guides and this list, is free for everyone either way. Buy the same things wherever suits you best, or not at all. Prices and availability change often, so always check the store page before ordering.</p>
+      </div>
+      <div class="lang-el" lang="el">
+        <p><strong>Για τα links αυτής της σελίδας.</strong> Τα links προϊόντων εδώ είναι affiliate links προς Amazon και AliExpress. Αν αγοράσεις κάτι μέσα από αυτά, μπορεί να κερδίσω μια μικρή προμήθεια, χωρίς κανένα επιπλέον κόστος για σένα. Ως συνεργάτης της Amazon κερδίζω από αγορές που πληρούν τις προϋποθέσεις.</p>
+        <p>Δεν υπάρχει καμία υποχρέωση να χρησιμοποιήσεις αυτά τα links. Όλα σε αυτό το site, το dashboard, οι οδηγοί και αυτή η λίστα, είναι δωρεάν για όλους ούτως ή άλλως. Αγόρασε τα ίδια πράγματα από όπου σε βολεύει, ή και καθόλου. Οι τιμές και η διαθεσιμότητα αλλάζουν συχνά, οπότε έλεγχε πάντα τη σελίδα του καταστήματος πριν παραγγείλεις.</p>
+      </div>
+    </section>
+
     <section class="card">
       <h1 data-i18n="title">Preparedness Gear Guide</h1>
       <div class="meta" data-i18n="subtitle">
-        Εξοπλισμός ετοιμότητας ανά απειλή. 100% ουδέτερος οδηγός χωρίς affiliate links. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες.
+        Εξοπλισμός ετοιμότητας ανά κατηγορία. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες. Οι προτάσεις προϊόντων με affiliate links είναι σημειωμένες σε κάθε κατηγορία.
       </div>
       <div class="cat-nav">
         <a href="#water">💧 <span data-i18n="cat_water">Νερό</span></a>
@@ -195,40 +233,134 @@
     </section>
 
     <section class="grid-2" id="gearContainer"></section>
+    <noscript>
+      <section class="card">
+        <p class="lang-en" lang="en" style="margin:0">The gear list needs JavaScript to display. The short version: store water and food first, then light, power and a radio, plus a first aid kit and a 72-hour bag by the door. See the <a href="./guides.html">preparedness guides</a>, which work without JavaScript.</p>
+        <p class="lang-el" lang="el" style="margin:0">Η λίστα εξοπλισμού χρειάζεται JavaScript για να εμφανιστεί. Εν συντομία: πρώτα νερό και τρόφιμα, μετά φως, ενέργεια και ραδιόφωνο, μαζί με φαρμακείο και τσάντα 72 ωρών δίπλα στην πόρτα. Δες τους <a href="./guides.html">οδηγούς προετοιμασίας</a>, που δουλεύουν χωρίς JavaScript.</p>
+      </section>
+    </noscript>
   </main>
 
   <footer>
     <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
-    <span data-i18n="disclaimer">Ουδέτερες γενικές προτάσεις ετοιμότητας — όχι ιατρικές ή επαγγελματικές συμβουλές. Χωρίς affiliate links.</span>
+    <span data-i18n="disclaimer">Γενικές προτάσεις ετοιμότητας, όχι ιατρικές ή επαγγελματικές συμβουλές. Ακολούθα πάντα τις τοπικές αρχές.</span>
   </footer>
 
   <script>
+    /* ============================================================
+       PRODUCT SUGGESTIONS: paste your affiliate links here.
+       For each product, put your Amazon or AliExpress affiliate
+       URL in the url field, in quotes. Example:
+         url: 'https://www.amazon.de/dp/XXXXXXXXXX?tag=yourtag-21'
+       Leave url as '' and the slot shows "link coming soon"
+       instead of a button, so nothing fake ever goes live.
+       store must be 'Amazon' or 'AliExpress'.
+       category must match a section id:
+         water, food, power, comms, firstaid, fuel, bob
+       Add or remove entries freely. Names and notes are in both
+       languages; keep them honest and do not claim you tested
+       something you have not.
+       ============================================================ */
+    const PRODUCTS = [
+      // water (placeholders, add your links)
+      { category: 'water', store: 'Amazon', url: '',
+        name_en: 'Gravity water filter', name_el: 'Φίλτρο νερού βαρύτητας',
+        why_en: 'Filters a good amount of water a day with no power. Check that replacement elements are easy to find.',
+        why_el: 'Φιλτράρει αρκετό νερό την ημέρα χωρίς ρεύμα. Έλεγξε ότι τα ανταλλακτικά βρίσκονται εύκολα.' },
+      { category: 'water', store: 'AliExpress', url: '',
+        name_en: 'Water purification tablets', name_el: 'Ταμπλέτες καθαρισμού νερού',
+        why_en: 'Small and light backup if a filter clogs or breaks. Mind the expiry date.',
+        why_el: 'Μικρή και ελαφριά εφεδρεία αν βουλώσει ή χαλάσει το φίλτρο. Πρόσεχε την ημερομηνία λήξης.' },
+      // food (placeholders, add your links)
+      { category: 'food', store: 'Amazon', url: '',
+        name_en: 'Mylar bags with oxygen absorbers', name_el: 'Σακούλες Mylar με απορροφητές οξυγόνου',
+        why_en: 'For storing rice, beans and oats long term. Look for thick bags and the right absorber size.',
+        why_el: 'Για μακροχρόνια αποθήκευση ρυζιού, οσπρίων και βρώμης. Ψάξε χοντρές σακούλες και σωστό μέγεθος absorber.' },
+      { category: 'food', store: 'AliExpress', url: '',
+        name_en: 'Manual can opener', name_el: 'Χειροκίνητο ανοιχτήρι κονσέρβας',
+        why_en: 'Cheap, and the item everyone forgets until the power is out.',
+        why_el: 'Φθηνό, και αυτό που ξεχνούν όλοι μέχρι να κοπεί το ρεύμα.' },
+      // power and light (placeholders, add your links)
+      { category: 'power', store: 'Amazon', url: '',
+        name_en: 'LED head torch', name_el: 'Φακός κεφαλής LED',
+        why_en: 'Hands free light for stairs, fuse boxes and night walks. A red mode helps keep night vision.',
+        why_el: 'Φως με ελεύθερα χέρια για σκάλες, πίνακα ασφαλειών και νυχτερινές μετακινήσεις. Το κόκκινο φως βοηθά τη νυχτερινή όραση.' },
+      { category: 'power', store: 'AliExpress', url: '',
+        name_en: 'Power bank, 20,000 mAh or more', name_el: 'Power bank, 20.000 mAh και πάνω',
+        why_en: 'Keeps phones going for days. USB-C in and out makes charging simpler.',
+        why_el: 'Κρατάει κινητά για μέρες. Το USB-C είσοδος και έξοδος κάνει τη φόρτιση απλούστερη.' },
+      // comms (placeholders, add your links)
+      { category: 'comms', store: 'Amazon', url: '',
+        name_en: 'Hand-crank emergency radio', name_el: 'Ραδιόφωνο έκτακτης ανάγκης με μανιβέλα',
+        why_en: 'News and weather without mains power or batteries. Solar charging is a useful extra.',
+        why_el: 'Ειδήσεις και καιρός χωρίς ρεύμα ή μπαταρίες. Η ηλιακή φόρτιση είναι χρήσιμο έξτρα.' },
+      { category: 'comms', store: 'AliExpress', url: '',
+        name_en: 'PMR446 walkie-talkies (pair)', name_el: 'Walkie-talkie PMR446 (ζευγάρι)',
+        why_en: 'Short range family contact when mobile networks are down. PMR446 needs no licence in the EU.',
+        why_el: 'Επικοινωνία οικογένειας σε μικρή απόσταση όταν πέσουν τα δίκτυα. Το PMR446 δεν θέλει άδεια στην ΕΕ.' },
+      // first aid (placeholders, add your links)
+      { category: 'firstaid', store: 'Amazon', url: '',
+        name_en: 'Home first aid kit', name_el: 'Φαρμακείο πρώτων βοηθειών σπιτιού',
+        why_en: 'One at home, a smaller one in the car. Top it up with anything your household actually uses.',
+        why_el: 'Ένα στο σπίτι, ένα μικρότερο στο αυτοκίνητο. Συμπλήρωσέ το με ό,τι χρησιμοποιεί πραγματικά η οικογένειά σου.' },
+      { category: 'firstaid', store: 'AliExpress', url: '',
+        name_en: 'FFP2 respirator masks', name_el: 'Μάσκες FFP2',
+        why_en: 'For smoke, dust and airborne illness. Look for the certification printed on the mask.',
+        why_el: 'Για καπνό, σκόνη και αερογενείς ιώσεις. Ψάξε την πιστοποίηση τυπωμένη στη μάσκα.' },
+      // fuel, heat and warmth (placeholders, add your links)
+      { category: 'fuel', store: 'Amazon', url: '',
+        name_en: 'Battery carbon monoxide alarm', name_el: 'Ανιχνευτής μονοξειδίου του άνθρακα με μπαταρία',
+        why_en: 'Essential if you ever use a generator or heater. Battery powered, so it works in a blackout.',
+        why_el: 'Απαραίτητος αν χρησιμοποιήσεις γεννήτρια ή θερμάστρα. Με μπαταρία, για να δουλεύει και σε διακοπή.' },
+      { category: 'fuel', store: 'AliExpress', url: '',
+        name_en: 'Emergency thermal blankets', name_el: 'Ισοθερμικές κουβέρτες έκτακτης ανάγκης',
+        why_en: 'Tiny, cheap and genuinely warm. Keep a couple in the car and the kit bag.',
+        why_el: 'Μικρές, φθηνές και πραγματικά ζεστές. Κράτα δύο στο αυτοκίνητο και στην τσάντα του κιτ.' },
+      // 72-hour kit bag (placeholders, add your links)
+      { category: 'bob', store: 'Amazon', url: '',
+        name_en: '72-hour kit backpack', name_el: 'Σακίδιο κιτ 72 ωρών',
+        why_en: 'One bag by the door with the basics from the guides checklist. Comfortable straps matter more than looks.',
+        why_el: 'Μία τσάντα δίπλα στην πόρτα με τα βασικά από τη λίστα των οδηγών. Οι άνετοι ιμάντες μετράνε περισσότερο από την εμφάνιση.' },
+      { category: 'bob', store: 'AliExpress', url: '',
+        name_en: 'Multi-tool', name_el: 'Πολυεργαλείο',
+        why_en: 'Small repairs and everyday jobs in one tool. Locking blades are worth having.',
+        why_el: 'Μικρές επισκευές και καθημερινές δουλειές σε ένα εργαλείο. Οι ασφάλειες λεπίδων αξίζουν.' }
+    ];
+
     const I18N = {
       el: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: 'Οδηγός Εξοπλισμού Ετοιμότητας',
-        subtitle: 'Εξοπλισμός ετοιμότητας ανά απειλή. 100% ουδέτερος οδηγός χωρίς affiliate links. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες.',
+        subtitle: 'Εξοπλισμός ετοιμότητας ανά κατηγορία. Ξεκίνα από νερό και τρόφιμα, μετά ενέργεια και επικοινωνίες. Οι προτάσεις προϊόντων με affiliate links είναι σημειωμένες σε κάθε κατηγορία.',
         cat_water: 'Νερό', cat_food: 'Τρόφιμα', cat_power: 'Ενέργεια & Φως',
         cat_comms: 'Επικοινωνίες', cat_firstaid: 'Πρώτες Βοήθειες',
         cat_fuel: 'Καύσιμα & Θέρμανση', cat_bob: 'Bug-out Bag',
+        nav_guides: 'ΟΔΗΓΟΙ',
         look_label: 'Τι να προσέξεις: ',
+        products_heading: 'Προτάσεις προϊόντων (affiliate links)',
+        view_at: 'Δες το στο {store}',
+        link_soon: 'Σύνδεσμος σύντομα',
         back_home: '← Επιστροφή στην αρχική',
-        disclaimer: 'Ουδέτερες γενικές προτάσεις ετοιμότητας — όχι ιατρικές ή επαγγελματικές συμβουλές. Χωρίς affiliate links.'
+        disclaimer: 'Γενικές προτάσεις ετοιμότητας, όχι ιατρικές ή επαγγελματικές συμβουλές. Ακολούθα πάντα τις τοπικές αρχές.'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         title: 'Preparedness Gear Guide',
-        subtitle: 'Gear organized by threat. 100% neutral guide with zero affiliate links. Start with water and food, then power and comms.',
+        subtitle: 'Gear organized by category. Start with water and food, then power and comms. Product suggestions with affiliate links are marked in each category.',
         cat_water: 'Water', cat_food: 'Food storage', cat_power: 'Power & light',
         cat_comms: 'Comms', cat_firstaid: 'First aid & outbreaks',
         cat_fuel: 'Fuel & heat', cat_bob: 'Bug-out bag',
+        nav_guides: 'GUIDES',
         look_label: 'Look for: ',
+        products_heading: 'Product suggestions (affiliate links)',
+        view_at: 'View on {store}',
+        link_soon: 'Link coming soon',
         back_home: '← Back to dashboard',
-        disclaimer: 'General preparedness suggestions only — not medical, safety, or emergency advice. Zero affiliate links.'
+        disclaimer: 'General preparedness suggestions only, not medical, safety, or emergency advice. Always follow your local authorities.'
       }
     };
 
@@ -280,7 +412,7 @@
             { name: 'Πλήρες φαρμακείο πρώτων βοηθειών', desc: 'Ένα στο σπίτι και ένα μικρότερο στο αυτοκίνητο.', look: 'Περιεχόμενα προσαρμοσμένα στην οικογένεια.' },
             { name: 'Μάσκες N95 / FFP2', desc: 'Για ιούς, καπνό πυρκαγιάς και σκόνη.', look: 'Επίσημη πιστοποίηση (NIOSH / EN149).' },
             { name: 'Γάντια νιτριλίου', desc: 'Για φροντίδα ασθενών και καθαρισμό.', look: 'Exam-grade, latex-free.' },
-            { name: 'Tourniquet (ιμάντας αιμόστασης)', desc: 'Για σοβαρές αιμορραγίες.', look: 'Επώνυμο προϊόν — όχι φθηνά αντίγραφα.', warn: '⚠ Η εκπαίδευση είναι εξίσου σημαντική με το εργαλείο.' },
+            { name: 'Tourniquet (ιμάντας αιμόστασης)', desc: 'Για σοβαρές αιμορραγίες.', look: 'Επώνυμο προϊόν, όχι φθηνά αντίγραφα.', warn: '⚠ Η εκπαίδευση είναι εξίσου σημαντική με το εργαλείο.' },
             { name: 'Δισκία ιωδιούχου καλίου (KI)', desc: 'Μόνο για συγκεκριμένα ραδιολογικά συμβάντα.', look: 'Εγκεκριμένο KI και ημερομηνία λήξης.', warn: '⚠ Λαμβάνεται μόνο κατόπιν οδηγίας υγειονομικών αρχών.' }
           ]
         },
@@ -377,16 +509,47 @@
       ]
     };
 
-    let lang = localStorage.getItem('mw_lang') || 'el';
+    let lang = 'el';
+    try { lang = localStorage.getItem('mw_lang') || 'el'; } catch (e) {}
+    if (lang !== 'en' && lang !== 'el') lang = 'el';
 
     function applyLang() {
       document.documentElement.lang = lang;
-      localStorage.setItem('mw_lang', lang);
+      document.documentElement.setAttribute('data-lang', lang);
+      try { localStorage.setItem('mw_lang', lang); } catch (e) {}
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
       render();
+    }
+
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function productSlots(catId) {
+      const list = PRODUCTS.filter((prod) => prod.category === catId);
+      if (!list.length) return '';
+      const t = I18N[lang];
+      const cards = list.map((prod) => {
+        const name = lang === 'el' ? prod.name_el : prod.name_en;
+        const why = lang === 'el' ? prod.why_el : prod.why_en;
+        const url = typeof prod.url === 'string' ? prod.url.trim() : '';
+        const action = /^https:\/\//i.test(url)
+          ? `<a class="buy" href="${esc(url)}" target="_blank" rel="sponsored nofollow noopener">${esc(t.view_at.replace('{store}', prod.store))}</a>`
+          : `<span class="soon" aria-disabled="true">${esc(t.link_soon)}</span>`;
+        return `
+            <div class="product">
+              <div class="store">${esc(prod.store)} · affiliate</div>
+              <div class="item-title">${esc(name)}</div>
+              <div class="meta">${esc(why)}</div>
+              ${action}
+            </div>`;
+      }).join('');
+      return `<div class="products"><h3>${esc(t.products_heading)}</h3>${cards}</div>`;
     }
 
     function render() {
@@ -403,6 +566,7 @@
               ${item.warn ? `<div class="warn">${item.warn}</div>` : ''}
             </div>
           `).join('')}
+          ${productSlots(cat.id)}
         </article>
       `).join('');
     }

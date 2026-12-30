@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0f14" />
+<title>Preparedness Guides · Atlas Intel Monitor</title>
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel-2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#38bdf8;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;background:rgba(11,15,20,.95);border-bottom:1px solid var(--border)}
+.topbar{max-width:900px;margin:0 auto;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--text);margin-right:auto}
+button{background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 11px;font-family:inherit;font-size:.8rem;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--accent)}
+main{max-width:900px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:1.15rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.note{color:var(--muted);font-size:.85rem}
+.emergency{border:1px solid var(--warn);border-radius:8px;padding:12px 14px;margin:14px 0;background:var(--panel);font-size:.9rem}
+.emergency strong{color:var(--warn)}
+details.guide{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:6px 14px;margin-bottom:12px}
+details.guide summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:40px}
+details.guide h3{color:var(--accent);font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;margin:14px 0 6px}
+details.guide ul{margin:0 0 12px;padding-left:20px;font-size:.9rem}
+details.guide li{margin-bottom:5px}
+footer{max-width:900px;margin:0 auto 28px;padding:0 14px;color:var(--muted);font-size:.78rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+/* Language visibility: with JS, html[data-lang] hides the other language.
+   Without JS both languages stay visible, so the page still works. */
+html[data-lang="en"] .lang-el{display:none}
+html[data-lang="el"] .lang-en{display:none}
+@media print{
+  header .controls,footer .noprint{display:none}
+  body{background:#fff;color:#000}
+  details.guide,.emergency{background:#fff;border-color:#999;break-inside:avoid}
+  details.guide h3,h1{color:#000}
+  .note,footer{color:#333}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+<a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
+<span class="controls">
+<button id="langBtn" type="button">EN / ΕΛ</button>
+<button id="printBtn" type="button"><span class="lang-en" lang="en">Print</span><span class="lang-el" lang="el">Εκτύπωση</span></button>
+</span>
+</div></header>
+<main>
+<h1><span class="lang-en" lang="en">Preparedness Guides</span><span class="lang-el" lang="el">Οδηγοί Προετοιμασίας</span></h1>
+<p class="note lang-en" lang="en">Calm, practical basics for common emergencies, free, no account, no subscription. This is the kind of guidance paid hazard apps lock away; here it is open to everyone. Print it or save it offline before you need it.</p>
+<p class="note lang-el" lang="el">Ήρεμες, πρακτικές βασικές οδηγίες για συνηθισμένες έκτακτες καταστάσεις, δωρεάν, χωρίς λογαριασμό ή συνδρομή. Αυτού του είδους την καθοδήγηση οι πληρωμένες εφαρμογές κινδύνων την κλειδώνουν· εδώ είναι ανοιχτή για όλους. Τύπωσέ τες ή αποθήκευσέ τες offline πριν τις χρειαστείς.</p>
+<div class="emergency">
+<p class="lang-en" lang="en" style="margin:0"><strong>In an emergency call 112</strong> (free across the EU, works without credit or SIM in most cases) or your local emergency number. Instructions from local authorities always take precedence over this page, which is general information, not official instruction.</p>
+<p class="lang-el" lang="el" style="margin:0"><strong>Σε έκτακτη ανάγκη κάλεσε 112</strong> (δωρεάν σε όλη την ΕΕ, λειτουργεί χωρίς υπόλοιπο ή SIM στις περισσότερες περιπτώσεις) ή τον τοπικό αριθμό έκτακτης ανάγκης. Οι οδηγίες των τοπικών αρχών υπερισχύουν πάντα αυτής της σελίδας, που είναι γενική ενημέρωση, όχι επίσημη οδηγία.</p>
+</div>
+<details class="guide" id="earthquake">
+<summary><span aria-hidden="true">◉</span> <span class="lang-en" lang="en">Earthquake</span><span class="lang-el" lang="el">Σεισμός</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Secure tall furniture, shelves and water heaters to walls; keep heavy items low.</li>
+<li>Know safe spots in each room: under a sturdy table or against an inside wall, away from glass.</li>
+<li>Keep shoes, a torch and a whistle by the bed; agree a family meeting point outside.</li>
+<li>Store copies of key documents and some cash in your 72-hour kit.</li>
+<li>Learn how to turn off gas, water and electricity at home.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Drop, cover and hold on: get under sturdy furniture, protect head and neck, stay put until shaking stops.</li>
+<li>Stay away from windows, mirrors and anything that could fall; do not run outside during shaking.</li>
+<li>If outdoors, move to open ground away from buildings, trees and power lines.</li>
+<li>If driving, pull over safely away from bridges and overpasses; stay in the car.</li>
+<li>Do not use lifts. If trapped, tap on pipes or walls so rescuers can hear you.</li>
+</ul>
+<h3>After</h3><ul>
+<li>Expect aftershocks; check yourself and others for injuries before moving.</li>
+<li>Leave damaged buildings calmly by the stairs; watch for falling debris outside.</li>
+<li>If you smell gas or see sparks, leave at once and call 112 from a safe distance.</li>
+<li>Use text messages instead of calls to keep networks free; follow official updates.</li>
+<li>Do not re-enter a damaged building until authorities say it is safe.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Στερέωσε ψηλά έπιπλα, ράφια και θερμοσίφωνα στον τοίχο· τα βαριά αντικείμενα χαμηλά.</li>
+<li>Μάθε τα ασφαλή σημεία κάθε δωματίου: κάτω από γερό τραπέζι ή σε εσωτερικό τοίχο, μακριά από τζάμια.</li>
+<li>Κράτα παπούτσια, φακό και σφυρίχτρα δίπλα στο κρεβάτι· συμφωνήστε σημείο συνάντησης έξω.</li>
+<li>Βάλε αντίγραφα βασικών εγγράφων και λίγα μετρητά στο κιτ 72 ωρών.</li>
+<li>Μάθε πώς κλείνουν αέριο, νερό και ρεύμα στο σπίτι.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Σκύψε, καλύψου και κρατήσου: κάτω από γερό έπιπλο, προστάτεψε κεφάλι και αυχένα, μείνε μέχρι να σταματήσει η δόνηση.</li>
+<li>Μακριά από παράθυρα, καθρέφτες και ό,τι μπορεί να πέσει· μην τρέχεις έξω όσο τρέμει.</li>
+<li>Αν είσαι έξω, πήγαινε σε ανοιχτό χώρο μακριά από κτίρια, δέντρα και καλώδια.</li>
+<li>Αν οδηγείς, σταμάτα με ασφάλεια μακριά από γέφυρες· μείνε στο αυτοκίνητο.</li>
+<li>Μην χρησιμοποιείς ασανσέρ. Αν εγκλωβιστείς, χτύπα σωλήνες ή τοίχους για να σε ακούσουν.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Περίμενε μετασεισμούς· έλεγξε εσένα και τους γύρω για τραυματισμούς πριν κινηθείς.</li>
+<li>Βγες ήρεμα από κτίρια με ζημιές από τις σκάλες· πρόσεχε πτώσεις υλικών έξω.</li>
+<li>Αν μυρίσεις αέριο ή δεις σπινθήρες, φύγε αμέσως και κάλεσε 112 από ασφαλή απόσταση.</li>
+<li>Χρησιμοποίησε μηνύματα αντί για κλήσεις· ακολούθα τις επίσημες ενημερώσεις.</li>
+<li>Μην ξαναμπαίνεις σε κτίριο με ζημιές μέχρι να το επιτρέψουν οι αρχές.</li>
+</ul>
+</div>
+</details>
+<details class="guide" id="wildfire">
+<summary><span aria-hidden="true">▲</span> <span class="lang-en" lang="en">Wildfire</span><span class="lang-el" lang="el">Πυρκαγιά</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Clear dry leaves and brush around the house; keep flammables away from walls.</li>
+<li>Know two ways out of your neighbourhood and where you would go.</li>
+<li>Keep the 72-hour kit, documents and car fuel ready in fire season.</li>
+<li>Fit smoke alarms and check them regularly; keep a hose or extinguisher accessible.</li>
+<li>Sign up for local alerts (in Greece, 112 messages) and follow fire-service updates.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Leave early if fire or heavy smoke approaches. Do not wait to see flames.</li>
+<li>Close windows, doors and vents; turn off gas if you have time and it is safe.</li>
+<li>Wear long sleeves, trousers and sturdy shoes; cover nose and mouth with a damp cloth.</li>
+<li>Drive slowly with lights on through smoke; never drive through flames.</li>
+<li>If trapped, call 112 with your exact location and stay in a cleared, low-fuel area.</li>
+</ul>
+<h3>After</h3><ul>
+<li>Return only when authorities say the area is safe; watch for hot spots and falling trees.</li>
+<li>Check the house for embers in gutters, roofs and sheds before settling back in.</li>
+<li>Avoid breathing ash: wet it down before sweeping and wear a mask.</li>
+<li>Throw away food or water that may have been exposed to smoke or ash.</li>
+<li>Report damaged power lines; never touch them.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Καθάρισε ξερά φύλλα και χόρτα γύρω από το σπίτι· εύφλεκτα μακριά από τοίχους.</li>
+<li>Μάθε δύο δρόμους διαφυγής από τη γειτονιά και πού θα πας.</li>
+<li>Κράτα έτοιμα κιτ 72 ωρών, έγγραφα και καύσιμα στο αυτοκίνητο την αντιπυρική περίοδο.</li>
+<li>Βάλε ανιχνευτές καπνού και έλεγξέ τους· κράτα προσβάσιμο λάστιχο ή πυροσβεστήρα.</li>
+<li>Ενεργοποίησε τις τοπικές ειδοποιήσεις (στην Ελλάδα, μηνύματα 112) και ακολούθα την Πυροσβεστική.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Φύγε νωρίς αν πλησιάζει φωτιά ή πυκνός καπνός. Μην περιμένεις να δεις φλόγες.</li>
+<li>Κλείσε παράθυρα, πόρτες και αεραγωγούς· κλείσε το αέριο αν προλαβαίνεις με ασφάλεια.</li>
+<li>Φόρα μακριά μανίκια, παντελόνι και γερά παπούτσια· κάλυψε μύτη και στόμα με υγρό πανί.</li>
+<li>Οδήγα αργά με φώτα στον καπνό· ποτέ μέσα από φλόγες.</li>
+<li>Αν εγκλωβιστείς, κάλεσε 112 με την ακριβή θέση σου και μείνε σε καθαρό σημείο χωρίς καύσιμη ύλη.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Επίστρεψε μόνο όταν το επιτρέψουν οι αρχές· πρόσεχε αναζωπυρώσεις και πτώσεις δέντρων.</li>
+<li>Έλεγξε για κάρβουνα σε υδρορροές, στέγη και αποθήκες πριν τακτοποιηθείς.</li>
+<li>Μην αναπνέεις στάχτη: βρέξ' την πριν σκουπίσεις και φόρα μάσκα.</li>
+<li>Πέτα φαγητό ή νερό που μπορεί να εκτέθηκε σε καπνό ή στάχτη.</li>
+<li>Ανάφερε κατεστραμμένα καλώδια ρεύματος· μην τα αγγίζεις ποτέ.</li>
+</ul>
+</div>
+</details>
+<details class="guide" id="flood">
+<summary><span aria-hidden="true">≈</span> <span class="lang-en" lang="en">Flood</span><span class="lang-el" lang="el">Πλημμύρα</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Know whether your home is in a flood-prone area and where higher ground is.</li>
+<li>Keep documents, medicines and valuables above likely water level.</li>
+<li>Clear drains and gutters; fit backflow valves if flooding is common locally.</li>
+<li>Never store chemicals or fuel where floodwater could spread them.</li>
+<li>Keep the 72-hour kit somewhere you can grab it on the way upstairs or out.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Move to higher ground early; do not wait for water to reach your door.</li>
+<li>Never walk or drive through floodwater: 30 cm of moving water can knock you down or stall a car.</li>
+<li>Turn off electricity and gas if water is entering and you can do so dry-handed.</li>
+<li>Avoid underpasses, streams and drainage channels; water rises fastest there.</li>
+<li>If trapped by rising water, go to the highest point and call 112.</li>
+</ul>
+<h3>After</h3><ul>
+<li>Wait for official clearance; floodwater can hide holes, debris and live wires.</li>
+<li>Assume floodwater is contaminated: wash hands, and discard food it touched.</li>
+<li>Photograph damage for insurance before cleaning up.</li>
+<li>Dry the building thoroughly and watch for mould; ventilate well.</li>
+<li>Have electrics and gas checked by a professional before switching them back on.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Μάθε αν το σπίτι σου είναι σε περιοχή που πλημμυρίζει και πού είναι ψηλότερο έδαφος.</li>
+<li>Κράτα έγγραφα, φάρμακα και τιμαλφή πάνω από την πιθανή στάθμη νερού.</li>
+<li>Καθάριζε φρεάτια και υδρορροές· βάλε βαλβίδες αντεπιστροφής αν οι πλημμύρες είναι συχνές.</li>
+<li>Μην αποθηκεύεις χημικά ή καύσιμα εκεί όπου το νερό μπορεί να τα διασπείρει.</li>
+<li>Κράτα το κιτ 72 ωρών κάπου που το παίρνεις φεύγοντας για πάνω ή έξω.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Ανέβα νωρίς σε ψηλότερο σημείο· μην περιμένεις το νερό στην πόρτα.</li>
+<li>Ποτέ μην περπατάς ή οδηγείς μέσα σε πλημμυρικό νερό: 30 εκ. τρεχούμενο νερό σε ρίχνει ή ακινητοποιεί αυτοκίνητο.</li>
+<li>Κλείσε ρεύμα και αέριο αν μπαίνει νερό και μπορείς με στεγνά χέρια.</li>
+<li>Απόφυγε υπόγειες διαβάσεις, ρέματα και κανάλια· εκεί το νερό ανεβαίνει ταχύτερα.</li>
+<li>Αν εγκλωβιστείς από ανερχόμενο νερό, πήγαινε στο ψηλότερο σημείο και κάλεσε 112.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Περίμενε επίσημη άδεια· το νερό κρύβει λακκούβες, φερτά υλικά και καλώδια υπό τάση.</li>
+<li>Θεώρησε το πλημμυρικό νερό μολυσμένο: πλύνε χέρια και πέτα ό,τι φαγητό άγγιξε.</li>
+<li>Φωτογράφισε τις ζημιές για την ασφάλεια πριν καθαρίσεις.</li>
+<li>Στέγνωσε καλά το κτίριο και πρόσεχε τη μούχλα· αερίζε επαρκώς.</li>
+<li>Έλεγξε ηλεκτρολογικά και αέριο από επαγγελματία πριν τα ξανανοίξεις.</li>
+</ul>
+</div>
+</details>
+<details class="guide" id="heatwave">
+<summary><span aria-hidden="true">☀</span> <span class="lang-en" lang="en">Heatwave</span><span class="lang-el" lang="el">Καύσωνας</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Check the forecast and plan outdoor work for early morning or evening.</li>
+<li>Stock water and oral rehydration salts; know the coolest room at home.</li>
+<li>Fit shading on sunny windows; service fans or air conditioning before summer.</li>
+<li>Know who nearby may need checking on: older neighbours, people living alone.</li>
+<li>Never leave children or pets in a parked car, even briefly.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Drink water regularly, before you feel thirsty; limit alcohol and caffeine.</li>
+<li>Stay in shade or the coolest room; close shutters during the hottest hours.</li>
+<li>Wear light, loose clothing and a hat; use sunscreen outdoors.</li>
+<li>Cool the skin with damp cloths or a lukewarm shower; rest often.</li>
+<li>Watch for heat exhaustion: heavy sweating, weakness, nausea, headache: move to shade and sip water.</li>
+</ul>
+<h3>After</h3><ul>
+<li>Heatstroke is an emergency: hot dry skin, confusion, fainting: call 112 and cool the person while waiting.</li>
+<li>Keep drinking water after the hottest day; dehydration can lag behind.</li>
+<li>Check on vulnerable neighbours for a day or two after the peak.</li>
+<li>Restock water and salts; note what worked for next time.</li>
+<li>Be careful with food left out in heat. When in doubt, throw it out.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Έλεγξε την πρόγνωση και προγραμμάτισε εξωτερικές δουλειές νωρίς το πρωί ή το βράδυ.</li>
+<li>Αποθήκευσε νερό και άλατα ενυδάτωσης· μάθε το πιο δροσερό δωμάτιο του σπιτιού.</li>
+<li>Βάλε σκίαση στα ηλιόλουστα παράθυρα· συντήρησε ανεμιστήρες ή κλιματισμό πριν το καλοκαίρι.</li>
+<li>Μάθε ποιοι κοντά σου μπορεί να χρειάζονται έλεγχο: ηλικιωμένοι, άτομα που ζουν μόνα.</li>
+<li>Ποτέ μην αφήνεις παιδιά ή κατοικίδια σε σταθμευμένο αυτοκίνητο, ούτε για λίγο.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Πίνε νερό τακτικά, πριν διψάσεις· περιόρισε αλκοόλ και καφεΐνη.</li>
+<li>Μείνε στη σκιά ή στο πιο δροσερό δωμάτιο· κλείσε παντζούρια τις πιο ζεστές ώρες.</li>
+<li>Φόρα ελαφριά, φαρδιά ρούχα και καπέλο· αντηλιακό σε εξωτερικούς χώρους.</li>
+<li>Δρόσισε το δέρμα με υγρά πανιά ή χλιαρό ντους· ξεκουράσου συχνά.</li>
+<li>Πρόσεχε σημάδια εξάντλησης: έντονη εφίδρωση, αδυναμία, ναυτία, πονοκέφαλος: σκιά και μικρές γουλιές νερό.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Η θερμοπληξία είναι επείγον: ζεστό ξηρό δέρμα, σύγχυση, λιποθυμία: κάλεσε 112 και δρόσισε το άτομο όσο περιμένεις.</li>
+<li>Συνέχισε να πίνεις νερό και μετά την πιο ζεστή μέρα· η αφυδάτωση καθυστερεί.</li>
+<li>Έλεγξε ευάλωτους γείτονες για μία-δύο μέρες μετά την κορύφωση.</li>
+<li>Ανανέωσε νερό και άλατα· σημείωσε τι δούλεψε για την επόμενη φορά.</li>
+<li>Πρόσεχε φαγητό που έμεινε στη ζέστη. Σε αμφιβολία, πέτα το.</li>
+</ul>
+</div>
+</details>
+<details class="guide" id="blackout">
+<summary><span aria-hidden="true">⏻</span> <span class="lang-en" lang="en">Power outage / blackout</span><span class="lang-el" lang="el">Διακοπή ρεύματος</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Keep torches and spare batteries handy; avoid relying on candles.</li>
+<li>Charge phones and a power bank; keep a battery or wind-up radio for news.</li>
+<li>Know where your fuse box is and how to reset it safely.</li>
+<li>Keep some cash at home, because card machines and ATMs may stop working.</li>
+<li>If someone depends on powered medical equipment, plan backup power and register with your provider if offered.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Check whether neighbours are affected and whether it is just your fuse box.</li>
+<li>Unplug sensitive electronics to protect them from surges when power returns.</li>
+<li>Keep fridge and freezer doors closed; food stays safe for hours if unopened.</li>
+<li>Use torches, not candles; if you must use candles, never leave them unattended.</li>
+<li>Never run generators or barbecues indoors. Carbon monoxide kills silently.</li>
+</ul>
+<h3>After</h3><ul>
+<li>When power returns, reconnect appliances gradually, not all at once.</li>
+<li>Throw away perishable food that was warm for more than about four hours.</li>
+<li>Restock batteries and recharge the power bank while you remember.</li>
+<li>Check on neighbours who may need help, especially in cold or heat.</li>
+<li>Note how long the outage lasted and what ran out first, for next time.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Κράτα φακούς και εφεδρικές μπαταρίες πρόχειρα· μην βασίζεσαι σε κεριά.</li>
+<li>Φόρτιζε κινητά και power bank· κράτα ραδιόφωνο μπαταρίας για ειδήσεις.</li>
+<li>Μάθε πού είναι ο πίνακας ασφαλειών και πώς τον επαναφέρεις με ασφάλεια.</li>
+<li>Κράτα λίγα μετρητά στο σπίτι, γιατί τα POS και ATM μπορεί να μη δουλεύουν.</li>
+<li>Αν κάποιος εξαρτάται από ηλεκτρική ιατρική συσκευή, σχεδίασε εφεδρική τροφοδοσία και δήλωσε το στον πάροχο αν προσφέρεται.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Έλεγξε αν έχουν διακοπή και οι γείτονες ή αν είναι μόνο ο πίνακάς σου.</li>
+<li>Βγάλε από την πρίζα ευαίσθητες συσκευές για προστασία από υπερτάσεις στην επαναφορά.</li>
+<li>Κράτα κλειστές πόρτες ψυγείου και καταψύκτη· το φαγητό αντέχει ώρες αν δεν ανοίξουν.</li>
+<li>Χρησιμοποίησε φακούς, όχι κεριά· αν χρειαστούν κεριά, ποτέ χωρίς επίβλεψη.</li>
+<li>Ποτέ γεννήτρια ή ψησταριά σε εσωτερικό χώρο. Το μονοξείδιο του άνθρακα σκοτώνει αθόρυβα.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Όταν επανέλθει το ρεύμα, σύνδεσε συσκευές σταδιακά, όχι όλες μαζί.</li>
+<li>Πέτα ευπαθή τρόφιμα που έμειναν ζεστά πάνω από περίπου τέσσερις ώρες.</li>
+<li>Ανανέωσε μπαταρίες και φόρτισε το power bank όσο το θυμάσαι.</li>
+<li>Έλεγξε γείτονες που μπορεί να χρειάζονται βοήθεια, ειδικά σε κρύο ή ζέστη.</li>
+<li>Σημείωσε πόσο κράτησε η διακοπή και τι τελείωσε πρώτο, για την επόμενη φορά.</li>
+</ul>
+</div>
+</details>
+<details class="guide" id="kit">
+<summary><span aria-hidden="true">▣</span> <span class="lang-en" lang="en">72-hour kit checklist</span><span class="lang-el" lang="el">Κιτ 72 ωρών: λίστα</span></summary>
+<div class="lang-en" lang="en">
+<h3>Before</h3><ul>
+<li>Water: about 3 litres per person per day, plus a way to purify more.</li>
+<li>Food that needs no cooking: bars, tinned food, dried fruit; a manual tin opener.</li>
+<li>Torch, spare batteries, power bank and charging cables; battery radio.</li>
+<li>First-aid kit and at least a few days of any regular medication.</li>
+<li>Copies of ID, insurance and key contacts, on paper and on your phone; some cash.</li>
+</ul>
+<h3>During</h3><ul>
+<li>Keep the kit in one bag you can carry, near the exit; one smaller kit in the car.</li>
+<li>Add warm layer, rain cover, sturdy shoes, whistle and dust masks.</li>
+<li>Hygiene basics: soap, toothbrush, toilet paper, wet wipes, rubbish bags.</li>
+<li>For babies, older relatives or pets: their food, medicine and essentials too.</li>
+<li>Check expiry dates twice a year and rotate food, water and batteries.</li>
+</ul>
+<h3>After</h3><ul>
+<li>Use the kit calmly and ration sensibly. Help usually arrives within days, not weeks.</li>
+<li>Keep documents and medication with you if you have to leave home.</li>
+<li>Share what you can spare with neighbours; note what you used.</li>
+<li>Afterwards, restock everything you consumed within a week.</li>
+<li>Update the kit when family needs, medication or phone numbers change.</li>
+</ul>
+</div>
+<div class="lang-el" lang="el">
+<h3>Πριν</h3><ul>
+<li>Νερό: περίπου 3 λίτρα ανά άτομο την ημέρα, και τρόπο καθαρισμού επιπλέον.</li>
+<li>Φαγητό χωρίς μαγείρεμα: μπάρες, κονσέρβες, αποξηραμένα φρούτα· χειροκίνητο ανοιχτήρι.</li>
+<li>Φακός, εφεδρικές μπαταρίες, power bank και καλώδια· ραδιόφωνο μπαταρίας.</li>
+<li>Φαρμακείο πρώτων βοηθειών και φάρμακα για τουλάχιστον λίγες μέρες.</li>
+<li>Αντίγραφα ταυτότητας, ασφάλειας και βασικών επαφών, σε χαρτί και κινητό· λίγα μετρητά.</li>
+</ul>
+<h3>Κατά τη διάρκεια</h3><ul>
+<li>Κράτα το κιτ σε μία τσάντα που μπορείς να κουβαλήσεις, κοντά στην έξοδο· ένα μικρότερο στο αυτοκίνητο.</li>
+<li>Πρόσθεσε ζεστό ρούχο, αδιάβροχο, γερά παπούτσια, σφυρίχτρα και μάσκες σκόνης.</li>
+<li>Βασικά υγιεινής: σαπούνι, οδοντόβουρτσα, χαρτί υγείας, μωρομάντιλα, σακούλες απορριμμάτων.</li>
+<li>Για μωρά, ηλικιωμένους ή κατοικίδια: και το δικό τους φαγητό, φάρμακα και απαραίτητα.</li>
+<li>Έλεγχε ημερομηνίες λήξης δύο φορές τον χρόνο και ανανέωνε φαγητό, νερό, μπαταρίες.</li>
+</ul>
+<h3>Μετά</h3><ul>
+<li>Χρησιμοποίησε το κιτ ήρεμα και με μέτρο. Η βοήθεια συνήθως έρχεται σε μέρες, όχι εβδομάδες.</li>
+<li>Κράτα έγγραφα και φάρμακα μαζί σου αν χρειαστεί να φύγεις από το σπίτι.</li>
+<li>Μοιράσου ό,τι περισσεύει με γείτονες· σημείωσε τι χρησιμοποίησες.</li>
+<li>Μετά, αναπλήρωσε ό,τι κατανάλωσες μέσα σε μία εβδομάδα.</li>
+<li>Ενημέρωνε το κιτ όταν αλλάζουν ανάγκες οικογένειας, φάρμακα ή τηλέφωνα.</li>
+</ul>
+</div>
+<p class="lang-en" lang="en">Looking for kit ideas? See the <a href="./gear.html">Gear page</a> for product suggestions. It contains affiliate links, clearly marked, and there is no obligation to use them.</p>
+<p class="lang-el" lang="el">Ψάχνεις ιδέες για το κιτ; Δες τη <a href="./gear.html">σελίδα Gear</a> για προτάσεις προϊόντων. Περιέχει affiliate links, ξεκάθαρα σημειωμένα, χωρίς καμία υποχρέωση να τα χρησιμοποιήσεις.</p>
+</details>
+</main>
+<footer>
+<span class="lang-en" lang="en">General information based on standard public civil-protection guidance, written in our own words. Always follow your local authorities.</span>
+<span class="lang-el" lang="el">Γενική ενημέρωση βασισμένη σε καθιερωμένη δημόσια καθοδήγηση πολιτικής προστασίας, γραμμένη με δικά μας λόγια. Ακολούθα πάντα τις τοπικές αρχές.</span>
+<span class="noprint"><a href="./index.html"><span class="lang-en" lang="en">← Back to dashboard</span><span class="lang-el" lang="el">← Επιστροφή στο dashboard</span></a></span>
+</footer>
+<script>
+(function () {
+  var lang = null;
+  try { lang = localStorage.getItem('mw_lang'); } catch (e) {}
+  if (lang !== 'en' && lang !== 'el') {
+    lang = (navigator.language || 'el').toLowerCase().indexOf('el') === 0 ? 'el' : 'en';
+  }
+  function apply() {
+    document.documentElement.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.title = lang === 'el'
+      ? 'Οδηγοί Προετοιμασίας · Atlas Intel Monitor'
+      : 'Preparedness Guides · Atlas Intel Monitor';
+    var btn = document.getElementById('langBtn');
+    btn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
+    btn.setAttribute('aria-label', lang === 'el' ? 'Switch to English' : 'Αλλαγή στα Ελληνικά');
+  }
+  document.getElementById('langBtn').addEventListener('click', function () {
+    lang = lang === 'el' ? 'en' : 'el';
+    try { localStorage.setItem('mw_lang', lang); } catch (e) {}
+    apply();
+  });
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  var wasOpen = [];
+  window.addEventListener('beforeprint', function () {
+    wasOpen = [];
+    document.querySelectorAll('details.guide').forEach(function (d) {
+      wasOpen.push(d.open); d.open = true;
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    document.querySelectorAll('details.guide').forEach(function (d, i) {
+      d.open = !!wasOpen[i];
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
