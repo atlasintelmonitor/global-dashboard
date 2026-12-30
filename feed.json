@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30 06:53 UTC",
+  "updated_at": "2026-12-30 07:59 UTC",
   "threat_level": "LEVEL 2 · ELEVATED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,576.70"
+      "value": "$3,569.80"
     },
     {
       "label": "S&P 500",
@@ -12,17 +12,17 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.21"
+      "value": "$86.24"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,643"
+      "value": "$48,546"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 20"
+      "summary": "Wire items: 21"
     },
     {
       "code": "US",
@@ -30,7 +30,7 @@
     },
     {
       "code": "EU",
-      "summary": "Wire items: 40"
+      "summary": "Wire items: 41"
     },
     {
       "code": "RU",
@@ -39,12 +39,12 @@
   ],
   "wire": [
     {
-      "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "06:20 UTC",
-      "country": "Iran",
-      "region": "Middle East",
+      "time": "07:34 UTC",
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -119,7 +119,7 @@
       "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
       "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "05:09 UTC",
+      "time": "07:09 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -831,7 +831,7 @@
       "title": "Sydney swelters ahead of cool change as BoM forecasts chilly ‘jacket’ weather for many on New Year’s Eve",
       "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
       "source": "Guardian World",
-      "time": "04:36 UTC",
+      "time": "07:41 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -876,6 +876,61 @@
       "url": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
       "source": "Guardian World",
       "time": "08:56 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
+      "url": "https://www.aljazeera.com/features/longform/2026/12/30/as-a-crypto-millionaire-eyes-its-coast-nevis-debates-its-future?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:29 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
+      "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:24 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Peru deploys helicopters to rescue people amid record El Nino rains",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/peru-deploys-helicopters-to-rescue-people-amid-record-el-nino-rains?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:20 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Vikings lead traditional torchlight procession in Scotland",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/vikings-lead-traditional-torchlight-procession-in-scotland?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "07:19 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "New Zealand denied historic Test series win over Australia by rain",
+      "url": "https://www.aljazeera.com/sports/2026/12/30/new-zealand-australia-third-test-drawn-rain-melbourne-cricket?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "06:56 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1041,61 +1096,6 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "00:45 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
-      "url": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "00:01 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Iran war live: Tehran says 2 tankers ablaze, slams S Korea’s Hormuz mission",
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "00:00 UTC",
-      "country": "Iran",
-      "region": "Middle East",
-      "category": "Naval",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Astronauts complete spacewalk to repair ISS cooling system",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "23:58 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Manchester City draw at Everton to stumble in Premier League title race",
-      "url": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "23:52 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
-      "url": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "23:44 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -1305,7 +1305,7 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 20,
+      "count": 21,
       "alert": false
     },
     {
@@ -1339,10 +1339,10 @@
       "alert": false
     },
     {
-      "name": "Iran",
+      "name": "Israel",
       "region": "Middle East",
       "count": 2,
-      "alert": false
+      "alert": true
     },
     {
       "name": "France",
@@ -1355,12 +1355,6 @@
       "region": "Europe",
       "count": 2,
       "alert": false
-    },
-    {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 1,
-      "alert": true
     },
     {
       "name": "Japan",
@@ -1583,18 +1577,17 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss",
       "zone": "Global",
       "source": "Al Jazeera"
-    },
-    {
-      "title": "Iran war live: Tehran says 2 tankers ablaze, slams S Korea’s Hormuz mission",
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
-      "zone": "Iran",
-      "source": "Al Jazeera"
     }
   ],
   "gov_alerts": [
     {
       "title": "Green earthquake (Magnitude 5.6M, Depth:618.708km) in Fiji 28/12/2026 07:08 UTC, 2 thousand in 100km.",
       "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752",
+      "level": "GLOBAL"
+    },
+    {
+      "title": "Green flood alert in Seychelles",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104341",
       "level": "GLOBAL"
     },
     {
@@ -1615,11 +1608,6 @@
     {
       "title": "Green flood alert in Brazil",
       "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104332",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green flood alert in Türkiye",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104340",
       "level": "GLOBAL"
     },
     {
