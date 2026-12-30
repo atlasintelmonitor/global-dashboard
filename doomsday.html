@@ -291,16 +291,16 @@
     <section class="card intro-card">
       <h2 data-i18n="about_title">Τι βλέπετε σε αυτή τη σελίδα</h2>
       <p data-i18n="about_text">
-        Ζωντανό στιγμιότυπο (snapshot) της τρέχουσας εναέριας δραστηριότητας, βασισμένο στην ιδέα του Kyle McDonald. Ο δείκτης παρακολουθεί σε πραγματικό χρόνο τον αριθμό των ιδιωτικών / VIP τζετ που πετούν ταυτόχρονα (καθώς και στρατιωτικά και μη ταυτοποιημένα αεροσκάφη) από δημόσια δεδομένα ADS-B (adsb.fi). Η απότομη αύξηση ιδιωτικών τζετ ή στρατιωτικών πτήσεων χρησιμοποιείται ως άτυπος δείκτης αυξημένης γεωπολιτικής κινητικότητας, δεν αποτελεί επίσημη στρατιωτική ή κρατική προειδοποίηση. Η ιδέα είναι ότι αν συμβεί κάποιο τρομακτικό γεγονός, οι έχοντες τον πλούτο και πρόσβαση σε εμπιστευτικές πληροφορίες (intelligence), θα απογειωθούν αμέσως με τα ιδιωτικά Jet τους για να αποφύγουν οποιαδήποτε επίθεση/καταστροφή.
+        Εδώ βλέπεις ποια στρατιωτικά αεροσκάφη και ιδιωτικά ή VIP jets φαίνονται αυτή τη στιγμή στα δημόσια σήματα που εκπέμπουν τα ίδια τα αεροσκάφη (ADS-B), μέσα από το adsb.fi. Η ιδέα είναι του Kyle McDonald. Αν φαίνονται πολλά ταυτόχρονα, μπορεί να σημαίνει ότι κάτι κινείται. Μπορεί όμως να είναι και συνηθισμένη δραστηριότητα. Είναι μια άτυπη ένδειξη, όχι επίσημη προειδοποίηση από στρατό ή κράτος, και δεν φαίνονται όλα τα αεροσκάφη που πετάνε.
       </p>
     </section>
 
     <section class="card">
       <div class="hero-top">
         <div>
-          <h1 data-i18n="title">Doomsday Tracker · Global Aviation &amp; Flight Risk</h1>
+          <h1 data-i18n="title">Doomsday Tracker · Στρατιωτικά αεροσκάφη τώρα</h1>
           <div class="meta" data-i18n="subtitle">
-            Αναλυτική εικόνα πτήσεων, αποκλίσεων από τη βάση (σ) και κινδύνου, εμπνευσμένη από το Apocalypse Early Warning System.
+            Οι αριθμοί έρχονται από την τελευταία ενημέρωση. Το επίπεδο εδώ κοιτάει μόνο αεροσκάφη, με απλούς σταθερούς αριθμούς (δες τις συχνές ερωτήσεις πιο κάτω). Στην αρχική σελίδα ο δείκτης είναι διαφορετικός και συνδυάζει περισσότερα πράγματα. Εκεί τα αεροσκάφη μετράνε για το 30%.
           </div>
           <div class="meta" id="lastUpdateLine" style="margin-top:6px;"></div>
         </div>
@@ -312,48 +312,48 @@
 
     <section class="grid-4">
       <div class="card">
-        <div class="meta" data-i18n="kpi_airborne">Tracked in Snapshot</div>
+        <div class="meta" data-i18n="kpi_airborne">Φαίνονται τώρα</div>
         <div id="kpiAirborne" class="kpi-val">—</div>
-        <div class="kpi-sub" data-i18n="kpi_airborne_sub">Aircraft in adsb.fi military snapshot</div>
+        <div class="kpi-sub" data-i18n="kpi_airborne_sub">Αεροσκάφη στα δεδομένα του adsb.fi</div>
       </div>
       <div class="card">
-        <div class="meta" data-i18n="kpi_pax">Military Category</div>
+        <div class="meta" data-i18n="kpi_pax">Στρατιωτικά</div>
         <div id="kpiPax" class="kpi-val">—</div>
-        <div class="kpi-sub" data-i18n="kpi_pax_sub">Excluding business/VIP and untracked</div>
+        <div class="kpi-sub" data-i18n="kpi_pax_sub">Χωρίς ιδιωτικά/VIP και χωρίς όσα δεν έχουν ταυτότητα</div>
       </div>
       <div class="card">
-        <div class="meta" data-i18n="kpi_dev">Untracked</div>
+        <div class="meta" data-i18n="kpi_dev">Χωρίς ταυτότητα</div>
         <div id="kpiDev" class="kpi-val">—</div>
-        <div class="kpi-sub" data-i18n="kpi_dev_sub">No callsign and no type in snapshot</div>
+        <div class="kpi-sub" data-i18n="kpi_dev_sub">Χωρίς όνομα πτήσης και χωρίς τύπο</div>
       </div>
       <div class="card">
-        <div class="meta" data-i18n="kpi_jets">Business / Private Jets</div>
+        <div class="meta" data-i18n="kpi_jets">Ιδιωτικά / Business Jets</div>
         <div id="kpiJets" class="kpi-val">—</div>
-        <div class="kpi-sub" data-i18n="kpi_jets_sub">High-interest airframes</div>
+        <div class="kpi-sub" data-i18n="kpi_jets_sub">Αυτά παρακολουθούμε πιο στενά</div>
       </div>
     </section>
 
     <section class="grid-3">
       <div class="card">
-        <h2 data-i18n="breakdown_title">Fleet Breakdown</h2>
+        <h2 data-i18n="breakdown_title">Από τι αποτελείται το σύνολο</h2>
         <div id="breakdownBars"></div>
       </div>
       <div class="card">
-        <h2 data-i18n="models_title">Top Airframes</h2>
+        <h2 data-i18n="models_title">Πιο συχνά μοντέλα (όλα τα αεροσκάφη)</h2>
         <div id="modelsList"></div>
       </div>
       <div class="card">
-        <h2 data-i18n="metrics_title">Telemetry Signals</h2>
+        <h2 data-i18n="metrics_title">Στοιχεία ενημέρωσης</h2>
         <div id="signalsList"></div>
       </div>
     </section>
 
     <section class="card">
-      <h2 data-i18n="airborne_title">Airborne Snapshot</h2>
+      <h2 data-i18n="airborne_title">Αεροσκάφη που φαίνονται τώρα</h2>
       <div class="toolbar">
-        <input id="searchInput" type="search" aria-label="Search aircraft" placeholder="Callsign / Hex / Type..." />
+        <input id="searchInput" type="search" aria-label="Search aircraft" placeholder="Αναζήτηση με όνομα πτήσης, κωδικό ή τύπο..." />
         <select id="catFilter">
-          <option value="ALL" data-i18n="filter_all">All categories</option>
+          <option value="ALL" data-i18n="filter_all">Όλες οι κατηγορίες</option>
           <option value="Military">Military</option>
           <option value="Business/VIP">Business/VIP</option>
           <option value="Untracked">Untracked</option>
@@ -364,11 +364,11 @@
         <table>
           <thead>
             <tr>
-              <th data-i18n="col_callsign">Callsign / Hex</th>
-              <th data-i18n="col_type">Type</th>
-              <th data-i18n="col_category">Category</th>
-              <th data-i18n="col_alt">Altitude</th>
-              <th data-i18n="col_speed">Speed</th>
+              <th data-i18n="col_callsign">Όνομα πτήσης / κωδικός</th>
+              <th data-i18n="col_type">Τύπος</th>
+              <th data-i18n="col_category">Κατηγορία</th>
+              <th data-i18n="col_alt">Ύψος</th>
+              <th data-i18n="col_speed">Ταχύτητα</th>
             </tr>
           </thead>
           <tbody id="aircraftBody"></tbody>
@@ -377,7 +377,7 @@
     </section>
 
     <section class="card">
-      <h2 data-i18n="faq_title">F.A.Q. &amp; Methodology</h2>
+      <h2 data-i18n="faq_title">Συχνές ερωτήσεις</h2>
       <div id="faqList"></div>
     </section>
   </main>
@@ -385,7 +385,7 @@
   <footer>
     <a href="./index.html" data-i18n="back_footer">← Επιστροφή στην αρχική</a>
     <span data-i18n="credits">
-      Sources: adsb.fi &amp; feed.json · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).
+      Πηγές: adsb.fi · Έμπνευση: Apocalypse Early Warning System by Kyle McDonald (MIT License).
     </span>
       <span><span data-i18n="oss_note">Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.</span> <a href="https://github.com/atlasintelmonitor/global-dashboard" target="_blank" rel="noopener" data-i18n="oss_code">Source code</a> · <a href="https://github.com/atlasintelmonitor/global-dashboard/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="oss_license">License</a></span>
   </footer>
@@ -402,52 +402,52 @@
         oss_license: 'Άδεια',
         refresh: 'ΑΝΑΝΕΩΣΗ',
         about_title: 'Τι βλέπετε σε αυτή τη σελίδα',
-        about_text: 'Στιγμιότυπο (snapshot) δημόσιων δεδομένων ADS-B από το adsb.fi, εμπνευσμένο από την ιδέα του Kyle McDonald. Μετράμε πόσα αεροσκάφη εμφανίζονται στο στρατιωτικό στιγμιότυπο και πόσα από αυτά είναι business/VIP jets. Απότομη αύξηση μπορεί να δείχνει αυξημένη κινητικότητα, αλλά είναι άτυπος δείκτης, όχι επίσημη στρατιωτική ή κρατική προειδοποίηση, και η κάλυψη ADS-B δεν είναι πλήρης.',
-        title: 'Doomsday Tracker · Στρατιωτικό Στιγμιότυπο ADS-B',
-        subtitle: 'Πλήθη από το τρέχον feed.json. Το επίπεδο εδώ είναι μόνο αεροπορικό, από απλά κατώφλια πλήθους (δες FAQ), ξεχωριστό από τον σύνθετο δείκτη World Threat Level του dashboard, όπου τα αεροσκάφη είναι ένα κομμάτι 30%.',
-        last_update: 'Τελευταία ενημέρωση feed',
+        about_text: 'Εδώ βλέπεις ποια στρατιωτικά αεροσκάφη και ιδιωτικά ή VIP jets φαίνονται αυτή τη στιγμή στα δημόσια σήματα που εκπέμπουν τα ίδια τα αεροσκάφη (ADS-B), μέσα από το adsb.fi. Η ιδέα είναι του Kyle McDonald. Αν φαίνονται πολλά ταυτόχρονα, μπορεί να σημαίνει ότι κάτι κινείται. Μπορεί όμως να είναι και συνηθισμένη δραστηριότητα. Είναι μια άτυπη ένδειξη, όχι επίσημη προειδοποίηση από στρατό ή κράτος, και δεν φαίνονται όλα τα αεροσκάφη που πετάνε.',
+        title: 'Doomsday Tracker · Στρατιωτικά αεροσκάφη τώρα',
+        subtitle: 'Οι αριθμοί έρχονται από την τελευταία ενημέρωση. Το επίπεδο εδώ κοιτάει μόνο αεροσκάφη, με απλούς σταθερούς αριθμούς (δες τις συχνές ερωτήσεις πιο κάτω). Στην αρχική σελίδα ο δείκτης είναι διαφορετικός και συνδυάζει περισσότερα πράγματα. Εκεί τα αεροσκάφη μετράνε για το 30%.',
+        last_update: 'Τελευταία ενημέρωση',
         level_prefix: 'Επίπεδο',
-        kpi_airborne: 'Στο στιγμιότυπο',
-        kpi_airborne_sub: 'Αεροσκάφη στο στρατιωτικό snapshot adsb.fi',
-        kpi_pax: 'Κατηγορία Military',
-        kpi_pax_sub: 'Χωρίς business/VIP και χωρίς ταυτότητα',
+        kpi_airborne: 'Φαίνονται τώρα',
+        kpi_airborne_sub: 'Αεροσκάφη στα δεδομένα του adsb.fi',
+        kpi_pax: 'Στρατιωτικά',
+        kpi_pax_sub: 'Χωρίς ιδιωτικά/VIP και χωρίς όσα δεν έχουν ταυτότητα',
         kpi_dev: 'Χωρίς ταυτότητα',
         kpi_dev_sub: 'Χωρίς callsign και χωρίς τύπο',
         kpi_jets: 'Ιδιωτικά / Business Jets',
-        kpi_jets_sub: 'Αεροσκάφη αυξημένου ενδιαφέροντος',
-        breakdown_title: 'Κατανομή Στόλου',
-        models_title: 'Κυρίαρχα Μοντέλα (όλο το στιγμιότυπο)',
-        metrics_title: 'Σήματα Στιγμιότυπου',
-        airborne_title: 'Στιγμιότυπο Πτήσεων',
+        kpi_jets_sub: 'Αυτά παρακολουθούμε πιο στενά',
+        breakdown_title: 'Από τι αποτελείται το σύνολο',
+        models_title: 'Πιο συχνά μοντέλα (όλα τα αεροσκάφη)',
+        metrics_title: 'Στοιχεία ενημέρωσης',
+        airborne_title: 'Αεροσκάφη που φαίνονται τώρα',
         filter_all: 'Όλες οι κατηγορίες',
-        search_ph: 'Αναζήτηση callsign / hex / τύπου...',
-        col_callsign: 'Callsign / Hex',
+        search_ph: 'Αναζήτηση με όνομα πτήσης, κωδικό ή τύπο...',
+        col_callsign: 'Όνομα πτήσης / κωδικός',
         col_type: 'Τύπος',
         col_category: 'Κατηγορία',
         col_alt: 'Ύψος',
         col_speed: 'Ταχύτητα',
-        faq_title: 'Συχνές Ερωτήσεις (F.A.Q.) & Μεθοδολογία',
-        credits: 'Πηγές: adsb.fi & feed.json · Έμπνευση: Apocalypse Early Warning System του Kyle McDonald (MIT License).',
-        feed_unavailable: 'Το feed δεν είναι διαθέσιμο. Δεν εμφανίζονται παλιά νούμερα ως τρέχοντα.',
-        stale: 'ΠΑΛΙΟ FEED',
+        faq_title: 'Συχνές ερωτήσεις',
+        credits: 'Πηγές: adsb.fi · Έμπνευση: Apocalypse Early Warning System του Kyle McDonald (MIT License).',
+        feed_unavailable: 'Δεν μπορέσαμε να πάρουμε νέα στοιχεία. Δεν δείχνουμε παλιά νούμερα σαν να είναι τωρινά.',
+        stale: 'ΠΑΛΙΑ ΣΤΟΙΧΕΙΑ',
         age_min: 'πριν {n} λεπτά', age_h: 'πριν {n} ώρες',
-        table_meta: 'Εμφανίζονται {shown} από {rows} εγγραφές πίνακα · σύνολο στιγμιότυπου {total}. Τα Top Models μετρούν όλο το στιγμιότυπο, γι’ αυτό μπορεί να διαφέρουν από τον πίνακα.',
-        no_rows: 'Δεν υπάρχουν εγγραφές που να ταιριάζουν.',
+        table_meta: 'Δείχνουμε {shown} από {rows} αεροσκάφη στον πίνακα. Συνολικά φαίνονται {total}. Τα πιο συχνά μοντέλα μετράνε όλα τα αεροσκάφη, γι αυτό μπορεί να διαφέρουν από τον πίνακα.',
+        no_rows: 'Δεν βρέθηκε αεροσκάφος που να ταιριάζει.',
         on_ground: 'στο έδαφος',
-        sig_source: 'Πηγή', sig_rows: 'Εγγραφές πίνακα', sig_total: 'Σύνολο στιγμιότυπου',
+        sig_source: 'Πηγή', sig_rows: 'Στον πίνακα', sig_total: 'Σύνολο αεροσκαφών',
         scale: [
-          ['1/5 · Normal', 'Κανένα αεροσκάφος στο στιγμιότυπο.'],
-          ['2/5 · Elevated', 'Κάποια δραστηριότητα, κάτω από τα κατώφλια του 3.'],
-          ['3/5 · Guarded', '≥120 στο στιγμιότυπο ή ≥5 business/VIP jets.'],
-          ['4/5 · High', '≥250 στο στιγμιότυπο ή ≥15 business/VIP jets.'],
-          ['5/5 · Critical', 'Δεν παράγεται από το τρέχον μοντέλο. Κρατημένο για μελλοντική χρήση.']
+          ['1/5 · Normal', 'Δεν φαίνεται κανένα αεροσκάφος.'],
+          ['2/5 · Elevated', 'Φαίνεται κάποια κίνηση, αλλά λίγη.'],
+          ['3/5 · Guarded', 'Φαίνονται τουλάχιστον 120 αεροσκάφη ή τουλάχιστον 5 ιδιωτικά/VIP jets.'],
+          ['4/5 · High', 'Φαίνονται τουλάχιστον 250 αεροσκάφη ή τουλάχιστον 15 ιδιωτικά/VIP jets.'],
+          ['5/5 · Critical', 'Αυτό το επίπεδο δεν βγαίνει από αυτόν τον δείκτη. Κρατιέται για το μέλλον.']
         ],
         faq: [
-          ['Πώς υπολογίζεται το επίπεδο;', 'Με απλά κατώφλια πάνω στο στιγμιότυπο adsb.fi: επίπεδο 4 αν υπάρχουν ≥250 αεροσκάφη ή ≥15 business/VIP jets, επίπεδο 3 αν ≥120 ή ≥5 jets, επίπεδο 2 αν υπάρχει οποιαδήποτε δραστηριότητα, αλλιώς 1. Το 5 δεν παράγεται ακόμη. Δεν υπάρχει ιστορική βάση ή στατιστική απόκλιση (σ) σε αυτό το μοντέλο. Αυτός ο δείκτης είναι μόνο αεροπορικός και δεν αλλάζει· στο dashboard, το World Threat Level είναι σύνθετο (νέα, ειδοποιήσεις, σεισμοί, συστήματα και αεροσκάφη στο 30%, με εποχική διόρθωση στα jets), οπότε τα δύο επίπεδα μπορεί να διαφέρουν.'],
-          ['Γιατί διαφέρουν τα νούμερα πίνακα και Top Models;', 'Ο πίνακας δείχνει υποσύνολο εγγραφών του feed, ενώ τα Top Models και τα KPI μετρούν ολόκληρο το στιγμιότυπο. Η γραμμή πάνω από τον πίνακα λέει πόσα εμφανίζονται από πόσα.'],
-          ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Διαφέρουν οι πηγές, η κάλυψη ADS-B, τα φίλτρα και τα κατώφλια. Αυτός εδώ είναι ένας απλός, διαφανής κανόνας πλήθους.'],
-          ['Altitude / FL / Squawk', 'FL = Flight Level, ύψος σε εκατοντάδες πόδια. «Στο έδαφος» σημαίνει ότι το ADS-B ανέφερε ground/μηδενικό ύψος.'],
-          ['Κενό ραντάρ ή πραγματική απειλή;', 'Οι απώλειες σήματος οφείλονται συχνά σε κάλυψη σταθμών, γεωγραφικό ανάγλυφο ή χαμηλό ύψος, όχι απαραίτητα σε έκτακτο περιστατικό.']
+          ['Πώς υπολογίζεται το επίπεδο;', 'Μετράμε απλώς πόσα αεροσκάφη φαίνονται αυτή τη στιγμή στα δημόσια δεδομένα του adsb.fi και πόσα από αυτά είναι ιδιωτικά ή VIP jets. Αν φαίνονται τουλάχιστον 250 αεροσκάφη ή τουλάχιστον 15 τέτοια jets, το επίπεδο είναι 4. Αν φαίνονται τουλάχιστον 120 αεροσκάφη ή τουλάχιστον 5 jets, είναι 3. Αν υπάρχει έστω κάποια κίνηση, είναι 2. Αν δεν φαίνεται κανένα αεροσκάφος, είναι 1. Το επίπεδο 5 δεν βγαίνει ποτέ από αυτόν τον δείκτη, γιατί κοιτάει μόνο αεροσκάφη. Οι αριθμοί αυτοί είναι σταθεροί και απλοί. Δεν συγκρίνουμε ακόμα με το τι είναι συνηθισμένο άλλες μέρες, ούτε κάνουμε στατιστικούς υπολογισμούς. Στην αρχική σελίδα ο δείκτης World Threat Level είναι διαφορετικός: συνδυάζει ειδήσεις, επίσημες ειδοποιήσεις, σεισμούς και πυρκαγιές, κρίσιμα συστήματα και αεροσκάφη. Τα αεροσκάφη μετράνε εκεί για το 30%, και τα ιδιωτικά jets μετράνε λιγότερο σε περιόδους όπως τα Χριστούγεννα, όταν πετάνε συνήθως περισσότερα. Γι αυτό τα δύο επίπεδα μπορεί να μην συμφωνούν.'],
+          ['Γιατί διαφέρουν τα νούμερα στον πίνακα και στα πιο συχνά μοντέλα;', 'Ο πίνακας δείχνει μόνο μερικά από τα αεροσκάφη που πήραμε. Τα πιο συχνά μοντέλα και τα μεγάλα νούμερα πάνω μετράνε όλα όσα φαίνονται αυτή τη στιγμή. Η γραμμή πάνω από τον πίνακα λέει πόσα δείχνουμε από πόσα.'],
+          ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Κάθε σελίδα κοιτάει διαφορετικές πηγές, βλέπει διαφορετικά αεροσκάφη και βάζει το όριο αλλού. Εδώ ο κανόνας είναι απλός και ανοιχτός: μετράμε αεροσκάφη και jets, τίποτα άλλο.'],
+          ['Τι σημαίνουν το ύψος, το FL και το squawk;', 'Το FL δείχνει το ύψος σε εκατοντάδες πόδια. Για παράδειγμα FL350 σημαίνει περίπου 35.000 πόδια. Squawk είναι ένας τετραψήφιος κωδικός που στέλνει το αεροσκάφος για να αναγνωρίζεται από τα ραντάρ. «Στο έδαφος» σημαίνει ότι τα δεδομένα λένε πως το αεροσκάφος είναι στο έδαφος ή σε μηδενικό ύψος.'],
+          ['Κενό ραντάρ ή πραγματική απειλή;', 'Συνήθως κενό ραντάρ. Τα αεροσκάφη φαίνονται μόνο όπου υπάρχουν δέκτες που τα ακούνε. Βουνά, χαμηλό ύψος ή λίγοι δέκτες σε μια περιοχή μπορούν να αφήσουν κενά. Αυτό από μόνο του δεν σημαίνει ότι συμβαίνει κάτι έκτακτο.']
         ]
       },
       en: {
@@ -460,52 +460,52 @@
         oss_license: 'License',
         refresh: 'REFRESH',
         about_title: 'What you are seeing on this page',
-        about_text: 'A snapshot of public ADS-B data from adsb.fi, inspired by Kyle McDonald. We count how many aircraft appear in the military snapshot and how many of them are business/VIP jets. A sharp rise can indicate heightened movement, but this is an informal indicator, not an official military or government warning, and ADS-B coverage is incomplete.',
-        title: 'Doomsday Tracker · Military ADS-B Snapshot',
-        subtitle: 'Counts from the current feed.json. The level here is aircraft-only, from simple count thresholds (see FAQ), distinct from the dashboard composite World Threat Level, where aircraft are one 30% component.',
-        last_update: 'Feed last updated',
+        about_text: 'Here you can see which military aircraft and private or VIP jets are visible right now in the public signals aircraft broadcast themselves (ADS-B), through adsb.fi. The idea comes from Kyle McDonald. If many are visible at once, it may mean something is moving. It may also be ordinary activity. This is an informal hint, not an official warning from any military or government, and not every aircraft in the air shows up here.',
+        title: 'Doomsday Tracker · Military aircraft now',
+        subtitle: 'These numbers come from the latest update. The level here looks only at aircraft, using simple fixed numbers (see the questions below). The level on the home page is different because it combines more things. Aircraft count for 30% of it.',
+        last_update: 'Last updated',
         level_prefix: 'Level',
-        kpi_airborne: 'Tracked in Snapshot',
-        kpi_airborne_sub: 'Aircraft in adsb.fi military snapshot',
-        kpi_pax: 'Military Category',
-        kpi_pax_sub: 'Excluding business/VIP and untracked',
+        kpi_airborne: 'Visible now',
+        kpi_airborne_sub: 'Aircraft in the adsb.fi data',
+        kpi_pax: 'Military',
+        kpi_pax_sub: 'Not counting private/VIP or unidentified aircraft',
         kpi_dev: 'Untracked',
-        kpi_dev_sub: 'No callsign and no type in snapshot',
+        kpi_dev_sub: 'No flight name and no type shown',
         kpi_jets: 'Business / Private Jets',
-        kpi_jets_sub: 'High-interest airframes',
-        breakdown_title: 'Fleet Breakdown',
-        models_title: 'Top Airframes (whole snapshot)',
-        metrics_title: 'Snapshot Signals',
-        airborne_title: 'Airborne Snapshot',
+        kpi_jets_sub: 'The ones we watch most closely',
+        breakdown_title: 'What the total is made of',
+        models_title: 'Most common models (all aircraft)',
+        metrics_title: 'Update details',
+        airborne_title: 'Aircraft visible now',
         filter_all: 'All categories',
-        search_ph: 'Search callsign / hex / type...',
-        col_callsign: 'Callsign / Hex',
+        search_ph: 'Search by flight name, code or type...',
+        col_callsign: 'Flight name / code',
         col_type: 'Type',
         col_category: 'Category',
         col_alt: 'Altitude',
         col_speed: 'Speed',
-        faq_title: 'F.A.Q. & Methodology',
-        credits: 'Sources: adsb.fi & feed.json · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).',
-        feed_unavailable: 'Feed unavailable. Old numbers are not shown as current.',
-        stale: 'STALE FEED',
+        faq_title: 'Common questions',
+        credits: 'Sources: adsb.fi · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).',
+        feed_unavailable: 'We could not get new data. Old numbers are not shown as if they were current.',
+        stale: 'OLD DATA',
         age_min: '{n} min ago', age_h: '{n} h ago',
-        table_meta: 'Showing {shown} of {rows} table rows · snapshot total {total}. Top Models count the whole snapshot, so they can differ from the table.',
-        no_rows: 'No matching aircraft rows.',
+        table_meta: 'Showing {shown} of {rows} aircraft in the table. {total} are visible in total. The most common models count all aircraft, so they can differ from the table.',
+        no_rows: 'No aircraft match your search.',
         on_ground: 'on ground',
-        sig_source: 'Source', sig_rows: 'Table rows', sig_total: 'Snapshot total',
+        sig_source: 'Source', sig_rows: 'In the table', sig_total: 'Aircraft in total',
         scale: [
-          ['1/5 · Normal', 'No aircraft in the snapshot.'],
-          ['2/5 · Elevated', 'Some activity, below level-3 thresholds.'],
-          ['3/5 · Guarded', '≥120 tracked or ≥5 business/VIP jets.'],
-          ['4/5 · High', '≥250 tracked or ≥15 business/VIP jets.'],
-          ['5/5 · Critical', 'Not produced by the current model. Reserved for future use.']
+          ['1/5 · Normal', 'No aircraft are visible.'],
+          ['2/5 · Elevated', 'Some movement is visible, but only a little.'],
+          ['3/5 · Guarded', 'At least 120 aircraft or at least 5 private/VIP jets are visible.'],
+          ['4/5 · High', 'At least 250 aircraft or at least 15 private/VIP jets are visible.'],
+          ['5/5 · Critical', 'This level never comes out of this indicator. It is kept for the future.']
         ],
         faq: [
-          ['How is the level calculated?', 'With simple thresholds on the adsb.fi snapshot: level 4 at ≥250 tracked aircraft or ≥15 business/VIP jets, level 3 at ≥120 or ≥5 jets, level 2 for any activity, otherwise 1. Level 5 is not produced yet. There is no historical baseline or sigma (σ) deviation in this model. This indicator is aircraft-only and unchanged; on the dashboard, the World Threat Level is a composite (news, alerts, hazards, systems and aircraft at 30%, with a seasonal jet adjustment), so the two levels can differ.'],
-          ['Why do table and Top Models numbers differ?', 'The table shows a subset of feed rows, while Top Models and the KPIs count the whole snapshot. The line above the table says how many of how many are shown.'],
-          ['Why does the score differ from other trackers?', 'Sources, ADS-B coverage, filters and thresholds all differ. This one is a simple, transparent count rule.'],
-          ['Altitude / FL / Squawk', 'FL = Flight Level, altitude in hundreds of feet. “On ground” means ADS-B reported ground/zero altitude.'],
-          ['Radar gap or active threat?', 'Dropouts usually reflect receiver coverage, terrain, or low altitude rather than an emergency.']
+          ['How is the level worked out?', 'We simply count how many aircraft are visible right now in the public adsb.fi data, and how many of them are private or VIP jets. If at least 250 aircraft or at least 15 such jets are visible, the level is 4. If at least 120 aircraft or at least 5 jets are visible, it is 3. If there is any movement at all, it is 2. If no aircraft are visible, it is 1. Level 5 never comes out of this indicator, because it only looks at aircraft. These numbers are fixed and simple. We do not yet compare against what is usual on other days, and we do no statistical calculations. The World Threat Level on the home page is different: it combines news, official alerts, earthquakes and fires, critical systems and aircraft. Aircraft count for 30% of it, and private jets count for less at times like Christmas, when more of them usually fly. That is why the two levels may not agree.'],
+          ['Why do the table and the most common models show different numbers?', 'The table shows only some of the aircraft we received. The most common models and the big numbers at the top count everything visible right now. The line above the table says how many of how many we are showing.'],
+          ['Why does this differ from other pages?', 'Every page looks at different sources, sees different aircraft and draws the line in a different place. Here the rule is simple and open: we count aircraft and jets, nothing else.'],
+          ['What do altitude, FL and squawk mean?', 'FL shows altitude in hundreds of feet. For example FL350 means about 35,000 feet. A squawk is a four-digit code an aircraft sends so radar can tell it apart. “On ground” means the data says the aircraft is on the ground or at zero altitude.'],
+          ['Radar gap or real threat?', 'Usually a radar gap. Aircraft only show up where there are receivers listening for them. Mountains, low altitude or few receivers in an area can leave gaps. On its own, that does not mean anything unusual is happening.']
         ]
       }
     };
