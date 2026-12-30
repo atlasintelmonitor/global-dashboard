@@ -1005,6 +1005,106 @@ def load_space_weather():
         "generated_at": iso_now(),
     }
 
+# Open-Meteo Air Quality (CAMS modelled data, free, no key). Preset
+# cities mirror the Near Me presets in index.html; custom Near Me
+# locations are not covered (the feed is generated server-side and
+# user locations never leave their browser).
+AIR_QUALITY_CITIES = [
+    ("Athens", 37.984, 23.727),
+    ("Thessaloniki", 40.64, 22.944),
+    ("Nicosia", 35.186, 33.382),
+    ("London", 51.507, -0.128),
+    ("Berlin", 52.52, 13.405),
+    ("Paris", 48.857, 2.352),
+]
+
+
+def _aq_num(value, lo, hi, digits=1):
+    """Validated finite number in [lo, hi], rounded, or None."""
+    if isinstance(value, bool):
+        return None
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(num) or not lo <= num <= hi:
+        return None
+    return int(round(num)) if digits == 0 else round(num, digits)
+
+
+def _aq_time(raw):
+    """Open-Meteo current.time (ISO, requested in UTC) -> ISO Z, or None."""
+    if not isinstance(raw, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _parse_air_quality(data):
+    """Per-city entries from an Open-Meteo multi-coordinate response.
+
+    Returns None when the payload is unusable or every city is empty;
+    individual cities keep null fields rather than dropping out, so
+    the panel can show what is missing.
+    """
+    if isinstance(data, dict):
+        data = [data]
+    if not isinstance(data, list):
+        return None
+    cities = []
+    for i, (name, lat, lon) in enumerate(AIR_QUALITY_CITIES):
+        entry = data[i] if i < len(data) else None
+        current = entry.get("current") if isinstance(entry, dict) else None
+        if not isinstance(current, dict):
+            current = {}
+        cities.append({
+            "name": name,
+            "lat": lat,
+            "lon": lon,
+            "us_aqi": _aq_num(current.get("us_aqi"), 0, 1000, 0),
+            "eu_aqi": _aq_num(current.get("european_aqi"), 0, 1000, 0),
+            "pm2_5": _aq_num(current.get("pm2_5"), 0, 2000),
+            "pm10": _aq_num(current.get("pm10"), 0, 2000),
+            "time": _aq_time(current.get("time")),
+        })
+    if all(c["us_aqi"] is None and c["eu_aqi"] is None
+           and c["pm2_5"] is None and c["pm10"] is None for c in cities):
+        return None
+    return cities
+
+
+def load_air_quality():
+    """Open-Meteo air quality for preset cities, or None on failure.
+
+    One request for all coordinates. Modelled CAMS data, not station
+    measurements. Informational only — does not feed the composite
+    threat score.
+    """
+    lats = ",".join(str(lat) for _, lat, _ in AIR_QUALITY_CITIES)
+    lons = ",".join(str(lon) for _, _, lon in AIR_QUALITY_CITIES)
+    url = (
+        "https://air-quality-api.open-meteo.com/v1/air-quality"
+        f"?latitude={lats}&longitude={lons}"
+        "&current=us_aqi,european_aqi,pm2_5,pm10&timezone=UTC"
+    )
+    try:
+        data = fetch_json(url, timeout=15)
+    except Exception:
+        return None
+    cities = _parse_air_quality(data)
+    if cities is None:
+        return None
+    return {
+        "source": "Open-Meteo Air Quality (CAMS modelled)",
+        "generated_at": iso_now(),
+        "cities": cities,
+    }
+
 
 def check_statuspage(url: str):
     """Return (status, detail) from a Statuspage-style JSON endpoint."""
@@ -1993,6 +2093,15 @@ def main():
         space_status = {"as_of": prev_at, "stale": True}
     else:
         space_weather, space_status = None, {"as_of": prev_at, "stale": True}
+    air_raw = load_air_quality()
+    if air_raw is not None:
+        air_quality = air_raw
+        air_status = {"as_of": generated_at, "stale": False}
+    elif previous.get("air_quality"):
+        air_quality = previous["air_quality"]
+        air_status = {"as_of": prev_at, "stale": True}
+    else:
+        air_quality, air_status = None, {"as_of": prev_at, "stale": True}
     systems_raw = load_systems()
     systems, systems_status = choose(systems_raw, "systems")
     radiation, radiation_status = choose(load_radiation(), "radiation")
@@ -2070,6 +2179,7 @@ def main():
         "hazards": hazards,
         "fires": fires,
         "space_weather": space_weather,
+        "air_quality": air_quality,
         "doomsday": doomsday,
         "section_status": {
             "wire": wire_status,
@@ -2082,6 +2192,7 @@ def main():
             "hazards": hazards_status,
             "fires": fires_status,
             "space_weather": space_status,
+            "air_quality": air_status,
         },
     }
 

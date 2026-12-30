@@ -265,6 +265,8 @@
     .near-chip.active button { border-color: var(--accent); color: var(--accent); }
     .near-msg { color: var(--warn); font-size: 0.8rem; margin-bottom: 8px; }
     .near-dist { font-weight: 700; white-space: nowrap; }
+    .aq-near { border: 1px solid var(--accent); border-radius: 8px;
+      padding: 2px 10px; margin-bottom: 8px; }
     .history-chart { width: 100%; height: auto; display: block; }
     .history-stats { font-size: 0.84rem; margin-top: 6px; overflow-wrap: anywhere; }
 
@@ -335,7 +337,7 @@
 
       <div class="card" id="nearCard">
         <h2 data-i18n="near_title">Near Me</h2>
-        <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards — free, no account, no subscription. Your locations stay in this browser and are never sent anywhere.</div>
+        <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards — free, no account, no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location's coordinates are sent to Open-Meteo (geocoding + air quality).</div>
         <div id="nearChips" class="near-chips"></div>
         <div class="near-controls">
           <button id="nearGeoBtn" type="button" data-i18n="near_use_location">Use my location</button>
@@ -347,6 +349,11 @@
             <option value="1000">1000 km</option>
           </select>
         </div>
+        <div class="near-controls">
+          <input id="nearSearch" class="near-name" type="search" maxlength="80" autocomplete="off" />
+          <button id="nearSearchBtn" type="button" data-i18n="near_search_btn">Search city</button>
+        </div>
+        <div id="nearSearchResults"></div>
         <div class="near-controls">
           <input id="nearName" class="near-name" type="text" maxlength="40" autocomplete="off" />
           <input id="nearLat" class="near-coord" type="number" step="any" min="-90" max="90" inputmode="decimal" />
@@ -432,6 +439,15 @@
           <div id="swMeta" class="section-meta"></div>
         </div>
         <div class="card">
+          <h2 data-i18n="aq_title">Air Quality · Open-Meteo</h2>
+          <div class="card-note" data-i18n="aq_note">Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location — free, no account. Model estimates, not station measurements.</div>
+          <div id="aqBody"></div>
+          <div class="meta" style="margin-top:8px;">
+            <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">open-meteo.com</a>
+          </div>
+          <div id="aqMeta" class="section-meta"></div>
+        </div>
+        <div class="card">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
           <div class="card-note" data-i18n="mil_note">
             Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).
@@ -453,7 +469,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./doomsday.html">Doomsday credits</a>
@@ -492,7 +508,7 @@
         threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
         feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
@@ -530,8 +546,12 @@
         daily_footer: 'Στιγμιότυπο {when}. Άτυπος δείκτης από δημόσια δεδομένα, όχι επίσημη προειδοποίηση.',
         daily_empty: 'Δεν υπάρχει διαθέσιμο στιγμιότυπο για σύνοψη.',
         near_title: 'Κοντά μου',
-        near_note: 'Αποθηκευμένες τοποθεσίες και κοντινοί κίνδυνοι — δωρεάν, χωρίς λογαριασμό ή συνδρομή. Οι τοποθεσίες μένουν σε αυτόν τον browser και δεν στέλνονται πουθενά.',
+        near_note: 'Αποθηκευμένες τοποθεσίες και κοντινοί κίνδυνοι — δωρεάν, χωρίς λογαριασμό ή συνδρομή. Οι τοποθεσίες μένουν σε αυτόν τον browser και το φιλτράρισμα κινδύνων γίνεται τοπικά· οι αναζητήσεις πόλης και οι συντεταγμένες της ενεργής τοποθεσίας στέλνονται στο Open-Meteo (γεωκωδικοποίηση + ποιότητα αέρα).',
         near_use_location: 'Χρήση τοποθεσίας μου', near_add: 'Προσθήκη',
+        near_search_ph: 'Αναζήτηση πόλης (π.χ. Πάτρα)', near_search_btn: 'Αναζήτηση',
+        near_searching: 'Αναζήτηση…', near_no_results: 'Δεν βρέθηκε πόλη με αυτό το όνομα.',
+        near_search_error: 'Η αναζήτηση πόλης απέτυχε τώρα. Δοκίμασε ξανά ή βάλε συντεταγμένες.',
+        near_search_short: 'Γράψε τουλάχιστον 3 χαρακτήρες για αναζήτηση πόλης.',
         near_preset: 'Έτοιμη πόλη…', near_my_location: 'Η τοποθεσία μου',
         near_name_ph: 'Όνομα (π.χ. Σπίτι)', near_lat_ph: 'Πλάτος', near_lon_ph: 'Μήκος',
         near_delete: 'Διαγραφή τοποθεσίας {name}',
@@ -576,6 +596,21 @@
         sw_valid_until: 'ισχύει έως {when}',
         daily_space_kp: 'Διαστημικός καιρός: Kp {kp} — {meaning}. Κυρίως επηρεάζει ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         daily_space_warn: 'Διαστημικός καιρός: {title}. Κυρίως αφορά ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
+        aq_title: 'Ποιότητα Αέρα · Open-Meteo',
+        aq_note: 'Μοντελοποιημένη ποιότητα αέρα (CAMS μέσω Open-Meteo) για έτοιμες πόλεις και την ενεργή τοποθεσία σου στο «Κοντά μου» — δωρεάν, χωρίς λογαριασμό. Εκτιμήσεις μοντέλου, όχι μετρήσεις σταθμών.',
+        aq_unavailable: 'Τα δεδομένα ποιότητας αέρα δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
+        aq_us: 'US AQI', aq_eu: 'EU AQI',
+        aq_cat_good: 'Καλή', aq_cat_moderate: 'Μέτρια',
+        aq_cat_usg: 'Ανθυγιεινή για ευαίσθητες ομάδες', aq_cat_unhealthy: 'Ανθυγιεινή',
+        aq_cat_very: 'Πολύ ανθυγιεινή', aq_cat_hazardous: 'Επικίνδυνη',
+        aq_worst: 'Χειρότερη πόλη τώρα: {city} (US AQI {aqi}).',
+        aq_city_athens: 'Αθήνα', aq_city_thessaloniki: 'Θεσσαλονίκη',
+        aq_city_nicosia: 'Λευκωσία', aq_city_london: 'Λονδίνο',
+        aq_city_berlin: 'Βερολίνο', aq_city_paris: 'Παρίσι',
+        aq_near_label: 'Η τοποθεσία σου',
+        aq_near_loading: 'Φόρτωση ποιότητας αέρα για την τοποθεσία σου…',
+        aq_near_failed: 'Δεν ήταν δυνατή η φόρτωση ποιότητας αέρα για την τοποθεσία σου τώρα.',
+        daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}) — μοντελοποιημένη εκτίμηση· οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση σε εξωτερικούς χώρους.',
         lang_switch: 'Switch to English'
       },
       en: {
@@ -608,7 +643,7 @@
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
         feed_stale: 'STALE FEED — data may not be current',
         feed_unavailable: 'Feed unavailable — old values are not shown as current.',
@@ -646,8 +681,12 @@
         daily_footer: 'Snapshot {when}. Informal indicator from public data, not an official warning.',
         daily_empty: 'No snapshot available for a brief.',
         near_title: 'Near Me',
-        near_note: 'Saved locations and nearby hazards — free, no account, no subscription. Your locations stay in this browser and are never sent anywhere.',
+        near_note: 'Saved locations and nearby hazards — free, no account, no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location\'s coordinates are sent to Open-Meteo (geocoding + air quality).',
         near_use_location: 'Use my location', near_add: 'Add',
+        near_search_ph: 'Search city (e.g. Patras)', near_search_btn: 'Search city',
+        near_searching: 'Searching…', near_no_results: 'No city found with that name.',
+        near_search_error: 'City search failed right now. Try again or enter coordinates.',
+        near_search_short: 'Type at least 3 characters to search for a city.',
         near_preset: 'Preset city…', near_my_location: 'My location',
         near_name_ph: 'Name (e.g. Home)', near_lat_ph: 'Latitude', near_lon_ph: 'Longitude',
         near_delete: 'Delete location {name}',
@@ -692,6 +731,21 @@
         sw_valid_until: 'valid until {when}',
         daily_space_kp: 'Space weather: Kp {kp} — {meaning}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         daily_space_warn: 'Space weather: {title}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
+        aq_title: 'Air Quality · Open-Meteo',
+        aq_note: 'Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location — free, no account. Model estimates, not station measurements.',
+        aq_unavailable: 'Air quality data is not available in this snapshot.',
+        aq_us: 'US AQI', aq_eu: 'EU AQI',
+        aq_cat_good: 'Good', aq_cat_moderate: 'Moderate',
+        aq_cat_usg: 'Unhealthy for sensitive groups', aq_cat_unhealthy: 'Unhealthy',
+        aq_cat_very: 'Very unhealthy', aq_cat_hazardous: 'Hazardous',
+        aq_worst: 'Worst city now: {city} (US AQI {aqi}).',
+        aq_city_athens: 'Athens', aq_city_thessaloniki: 'Thessaloniki',
+        aq_city_nicosia: 'Nicosia', aq_city_london: 'London',
+        aq_city_berlin: 'Berlin', aq_city_paris: 'Paris',
+        aq_near_label: 'Your location',
+        aq_near_loading: 'Loading air quality for your location…',
+        aq_near_failed: 'Could not load air quality for your location right now.',
+        daily_air: 'Air quality: {city} US AQI {aqi} ({cat}) — modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
@@ -701,7 +755,7 @@
     const EMPTY_FEED = {
       updated_at: '', threat_level: '', threat: null, history: [], markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
-      hazards: [], fires: null, space_weather: null, doomsday: {}, section_status: {}
+      hazards: [], fires: null, space_weather: null, air_quality: null, doomsday: {}, section_status: {}
     };
 
     let lang = localStorage.getItem('mw_lang') ||
@@ -1084,6 +1138,170 @@
       sectionMeta('swMeta', 'space_weather', 'NOAA SWPC');
     }
 
+    // ---- Air Quality (Open-Meteo CAMS modelled, informational only) ----
+    function aqCategory(usAqi) {
+      if (typeof usAqi !== 'number') return null;
+      if (usAqi <= 50) return { key: 'aq_cat_good', cls: 'badge-ok' };
+      if (usAqi <= 100) return { key: 'aq_cat_moderate', cls: '' };
+      if (usAqi <= 150) return { key: 'aq_cat_usg', cls: 'badge-warn' };
+      if (usAqi <= 200) return { key: 'aq_cat_unhealthy', cls: 'badge-warn' };
+      if (usAqi <= 300) return { key: 'aq_cat_very', cls: 'badge-crit' };
+      return { key: 'aq_cat_hazardous', cls: 'badge-crit' };
+    }
+
+    function aqCityName(city) {
+      const key = 'aq_city_' + String((city && city.name) || '').toLowerCase();
+      return t()[key] || (city && city.name) || '—';
+    }
+
+    function aqWorstCity() {
+      const aq = feedData.air_quality;
+      const cities = (aq && Array.isArray(aq.cities)) ? aq.cities : [];
+      let worst = null;
+      cities.forEach((c) => {
+        if (c && typeof c.us_aqi === 'number' &&
+            (!worst || c.us_aqi > worst.us_aqi)) worst = c;
+      });
+      return worst;
+    }
+
+    // Active Near Me location air quality: fetched client-side from
+    // Open-Meteo (CORS-enabled, verified ACAO:*). Only that location's
+    // coordinates leave the browser, only for this lookup; cached
+    // ~30 min per coordinate pair. Failure never breaks preset rows.
+    const AQ_NEAR_CACHE_KEY = 'atlas_aq_near_v1';
+    const AQ_NEAR_TTL_MS = 30 * 60000;
+    let aqNear = { key: null, city: null, fetchedAt: 0, failedAt: 0, inflight: null };
+
+    function aqNearKey(loc) {
+      return loc ? `${loc.lat.toFixed(3)},${loc.lon.toFixed(3)}` : null;
+    }
+
+    function aqValidCity(c) {
+      if (!c || typeof c !== 'object') return null;
+      const num = (v, hi) => (typeof v === 'number' && Number.isFinite(v) &&
+        v >= 0 && v <= hi) ? v : null;
+      const city = {
+        name: typeof c.name === 'string' ? c.name.slice(0, 40) : '',
+        us_aqi: num(c.us_aqi, 1000), eu_aqi: num(c.eu_aqi, 1000),
+        pm2_5: num(c.pm2_5, 2000), pm10: num(c.pm10, 2000),
+        time: typeof c.time === 'string' ? c.time : null,
+      };
+      return (city.us_aqi != null || city.eu_aqi != null ||
+        city.pm2_5 != null || city.pm10 != null) ? city : null;
+    }
+
+    function ensureNearAirQuality() {
+      const loc = (typeof nearState !== 'undefined' && nearState.locations)
+        ? nearState.locations[nearState.active] : null;
+      if (!loc || !validCoord(loc.lat, loc.lon)) {
+        aqNear = { key: null, city: null, fetchedAt: 0, failedAt: 0, inflight: null };
+        return;
+      }
+      const key = aqNearKey(loc);
+      const now = Date.now();
+      if (aqNear.key === key && aqNear.city &&
+          now - aqNear.fetchedAt < AQ_NEAR_TTL_MS) return;
+      if (aqNear.inflight === key) return;
+      if (aqNear.key === key && aqNear.failedAt &&
+          now - aqNear.failedAt < 5 * 60000) return;
+      // localStorage cache from a previous visit
+      try {
+        const cached = JSON.parse(localStorage.getItem(AQ_NEAR_CACHE_KEY) || 'null');
+        if (cached && cached.key === key &&
+            now - (cached.fetched_at || 0) < AQ_NEAR_TTL_MS) {
+          const city = aqValidCity(cached.city);
+          if (city) {
+            aqNear = { key, city: { ...city, name: loc.name },
+              fetchedAt: cached.fetched_at, failedAt: 0, inflight: null };
+            return;
+          }
+        }
+      } catch (_) {}
+      aqNear = { key, city: aqNear.key === key ? aqNear.city : null,
+        fetchedAt: aqNear.key === key ? aqNear.fetchedAt : 0,
+        failedAt: 0, inflight: key };
+      const url = 'https://air-quality-api.open-meteo.com/v1/air-quality' +
+        `?latitude=${encodeURIComponent(loc.lat)}&longitude=${encodeURIComponent(loc.lon)}` +
+        '&current=us_aqi,european_aqi,pm2_5,pm10&timezone=UTC';
+      fetch(url).then((res) => {
+        if (!res.ok) throw new Error('aq http ' + res.status);
+        return res.json();
+      }).then((data) => {
+        const cur = (data && data.current) || {};
+        const city = aqValidCity({
+          name: loc.name, us_aqi: cur.us_aqi, eu_aqi: cur.european_aqi,
+          pm2_5: cur.pm2_5, pm10: cur.pm10,
+          time: typeof cur.time === 'string'
+            ? (cur.time.endsWith('Z') ? cur.time : cur.time + 'Z') : null,
+        });
+        if (!city) throw new Error('aq empty');
+        if (aqNear.key !== key) return; // location changed meanwhile
+        aqNear = { key, city, fetchedAt: Date.now(), failedAt: 0, inflight: null };
+        try {
+          localStorage.setItem(AQ_NEAR_CACHE_KEY, JSON.stringify(
+            { key, fetched_at: aqNear.fetchedAt, city }));
+        } catch (_) {}
+        renderAirQuality();
+      }).catch(() => {
+        if (aqNear.key !== key) return;
+        aqNear = { key, city: aqNear.city, fetchedAt: aqNear.fetchedAt,
+          failedAt: Date.now(), inflight: null };
+        renderAirQuality();
+      });
+    }
+
+    function aqRow(c, highlighted) {
+      const cat = aqCategory(c && c.us_aqi);
+      const sub = [
+        cat ? t()[cat.key] : '',
+        typeof c.eu_aqi === 'number' ? `${t().aq_eu} ${c.eu_aqi}` : '',
+        typeof c.pm2_5 === 'number' ? `PM2.5 ${c.pm2_5} µg/m³` : '',
+        typeof c.pm10 === 'number' ? `PM10 ${c.pm10} µg/m³` : '',
+        c.time ? fmtDate({ published_at: c.time }) : '',
+      ].filter(Boolean).join(' · ');
+      const badge = typeof c.us_aqi === 'number'
+        ? `<span class="badge ${cat ? cat.cls : ''}">${esc(t().aq_us)} ${esc(c.us_aqi)}</span>`
+        : `<span class="badge badge-unknown">${esc(t().aq_us)} —</span>`;
+      const label = highlighted
+        ? `${t().aq_near_label}: ${aqCityName(c)}` : aqCityName(c);
+      const row = `<div class="row"><span>${esc(label)}` +
+        (sub ? `<div class="meta">${esc(sub)}</div>` : '') +
+        `</span>${badge}</div>`;
+      return highlighted ? `<div class="aq-near">${row}</div>` : row;
+    }
+
+    function renderAirQuality() {
+      const el = document.getElementById('aqBody');
+      if (!el) return;
+      ensureNearAirQuality();
+      const aq = feedData.air_quality;
+      const cities = (aq && Array.isArray(aq.cities)) ? aq.cities : [];
+      const rows = [];
+      if (aqNear.key && aqNear.city) {
+        rows.push(aqRow(aqNear.city, true));
+      } else if (aqNear.key && aqNear.inflight) {
+        rows.push(`<div class="aq-near"><div class="meta">${esc(t().aq_near_loading)}</div></div>`);
+      } else if (aqNear.key && aqNear.failedAt) {
+        rows.push(`<div class="aq-near"><div class="meta">${esc(t().aq_near_failed)}</div></div>`);
+      }
+      if (!cities.length && !rows.length) {
+        el.innerHTML = `<div class="meta">${esc(t().aq_unavailable)}</div>`;
+        sectionMeta('aqMeta', 'air_quality', 'Open-Meteo · CAMS modelled');
+        return;
+      }
+      // Preset order (stable, matches Near Me presets); worst preset
+      // city is called out in a summary line rather than re-sorting.
+      cities.forEach((c) => rows.push(aqRow(c, false)));
+      const worst = aqWorstCity();
+      if (worst) {
+        rows.push(`<div class="meta" style="margin-top:6px;">${esc(t().aq_worst
+          .replace('{city}', aqCityName(worst)).replace('{aqi}', worst.us_aqi))}</div>`);
+      }
+      el.innerHTML = rows.join('');
+      sectionMeta('aqMeta', 'air_quality', 'Open-Meteo · CAMS modelled');
+    }
+
     // ---- Daily Brief (client-side, from the current snapshot) ----
     function truncate(text, max) {
       const s = String(text ?? '');
@@ -1152,6 +1370,15 @@
               (gNow != null ? 'G' + gNow : '')));
         }
       }
+      // Air quality only when a preset city reaches USG (101+) — calm otherwise.
+      const worstAir = aqWorstCity();
+      if (worstAir && worstAir.us_aqi >= 101) {
+        const cat = aqCategory(worstAir.us_aqi);
+        lines.push(t().daily_air
+          .replace('{city}', aqCityName(worstAir))
+          .replace('{aqi}', worstAir.us_aqi)
+          .replace('{cat}', cat ? t()[cat.key] : ''));
+      }
       const systems = feedData.systems || [];
       if (systems.length) {
         const bad = systems.filter((s) => ['degraded', 'down'].includes((s.status || '').toLowerCase()));
@@ -1183,7 +1410,8 @@
         briefLines().map((line) => `<li>${esc(line)}</li>`).join('');
     }
 
-    // ---- Near Me (locations in localStorage only, never sent anywhere) ----
+    // ---- Near Me (locations in localStorage; hazard filtering local.
+    // Only the active location's coords go to Open-Meteo for air quality) ----
     const NEAR_KEY = 'atlas_near_locations';
     const NEAR_MAX = 5;
     const NEAR_RADII = [100, 300, 500, 1000];
@@ -1260,6 +1488,70 @@
       return true;
     }
 
+    // City-name search via Open-Meteo Geocoding (free, no key,
+    // CORS-enabled). Search text goes to Open-Meteo; hazard filtering
+    // itself stays local. Presets/manual coords remain as fallback.
+    let nearSearchResults = [];
+    let nearSearchSeq = 0;
+    let nearSearchTimer = null;
+
+    function renderNearSearchResults(html) {
+      document.getElementById('nearSearchResults').innerHTML = html || '';
+    }
+
+    function searchCities(rawQuery) {
+      const query = String(rawQuery || '').trim();
+      if (query.length < 3) {
+        nearSearchResults = [];
+        renderNearSearchResults('');
+        nearMsg(t().near_search_short);
+        return Promise.resolve([]);
+      }
+      const seq = ++nearSearchSeq;
+      renderNearSearchResults(
+        `<div class="meta" style="margin-bottom:8px;">${esc(t().near_searching)}</div>`);
+      const url = 'https://geocoding-api.open-meteo.com/v1/search' +
+        `?name=${encodeURIComponent(query)}&count=5` +
+        `&language=${lang === 'el' ? 'el' : 'en'}&format=json`;
+      return fetch(url).then((res) => {
+        if (!res.ok) throw new Error('geocoding http ' + res.status);
+        return res.json();
+      }).then((data) => {
+        if (seq !== nearSearchSeq) return [];
+        const results = (data && Array.isArray(data.results)) ? data.results : [];
+        nearSearchResults = results
+          .filter((r) => r && typeof r.name === 'string' &&
+            validCoord(Number(r.latitude), Number(r.longitude)))
+          .slice(0, 5)
+          .map((r) => ({
+            name: r.name.slice(0, 60),
+            admin1: typeof r.admin1 === 'string' ? r.admin1 : '',
+            country: typeof r.country === 'string' ? r.country : '',
+            lat: Number(r.latitude), lon: Number(r.longitude),
+          }));
+        if (!nearSearchResults.length) {
+          renderNearSearchResults(
+            `<div class="meta" style="margin-bottom:8px;">${esc(t().near_no_results)}</div>`);
+          return nearSearchResults;
+        }
+        nearMsg('');
+        renderNearSearchResults(nearSearchResults.map((r, i) => {
+          const sub = [r.admin1, r.country,
+            `${r.lat.toFixed(3)}, ${r.lon.toFixed(3)}`].filter(Boolean).join(' · ');
+          return `<div class="row"><span>${esc(r.name)}` +
+            `<div class="meta">${esc(sub)}</div></span>` +
+            `<button type="button" data-near-search-idx="${i}">${esc(t().near_add)}</button></div>`;
+        }).join(''));
+        return nearSearchResults;
+      }).catch(() => {
+        if (seq !== nearSearchSeq) return [];
+        nearSearchResults = [];
+        renderNearSearchResults(
+          `<div class="meta" style="margin-bottom:8px;">${esc(t().near_search_error)}</div>`);
+        return [];
+      });
+    }
+
     function nearEvents(loc) {
       const events = [];
       const push = (kind, title, url, lat, lon, whenItem) => {
@@ -1281,6 +1573,7 @@
     }
 
     function renderNearMe() {
+      document.getElementById('nearSearch').placeholder = t().near_search_ph;
       document.getElementById('nearName').placeholder = t().near_name_ph;
       document.getElementById('nearLat').placeholder = t().near_lat_ph;
       document.getElementById('nearLon').placeholder = t().near_lon_ph;
@@ -1304,6 +1597,7 @@
       if (!loc) {
         results.innerHTML = `<div class="meta">${esc(t().near_explain)}</div>`;
         meta.textContent = '';
+        renderAirQuality();
         return;
       }
       const events = nearEvents(loc);
@@ -1327,6 +1621,7 @@
       meta.textContent = t().near_meta
         .replace('{name}', loc.name).replace('{lat}', loc.lat.toFixed(3))
         .replace('{lon}', loc.lon.toFixed(3)).replace('{r}', nearState.radius);
+      renderAirQuality();
     }
 
     function renderFeed() {
@@ -1335,6 +1630,7 @@
       renderBrief();
       renderNearMe();
       renderSpaceWeather();
+      renderAirQuality();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');
@@ -1526,6 +1822,35 @@
       const btn = ev.currentTarget;
       btn.textContent = t().daily_copied;
       setTimeout(() => { btn.textContent = t().daily_copy; }, 1500);
+    });
+
+    document.getElementById('nearSearchBtn').addEventListener('click', () => {
+      searchCities(document.getElementById('nearSearch').value);
+    });
+    document.getElementById('nearSearch').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        clearTimeout(nearSearchTimer);
+        searchCities(ev.target.value);
+      }
+    });
+    document.getElementById('nearSearch').addEventListener('input', (ev) => {
+      clearTimeout(nearSearchTimer);
+      const q = ev.target.value.trim();
+      if (q.length < 3) { nearSearchResults = []; renderNearSearchResults(''); return; }
+      nearSearchTimer = setTimeout(() => searchCities(q), 450);
+    });
+    document.getElementById('nearSearchResults').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-near-search-idx]');
+      if (!btn) return;
+      const r = nearSearchResults[Number(btn.dataset.nearSearchIdx)];
+      if (!r) return;
+      const label = r.country ? `${r.name}, ${r.country}` : r.name;
+      if (addNearLocation(label, r.lat, r.lon)) {
+        nearSearchResults = [];
+        renderNearSearchResults('');
+        document.getElementById('nearSearch').value = '';
+      }
     });
 
     document.getElementById('nearGeoBtn').addEventListener('click', (ev) => {
