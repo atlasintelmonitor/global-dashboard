@@ -1,22 +1,14 @@
 {
-  "updated_at": "2026-12-30 00:56 UTC",
+  "updated_at": "2026-12-30 01:55 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
-    {
-      "label": "GOLD",
-      "value": "$3,556.50"
-    },
     {
       "label": "S&P 500",
       "value": "7,393.40"
     },
     {
-      "label": "OIL · BRENT",
-      "value": "$86.93"
-    },
-    {
       "label": "BITCOIN",
-      "value": "$48,089"
+      "value": "$48,205"
     }
   ],
   "briefs": [
@@ -26,7 +18,7 @@
     },
     {
       "code": "US",
-      "summary": "Wire items: 11"
+      "summary": "Wire items: 10"
     },
     {
       "code": "EU",
@@ -42,7 +34,7 @@
       "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "20:40 UTC",
+      "time": "01:21 UTC",
       "country": "Russia",
       "region": "Europe",
       "category": "Alert",
@@ -52,12 +44,78 @@
       "critical": true
     },
     {
+      "title": "Cuba backlash puts distance between US and European allies",
+      "url": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "01:33 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Cubans tell of anxiety and fears over what could follow US strikes",
       "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "21:34 UTC",
       "country": "United States",
       "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "01:21 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Adoption rights campaigner Philomena Lee dies aged 93",
+      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "00:47 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "The end of the world? Why some experts are worried - and others aren't",
+      "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "01:03 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "23:46 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "17:54 UTC",
+      "country": "World",
+      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -85,34 +143,12 @@
       "critical": false
     },
     {
-      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "17:54 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Pope welcomes Chow Chow puppy Max to Vatican",
       "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
       "time": "11:19 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
-      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "23:46 UTC",
-      "country": "United States",
-      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -208,50 +244,6 @@
       "critical": false
     },
     {
-      "title": "Record Himalayan snow and rain raises threat of avalanches and landslides",
-      "url": "https://www.bbc.co.uk/news/articles/cq788x74yjz2o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "22:37 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
-      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "08:33 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "How a tragic crash bonded an outback cop and an Italian dog named Grinch McFly",
-      "url": "https://www.bbc.co.uk/news/articles/c81dvdnxgwelo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "19:00 UTC",
-      "country": "Italy",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Historic Paris BHV department store closes after 170 years",
-      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "16:09 UTC",
-      "country": "France",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Hawaii volcano breaks record with 59th eruption since 2024",
       "url": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -279,6 +271,17 @@
       "source": "BBC Europe",
       "time": "15:26 UTC",
       "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "16:09 UTC",
+      "country": "France",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -821,7 +824,18 @@
       "critical": false
     },
     {
-      "title": "Driver dies after car erupts in flames on Sydney Habour Bridge",
+      "title": "Sydney swelters ahead of cool change as BoM forecasts chilly ‘jacket’ weather for many on New Year’s Eve",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
+      "source": "Guardian World",
+      "time": "00:59 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Driver dies after car erupts in flames on Sydney Harbour Bridge",
       "url": "https://www.theguardian.com/australia-news/2026/dec/30/driver-dead-car-fire-flames-sydney-habour-bridge-closed-police",
       "source": "Guardian World",
       "time": "23:05 UTC",
@@ -865,10 +879,32 @@
       "critical": false
     },
     {
-      "title": "Pro-Cuba rallies held across Australia to denounce US military strikes",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/29/pro-cuba-rallies-held-across-australia-to-denounce-us-military-strikes",
-      "source": "Guardian World",
-      "time": "08:19 UTC",
+      "title": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
+      "url": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "01:13 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Muslims in German town to lose prayer space after AfD resolution",
+      "url": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:56 UTC",
+      "country": "Germany",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘Keeps hope alive’: A year of seeking accountability for US foreign policy",
+      "url": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "00:45 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -1063,43 +1099,6 @@
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "UN Security Council members spar over US strike on Cuba, international law",
-      "url": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "19:15 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Israel joining UNICEF board despite killing over 20,000 children",
-      "url": "https://www.aljazeera.com/news/2026/12/29/israel-joining-unicef-board-despite-killing-over-20000-children?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "19:13 UTC",
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/29/us-envoy-likens-cuba-to-houthis-at-emergency-un-meeting?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "18:52 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
@@ -1310,7 +1309,7 @@
     {
       "name": "United States",
       "region": "Americas",
-      "count": 11,
+      "count": 10,
       "alert": true
     },
     {
@@ -1334,7 +1333,7 @@
     {
       "name": "Israel",
       "region": "Middle East",
-      "count": 4,
+      "count": 3,
       "alert": true
     },
     {
@@ -1350,6 +1349,12 @@
       "alert": false
     },
     {
+      "name": "Germany",
+      "region": "Europe",
+      "count": 2,
+      "alert": false
+    },
+    {
       "name": "Iran",
       "region": "Middle East",
       "count": 2,
@@ -1358,18 +1363,6 @@
     {
       "name": "Japan",
       "region": "Asia-Pacific",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Italy",
-      "region": "Europe",
-      "count": 1,
-      "alert": false
-    },
-    {
-      "name": "Germany",
-      "region": "Europe",
       "count": 1,
       "alert": false
     },
@@ -1674,10 +1667,6 @@
     },
     {
       "title": "M5 · southern Mid-Atlantic Ridge",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.7 · Southwest Indian Ridge",
       "severity": "MOD"
     }
   ],
