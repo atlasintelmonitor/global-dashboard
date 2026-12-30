@@ -1523,6 +1523,126 @@ def compute_threat(wire, gov_alerts, hazards, systems, doomsday,
     }
 
 
+# ---------------------------------------------------------------------------
+# Score history (30 days), carried inside feed.json itself.
+#
+# The workflow only commits feed.json, so history cannot live in a separate
+# file: each run reads the previous feed, carries its `history` array
+# forward, appends the current snapshot and prunes. Entries are compact
+# ({t, score, level, coverage, jets, tracked, top_frp}); jets/tracked/
+# top_frp are null when that source was unavailable, which also builds the
+# raw material for future seasonal baselines (jet counts, fire FRP).
+# ---------------------------------------------------------------------------
+
+HISTORY_MAX_DAYS = 30
+HISTORY_MAX_ENTRIES = 800
+HISTORY_MIN_GAP = timedelta(minutes=55)
+
+
+def _history_number(value, low, high, integer=False):
+    """Validated number in [low, high], else None. Bools are not numbers."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    if not math.isfinite(value) or value < low or value > high:
+        return None
+    return int(value) if integer else round(float(value), 1)
+
+
+def _history_time(raw):
+    if not isinstance(raw, str):
+        return None
+    try:
+        dt = datetime.fromisoformat(raw.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _level_for_score(score):
+    for threshold, number, _label in THREAT_LEVELS:
+        if score >= threshold:
+            return number
+    return 1
+
+
+def clean_history(raw, reference):
+    """Defensively validate carried-forward history; never raises.
+
+    Anything malformed is dropped entry-by-entry; a wholly corrupt or
+    missing history simply starts fresh. Result is sorted, deduped by
+    timestamp, pruned to the last HISTORY_MAX_DAYS and capped.
+    """
+    if not isinstance(raw, list):
+        return []
+    cutoff = reference - timedelta(days=HISTORY_MAX_DAYS)
+    by_time = {}
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        dt = _history_time(item.get("t"))
+        score = _history_number(item.get("score"), 0, 100)
+        if dt is None or score is None:
+            continue
+        if dt < cutoff or dt > reference + timedelta(hours=1):
+            continue
+        level = _history_number(item.get("level"), 1, 5, integer=True)
+        by_time[dt] = {
+            "t": dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "score": score,
+            "level": level if level is not None else _level_for_score(score),
+            "coverage": _history_number(item.get("coverage"), 0, 100, integer=True),
+            "jets": _history_number(item.get("jets"), 0, 100000, integer=True),
+            "tracked": _history_number(item.get("tracked"), 0, 100000, integer=True),
+            "top_frp": _history_number(item.get("top_frp"), 0, 10_000_000),
+        }
+    entries = [by_time[dt] for dt in sorted(by_time)]
+    return entries[-HISTORY_MAX_ENTRIES:]
+
+
+def update_history(previous, threat, generated_at, doomsday=None,
+                   aircraft_ok=False, fires=None):
+    """Carry history forward and append the current snapshot if due.
+
+    Appends only when a fresh threat score exists and at least
+    HISTORY_MIN_GAP has passed since the last entry, so the 30-minute
+    schedule yields roughly hourly points and manual reruns do not flood
+    the array. jets/tracked/top_frp are recorded only from fresh data;
+    stale fallbacks would poison future baselines, so they stay null.
+    """
+    reference = _parse_ref_time(generated_at)
+    history = clean_history((previous or {}).get("history"), reference)
+    if not threat or _history_number(threat.get("score"), 0, 100) is None:
+        return history
+    if history:
+        last = _history_time(history[-1]["t"])
+        if last is not None and reference - last < HISTORY_MIN_GAP:
+            return history
+    jets = tracked = None
+    if aircraft_ok and isinstance(doomsday, dict):
+        jets = _history_number(doomsday.get("business_jets"), 0, 100000, integer=True)
+        tracked = _history_number(doomsday.get("tracked_total"), 0, 100000, integer=True)
+    top_frp = None
+    if isinstance(fires, dict) and isinstance(fires.get("clusters"), list):
+        frps = [f for f in (_history_number(c.get("frp_sum"), 0, 10_000_000)
+                            for c in fires["clusters"] if isinstance(c, dict))
+                if f is not None]
+        top_frp = max(frps) if frps else 0.0
+    score = _history_number(threat.get("score"), 0, 100)
+    level = _history_number(threat.get("level_number"), 1, 5, integer=True)
+    history.append({
+        "t": reference.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "score": score,
+        "level": level if level is not None else _level_for_score(score),
+        "coverage": _history_number(threat.get("coverage_pct"), 0, 100, integer=True),
+        "jets": jets,
+        "tracked": tracked,
+        "top_frp": top_frp,
+    })
+    return history[-HISTORY_MAX_ENTRIES:]
+
+
 def build_briefs(wire):
     """Counts + top headlines per region from the current wire snapshot.
 
@@ -1629,11 +1749,20 @@ def main():
         },
         reference=generated_at,
     )
+    fresh_threat = threat
     if threat:
         threat_level = threat["level"]
     else:
         threat = previous.get("threat")
         threat_level = previous.get("threat_level") or doomsday["level"]
+
+    # Score history rides inside feed.json (the workflow commits nothing
+    # else). Only a fresh score is appended; a stale fallback threat must
+    # not masquerade as a new data point.
+    history = update_history(
+        previous, fresh_threat, generated_at,
+        doomsday=doomsday, aircraft_ok=mil_ok, fires=fires_raw,
+    )
 
     # Naval comes from the same wire snapshot: if the wire loaded and no
     # naval items matched, that is a real empty state, not a reason to
@@ -1650,6 +1779,7 @@ def main():
         "generated_at": generated_at,
         "threat_level": threat_level,
         "threat": threat,
+        "history": history,
         "markets": markets,
         "briefs": build_briefs(wire),
         "wire": wire,

@@ -265,6 +265,8 @@
     .near-chip.active button { border-color: var(--accent); color: var(--accent); }
     .near-msg { color: var(--warn); font-size: 0.8rem; margin-bottom: 8px; }
     .near-dist { font-weight: 700; white-space: nowrap; }
+    .history-chart { width: 100%; height: auto; display: block; }
+    .history-stats { font-size: 0.84rem; margin-top: 6px; overflow-wrap: anywhere; }
 
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -310,6 +312,14 @@
         <a href="./feed.json">feed.json</a>
         <div id="updatedMeta"></div>
       </div>
+    </section>
+
+    <section class="card" id="historyCard">
+      <h2 data-i18n="hist_title">Score History · 30 days</h2>
+      <div class="card-note" data-i18n="hist_note">Threat score trend — free, no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.</div>
+      <div id="historyChart"></div>
+      <div id="historyStats" class="history-stats"></div>
+      <div id="historyMeta" class="section-meta"></div>
     </section>
 
     <section class="grid-2">
@@ -526,6 +536,18 @@
         near_err_geo_unsupported: 'Ο browser δεν υποστηρίζει εντοπισμό τοποθεσίας.',
         near_err_invalid: 'Βάλε έγκυρες συντεταγμένες: πλάτος −90 έως 90, μήκος −180 έως 180.',
         near_err_full: 'Μέχρι 5 τοποθεσίες — διέγραψε μία για να προσθέσεις άλλη.',
+        hist_title: 'Ιστορικό Σκορ · 30 ημέρες',
+        hist_note: 'Τάση του σκορ απειλής — δωρεάν, χωρίς λογαριασμό. Οι εφαρμογές κινδύνων χρεώνουν για ιστορικό πέρα από λίγες ημέρες· εδώ οι 30 ημέρες είναι ανοιχτές.',
+        hist_empty: 'Το ιστορικό ξεκινά να χτίζεται από σήμερα — δωρεάν, χωρίς λογαριασμό. Το γράφημα θα εμφανιστεί μόλις υπάρξουν τουλάχιστον δύο μετρήσεις (περίπου κάθε ώρα).',
+        hist_stats: 'Τελευταίο {score}/100 · {delta} {vs} · ελάχιστο {min}, μέγιστο {max}, μέσος όρος {avg} · δεδομένα από {since} ({n} μετρήσεις).',
+        hist_vs_24h: 'σε σχέση με 24 ώρες πριν',
+        hist_vs_hours: 'σε σχέση με {h} ώρες πριν',
+        hist_vs_since: 'από την πρώτη μέτρηση ({when})',
+        hist_chart_label: 'Γράφημα σκορ απειλής: τελευταίο {score}/100, {delta} {vs}, ελάχιστο {min}, μέγιστο {max}, μέσος όρος {avg}, δεδομένα από {since}. Οι ζώνες δείχνουν τα επίπεδα 1–5 (όρια 20/40/60/80).',
+        hist_meta: 'Μία μέτρηση περίπου κάθε ώρα, κρατούνται 30 ημέρες. Κενά σημαίνουν ότι το feed δεν έτρεξε ή δεν υπήρχε φρέσκο σκορ.',
+        daily_trend_24h: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} σε σχέση με 24 ώρες πριν.',
+        daily_trend_hours: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} σε σχέση με {h} ώρες πριν.',
+        daily_trend_since: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} από την πρώτη μέτρηση ({when})· το ιστορικό ακόμα χτίζεται.',
         lang_switch: 'Switch to English'
       },
       en: {
@@ -611,6 +633,18 @@
         near_err_geo_unsupported: 'This browser does not support geolocation.',
         near_err_invalid: 'Enter valid coordinates: latitude −90 to 90, longitude −180 to 180.',
         near_err_full: 'Up to 5 locations — delete one to add another.',
+        hist_title: 'Score History · 30 days',
+        hist_note: 'Threat score trend — free, no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.',
+        hist_empty: 'History starts building from today — free, no account. The chart appears once at least two measurements exist (roughly one per hour).',
+        hist_stats: 'Latest {score}/100 · {delta} {vs} · min {min}, max {max}, average {avg} · data since {since} ({n} measurements).',
+        hist_vs_24h: 'vs 24h ago',
+        hist_vs_hours: 'vs {h}h ago',
+        hist_vs_since: 'since the first measurement ({when})',
+        hist_chart_label: 'Threat score chart: latest {score}/100, {delta} {vs}, min {min}, max {max}, average {avg}, data since {since}. Bands show levels 1–5 (thresholds 20/40/60/80).',
+        hist_meta: 'One measurement roughly every hour, kept for 30 days. Gaps mean the feed did not run or no fresh score existed.',
+        daily_trend_24h: 'Trend: last hourly score {score}, {delta} vs 24h ago.',
+        daily_trend_hours: 'Trend: last hourly score {score}, {delta} vs {h}h ago.',
+        daily_trend_since: 'Trend: last hourly score {score}, {delta} since the first measurement ({when}); history still building.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
@@ -618,7 +652,7 @@
     // No fabricated fallback values: if the feed cannot be loaded the
     // dashboard says so instead of showing invented prices/threat levels.
     const EMPTY_FEED = {
-      updated_at: '', threat_level: '', threat: null, markets: [], briefs: [], wire: [],
+      updated_at: '', threat_level: '', threat: null, history: [], markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
       hazards: [], fires: null, doomsday: {}, section_status: {}
     };
@@ -806,6 +840,108 @@
         : t().threat_basis_generic;
     }
 
+    // ---- Score history / trend (30 days, carried inside feed.json) ----
+    function historyPoints() {
+      const raw = Array.isArray(feedData.history) ? feedData.history : [];
+      const byTime = new Map();
+      for (const p of raw) {
+        if (!p || typeof p !== 'object') continue;
+        const d = new Date(p.t);
+        const score = Number(p.score);
+        if (isNaN(d) || !Number.isFinite(score) || score < 0 || score > 100) continue;
+        byTime.set(d.getTime(), { d, score });
+      }
+      return [...byTime.values()].sort((a, b) => a.d - b.d);
+    }
+
+    function fmtDelta(delta) {
+      const v = Math.round(delta * 10) / 10;
+      return (v > 0 ? '+' : '') + v.toFixed(1);
+    }
+
+    function trendInfo() {
+      const points = historyPoints();
+      if (points.length < 2) return null;
+      const latest = points[points.length - 1];
+      const first = points[0];
+      const spanH = (latest.d - first.d) / 3600000;
+      let ref, kind, ageH = null;
+      if (spanH >= 24) {
+        const target = latest.d.getTime() - 24 * 3600000;
+        ref = points.slice(0, -1).reduce((a, b) =>
+          Math.abs(b.d - target) < Math.abs(a.d - target) ? b : a);
+        ageH = Math.round((latest.d - ref.d) / 3600000);
+        kind = ageH >= 22 && ageH <= 26 ? '24h' : 'hours';
+      } else {
+        ref = first;
+        kind = 'since';
+      }
+      const scores = points.map((p) => p.score);
+      const when = first.d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+      const vs = kind === '24h' ? t().hist_vs_24h
+        : kind === 'hours' ? t().hist_vs_hours.replace('{h}', ageH)
+        : t().hist_vs_since.replace('{when}', when);
+      return {
+        points, latest, first, spanH, ref, kind, ageH, when, vs,
+        delta: latest.score - ref.score,
+        min: Math.min(...scores), max: Math.max(...scores),
+        avg: scores.reduce((a, b) => a + b, 0) / scores.length,
+      };
+    }
+
+    function renderHistory() {
+      const chartEl = document.getElementById('historyChart');
+      const statsEl = document.getElementById('historyStats');
+      const metaEl = document.getElementById('historyMeta');
+      if (!chartEl || !statsEl) return;
+      const info = trendInfo();
+      if (!info) {
+        chartEl.innerHTML = '';
+        statsEl.textContent = t().hist_empty;
+        if (metaEl) metaEl.textContent = '';
+        return;
+      }
+      const { points, latest, first } = info;
+      const W = 720, H = 170, padL = 34, padR = 26, padT = 10, padB = 22;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      let t0 = first.d.getTime(), t1 = latest.d.getTime();
+      if (t1 - t0 < 3600000) { t0 -= 1800000; t1 += 1800000; }
+      const x = (d) => padL + ((d.getTime() - t0) / (t1 - t0)) * iw;
+      const y = (s) => padT + (1 - s / 100) * ih;
+      const bands = [
+        [80, 100, 'var(--crit)', 0.16, 'L5'], [60, 80, 'var(--warn)', 0.16, 'L4'],
+        [40, 60, 'var(--warn)', 0.08, 'L3'], [20, 40, 'var(--accent)', 0.08, 'L2'],
+        [0, 20, 'var(--ok)', 0.08, 'L1'],
+      ].map(([lo, hi, fill, opacity, label]) =>
+        `<rect x="${padL}" y="${y(hi).toFixed(1)}" width="${iw}" height="${(y(lo) - y(hi)).toFixed(1)}" fill="${fill}" fill-opacity="${opacity}"></rect>` +
+        `<text x="${W - padR + 4}" y="${((y(lo) + y(hi)) / 2 + 3).toFixed(1)}" font-size="9" fill="var(--muted)">${label}</text>`).join('');
+      const grid = [0, 20, 40, 60, 80, 100].map((s) =>
+        `<line x1="${padL}" y1="${y(s).toFixed(1)}" x2="${padL + iw}" y2="${y(s).toFixed(1)}" stroke="var(--border)" stroke-width="0.5"></line>` +
+        `<text x="${padL - 4}" y="${(y(s) + 3).toFixed(1)}" font-size="9" text-anchor="end" fill="var(--muted)">${s}</text>`).join('');
+      const line = points.map((p) => `${x(p.d).toFixed(1)},${y(p.score).toFixed(1)}`).join(' ');
+      const xLabel = (d) => info.spanH < 48
+        ? d.toISOString().slice(5, 16).replace('T', ' ')
+        : d.toISOString().slice(0, 10);
+      const summary = t().hist_chart_label
+        .replace('{score}', latest.score).replace('{delta}', fmtDelta(info.delta))
+        .replace('{vs}', info.vs).replace('{min}', info.min).replace('{max}', info.max)
+        .replace('{avg}', info.avg.toFixed(1)).replace('{since}', info.when);
+      chartEl.innerHTML =
+        `<svg class="history-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(summary)}">` +
+        bands + grid +
+        `<polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"></polyline>` +
+        `<circle cx="${x(latest.d).toFixed(1)}" cy="${y(latest.score).toFixed(1)}" r="3.5" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.5"></circle>` +
+        `<text x="${padL}" y="${H - 6}" font-size="9" fill="var(--muted)">${esc(xLabel(first.d))}</text>` +
+        `<text x="${padL + iw}" y="${H - 6}" font-size="9" text-anchor="end" fill="var(--muted)">${esc(xLabel(latest.d))} UTC</text>` +
+        `</svg>`;
+      statsEl.textContent = t().hist_stats
+        .replace('{score}', latest.score).replace('{delta}', fmtDelta(info.delta))
+        .replace('{vs}', info.vs).replace('{min}', info.min).replace('{max}', info.max)
+        .replace('{avg}', info.avg.toFixed(1)).replace('{since}', info.when)
+        .replace('{n}', points.length);
+      if (metaEl) metaEl.textContent = t().hist_meta;
+    }
+
     // ---- Daily Brief (client-side, from the current snapshot) ----
     function truncate(text, max) {
       const s = String(text ?? '');
@@ -824,6 +960,16 @@
           const conf = t()['threat_conf_' + (threat.confidence || 'low')] || threat.confidence || '';
           lines.push(t().threat_coverage
             .replace('{n}', threat.coverage_pct).replace('{conf}', conf));
+        }
+        const trend = trendInfo();
+        if (trend && trend.spanH >= 0.9) {
+          const key = trend.kind === '24h' ? 'daily_trend_24h'
+            : trend.kind === 'hours' ? 'daily_trend_hours' : 'daily_trend_since';
+          lines.push(t()[key]
+            .replace('{score}', trend.latest.score)
+            .replace('{delta}', fmtDelta(trend.delta))
+            .replace('{h}', trend.ageH ?? '')
+            .replace('{when}', trend.when));
         }
         const drivers = (threat.drivers || []).slice(0, 3).map((d) => {
           const label = t()['threat_comp_' + d.component] || d.component;
@@ -1027,6 +1173,7 @@
 
     function renderFeed() {
       renderThreat();
+      renderHistory();
       renderBrief();
       renderNearMe();
 
