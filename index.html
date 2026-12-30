@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Atlas Intel Monitor</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="alternate" type="application/rss+xml" title="Atlas Intel Monitor Alerts" href="./rss.xml" />
   <style>
     :root {
       --bg: #0b0f14;
@@ -292,6 +293,7 @@
         <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
         <a href="./area.html" data-i18n="nav_area">MY AREA</a>
         <a href="./guides.html" data-i18n="nav_guides">GUIDES</a>
+        <a href="./rss.xml" data-i18n="nav_rss">RSS</a>
       </nav>
       <div class="controls">
         <button id="langBtn" type="button">EN / ΕΛ</button>
@@ -377,7 +379,7 @@
     <section class="card">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
       <div class="card-note" data-i18n="brief_note">
-        Άρθρα στο τρέχον στιγμιότυπο RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.
+        Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.
       </div>
       <div id="briefGrid" class="grid-4"></div>
       <div id="briefMeta" class="section-meta"></div>
@@ -491,8 +493,10 @@
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./guides.html" data-i18n="guides_title">Preparedness Guides</a>
       · <a href="./gear.html" data-i18n="gear_title">Gear</a>
+      · <a href="./rss.xml" data-i18n="rss_link">RSS alerts</a>
       · <a href="./doomsday.html">Doomsday credits</a>
     </span>
+    <span data-i18n="rss_note">Free alerts via RSS, no account. Only notable changes, not every update.</span>
   </footer>
 
   <script>
@@ -505,8 +509,8 @@
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές',
         mkt_note: 'Χρυσός, S&P 500, πετρέλαιο Brent και Bitcoin. Μεταβολή και ώρα όπου τα δίνει η πηγή.',
         brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)',
-        brief_note: 'Άρθρα στο τρέχον στιγμιότυπο RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.',
-        brief_prefix: 'Άρθρα στο στιγμιότυπο',
+        brief_note: 'Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.',
+        brief_prefix: 'Άρθρα ανά περιοχή',
         wire_title: 'Τελευταία άρθρα ειδήσεων',
         wire_note: 'Τίτλοι από διεθνή πρακτορεία, νεότερα πρώτα. Ώρες UTC.',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
@@ -629,7 +633,9 @@
         aq_near_label: 'Η τοποθεσία σου',
         aq_near_loading: 'Φόρτωση ποιότητας αέρα για την τοποθεσία σου…',
         aq_near_failed: 'Δεν ήταν δυνατή η φόρτωση ποιότητας αέρα για την τοποθεσία σου τώρα.',
-        nav_guides: 'ΟΔΗΓΟΙ',
+        nav_guides: 'ΟΔΗΓΟΙ', nav_rss: 'RSS',
+        rss_link: 'Ειδοποιήσεις RSS',
+        rss_note: 'Δωρεάν ειδοποιήσεις μέσω RSS, χωρίς λογαριασμό. Μόνο σημαντικές αλλαγές, όχι κάθε ενημέρωση.',
         guides_title: 'Οδηγοί Προετοιμασίας',
         guides_note: 'Ήρεμες, πρακτικές οδηγίες για σεισμό, πυρκαγιά, πλημμύρα, καύσωνα, διακοπή ρεύματος και κιτ 72 ωρών, δωρεάν, χωρίς λογαριασμό. Αυτού του είδους την καθοδήγηση οι πληρωμένες εφαρμογές την κλειδώνουν· εδώ είναι ανοιχτή, και εκτυπώνεται.',
         guides_link: 'Άνοιξε τους οδηγούς →',
@@ -650,8 +656,8 @@
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets Snapshot',
         mkt_note: 'Gold, S&P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.',
         brief_title: 'Country Brief (UK / US / EU / RU)',
-        brief_note: 'Articles in the current RSS snapshot per region, with newest headlines. EU excludes UK/RU.',
-        brief_prefix: 'Articles in snapshot',
+        brief_note: 'RSS articles by region, with the newest headlines. EU excludes UK/RU.',
+        brief_prefix: 'Articles by region',
         wire_title: 'Latest news articles',
         wire_note: 'Headlines from international agencies, newest first. Times in UTC.',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
@@ -774,7 +780,9 @@
         aq_near_label: 'Your location',
         aq_near_loading: 'Loading air quality for your location…',
         aq_near_failed: 'Could not load air quality for your location right now.',
-        nav_guides: 'GUIDES',
+        nav_guides: 'GUIDES', nav_rss: 'RSS',
+        rss_link: 'RSS alerts',
+        rss_note: 'Free alerts via RSS, no account. Only notable changes, not every update.',
         guides_title: 'Preparedness Guides',
         guides_note: 'Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.',
         guides_link: 'Open the guides →',

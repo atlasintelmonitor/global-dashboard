@@ -9,9 +9,12 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
+RSS_OUTPUT_FILE = "rss.xml"
+DASHBOARD_URL = "https://atlasintelmonitor.github.io/global-dashboard/index.html"
+RSS_URL = "https://atlasintelmonitor.github.io/global-dashboard/rss.xml"
 USER_AGENT = "Mozilla/5.0 (compatible; AtlasIntelMonitor/1.9)"
 CLOUDFLARE_API_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
 
@@ -2080,6 +2083,344 @@ def update_history(previous, threat, generated_at, doomsday=None,
     return history[-HISTORY_MAX_ENTRIES:]
 
 
+# ---------------------------------------------------------------------------
+# RSS alerts feed (alerts only, carried inside feed.json).
+#
+# The dashboard updates every 30 minutes, but subscribers should only hear
+# about notable changes. Items are carried in feed.json as `rss_items`, in
+# the same way as score history, and rss.xml is rendered from that list on
+# every run. GUIDs make repeated sightings of the same event harmless.
+# ---------------------------------------------------------------------------
+
+RSS_MAX_ITEMS = 50
+RSS_MAX_DAYS = 30
+RSS_LEVEL_NAMES = {
+    1: "Normal",
+    2: "Elevated",
+    3: "Guarded",
+    4: "High",
+    5: "Severe",
+}
+RSS_PHEIC_RE = re.compile(
+    r"\bPHEIC\b|public health emergency of international concern|"
+    r"pandemic (?:declaration|declared|emergency)|declares? (?:a )?pandemic",
+    re.I,
+)
+
+
+def _rss_text(value, limit):
+    if not isinstance(value, str):
+        return ""
+    return clean_html(value)[:limit].strip()
+
+
+def _rss_link(value):
+    if isinstance(value, str) and re.match(r"https?://", value.strip(), re.I):
+        return value.strip()[:1000]
+    return DASHBOARD_URL
+
+
+def _rss_datetime(value):
+    """Parse an RSS or ISO timestamp, returning an aware UTC datetime."""
+    if isinstance(value, datetime):
+        dt = value
+    elif isinstance(value, str) and value.strip():
+        text = value.strip()
+        try:
+            dt = parsedate_to_datetime(text)
+        except Exception:
+            try:
+                dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            except ValueError:
+                return None
+    else:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _rss_pubdate(value):
+    dt = _rss_datetime(value)
+    return format_datetime(dt, usegmt=True) if dt else ""
+
+
+def clean_rss_items(raw, reference):
+    """Validate carried RSS items. Malformed entries are dropped."""
+    if not isinstance(raw, list):
+        return []
+    cutoff = reference - timedelta(days=RSS_MAX_DAYS)
+    by_guid = {}
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        guid = _rss_text(item.get("guid"), 500)
+        title = _rss_text(item.get("title"), 300)
+        description = _rss_text(item.get("description"), 1000)
+        published = _rss_datetime(item.get("pubDate"))
+        if not guid or not title or published is None:
+            continue
+        if published < cutoff or published > reference + timedelta(hours=1):
+            continue
+        by_guid[guid] = {
+            "guid": guid,
+            "title": title,
+            "description": description,
+            "link": _rss_link(item.get("link")),
+            "pubDate": format_datetime(published, usegmt=True),
+            "_published": published,
+        }
+    items = sorted(by_guid.values(), key=lambda x: x["_published"], reverse=True)
+    for item in items:
+        item.pop("_published", None)
+    return items[:RSS_MAX_ITEMS]
+
+
+def _rss_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value) if math.isfinite(value) else None
+
+
+def _threat_level_number(threat, fallback_text=None):
+    if isinstance(threat, dict):
+        level = _rss_number(threat.get("level_number"))
+        if level is not None and 1 <= level <= 5:
+            return int(level)
+        fallback_text = threat.get("level") or fallback_text
+    if isinstance(fallback_text, str):
+        match = re.search(r"\bLEVEL\s*([1-5])\b", fallback_text, re.I)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _rss_bucket(reference, hours=6):
+    bucket_hour = (reference.hour // hours) * hours
+    return reference.replace(hour=bucket_hour, minute=0, second=0, microsecond=0)
+
+
+def update_rss_items(previous, generated_at, threat=None, hazards=None,
+                     gov_alerts=None, outbreaks=None, space_weather=None,
+                     air_quality=None):
+    """Carry RSS items forward and append only notable new events.
+
+    Only fresh section data should be passed in. Stale fallbacks are useful
+    on the dashboard, but they should not create fresh-looking alerts.
+    This function is defensive and returns a valid list even if one source
+    has an unexpected shape.
+    """
+    reference = _parse_ref_time(generated_at)
+    items = clean_rss_items((previous or {}).get("rss_items"), reference)
+    seen = {item["guid"] for item in items}
+    pub_date = format_datetime(reference, usegmt=True)
+
+    def add(guid, title, description, link=DASHBOARD_URL):
+        guid = _rss_text(guid, 500)
+        title = _rss_text(title, 300)
+        if not guid or not title or guid in seen:
+            return False
+        seen.add(guid)
+        items.append({
+            "guid": guid,
+            "title": title,
+            "description": _rss_text(description, 1000),
+            "link": _rss_link(link),
+            "pubDate": pub_date,
+        })
+        return True
+
+    try:
+        current_level = _threat_level_number(threat)
+        previous_level = _threat_level_number(
+            (previous or {}).get("threat"), (previous or {}).get("threat_level")
+        )
+        score = _rss_number(threat.get("score")) if isinstance(threat, dict) else None
+        level_changed = (
+            current_level is not None and previous_level is not None
+            and current_level != previous_level
+        )
+        if level_changed and score is not None:
+            direction = "risen" if current_level > previous_level else "fallen"
+            drivers = []
+            if isinstance(threat, dict):
+                for driver in threat.get("drivers") or []:
+                    if isinstance(driver, dict) and driver.get("title"):
+                        drivers.append(_rss_text(driver["title"], 180))
+                    if len(drivers) >= 2:
+                        break
+            detail = f" Main drivers: {'; '.join(drivers)}." if drivers else ""
+            add(
+                f"threat-level:{previous_level}-to-{current_level}:{reference.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+                f"World Threat Level {current_level} ({RSS_LEVEL_NAMES[current_level]}), score {score:g}/100",
+                f"The informal composite indicator has {direction} from Level "
+                f"{previous_level} to Level {current_level}. This is not an "
+                f"official warning.{detail}",
+            )
+        elif current_level is not None and current_level >= 4 and score is not None:
+            bucket = _rss_bucket(reference, 6)
+            add(
+                f"threat-level-high:{bucket.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+                f"World Threat Level remains {current_level} ({RSS_LEVEL_NAMES[current_level]}), score {score:g}/100",
+                "The informal composite indicator remains at a high level. "
+                "This is a periodic reminder, not an official warning.",
+            )
+    except Exception:
+        pass
+
+    try:
+        for quake in hazards or []:
+            if not isinstance(quake, dict):
+                continue
+            magnitude = _rss_number(quake.get("magnitude"))
+            if magnitude is None:
+                match = re.match(r"M(\d+(?:\.\d+)?)", quake.get("title") or "")
+                magnitude = float(match.group(1)) if match else None
+            if magnitude is None or magnitude < 6.5:
+                continue
+            url = _rss_link(quake.get("url"))
+            event_id = url.rstrip("/").rsplit("/", 1)[-1] if url != DASHBOARD_URL else ""
+            title = _rss_text(quake.get("title"), 240) or f"M{magnitude:g} earthquake"
+            add(
+                f"usgs-quake:{event_id or url}",
+                f"Earthquake reported: {title}",
+                "USGS reported a magnitude 6.5 or stronger earthquake. "
+                "Follow guidance from local authorities in the affected area.",
+                url,
+            )
+    except Exception:
+        pass
+
+    try:
+        for alert in gov_alerts or []:
+            if not isinstance(alert, dict):
+                continue
+            source = (alert.get("source") or "").strip().upper()
+            title = _rss_text(alert.get("title"), 300)
+            low = title.lower()
+            if source != "GDACS" or not (low.startswith("red ") or "red alert" in low):
+                continue
+            url = _rss_link(alert.get("url"))
+            add(
+                f"gdacs-red:{url}",
+                f"GDACS red alert: {title}",
+                "GDACS issued a red alert. Open the GDACS report and follow "
+                "guidance from local authorities in the affected area.",
+                url,
+            )
+    except Exception:
+        pass
+
+    try:
+        outbreak_items = []
+        if isinstance(outbreaks, dict):
+            outbreak_items = outbreaks.get("items") or []
+        elif isinstance(outbreaks, list):
+            outbreak_items = outbreaks
+        for item in outbreak_items:
+            if not isinstance(item, dict):
+                continue
+            published = _rss_datetime(item.get("published_at"))
+            if published is None or published < reference - timedelta(hours=48):
+                continue
+            if published > reference + timedelta(hours=1):
+                continue
+            text = f"{item.get('title') or ''} {item.get('summary') or ''}"
+            if not RSS_PHEIC_RE.search(text):
+                continue
+            title = _rss_text(item.get("title"), 260)
+            url = _rss_link(item.get("url"))
+            add(
+                f"who-pheic:{url}",
+                f"WHO health emergency notice: {title}",
+                "WHO published a notice referring to a public health "
+                "emergency or pandemic declaration. Follow guidance from "
+                "your local health authority.",
+                url,
+            )
+    except Exception:
+        pass
+
+    try:
+        if isinstance(space_weather, dict):
+            kp = _rss_number(space_weather.get("kp_current"))
+            g_scale = space_weather.get("g_scale")
+            g_value = _rss_number(g_scale.get("scale")) if isinstance(g_scale, dict) else _rss_number(g_scale)
+            if (kp is not None and kp >= 5) or (g_value is not None and g_value >= 2):
+                bucket = _rss_bucket(reference, 6)
+                readings = []
+                if kp is not None:
+                    readings.append(f"Kp {kp:g}")
+                if g_value is not None:
+                    readings.append(f"G{int(g_value)}")
+                add(
+                    f"space-weather:{bucket.strftime('%Y-%m-%dT%H:%M:%SZ')}",
+                    f"Geomagnetic storm conditions: {', '.join(readings)}",
+                    "NOAA SWPC reports geomagnetic storm conditions. Effects "
+                    "can include aurora at lower latitudes and some radio or "
+                    "navigation disruption.",
+                )
+    except Exception:
+        pass
+
+    try:
+        cities = air_quality.get("cities") if isinstance(air_quality, dict) else None
+        for city in cities or []:
+            if not isinstance(city, dict):
+                continue
+            aqi = _rss_number(city.get("us_aqi"))
+            name = _rss_text(city.get("name"), 80)
+            if aqi is None or aqi < 151 or not name:
+                continue
+            add(
+                f"air-quality:{name.lower()}:{reference.strftime('%Y-%m-%d')}",
+                f"Poor air quality in {name}: US AQI {aqi:g}",
+                "Open-Meteo modelled data puts air quality in the unhealthy "
+                "range. Consider limiting prolonged outdoor exertion and "
+                "check local measurements where available.",
+            )
+    except Exception:
+        pass
+
+    return clean_rss_items(items, reference)
+
+
+def render_rss_xml(items, generated_at):
+    """Render valid RSS 2.0 XML with an Atom self link."""
+    reference = _parse_ref_time(generated_at)
+    clean_items = clean_rss_items(items, reference)
+    ET.register_namespace("atom", "http://www.w3.org/2005/Atom")
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "Atlas Intel Monitor Alerts"
+    ET.SubElement(channel, "link").text = DASHBOARD_URL
+    ET.SubElement(channel, "description").text = (
+        "Free alerts for notable changes only. No account needed. "
+        "Atlas Intel Monitor is an informal indicator, not an official warning."
+    )
+    ET.SubElement(channel, "language").text = "en"
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(reference, usegmt=True)
+    ET.SubElement(
+        channel,
+        "{http://www.w3.org/2005/Atom}link",
+        {"href": RSS_URL, "rel": "self", "type": "application/rss+xml"},
+    )
+    for item in clean_items:
+        node = ET.SubElement(channel, "item")
+        ET.SubElement(node, "title").text = item["title"]
+        ET.SubElement(node, "link").text = item["link"]
+        ET.SubElement(node, "description").text = item["description"]
+        ET.SubElement(node, "guid", {"isPermaLink": "false"}).text = item["guid"]
+        ET.SubElement(node, "pubDate").text = item["pubDate"]
+    ET.indent(rss, space="  ")
+    return ET.tostring(rss, encoding="unicode", xml_declaration=True) + "\n"
+
+
+def write_rss_xml(items, generated_at, path=RSS_OUTPUT_FILE):
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(render_rss_xml(items, generated_at))
+
+
 def build_briefs(wire):
     """Counts + top headlines per region from the current wire snapshot.
 
@@ -2228,6 +2569,14 @@ def main():
         doomsday=doomsday, aircraft_ok=mil_ok, fires=fires_raw,
     )
 
+    # RSS subscribers get notable changes only. Fresh section objects are
+    # passed here so stale fallbacks do not look like new alerts.
+    rss_items = update_rss_items(
+        previous, generated_at, threat=fresh_threat, hazards=hazards_raw,
+        gov_alerts=gov_raw, outbreaks=outbreaks_raw,
+        space_weather=space_raw, air_quality=air_raw,
+    )
+
     # Naval comes from the same wire snapshot: if the wire loaded and no
     # naval items matched, that is a real empty state, not a reason to
     # resurrect an old headline as if it were current.
@@ -2244,6 +2593,7 @@ def main():
         "threat_level": threat_level,
         "threat": threat,
         "history": history,
+        "rss_items": rss_items,
         "markets": markets,
         "briefs": build_briefs(wire),
         "wire": wire,
@@ -2277,6 +2627,11 @@ def main():
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    try:
+        write_rss_xml(rss_items, generated_at)
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":
