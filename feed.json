@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 17:00 UTC",
-  "generated_at": "2026-12-30T17:00:07.354225Z",
+  "updated_at": "2026-12-30 17:05 UTC",
+  "generated_at": "2026-12-30T17:05:04.669816Z",
   "threat_level": "LEVEL 2 · ELEVATED",
   "threat": {
-    "score": 38.4,
+    "score": 35.6,
     "level_number": 2,
     "level": "LEVEL 2 · ELEVATED",
     "weights": {
@@ -17,8 +17,8 @@
       "news": {
         "weight": 30,
         "available": true,
-        "score": 50.9,
-        "contribution": 21.8,
+        "score": 50.7,
+        "contribution": 21.7,
         "drivers": [
           {
             "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
@@ -36,7 +36,7 @@
             "title": "Israel joining UNICEF board despite killing more than 20,000 children",
             "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
             "source": "Al Jazeera",
-            "points": 5.9
+            "points": 5.8
           }
         ],
         "stories_scored": 17
@@ -77,9 +77,21 @@
       "hazards": {
         "weight": 10,
         "available": true,
-        "score": 61.7,
-        "contribution": 8.8,
+        "score": 42.5,
+        "contribution": 6.1,
         "drivers": [
+          {
+            "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+            "magnitude": 6,
+            "points": 18.9
+          },
+          {
+            "title": "M5.1 · 88 km S of Lata, Solomon Islands",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay",
+            "magnitude": 5.1,
+            "points": 4.4
+          },
           {
             "title": "Active fires (NASA FIRMS): top cluster 5565.0 MW FRP, 439 detections at 8.319, 5.312",
             "url": "https://www.openstreetmap.org/?mlat=8.3190&mlon=5.3120#map=8/8.3190/5.3120",
@@ -88,24 +100,12 @@
             "detections": 439,
             "lat": 8.319,
             "lon": 5.312,
-            "points": 97.4
-          },
-          {
-            "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
-            "magnitude": 6,
-            "points": 19.0
-          },
-          {
-            "title": "M5.1 · 88 km S of Lata, Solomon Islands",
-            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay",
-            "magnitude": 5.1,
-            "points": 4.4
+            "points": 43.3
           }
         ],
-        "hazards_scored": 8,
-        "quake_score": 42.4,
-        "fire_score": 97.4,
+        "hazards_scored": 7,
+        "quake_score": 42.1,
+        "fire_score": 43.3,
         "fires_available": true,
         "strong_fire_clusters": 10
       },
@@ -128,8 +128,8 @@
     "drivers": [
       {
         "component": "news",
-        "contribution": 21.8,
-        "score": 50.9,
+        "contribution": 21.7,
+        "score": 50.7,
         "top": {
           "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
           "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
@@ -139,17 +139,13 @@
       },
       {
         "component": "hazards",
-        "contribution": 8.8,
-        "score": 61.7,
+        "contribution": 6.1,
+        "score": 42.5,
         "top": {
-          "title": "Active fires (NASA FIRMS): top cluster 5565.0 MW FRP, 439 detections at 8.319, 5.312",
-          "url": "https://www.openstreetmap.org/?mlat=8.3190&mlon=5.3120#map=8/8.3190/5.3120",
-          "source": "NASA FIRMS",
-          "frp_sum": 5565.0,
-          "detections": 439,
-          "lat": 8.319,
-          "lon": 5.312,
-          "points": 97.4
+          "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+          "magnitude": 6,
+          "points": 18.9
         }
       },
       {
@@ -187,7 +183,7 @@
       "note": "Calendar adjustment only (Christmas/New Year travel dampening); no historical jet-count baseline exists yet."
     },
     "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards (10%: earthquakes 65% + NASA FIRMS active fires 35% when available) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
-    "generated_at": "2026-12-30T17:00:07.354225Z"
+    "generated_at": "2026-12-30T17:05:04.669816Z"
   },
   "markets": [
     {
@@ -199,10 +195,10 @@
     },
     {
       "label": "S&P 500",
-      "value": "7,348.38",
+      "value": "7,346.27",
       "source": "Yahoo Finance",
-      "change_pct": -0.61,
-      "as_of": "2026-12-30T17:00:07Z"
+      "change_pct": -0.64,
+      "as_of": "2026-12-30T17:05:05Z"
     },
     {
       "label": "OIL · BRENT",
@@ -213,11 +209,11 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$48,661",
+      "value": "$48,575",
       "source": "CoinGecko",
-      "change_pct": 1.01,
+      "change_pct": 0.89,
       "change_basis": "24h",
-      "as_of": "2026-12-30T16:59:35Z"
+      "as_of": "2026-12-30T17:04:23Z"
     }
   ],
   "briefs": [
@@ -1857,112 +1853,112 @@
       "name": "Cloudflare",
       "status": "degraded",
       "url": "https://www.cloudflarestatus.com",
-      "checked_at": "2026-12-30T17:00:12.002638Z",
+      "checked_at": "2026-12-30T17:05:09.777170Z",
       "detail": "Partially Degraded Service"
     },
     {
       "name": "GitHub",
       "status": "operational",
       "url": "https://www.githubstatus.com",
-      "checked_at": "2026-12-30T17:00:12.420528Z",
+      "checked_at": "2026-12-30T17:05:10.129129Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "OpenAI",
       "status": "operational",
       "url": "https://status.openai.com",
-      "checked_at": "2026-12-30T17:00:12.719772Z",
+      "checked_at": "2026-12-30T17:05:10.403033Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Discord",
       "status": "operational",
       "url": "https://discordstatus.com",
-      "checked_at": "2026-12-30T17:00:13.948067Z",
+      "checked_at": "2026-12-30T17:05:10.813488Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Reddit",
       "status": "operational",
       "url": "https://www.redditstatus.com",
-      "checked_at": "2026-12-30T17:00:15.197132Z",
+      "checked_at": "2026-12-30T17:05:11.209687Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "DigitalOcean",
       "status": "operational",
       "url": "https://status.digitalocean.com",
-      "checked_at": "2026-12-30T17:00:15.332401Z",
+      "checked_at": "2026-12-30T17:05:11.429862Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Atlassian",
       "status": "operational",
       "url": "https://status.atlassian.com",
-      "checked_at": "2026-12-30T17:00:15.748877Z",
+      "checked_at": "2026-12-30T17:05:11.809268Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Zoom",
       "status": "operational",
       "url": "https://status.zoom.us",
-      "checked_at": "2026-12-30T17:00:16.956670Z",
+      "checked_at": "2026-12-30T17:05:12.416056Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Vercel",
       "status": "operational",
       "url": "https://www.vercel-status.com",
-      "checked_at": "2026-12-30T17:00:17.418217Z",
+      "checked_at": "2026-12-30T17:05:12.795825Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Microsoft 365",
       "status": "operational",
       "url": "https://status.cloud.microsoft/",
-      "checked_at": "2026-12-30T17:00:17.557612Z",
+      "checked_at": "2026-12-30T17:05:12.925615Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Microsoft Azure",
       "status": "operational",
       "url": "https://azure.status.microsoft/",
-      "checked_at": "2026-12-30T17:00:17.861246Z",
+      "checked_at": "2026-12-30T17:05:13.206516Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Meta",
       "status": "operational",
       "url": "https://metastatus.com/",
-      "checked_at": "2026-12-30T17:00:18.083563Z",
+      "checked_at": "2026-12-30T17:05:13.280019Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Google Workspace",
       "status": "operational",
       "url": "https://www.google.com/appsstatus/dashboard/",
-      "checked_at": "2026-12-30T17:00:18.134446Z",
+      "checked_at": "2026-12-30T17:05:13.324329Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "AWS",
       "status": "operational",
       "url": "https://health.aws.amazon.com/health/status",
-      "checked_at": "2026-12-30T17:00:18.340676Z",
+      "checked_at": "2026-12-30T17:05:13.534681Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "USGS Quakes",
       "status": "operational",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
-      "checked_at": "2026-12-30T17:00:18.415058Z",
+      "checked_at": "2026-12-30T17:05:13.562606Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "ADSB.fi",
       "status": "operational",
       "url": "https://opendata.adsb.fi/api/v2/mil",
-      "checked_at": "2026-12-30T17:00:18.643059Z",
+      "checked_at": "2026-12-30T17:05:13.968356Z",
       "detail": "HTTP reachability check only"
     }
   ],
@@ -2282,15 +2278,6 @@
       "magnitude": 4.9,
       "published_at": "2026-12-29T23:12:44.433000Z",
       "depth_km": 10.0
-    },
-    {
-      "title": "M5 · 103 km W of Lata, Solomon Islands",
-      "severity": "MOD",
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u983",
-      "magnitude": 5,
-      "published_at": "2026-12-29T17:01:53.715000Z",
-      "depth_km": 77.2
     }
   ],
   "fires": {
@@ -2393,7 +2380,7 @@
         "map_url": "https://www.openstreetmap.org/?mlat=26.3980&mlon=95.0480#map=8/26.3980/95.0480"
       }
     ],
-    "generated_at": "2026-12-30T17:00:11.839232Z"
+    "generated_at": "2026-12-30T17:05:09.624413Z"
   },
   "doomsday": {
     "level": "LEVEL 3 · GUARDED",
@@ -2989,39 +2976,39 @@
   },
   "section_status": {
     "wire": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "markets": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "systems": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "radiation": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "military": {
-      "as_of": "2026-12-30T16:38:49.967265Z",
+      "as_of": "2026-12-30T17:00:07.354225Z",
       "stale": true
     },
     "naval": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "gov_alerts": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "hazards": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     },
     "fires": {
-      "as_of": "2026-12-30T17:00:07.354225Z",
+      "as_of": "2026-12-30T17:05:04.669816Z",
       "stale": false
     }
   }
