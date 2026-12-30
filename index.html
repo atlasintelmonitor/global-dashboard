@@ -307,11 +307,13 @@
       <div>
         <h2 class="meta" style="margin:0;font-size:0.8rem;" data-i18n="threat_label">WORLD THREAT LEVEL</h2>
         <div id="threatText" style="font-size:1.1rem;font-weight:700;">—</div>
+        <div id="threatPlain" class="threat-note"></div>
         <div id="threatNote" class="threat-note"></div>
         <details id="threatDetails" class="threat-details" hidden>
           <summary id="threatSummary"></summary>
           <div id="threatBreakdown"></div>
         </details>
+        <div id="threatExplain"></div>
       </div>
       <div class="meta" style="text-align:right;">
         <a href="./feed.json">feed.json</a>
@@ -323,7 +325,9 @@
       <h2 data-i18n="hist_title">Score History · 30 days</h2>
       <div class="card-note" data-i18n="hist_note">Threat score trend, free and with no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.</div>
       <div id="historyChart"></div>
+      <div id="historyPlain" class="card-note"></div>
       <div id="historyStats" class="history-stats"></div>
+      <div id="historyExplain"></div>
       <div id="historyMeta" class="section-meta"></div>
     </section>
 
@@ -372,7 +376,9 @@
     <section class="card">
       <h2 data-i18n="mkt_title">Markets Snapshot</h2>
       <div class="card-note" data-i18n="mkt_note">Gold, S&amp;P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.</div>
+      <div id="mktPlain" class="card-note"></div>
       <div id="mktGrid" class="grid-4"></div>
+      <div id="mktExplain"></div>
       <div id="mktMeta" class="section-meta"></div>
     </section>
 
@@ -381,7 +387,9 @@
       <div class="card-note" data-i18n="brief_note">
         Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.
       </div>
+      <div id="briefPlain" class="card-note"></div>
       <div id="briefGrid" class="grid-4"></div>
+      <div id="briefExplain"></div>
       <div id="briefMeta" class="section-meta"></div>
     </section>
 
@@ -395,25 +403,33 @@
         <div class="card-note" data-i18n="wire_note">
           Ζωντανή ροή τίτλων άρθρων από διεθνή πρακτορεία.
         </div>
+        <div id="wirePlain" class="card-note"></div>
         <div id="wireList" class="wire-list"></div>
+        <div id="wireExplain"></div>
         <div id="wireMeta" class="section-meta"></div>
       </div>
         <div class="card">
           <h2 data-i18n="gov_title">Government Alerts</h2>
+          <div id="govPlain" class="card-note"></div>
           <div id="govList"></div>
+          <div id="govExplain"></div>
           <div id="govMeta" class="section-meta"></div>
         </div>
         <div class="card">
           <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
           <div class="card-note" data-i18n="haz_note">USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.</div>
+          <div id="hazPlain" class="card-note"></div>
           <div id="hazList"></div>
+          <div id="hazExplain"></div>
           <div id="hazMeta" class="section-meta"></div>
         </div>
         <div class="card">
           <h2 data-i18n="fire_title">Active Fires · NASA FIRMS</h2>
           <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass. Place names from OpenStreetMap contributors via Nominatim.</div>
           <div id="fireSummary" class="meta" style="margin-bottom:6px;"></div>
+          <div id="firePlain" class="card-note"></div>
           <div id="fireList"></div>
+          <div id="fireExplain"></div>
           <div id="fireMeta" class="section-meta"></div>
         </div>
       </div>
@@ -421,7 +437,9 @@
       <div style="display:grid;gap:14px;align-content:start;">
         <div class="card">
           <h2 data-i18n="sys_title">Critical Systems Watch</h2>
+          <div id="sysPlain" class="card-note"></div>
           <div id="sysList"></div>
+          <div id="sysExplain"></div>
           <div id="sysMeta" class="section-meta"></div>
         </div>
         <div class="card">
@@ -429,7 +447,9 @@
           <div class="card-note" data-i18n="rad_note">
             Τυπικά επίπεδα ακτινοβολίας περιβάλλοντος είναι περίπου 50-150 nSv/h και διαφέρουν ανάλογα με τη γεωλογία. Εμφανίζονται μόνο μετρήσεις των τελευταίων 48 ωρών. Η Αθήνα και το Λονδίνο προέρχονται από crowdsourced αισθητήρες Safecast, το Βερολίνο και το Παρίσι από επίσημα δίκτυα. Δεν είναι κρίση ασφάλειας. Για οδηγίες, ακολούθησε τις επίσημες αρχές.
           </div>
+          <div id="radPlain" class="card-note"></div>
           <div id="radList"></div>
+          <div id="radExplain"></div>
           <div id="radMeta" class="section-meta"></div>
         </div>
         <div class="card">
@@ -464,7 +484,9 @@
           <div class="card-note" data-i18n="mil_note">
             Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).
           </div>
+          <div id="milPlain" class="card-note"></div>
           <div id="milList"></div>
+          <div id="milExplain"></div>
           <div class="meta" style="margin-top:8px;">
             <span data-i18n="mil_source">Πηγή: adsb.fi ·</span>
             <a href="./doomsday.html" data-i18n="mil_more">Αναλυτικό Doomsday snapshot →</a>
@@ -472,7 +494,9 @@
         </div>
         <div class="card">
           <h2 data-i18n="naval_title">Naval Watch</h2>
+          <div id="navalPlain" class="card-note"></div>
           <div id="navalList"></div>
+          <div id="navalExplain"></div>
           <div id="navalMeta" class="section-meta"></div>
         </div>
         </div>
@@ -675,6 +699,98 @@
         ob_title: 'Επιδημίες & Εξάρσεις · WHO',
         ob_note: 'Επίσημες ανακοινώσεις εξάρσεων από τον WHO, δωρεάν, χωρίς λογαριασμό. Οι περισσότερες εξάρσεις είναι τοπικές και παρακολουθούνται από τις υγειονομικές αρχές· η αναφορά εδώ είναι ενημέρωση, όχι προειδοποίηση για την περιοχή σου.',
         ob_unavailable: 'Τα δεδομένα εξάρσεων δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
+        explain_title: "Τι σημαίνουν αυτοί οι αριθμοί;",
+        threat_plain_1: "Με απλά λόγια: το σκορ {score}/100 δείχνει μια σχετικά ήσυχη παγκόσμια εικόνα στα δημόσια δεδομένα που παρακολουθούμε. Δεν χρειάζεται καμία ενέργεια από εσένα.",
+        threat_plain_2: "Με απλά λόγια: το σκορ {score}/100 είναι ανεβασμένο, κυρίως επειδή υπάρχουν σημαντικές ειδήσεις ή δραστηριότητα στα δεδομένα. Δεν είναι προειδοποίηση για την περιοχή σου.",
+        threat_plain_3: "Με απλά λόγια: το σκορ {score}/100 δείχνει αυξημένη ένταση σε αρκετές πηγές ταυτόχρονα. Αξίζει να δεις ποιοι παράγοντες το ανεβάζουν, χωρίς πανικό.",
+        threat_plain_4: "Με απλά λόγια: το σκορ {score}/100 είναι υψηλό, επειδή πολλές πηγές δείχνουν σοβαρά γεγονότα ταυτόχρονα. Για οδηγίες ισχύουν μόνο οι επίσημες αρχές.",
+        threat_plain_5: "Με απλά λόγια: το σκορ {score}/100 είναι εξαιρετικά υψηλό και θα απαιτούσε πολύ σοβαρά γεγονότα σε πολλές πηγές ταυτόχρονα. Για οδηγίες ισχύουν μόνο οι επίσημες αρχές.",
+        threat_plain_legacy: "Με απλά λόγια: αυτό είναι ένας άτυπος δείκτης από δημόσια δεδομένα, όχι επίσημη προειδοποίηση και όχι πρόβλεψη για το τι θα συμβεί.",
+        threat_ex_score: "Το σκορ πάει από 0 έως 100. Δεν είναι ποσοστό πιθανότητας και δεν σημαίνει ότι κάτι κακό είναι σίγουρο. Συνοψίζει πόσο έντονα είναι τα σήματα από ειδήσεις, αεροσκάφη, επίσημες ειδοποιήσεις, σεισμούς και πυρκαγιές, και κρίσιμα συστήματα.",
+        threat_ex_levels: "Τα επίπεδα είναι: κάτω από 20 επίπεδο 1, 20 έως 39 επίπεδο 2, 40 έως 59 επίπεδο 3, 60 έως 79 επίπεδο 4 και 80 έως 100 επίπεδο 5. Το επίπεδο 5 είναι σχεδιασμένο να είναι σπάνιο.",
+        threat_ex_normal: "Δεν υπάρχει ένα μαγικό φυσιολογικό νούμερο. Μια ήσυχη μέρα τείνει χαμηλά, ενώ μεγάλες ειδήσεις μπορούν να ανεβάσουν το σκορ ακόμη κι αν δεν υπάρχει κίνδυνος κοντά σου. Το ιστορικό 30 ημερών βοηθά να βλέπεις αν σήμερα είναι ασυνήθιστο.",
+        threat_ex_drivers: "Οι μπάρες δείχνουν κάθε κομμάτι χωριστά. Το + δίπλα σε έναν παράγοντα είναι οι πόντοι που πρόσθεσε στο σύνολο. Αν λείπει μια πηγή, εξαιρείται αντί να μετρά ως μηδέν.",
+        threat_ex_official: "Αυτός είναι δικός μας σύνθετος δείκτης για ενημέρωση. Δεν αντικαθιστά κυβερνήσεις, πολιτική προστασία, μετεωρολογικές υπηρεσίες ή τοπικές αρχές.",
+        hist_plain: "Με απλά λόγια: η γραμμή δείχνει αν ο σύνθετος δείκτης ανεβαίνει ή κατεβαίνει με τον χρόνο. Μικρές κινήσεις είναι συνηθισμένες όταν αλλάζουν οι ειδήσεις.",
+        hist_ex_score: "Κάθε σημείο είναι το σκορ απειλής 0 έως 100 εκείνη την ώρα, περίπου μία μέτρηση κάθε ώρα. Δεν είναι θερμοκρασία, πιθανότητα ή επίσημο επίπεδο συναγερμού.",
+        hist_ex_bands: "Οι χρωματιστές ζώνες είναι τα επίπεδα 1 έως 5. Τα όρια είναι 20, 40, 60 και 80. Η γραμμή μπορεί να αλλάξει ζώνη απλώς επειδή πέρασε ένα όριο κατά λίγους πόντους.",
+        hist_ex_change: "Η μεταβολή μετράται σε πόντους, όχι σε ποσοστό. Για παράδειγμα, από 30 σε 33 είναι +3 πόντοι. Κοίτα και τους παράγοντες στο banner για να δεις γιατί άλλαξε.",
+        hist_ex_gaps: "Κενά ή επίπεδη γραμμή μπορεί να σημαίνουν ότι το feed δεν έτρεξε, έλειπε μια πηγή ή το σκορ έμεινε παρόμοιο. Δεν σημαίνουν απαραίτητα ότι δεν συνέβη τίποτα στον κόσμο.",
+        mkt_plain_move: "Με απλά λόγια: η μεγαλύτερη κίνηση εδώ είναι {label}, {dir} {pct}%. Μικρές ημερήσιες κινήσεις είναι συνηθισμένες και από μόνες τους δεν σημαίνουν κρίση.",
+        mkt_plain_none: "Με απλά λόγια: αυτό είναι ένα στιγμιότυπο τιμών για πλαίσιο, όχι συμβουλή αγοράς ή πώλησης.",
+        mkt_up: "πάνω",
+        mkt_down: "κάτω",
+        mkt_ex_sp: "S&P 500: δείκτης μετοχών 500 μεγάλων εταιρειών στις ΗΠΑ. Ο αριθμός είναι μονάδες δείκτη, όχι δολάρια. Η ποσοστιαία μεταβολή δείχνει πόσο κινήθηκε.",
+        mkt_ex_gold_oil: "Χρυσός και Brent: τιμές αγοράς, συνήθως δολάρια ανά ουγγιά για τον χρυσό και ανά βαρέλι για το πετρέλαιο Brent. Μπορούν να κινηθούν από ζήτηση, δολάριο, προσφορά και ειδήσεις.",
+        mkt_ex_btc: "Bitcoin: τιμή ενός κρυπτονομίσματος σε δολάρια. Κινείται συχνά πολύ περισσότερο από μετοχές, χρυσό ή πετρέλαιο μέσα σε μία μέρα.",
+        mkt_ex_advice: "Οι αγορές αντιδρούν γρήγορα και μερικές φορές υπερβολικά. Αυτό το panel δίνει πλαίσιο για τις ειδήσεις, δεν προβλέπει τιμές και δεν είναι οικονομική συμβουλή.",
+        brief_plain: "Με απλά λόγια: βρέθηκαν {n} άρθρα σε αυτές τις περιοχές στο τρέχον στιγμιότυπο. Περισσότερα άρθρα σημαίνουν περισσότερη κάλυψη, όχι απαραίτητα μεγαλύτερο κίνδυνο.",
+        brief_ex_count: "Ο αριθμός είναι άρθρα RSS που ταιριάζουν στην περιοχή, όχι γεγονότα, θύματα ή επίπεδο κινδύνου. Μία μεγάλη είδηση μπορεί να γραφτεί από πολλές πηγές.",
+        brief_ex_region: "UK είναι Ηνωμένο Βασίλειο, US ΗΠΑ, EU Ευρώπη χωρίς UK και RU, και RU Ρωσία. Η ταξινόμηση γίνεται από την πηγή και λέξεις στον τίτλο, οπότε μπορεί να κάνει λάθη.",
+        brief_ex_headlines: "Οι τίτλοι είναι οι νεότεροι που βρέθηκαν για κάθε περιοχή. Άνοιξε το άρθρο για πλαίσιο, γιατί ένας τίτλος μόνος του μπορεί να παραπλανήσει.",
+        wire_plain: "Με απλά λόγια: υπάρχουν {n} πρόσφατοι τίτλοι από διεθνείς πηγές. Είναι ροή ειδήσεων, όχι λίστα επιβεβαιωμένων κινδύνων.",
+        wire_ex_source: "Κάθε γραμμή δείχνει πηγή και ώρα UTC. Νεότερο δεν σημαίνει πάντα σημαντικότερο, και η ίδια ιστορία μπορεί να εμφανιστεί από πολλές πηγές.",
+        wire_ex_headline: "Ο τίτλος είναι περίληψη του μέσου, όχι πλήρης αναφορά. Για σοβαρά γεγονότα, έλεγξε το άρθρο και επίσημες πηγές.",
+        wire_ex_selection: "Οι πηγές και οι λέξεις αναζήτησης επηρεάζουν τι εμφανίζεται. Αν λείπει μια ιστορία εδώ, δεν σημαίνει ότι δεν συνέβη.",
+        gov_plain: "Με απλά λόγια: υπάρχουν {n} επίσημες ή θεσμικές ειδοποιήσεις στο στιγμιότυπο. Οι περισσότερες αφορούν συγκεκριμένες περιοχές ή θέματα, όχι όλο τον κόσμο.",
+        gov_plain_none: "Με απλά λόγια: δεν υπάρχουν κυβερνητικές ειδοποιήσεις σε αυτό το στιγμιότυπο. Αυτό δεν εγγυάται ότι δεν υπάρχει τοπικός κίνδυνος.",
+        gov_ex_sources: "GDACS παρακολουθεί φυσικές καταστροφές, CISA κυβερνοασφάλεια στις ΗΠΑ, MARAD ναυτιλία, NWS καιρό στις ΗΠΑ και Cloudflare Radar διακοπές διαδικτύου.",
+        gov_ex_colors: "Στο GDACS, πράσινο συνήθως σημαίνει περιορισμένες αναμενόμενες επιπτώσεις, πορτοκαλί μεγαλύτερες και κόκκινο σοβαρές. Διάβασε πάντα την περιοχή και την ημερομηνία στον τίτλο.",
+        gov_ex_local: "Μια ειδοποίηση για άλλη χώρα ή για λογισμικό δεν σημαίνει κίνδυνο για εσένα. Για τοπικές οδηγίες, ακολούθησε τις αρχές της περιοχής σου.",
+        haz_plain: "Με απλά λόγια: ο ισχυρότερος σεισμός εδώ είναι M{mag}. Το μέγεθος μόνο του δεν λέει πόσο κουνήθηκε ένα συγκεκριμένο μέρος.",
+        haz_plain_none: "Με απλά λόγια: δεν υπάρχουν σεισμοί M4.5 και πάνω σε αυτό το στιγμιότυπο. Μικρότεροι σεισμοί συμβαίνουν συνεχώς και δεν εμφανίζονται όλοι εδώ.",
+        haz_ex_mag: "Το μέγεθος είναι λογαριθμικό. Κάθε ολόκληρος αριθμός, για παράδειγμα από M5 σε M6, σημαίνει περίπου 32 φορές περισσότερη ενέργεια. Ένας M6 δεν είναι απλώς λίγο ισχυρότερος από έναν M5.",
+        haz_ex_practical: "Πρακτικά: M4 μπορεί να γίνει αισθητός κοντά στο επίκεντρο, M6 μπορεί να προκαλέσει ζημιές κοντά, και M7 και πάνω είναι μεγάλος σεισμός. Το αποτέλεσμα εξαρτάται πολύ από απόσταση, βάθος, έδαφος και κτίρια.",
+        haz_ex_depth: "Βάθος είναι πόσο κάτω από την επιφάνεια ξεκίνησε ο σεισμός. Ρηχός σεισμός κοντά σε πόλη συνήθως κουνά περισσότερο από βαθύ σεισμό ίδιου μεγέθους.",
+        haz_ex_labels: "MOD σημαίνει μέτριος σε αυτό το panel, M4.5 έως 5.9. HIGH σημαίνει M6.0 και πάνω. Αυτές είναι δικές μας ετικέτες ταξινόμησης, όχι επίσημη προειδοποίηση.",
+        fire_plain: "Με απλά λόγια: η ισχυρότερη συστάδα θερμότητας που είδε ο δορυφόρος είναι {frp} MW FRP. Αυτό δεν σημαίνει απαραίτητα μία τεράστια δασική πυρκαγιά.",
+        fire_plain_none: "Με απλά λόγια: δεν υπάρχουν ισχυρές συστάδες θερμότητας σε αυτό το στιγμιότυπο, ή τα δεδομένα πυρκαγιών δεν είναι διαθέσιμα.",
+        fire_ex_frp: "FRP σημαίνει Fire Radiative Power, η θερμική ενέργεια που μετρά ο δορυφόρος, σε megawatt. Μεγαλύτερο FRP σημαίνει ισχυρότερο θερμικό σήμα, όχι άμεσα έκταση καμένης γης.",
+        fire_ex_detections: "Ανίχνευση δεν είναι το ίδιο με πυρκαγιά. Ένας δορυφόρος μπορεί να δει πολλά θερμά σημεία στην ίδια φωτιά, και δύο δορυφόροι μπορεί να δουν την ίδια περιοχή.",
+        fire_ex_cluster: "Συστάδα είναι γειτονικές ανιχνεύσεις ομαδοποιημένες σε ένα κελί χάρτη. Βοηθά να βλέπουμε πού συγκεντρώνεται η θερμότητα, αλλά δεν είναι το περίγραμμα μιας φωτιάς.",
+        fire_ex_africa: "Σε εποχές καύσης, αγροτικές καύσεις και πυρκαγιές σαβάνας στην Αφρική μπορούν να δώσουν τεράστιους αριθμούς κάθε χρόνο. Είναι πραγματική θερμότητα, αλλά συχνά εποχική και αναμενόμενη, όχι έκτακτη είδηση από μόνη της.",
+        fire_ex_other: "Ο δορυφόρος βλέπει και καύσεις αγρών, gas flares και ηφαίστεια. Υπάρχει καθυστέρηση περίπου 3 ωρών, οπότε αυτό δεν είναι ζωντανός χάρτης πυρόσβεσης.",
+        sys_plain_bad: "Με απλά λόγια: {n} από {total} παρακολουθούμενες υπηρεσίες αναφέρουν πρόβλημα. Αυτό μπορεί να σημαίνει αργή ή μερική λειτουργία, όχι απαραίτητα πλήρη διακοπή παντού.",
+        sys_plain_ok: "Με απλά λόγια: καμία από τις {total} παρακολουθούμενες υπηρεσίες δεν αναφέρει επιβεβαιωμένο πρόβλημα τώρα.",
+        sys_plain_unknown: "Με απλά λόγια: δεν υπάρχει επιβεβαιωμένο πρόβλημα, αλλά {n} έλεγχοι δεν έδωσαν καθαρή απάντηση.",
+        sys_ex_status: "Operational σημαίνει κανονική λειτουργία. Degraded σημαίνει ότι η υπηρεσία δουλεύει μερικώς, αργά ή με σφάλματα. Down σημαίνει ότι η ίδια η υπηρεσία αναφέρει μεγάλη διακοπή.",
+        sys_ex_http: "Μόνο έλεγχος HTTP σημαίνει ότι απλώς ελέγξαμε αν απαντά μια ιστοσελίδα. Αν δεν απαντήσει, μπορεί να φταίει το δίκτυο ή η προστασία της σελίδας, όχι απαραίτητα η υπηρεσία.",
+        sys_ex_unknown: "Unknown σημαίνει ότι δεν πήραμε αξιόπιστη κατάσταση. Δεν το μετράμε ως διακοπή, γιατί αυτό θα φούσκωνε τον δείκτη χωρίς απόδειξη.",
+        sys_ex_impact: "Αυτές οι υπηρεσίες στηρίζουν επικοινωνίες, cloud, πληρωμές ή λογισμικό. Ένα πρόβλημα μπορεί να σε επηρεάσει ακόμη κι αν ο υπολογιστής και η σύνδεσή σου είναι εντάξει.",
+        rad_plain_typical: "Με απλά λόγια: οι φρέσκες τιμές εδώ είναι μέσα ή κοντά στο συνηθισμένο υπόβαθρο 50 έως 150 nSv/h. Αυτό είναι φυσιολογική ακτινοβολία περιβάλλοντος, όχι είδηση από μόνη της.",
+        rad_plain_high: "Με απλά λόγια: τουλάχιστον μία φρέσκια τιμή είναι πάνω από το τυπικό εύρος που δείχνουμε. Έλεγξε πηγή και ώρα, και για οδηγίες ακολούθησε μόνο επίσημες αρχές.",
+        rad_plain_none: "Με απλά λόγια: δεν έχουμε αρκετά φρέσκια μέτρηση για να δείξουμε αξιόπιστο αριθμό τώρα. Προτιμάμε κενό από παλιά τιμή που φαίνεται τρέχουσα.",
+        rad_ex_unit: "nSv/h σημαίνει νανοσίβερτ ανά ώρα, ο ρυθμός δόσης ακτινοβολίας εκείνη τη στιγμή. Είναι ρυθμός, σαν ταχύτητα, όχι συνολική δόση που πήρε ένα άτομο.",
+        rad_ex_annual: "Για κλίμακα μόνο: αν ένας ρυθμός 100 nSv/h έμενε ίδιος όλο τον χρόνο, η αριθμητική δίνει περίπου 0.88 mSv σε έναν χρόνο. Στην πράξη οι άνθρωποι μετακινούνται, μπαίνουν σε κτίρια και ο ρυθμός αλλάζει, οπότε δεν είναι προσωπική δόση.",
+        rad_ex_typical: "Το συνηθισμένο υπόβαθρο διαφέρει με γεωλογία, υψόμετρο και κτίρια. Γι αυτό μια πόλη μπορεί να είναι κανονικά υψηλότερη από άλλη χωρίς να σημαίνει ατύχημα.",
+        rad_ex_sources: "Επίσημο δίκτυο σημαίνει κρατικοί σταθμοί. Crowdsourced σημαίνει αισθητήρες πολιτών, χρήσιμοι αλλά πιο μεταβλητοί. Γι αυτό δείχνουμε πηγή, ώρα και αριθμό μετρήσεων ή σταθμών.",
+        rad_ex_action: "Ένας αριθμός εδώ δεν είναι κρίση ασφάλειας. Αν επίσημες αρχές δώσουν οδηγίες για την περιοχή σου, αυτές υπερισχύουν από αυτό το panel.",
+        ob_plain: "Με απλά λόγια: ο WHO έχει {n} πρόσφατες ανακοινώσεις εξάρσεων στη λίστα. Οι περισσότερες αφορούν συγκεκριμένες χώρες και παρακολουθούνται τοπικά.",
+        ob_plain_none: "Με απλά λόγια: δεν υπάρχουν ανακοινώσεις εξάρσεων WHO σε αυτό το στιγμιότυπο.",
+        ob_ex_who: "WHO είναι ο Παγκόσμιος Οργανισμός Υγείας. Το Disease Outbreak News δημοσιεύει επίσημες ανακοινώσεις για ασυνήθιστα ή σημαντικά γεγονότα υγείας.",
+        ob_ex_local: "Μια έξαρση σε μία χώρα δεν σημαίνει ότι εξαπλώνεται παντού. Διάβασε χώρα, ημερομηνία και αν ο WHO λέει ότι ο κίνδυνος είναι τοπικός, περιφερειακός ή παγκόσμιος.",
+        ob_ex_pheic: "PHEIC σημαίνει έκτακτη ανάγκη δημόσιας υγείας διεθνούς ενδιαφέροντος. Είναι σοβαρή επίσημη κήρυξη του WHO, όχι απλή αναφορά κρουσμάτων, και γι αυτό μόνο τότε μπαίνει στην ημερήσια σύνοψη.",
+        ob_ex_dates: "Οι ανακοινώσεις μπορεί να καλύπτουν εβδομάδες γεγονότων. Η ημερομηνία δημοσίευσης δεν σημαίνει ότι όλα τα κρούσματα συνέβησαν εκείνη την ημέρα.",
+        mil_plain: "Με απλά λόγια: στο δημόσιο στιγμιότυπο φαίνονται {tracked} αεροσκάφη και {jets} business ή VIP jets. Είναι μια φωτογραφία στιγμής, όχι όλα τα αεροσκάφη στον ουρανό.",
+        mil_plain_none: "Με απλά λόγια: δεν έχουμε αξιόπιστο στιγμιότυπο αεροσκαφών τώρα, οπότε δεν βγάζουμε συμπέρασμα από κενά δεδομένα.",
+        mil_ex_adsb: "ADS-B είναι σήμα που εκπέμπουν πολλά αεροσκάφη με θέση και ταυτότητα. Εθελοντικοί δέκτες το συλλέγουν. Όπου δεν υπάρχουν δέκτες, ή το αεροσκάφος δεν εκπέμπει, δεν το βλέπουμε.",
+        mil_ex_jets: "Τα business και VIP jets παρακολουθούνται επειδή ασυνήθιστες μετακινήσεις πλούσιων ή επισήμων ανθρώπων μερικές φορές τραβούν την προσοχή σε κρίσεις. Τις περισσότερες φορές όμως είναι απλώς ταξίδια, ειδικά σε γιορτές.",
+        mil_ex_counts: "Περισσότερα αεροσκάφη μπορεί να σημαίνουν ασκήσεις, εκπαίδευση, καιρό, καλύτερη κάλυψη δεκτών ή πραγματική κινητικότητα. Ο αριθμός μόνος του δεν λέει τον λόγο.",
+        mil_ex_fl: "FL σημαίνει Flight Level. FL350 είναι περίπου 35,000 πόδια ύψος. Callsign είναι το αναγνωριστικό πτήσης και type ο τύπος αεροσκάφους.",
+        naval_plain: "Με απλά λόγια: υπάρχουν {n} ναυτικές ειδοποιήσεις ή σχετικές ειδήσεις στο στιγμιότυπο. Δεν είναι χάρτης πλοίων.",
+        naval_plain_none: "Με απλά λόγια: δεν υπάρχουν ναυτικές ειδοποιήσεις σε αυτό το στιγμιότυπο ειδήσεων.",
+        naval_ex_source: "Οι εγγραφές έρχονται από MARAD, τη ναυτιλιακή διοίκηση των ΗΠΑ, και από τίτλους ειδήσεων με ναυτικές λέξεις κλειδιά.",
+        naval_ex_keyword: "Επειδή μέρος της λίστας βασίζεται σε λέξεις κλειδιά, μπορεί να μπει άσχετος τίτλος ή να λείψει σχετικός. Άνοιξε την πηγή πριν βγάλεις συμπέρασμα.",
+        naval_ex_notships: "Αυτό το panel δεν παρακολουθεί ζωντανά πλοία και δεν δείχνει στόλους. Δείχνει ανακοινώσεις και ειδήσεις που μπορεί να αφορούν ναυτιλία ή ασφάλεια στη θάλασσα.",
+        brief_plain_one: "Με απλά λόγια: βρέθηκε 1 άρθρο σε αυτές τις περιοχές στο τρέχον στιγμιότυπο. Περισσότερα άρθρα σημαίνουν περισσότερη κάλυψη, όχι απαραίτητα μεγαλύτερο κίνδυνο.",
+        wire_plain_one: "Με απλά λόγια: υπάρχει 1 πρόσφατος τίτλος από διεθνείς πηγές. Είναι ροή ειδήσεων, όχι λίστα επιβεβαιωμένων κινδύνων.",
+        gov_plain_one: "Με απλά λόγια: υπάρχει 1 επίσημη ή θεσμική ειδοποίηση στο στιγμιότυπο. Συνήθως αφορά συγκεκριμένη περιοχή ή θέμα, όχι όλο τον κόσμο.",
+        sys_plain_bad_one: "Με απλά λόγια: 1 από {total} παρακολουθούμενες υπηρεσίες αναφέρει πρόβλημα. Αυτό μπορεί να σημαίνει αργή ή μερική λειτουργία, όχι απαραίτητα πλήρη διακοπή παντού.",
+        ob_plain_one: "Με απλά λόγια: ο WHO έχει 1 πρόσφατη ανακοίνωση έξαρσης στη λίστα. Οι περισσότερες αφορούν συγκεκριμένες χώρες και παρακολουθούνται τοπικά.",
+        naval_plain_one: "Με απλά λόγια: υπάρχει 1 ναυτική ειδοποίηση ή σχετική είδηση στο στιγμιότυπο. Δεν είναι χάρτης πλοίων.",
+        mkt_label_gold: "Χρυσός",
+        mkt_label_oil: "Πετρέλαιο Brent",
+        mkt_label_bitcoin: "Bitcoin",
         daily_outbreak: 'Υγεία: {title} ({source}). Επίσημη ανακοίνωση· ακολούθησε τις οδηγίες των τοπικών υγειονομικών αρχών.',
         daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}), μοντελοποιημένη εκτίμηση· οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση σε εξωτερικούς χώρους.',
         lang_switch: 'Switch to English'
@@ -853,6 +969,98 @@
         ob_title: 'Disease Outbreaks · WHO',
         ob_note: 'Official outbreak notices from WHO, free with no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.',
         ob_unavailable: 'Outbreak data is not available in this snapshot.',
+        explain_title: "What do these numbers mean?",
+        threat_plain_1: "In plain words: a score of {score}/100 shows a fairly quiet global picture in the public data we watch. No action is needed from you.",
+        threat_plain_2: "In plain words: a score of {score}/100 is raised, mainly because there are significant stories or activity in the data. It is not a warning for your area.",
+        threat_plain_3: "In plain words: a score of {score}/100 shows raised tension across several sources at once. It is worth seeing which drivers push it up, without panic.",
+        threat_plain_4: "In plain words: a score of {score}/100 is high because many sources show serious events at the same time. For guidance, only official authorities count.",
+        threat_plain_5: "In plain words: a score of {score}/100 is extremely high and would require very serious events across many sources at once. For guidance, only official authorities count.",
+        threat_plain_legacy: "In plain words: this is an informal indicator from public data, not an official warning and not a prediction of what will happen.",
+        threat_ex_score: "The score runs from 0 to 100. It is not a percentage chance and does not mean something bad is certain. It sums up how intense the signals are from news, aircraft, official alerts, quakes and fires, and critical systems.",
+        threat_ex_levels: "Levels are: below 20 level 1, 20 to 39 level 2, 40 to 59 level 3, 60 to 79 level 4, and 80 to 100 level 5. Level 5 is designed to be rare.",
+        threat_ex_normal: "There is no magic normal number. A quiet day tends to sit low, while major news can raise the score even when there is no danger near you. The 30 day history helps show whether today looks unusual.",
+        threat_ex_drivers: "The bars show each part separately. The + next to a driver is the points it added to the total. If a source is missing, it is excluded instead of counting as zero.",
+        threat_ex_official: "This is our own composite indicator for information. It does not replace governments, civil protection, weather services or local authorities.",
+        hist_plain: "In plain words: the line shows whether the composite indicator is rising or falling over time. Small moves are normal as news changes.",
+        hist_ex_score: "Each point is the threat score from 0 to 100 at that time, roughly one measurement every hour. It is not a temperature, a probability or an official alert level.",
+        hist_ex_bands: "The coloured bands are levels 1 to 5. Thresholds are 20, 40, 60 and 80. The line can change band simply by crossing a threshold by a few points.",
+        hist_ex_change: "Change is measured in points, not percent. For example, from 30 to 33 is +3 points. Check the drivers in the banner to see why it moved.",
+        hist_ex_gaps: "Gaps or a flat line can mean the feed did not run, a source was missing, or the score stayed similar. They do not necessarily mean nothing happened in the world.",
+        mkt_plain_move: "In plain words: the biggest move here is {label}, {dir} {pct}%. Small daily moves are normal and do not by themselves mean a crisis.",
+        mkt_plain_none: "In plain words: this is a price snapshot for context, not advice to buy or sell.",
+        mkt_up: "up",
+        mkt_down: "down",
+        mkt_ex_sp: "S&P 500: an index of shares in 500 large US companies. The number is index points, not dollars. The percentage change shows how much it moved.",
+        mkt_ex_gold_oil: "Gold and Brent: market prices, usually dollars per ounce for gold and per barrel for Brent oil. They can move with demand, the dollar, supply and news.",
+        mkt_ex_btc: "Bitcoin: the price of one cryptocurrency in dollars. It often moves far more than shares, gold or oil in a single day.",
+        mkt_ex_advice: "Markets react quickly and sometimes too much. This panel gives context for the news. It does not predict prices and is not financial advice.",
+        brief_plain: "In plain words: {n} articles were found across these regions in the current snapshot. More articles mean more coverage, not necessarily more danger.",
+        brief_ex_count: "The number is RSS articles matching the region, not events, casualties or a risk level. One major story can be written up by many sources.",
+        brief_ex_region: "UK is the United Kingdom, US is the United States, EU is Europe without UK and RU, and RU is Russia. Classification comes from the source and words in the headline, so it can make mistakes.",
+        brief_ex_headlines: "Headlines are the newest found for each region. Open the article for context, because a headline alone can mislead.",
+        wire_plain: "In plain words: there are {n} recent headlines from international sources. This is a news flow, not a list of confirmed dangers.",
+        wire_ex_source: "Each row shows source and UTC time. Newer does not always mean more important, and the same story can appear from many sources.",
+        wire_ex_headline: "A headline is the outlet summary, not the full report. For serious events, check the article and official sources.",
+        wire_ex_selection: "Sources and search terms affect what appears. If a story is missing here, it does not mean it did not happen.",
+        gov_plain: "In plain words: there are {n} official or institutional alerts in the snapshot. Most concern specific places or topics, not the whole world.",
+        gov_plain_none: "In plain words: there are no government alerts in this snapshot. That does not guarantee there is no local danger.",
+        gov_ex_sources: "GDACS tracks natural disasters, CISA US cybersecurity, MARAD shipping, NWS US weather, and Cloudflare Radar internet outages.",
+        gov_ex_colors: "In GDACS, green usually means limited expected impact, orange greater impact, and red severe impact. Always read the place and date in the title.",
+        gov_ex_local: "An alert for another country or for software does not mean danger for you. For local guidance, follow authorities in your area.",
+        haz_plain: "In plain words: the strongest quake here is M{mag}. Magnitude alone does not say how much a particular place shook.",
+        haz_plain_none: "In plain words: there are no M4.5 and above quakes in this snapshot. Smaller quakes happen constantly and are not all shown here.",
+        haz_ex_mag: "Magnitude is logarithmic. Each whole number, for example M5 to M6, means about 32 times more energy. An M6 is not just a little stronger than an M5.",
+        haz_ex_practical: "In practice: M4 may be felt near the epicentre, M6 can cause damage nearby, and M7 and above is a major quake. The result depends heavily on distance, depth, ground and buildings.",
+        haz_ex_depth: "Depth is how far below the surface the quake started. A shallow quake near a city usually shakes more than a deep quake of the same magnitude.",
+        haz_ex_labels: "MOD means moderate in this panel, M4.5 to 5.9. HIGH means M6.0 and above. These are our sorting labels, not an official warning.",
+        fire_plain: "In plain words: the strongest heat cluster the satellite saw is {frp} MW FRP. That does not necessarily mean one huge wildfire.",
+        fire_plain_none: "In plain words: there are no strong heat clusters in this snapshot, or fire data is not available.",
+        fire_ex_frp: "FRP means Fire Radiative Power, the heat energy measured by satellite, in megawatts. Higher FRP means a stronger heat signal, not directly an area of burned land.",
+        fire_ex_detections: "A detection is not the same as a fire. One satellite can see many hot points in the same fire, and two satellites can see the same area.",
+        fire_ex_cluster: "A cluster is nearby detections grouped into one map cell. It helps show where heat is concentrated, but it is not the outline of one fire.",
+        fire_ex_africa: "In burning season, farm burning and savanna fires in Africa can produce huge numbers every year. It is real heat, but often seasonal and expected, not breaking news by itself.",
+        fire_ex_other: "The satellite also sees farm burning, gas flares and volcanoes. There is about a 3 hour delay, so this is not a live firefighting map.",
+        sys_plain_bad: "In plain words: {n} of {total} monitored services report a problem. That can mean slow or partial operation, not necessarily a total outage everywhere.",
+        sys_plain_ok: "In plain words: none of the {total} monitored services reports a confirmed problem right now.",
+        sys_plain_unknown: "In plain words: there is no confirmed problem, but {n} checks did not give a clear answer.",
+        sys_ex_status: "Operational means normal service. Degraded means the service works partly, slowly or with errors. Down means the service itself reports a major outage.",
+        sys_ex_http: "HTTP check only means we simply checked whether a web page answers. If it does not, the network or page protection may be the reason, not necessarily the service.",
+        sys_ex_unknown: "Unknown means we did not get a reliable status. We do not count it as an outage, because that would inflate the indicator without evidence.",
+        sys_ex_impact: "These services support communications, cloud, payments or software. A problem can affect you even if your computer and connection are fine.",
+        rad_plain_typical: "In plain words: fresh values here are inside or near the usual background of 50 to 150 nSv/h. That is normal environmental radiation, not news by itself.",
+        rad_plain_high: "In plain words: at least one fresh value is above the typical range we show. Check source and time, and for guidance follow only official authorities.",
+        rad_plain_none: "In plain words: we do not have a fresh enough measurement to show a reliable number now. We prefer a gap over an old value that looks current.",
+        rad_ex_unit: "nSv/h means nanosieverts per hour, the radiation dose rate at that moment. It is a rate, like speed, not the total dose a person received.",
+        rad_ex_annual: "For scale only: if a rate of 100 nSv/h stayed the same all year, the arithmetic gives about 0.88 mSv in a year. In practice people move, go indoors and the rate changes, so it is not a personal dose.",
+        rad_ex_typical: "Usual background varies with geology, altitude and buildings. That is why one city can normally be higher than another without meaning an accident.",
+        rad_ex_sources: "Official network means government stations. Crowdsourced means citizen sensors, useful but more variable. That is why we show source, time and number of measurements or stations.",
+        rad_ex_action: "A number here is not a safety judgement. If official authorities give guidance for your area, that overrides this panel.",
+        ob_plain: "In plain words: WHO has {n} recent outbreak notices in the list. Most concern specific countries and are monitored locally.",
+        ob_plain_none: "In plain words: there are no WHO outbreak notices in this snapshot.",
+        ob_ex_who: "WHO is the World Health Organization. Disease Outbreak News publishes official notices about unusual or important health events.",
+        ob_ex_local: "An outbreak in one country does not mean it is spreading everywhere. Read the country, date, and whether WHO calls the risk local, regional or global.",
+        ob_ex_pheic: "PHEIC means a public health emergency of international concern. It is a serious formal WHO declaration, not a simple case report, which is why only then does it enter the daily brief.",
+        ob_ex_dates: "Notices can cover weeks of events. The publication date does not mean all cases happened that day.",
+        mil_plain: "In plain words: the public snapshot shows {tracked} aircraft and {jets} business or VIP jets. It is a moment in time, not every aircraft in the sky.",
+        mil_plain_none: "In plain words: we do not have a reliable aircraft snapshot now, so we draw no conclusion from missing data.",
+        mil_ex_adsb: "ADS-B is a signal many aircraft broadcast with position and identity. Volunteer receivers collect it. Where there are no receivers, or the aircraft does not broadcast, we do not see it.",
+        mil_ex_jets: "Business and VIP jets are watched because unusual movements by wealthy or official people sometimes draw attention in crises. Most of the time, though, it is just travel, especially around holidays.",
+        mil_ex_counts: "More aircraft can mean exercises, training, weather, better receiver coverage or real movement. The count alone does not say why.",
+        mil_ex_fl: "FL means Flight Level. FL350 is about 35,000 feet altitude. Callsign is the flight identifier and type is the aircraft model.",
+        naval_plain: "In plain words: there are {n} naval alerts or related news items in the snapshot. This is not a ship map.",
+        naval_plain_none: "In plain words: there are no naval alerts in this news snapshot.",
+        naval_ex_source: "Entries come from MARAD, the US maritime administration, and from news headlines with naval keywords.",
+        naval_ex_keyword: "Because part of the list is keyword based, an unrelated headline can appear or a relevant one can be missed. Open the source before drawing conclusions.",
+        naval_ex_notships: "This panel does not track live ships and does not show fleets. It shows notices and news that may concern shipping or safety at sea.",
+        brief_plain_one: "In plain words: 1 article was found across these regions in the current snapshot. More articles mean more coverage, not necessarily more danger.",
+        wire_plain_one: "In plain words: there is 1 recent headline from international sources. This is a news flow, not a list of confirmed dangers.",
+        gov_plain_one: "In plain words: there is 1 official or institutional alert in the snapshot. It usually concerns a specific place or topic, not the whole world.",
+        sys_plain_bad_one: "In plain words: 1 of {total} monitored services reports a problem. That can mean slow or partial operation, not necessarily a total outage everywhere.",
+        ob_plain_one: "In plain words: WHO has 1 recent outbreak notice in the list. Most concern specific countries and are monitored locally.",
+        naval_plain_one: "In plain words: there is 1 naval alert or related news item in the snapshot. This is not a ship map.",
+        mkt_label_gold: "Gold",
+        mkt_label_oil: "Brent oil",
+        mkt_label_bitcoin: "Bitcoin",
         daily_outbreak: 'Health: {title} ({source}). Official notice; follow your local health authority guidance.',
         daily_air: 'Air quality: {city} US AQI {aqi} ({cat}), a modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
@@ -977,6 +1185,111 @@
       });
     }
 
+
+    // Plain-language pass: short summary plus collapsible explainer,
+    // same pattern as Space Weather and Air Quality.
+    function explainDetails(keys) {
+      const entries = keys.map((k) =>
+        `<div class="row"><span>${esc(t()[k] || '')}</span></div>`).join('');
+      return `<details class="threat-details" style="max-width:none;">` +
+        `<summary>${esc(t().explain_title)}</summary>${entries}</details>`;
+    }
+
+    function setPlain(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text || '';
+    }
+
+    function setExplain(id, keys) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = explainDetails(keys);
+    }
+
+    function fill(text, values) {
+      let out = text || '';
+      Object.entries(values || {}).forEach(([k, v]) => {
+        out = out.replaceAll('{' + k + '}', v);
+      });
+      return out;
+    }
+
+    function renderPlainPanels() {
+      const markets = Array.isArray(feedData.markets) ? feedData.markets : [];
+      const moved = markets.filter((m) => typeof m.change_pct === 'number')
+        .sort((a, b) => Math.abs(b.change_pct) - Math.abs(a.change_pct))[0];
+      setPlain('mktPlain', moved ? fill(t().mkt_plain_move, {
+        label: ({ GOLD: t().mkt_label_gold, 'OIL · BRENT': t().mkt_label_oil, BITCOIN: t().mkt_label_bitcoin }[moved.label] || moved.label || ''), pct: Math.abs(moved.change_pct),
+        dir: moved.change_pct >= 0 ? t().mkt_up : t().mkt_down,
+      }) : t().mkt_plain_none);
+      setExplain('mktExplain', ['mkt_ex_sp', 'mkt_ex_gold_oil', 'mkt_ex_btc', 'mkt_ex_advice']);
+
+      const briefs = Array.isArray(feedData.briefs) ? feedData.briefs : [];
+      const briefTotal = briefs.reduce((sum, b) => sum + (Number(b.count) || 0), 0);
+      setPlain('briefPlain', briefTotal === 1 ? t().brief_plain_one : fill(t().brief_plain, { n: briefTotal }));
+      setExplain('briefExplain', ['brief_ex_count', 'brief_ex_region', 'brief_ex_headlines']);
+
+      const wire = Array.isArray(feedData.wire) ? feedData.wire : [];
+      setPlain('wirePlain', wire.length === 1 ? t().wire_plain_one : fill(t().wire_plain, { n: wire.length }));
+      setExplain('wireExplain', ['wire_ex_source', 'wire_ex_headline', 'wire_ex_selection']);
+
+      const gov = Array.isArray(feedData.gov_alerts) ? feedData.gov_alerts : [];
+      setPlain('govPlain', gov.length
+        ? (gov.length === 1 ? t().gov_plain_one : fill(t().gov_plain, { n: gov.length })) : t().gov_plain_none);
+      setExplain('govExplain', ['gov_ex_sources', 'gov_ex_colors', 'gov_ex_local']);
+
+      const quakes = (Array.isArray(feedData.hazards) ? feedData.hazards : [])
+        .filter((h) => typeof h.magnitude === 'number');
+      const strongest = quakes.length
+        ? quakes.reduce((a, b) => (b.magnitude > a.magnitude ? b : a)) : null;
+      setPlain('hazPlain', strongest
+        ? fill(t().haz_plain, { mag: strongest.magnitude }) : t().haz_plain_none);
+      setExplain('hazExplain', ['haz_ex_mag', 'haz_ex_practical', 'haz_ex_depth', 'haz_ex_labels']);
+
+      const clusters = (feedData.fires && Array.isArray(feedData.fires.clusters))
+        ? feedData.fires.clusters : [];
+      const topFire = clusters.length ? clusters.reduce((a, b) =>
+        ((b.frp_sum || 0) > (a.frp_sum || 0) ? b : a)) : null;
+      setPlain('firePlain', topFire && topFire.frp_sum != null
+        ? fill(t().fire_plain, { frp: topFire.frp_sum }) : t().fire_plain_none);
+      setExplain('fireExplain', ['fire_ex_frp', 'fire_ex_detections', 'fire_ex_cluster',
+        'fire_ex_africa', 'fire_ex_other']);
+
+      const systems = Array.isArray(feedData.systems) ? feedData.systems : [];
+      const bad = systems.filter((x) =>
+        ['degraded', 'down'].includes((x.status || '').toLowerCase())).length;
+      const unknown = systems.filter((x) =>
+        (x.status || '').toLowerCase() === 'unknown').length;
+      setPlain('sysPlain', bad === 1 ? fill(t().sys_plain_bad_one, { total: systems.length })
+        : bad ? fill(t().sys_plain_bad, { n: bad, total: systems.length })
+        : unknown ? fill(t().sys_plain_unknown, { n: unknown })
+        : fill(t().sys_plain_ok, { total: systems.length }));
+      setExplain('sysExplain', ['sys_ex_status', 'sys_ex_http', 'sys_ex_unknown', 'sys_ex_impact']);
+
+      const rad = (Array.isArray(feedData.radiation) ? feedData.radiation : [])
+        .filter((r) => {
+          const when = r && r.captured_at ? new Date(r.captured_at) : null;
+          const age = when && !isNaN(when) ? Date.now() - when : null;
+          return r && typeof r.value === 'number' && age !== null &&
+            age >= -3600000 && age <= 48 * 3600000;
+        });
+      setPlain('radPlain', !rad.length ? t().rad_plain_none
+        : rad.some((r) => r.value > 150) ? t().rad_plain_high : t().rad_plain_typical);
+      setExplain('radExplain', ['rad_ex_unit', 'rad_ex_annual', 'rad_ex_typical',
+        'rad_ex_sources', 'rad_ex_action']);
+
+      const doom = feedData.doomsday || {};
+      const tracked = doom.tracked_total ?? (doom.drivers || {}).tracked_total;
+      const jets = doom.business_jets ?? (doom.drivers || {}).business_jets;
+      setPlain('milPlain', tracked != null && jets != null
+        ? fill(t().mil_plain, { tracked, jets }) : t().mil_plain_none);
+      setExplain('milExplain', ['mil_ex_adsb', 'mil_ex_jets', 'mil_ex_counts', 'mil_ex_fl']);
+
+      const naval = Array.isArray(feedData.naval) ? feedData.naval : [];
+      setPlain('navalPlain', naval.length
+        ? (naval.length === 1 ? t().naval_plain_one : fill(t().naval_plain, { n: naval.length })) : t().naval_plain_none);
+      setExplain('navalExplain', ['naval_ex_source', 'naval_ex_keyword', 'naval_ex_notships']);
+    }
+
     function renderThreat() {
       const banner = document.getElementById('threatBanner');
       const threat = feedData.threat;
@@ -986,6 +1299,10 @@
         document.getElementById('threatText').textContent =
           `${threat.level || feedData.threat_level || '—'} · ${threat.score}/100`;
         banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
+        setPlain('threatPlain', fill(t()['threat_plain_' + Math.min(5, Math.max(1, level || 1))],
+          { score: threat.score }));
+        setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
+          'threat_ex_normal', 'threat_ex_drivers', 'threat_ex_official']);
         document.getElementById('threatNote').textContent = t().threat_composite_note;
         document.getElementById('threatSummary').textContent = t().threat_how;
         const order = ['news', 'aircraft', 'alerts', 'hazards', 'systems'];
@@ -1054,6 +1371,9 @@
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
       banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
       const drv = (feedData.doomsday || {}).drivers;
+      setPlain('threatPlain', feedData.threat_level ? t().threat_plain_legacy : '');
+      setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
+        'threat_ex_normal', 'threat_ex_official']);
       document.getElementById('threatNote').textContent = !feedData.threat_level ? ''
         : drv ? t().threat_basis.replace('{tracked}', drv.tracked_total).replace('{jets}', drv.business_jets)
         : t().threat_basis_generic;
@@ -1113,6 +1433,9 @@
       const statsEl = document.getElementById('historyStats');
       const metaEl = document.getElementById('historyMeta');
       if (!chartEl || !statsEl) return;
+      setPlain('historyPlain', t().hist_plain);
+      setExplain('historyExplain', ['hist_ex_score', 'hist_ex_bands',
+        'hist_ex_change', 'hist_ex_gaps']);
       const info = trendInfo();
       if (!info) {
         chartEl.innerHTML = '';
@@ -1493,11 +1816,14 @@
       if (!el) return;
       const items = outbreakItems();
       if (!items.length) {
-        el.innerHTML = `<div class="meta">${esc(t().ob_unavailable)}</div>`;
+        el.innerHTML = `<div class="row"><span>${esc(t().ob_plain_none)}</span></div>` +
+          `<div class="meta">${esc(t().ob_unavailable)}</div>` +
+          explainDetails(['ob_ex_who', 'ob_ex_local', 'ob_ex_pheic', 'ob_ex_dates']);
         sectionMeta('obMeta', 'outbreaks', 'WHO');
         return;
       }
-      el.innerHTML = items.map((i) => {
+      el.innerHTML = `<div class="row"><span>${esc(items.length === 1 ? t().ob_plain_one : fill(t().ob_plain, { n: items.length }))}</span></div>` +
+        items.map((i) => {
         const title = i.url
           ? `<a href="${safeUrl(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.title || '')}</a>`
           : esc(i.title || '');
@@ -1506,7 +1832,7 @@
         const summary = i.summary
           ? `<div class="meta">${esc(truncate(i.summary, 180))}</div>` : '';
         return `<div class="row"><span>${title}<div class="meta">${esc(sub)}</div>${summary}</span></div>`;
-      }).join('');
+      }).join('') + explainDetails(['ob_ex_who', 'ob_ex_local', 'ob_ex_pheic', 'ob_ex_dates']);
       sectionMeta('obMeta', 'outbreaks', 'WHO');
     }
 
@@ -1857,6 +2183,7 @@
       renderSpaceWeather();
       renderAirQuality();
       renderOutbreaks();
+      renderPlainPanels();
 
       const fd = feedDate();
       const metaEl = document.getElementById('updatedMeta');
