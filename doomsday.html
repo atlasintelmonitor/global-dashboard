@@ -222,8 +222,47 @@
       .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-3 { grid-template-columns: 1fr; }
     }
-    @media (max-width: 760px) {
-      .grid-4, .scale-grid { grid-template-columns: 1fr; }
+    @media (max-width: 720px) {
+      html, body { overflow-x: clip; }
+      .topbar { padding: 8px 10px; gap: 8px; }
+      .brand { font-size: 0.9rem; }
+      nav { order: 3; flex: 1 1 100%; min-width: 0; }
+      .controls { margin-left: auto; }
+      .controls button { min-height: 44px; padding: 8px 10px; }
+      main { padding: 12px 10px 32px; gap: 10px; }
+      main > *, .card, .scale-box, .faq-item { min-width: 0; }
+      .card { padding: 12px; overflow-wrap: break-word; }
+      .intro-card p { font-size: 0.85rem; }
+      h1 { font-size: 1.05rem; line-height: 1.35; }
+      h2 { font-size: 0.85rem; line-height: 1.4; }
+      .hero-top { flex-direction: column; gap: 10px; }
+      .level-pill { align-self: flex-start; font-size: 0.95rem; }
+      /* Keep KPI and scale boxes two-up like the dashboard grid-4,
+         instead of five-plus-four full-width stacked boxes. */
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .scale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .scale-box:last-child { grid-column: span 2; }
+      .kpi-val { font-size: 1.15rem; }
+      .bar-head, .row { flex-wrap: wrap; }
+      .bar-head > *, .row > * { min-width: 0; overflow-wrap: anywhere; }
+      .toolbar { flex-direction: column; }
+      .toolbar input, .toolbar select {
+        width: 100%; min-width: 0; min-height: 44px; font-size: 16px;
+      }
+      .table-wrap { max-width: 100%; -webkit-overflow-scrolling: touch; }
+      table { font-size: 0.78rem; }
+      th, td { padding: 7px 8px; }
+      .faq-item { padding: 10px 12px; }
+      summary { min-height: 44px; display: flex; align-items: center; }
+      footer { flex-direction: column; gap: 6px; padding: 0 10px; }
+    }
+    @media (max-width: 420px) {
+      .brand { letter-spacing: 0.03em; }
+      .card { padding: 11px; }
+      .scale-box { padding: 8px; font-size: 0.72rem; }
+      .kpi-sub { font-size: 0.72rem; }
+      .meta { font-size: 0.75rem; }
+      nav a { padding: 6px 9px; }
     }
   </style>
 </head>
