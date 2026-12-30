@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-30 08:54 UTC",
+  "updated_at": "2026-12-30 09:44 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,567.60"
+      "value": "$3,560.60"
     },
     {
       "label": "S&P 500",
@@ -12,21 +12,21 @@
     },
     {
       "label": "OIL · BRENT",
-      "value": "$86.06"
+      "value": "$85.79"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,733"
+      "value": "$48,654"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 21"
+      "summary": "Wire items: 20"
     },
     {
       "code": "US",
-      "summary": "Wire items: 10"
+      "summary": "Wire items: 8"
     },
     {
       "code": "EU",
@@ -450,10 +450,21 @@
       "critical": false
     },
     {
-      "title": "UK 'can't support' US strikes on Cuba, says Burnham",
-      "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o?at_medium=RSS&at_campaign=rss",
+      "title": "New UK-funded French task force to target small boat crossings from remote spots",
+      "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "15:51 UTC",
+      "time": "08:27 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Man charged with murder of woman in Dulwich",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "09:38 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -509,6 +520,17 @@
       "url": "https://www.bbc.co.uk/news/articles/cr2kkgql1k2do?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
       "time": "17:03 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Empty shelves over festive period as Barra faces days without deliveries",
+      "url": "https://www.bbc.co.uk/news/articles/cvj667njr7x9o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "19:44 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -637,28 +659,6 @@
       "critical": false
     },
     {
-      "title": "Will shops open on New Year's Day and are trains running? Your festive guide",
-      "url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "02:22 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "'She's world class' - Greaves' historic run is just the start",
-      "url": "https://www.bbc.co.uk/sport/darts/articles/c8lyywrkxzz3o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "22:21 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
       "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
       "source": "Guardian World",
@@ -714,12 +714,23 @@
       "critical": false
     },
     {
-      "title": "Trump’s ‘fever dream’ plans in Cuba will fail, US Latin America expert says",
+      "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+      "source": "Guardian World",
+      "time": "09:04 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say",
       "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
       "source": "Guardian World",
       "time": "08:00 UTC",
-      "country": "United States",
-      "region": "Americas",
+      "country": "World",
+      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -755,17 +766,6 @@
       "time": "20:16 UTC",
       "country": "United States",
       "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Burnham says UK ‘can’t support’ Trump’s strikes on Cuba as ministers urge de-escalation",
-      "url": "https://www.theguardian.com/politics/2026/dec/29/uk-us-cuba-strike-ed-miliband",
-      "source": "Guardian World",
-      "time": "18:57 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -881,6 +881,72 @@
       "critical": false
     },
     {
+      "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
+      "url": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:16 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
+      "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:10 UTC",
+      "country": "Ukraine",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Mongolia names 11-year-old boy as its highest Buddhist leader",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/mongolia-names-11-year-old-boy-as-its-highest-buddhist-leader?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:00 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "From Saddam to Khamenei, the US has learned little about regime change",
+      "url": "https://www.aljazeera.com/opinions/2026/12/30/from-saddam-to-khamenei-the-us-has-learned-little-about-regime-change?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:00 UTC",
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Photos: Freezing rains, sewage worsen Gaza’s displacement camp crisis",
+      "url": "https://www.aljazeera.com/gallery/2026/12/30/photos-freezing-rains-and-sewage-worsen-gazas-displacement-camp-crisis?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:56 UTC",
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Two fighter jets collide on airport runway",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/two-fighter-jets-collide-on-airport-runway?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "08:43 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Andreeva wins in South Korea as tennis stars balance burnout and big money",
       "url": "https://www.aljazeera.com/sports/2026/12/30/andreeva-wins-in-south-korea-as-tennis-stars-balance-burnout-and-big-money?traffic_source=rss",
       "source": "Al Jazeera",
@@ -914,7 +980,7 @@
       "critical": false
     },
     {
-      "title": "Turkiye says Russian-made S-400 missile systems leave the country",
+      "title": "Turkiye says Russian-made S-400 missile systems have left the country",
       "url": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "08:06 UTC",
@@ -1030,72 +1096,6 @@
       "time": "06:03 UTC",
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Sudan’s year of war in numbers: Drones, displacement and hunger",
-      "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "05:46 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Anthony Davis heading to Warriors in blockbuster Wizards trade – reports",
-      "url": "https://www.aljazeera.com/sports/2026/12/30/anthony-davis-golden-state-warriors-trade-washington-wizards-nba?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "05:31 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "US strikes Cuba live: Trump says Rubio holding talks with Cuban leaders",
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "05:30 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
-      "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "04:59 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "At least 41 killed in truck crash in central Nigeria",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "04:05 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Two F-16 fighter jets collide on tarmac at US airport in Arizona",
-      "url": "https://www.aljazeera.com/news/2026/12/30/two-f-16-fighter-jets-collide-on-tarmac-at-us-airport-in-arizona?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "04:01 UTC",
-      "country": "United States",
-      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1303,13 +1303,19 @@
     {
       "name": "United Kingdom",
       "region": "Europe",
-      "count": 21,
+      "count": 20,
       "alert": false
     },
     {
       "name": "United States",
       "region": "Americas",
-      "count": 10,
+      "count": 8,
+      "alert": true
+    },
+    {
+      "name": "Ukraine",
+      "region": "Europe",
+      "count": 6,
       "alert": true
     },
     {
@@ -1325,8 +1331,8 @@
       "alert": false
     },
     {
-      "name": "Ukraine",
-      "region": "Europe",
+      "name": "Israel",
+      "region": "Middle East",
       "count": 5,
       "alert": true
     },
@@ -1335,12 +1341,6 @@
       "region": "Asia-Pacific",
       "count": 5,
       "alert": false
-    },
-    {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 3,
-      "alert": true
     },
     {
       "name": "France",
@@ -1649,10 +1649,6 @@
     },
     {
       "title": "M5.3 · 48 km E of ‘Ohonua, Tonga",
-      "severity": "MOD"
-    },
-    {
-      "title": "M4.6 · 167 km SSW of Severo-Kuril’sk, Russia",
       "severity": "MOD"
     }
   ],
