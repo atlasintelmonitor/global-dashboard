@@ -31,6 +31,15 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    section, .card { scroll-margin-top: 76px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
 
     header {
       position: sticky;
@@ -74,7 +83,7 @@
       border-radius: 6px;
       font-size: 0.78rem;
       white-space: nowrap;
-      min-height: 36px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
     }
@@ -97,7 +106,7 @@
       font-family: inherit;
       font-size: 0.8rem;
       cursor: pointer;
-      min-height: 36px;
+      min-height: 40px;
     }
     button:hover:not(:disabled) { border-color: var(--accent); }
     button:disabled { opacity: 0.6; cursor: wait; }
@@ -111,8 +120,8 @@
     }
     .threat-banner {
       background: var(--panel);
-      border: 1px solid var(--crit);
-      border-left: 5px solid var(--crit);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--muted);
       border-radius: 8px;
       padding: 12px 14px;
       display: flex;
@@ -120,6 +129,16 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .threat-banner.level-ok { border-color: var(--ok); border-left-color: var(--ok); }
+    .threat-banner.level-warn { border-color: var(--warn); border-left-color: var(--warn); }
+    .threat-banner.level-crit { border-color: var(--crit); border-left-color: var(--crit); }
+    .threat-note { color: var(--muted); font-size: 0.8rem; margin-top: 4px; max-width: 720px; }
+    .stale { color: var(--warn); font-weight: 700; }
+    .section-meta { color: var(--muted); font-size: 0.76rem; margin-top: 8px; }
+    .brief-headlines { margin: 6px 0 0; padding-left: 16px; font-size: 0.8rem; }
+    .brief-headlines li { margin-bottom: 4px; }
+    .change-up { color: var(--ok); }
+    .change-down { color: var(--crit); }
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -174,7 +193,7 @@
       gap: 3px;
     }
     .wire-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .meta { color: var(--muted); font-size: 0.76rem; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
     .row {
       display: flex;
       justify-content: space-between;
@@ -222,7 +241,7 @@
 <body>
   <header>
     <div class="topbar">
-      <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
+      <h1 style="margin:0;font-size:1rem;"><a class="brand" href="./index.html">ATLAS INTEL MONITOR</a></h1>
       <nav aria-label="Main navigation">
         <a class="active" href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -241,28 +260,36 @@
   </header>
 
   <main>
-    <section class="threat-banner">
+    <section class="threat-banner" id="threatBanner">
       <div>
-        <div class="meta" data-i18n="threat_label">WORLD THREAT LEVEL</div>
-        <div id="threatText" style="font-size:1.1rem;font-weight:700;">5 · SEVERE</div>
+        <h2 class="meta" style="margin:0;font-size:0.8rem;" data-i18n="threat_label">WORLD THREAT LEVEL</h2>
+        <div id="threatText" style="font-size:1.1rem;font-weight:700;">—</div>
+        <div id="threatNote" class="threat-note"></div>
       </div>
-      <div id="updatedMeta" class="meta">feed.json</div>
+      <div class="meta" style="text-align:right;">
+        <a href="./feed.json">feed.json</a>
+        <div id="updatedMeta"></div>
+      </div>
     </section>
 
     <section class="card">
-      <h2 data-i18n="mkt_title">Markets &amp; Fuel Snapshot</h2>
+      <h2 data-i18n="mkt_title">Markets Snapshot</h2>
+      <div class="card-note" data-i18n="mkt_note">Gold, S&amp;P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.</div>
       <div id="mktGrid" class="grid-4"></div>
+      <div id="mktMeta" class="section-meta"></div>
     </section>
 
     <section class="card">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
       <div class="card-note" data-i18n="brief_note">
-        Πλήθος πρόσφατων άρθρων ειδήσεων ανά περιοχή από τα δημόσια RSS feeds.
+        Άρθρα στο τρέχον στιγμιότυπο RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.
       </div>
       <div id="briefGrid" class="grid-4"></div>
+      <div id="briefMeta" class="section-meta"></div>
     </section>
 
     <section class="grid-2">
+      <div style="display:grid;gap:14px;align-content:start;">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <h2 style="margin:0;" data-i18n="wire_title">Latest news articles</h2>
@@ -272,12 +299,26 @@
           Ζωντανή ροή τίτλων άρθρων από διεθνή πρακτορεία.
         </div>
         <div id="wireList" class="wire-list"></div>
+        <div id="wireMeta" class="section-meta"></div>
+      </div>
+        <div class="card">
+          <h2 data-i18n="gov_title">Government Alerts</h2>
+          <div id="govList"></div>
+          <div id="govMeta" class="section-meta"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
+          <div class="card-note" data-i18n="haz_note">USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.</div>
+          <div id="hazList"></div>
+          <div id="hazMeta" class="section-meta"></div>
+        </div>
       </div>
 
-      <div style="display:grid;gap:14px;">
+      <div style="display:grid;gap:14px;align-content:start;">
         <div class="card">
           <h2 data-i18n="sys_title">Critical Systems Watch</h2>
           <div id="sysList"></div>
+          <div id="sysMeta" class="section-meta"></div>
         </div>
         <div class="card">
           <h2 data-i18n="rad_title">Radiation</h2>
@@ -285,6 +326,7 @@
             Φυσιολογικά επίπεδα ακτινοβολίας περιβάλλοντος στην Ευρώπη: ~50–150 nSv/h (live δεδομένα από Safecast).
           </div>
           <div id="radList"></div>
+          <div id="radMeta" class="section-meta"></div>
         </div>
         <div class="card">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
@@ -300,14 +342,8 @@
         <div class="card">
           <h2 data-i18n="naval_title">Naval Watch</h2>
           <div id="navalList"></div>
+          <div id="navalMeta" class="section-meta"></div>
         </div>
-        <div class="card">
-          <h2 data-i18n="gov_title">Government Alerts</h2>
-          <div id="govList"></div>
-        </div>
-        <div class="card">
-          <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
-          <div id="hazList"></div>
         </div>
       </div>
     </section>
@@ -328,81 +364,144 @@
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         refresh: 'ΑΝΑΝΕΩΣΗ', loading: 'ΦΟΡΤΩΣΗ...',
-        threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές & Καύσιμα',
+        threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές',
+        mkt_note: 'Χρυσός, S&P 500, πετρέλαιο Brent και Bitcoin. Μεταβολή και ώρα όπου τα δίνει η πηγή.',
         brief_title: 'Σύνοψη Χωρών (UK / US / EU / RU)',
-        brief_note: 'Πλήθος πρόσφατων άρθρων ειδήσεων ανά περιοχή από τα δημόσια RSS feeds.',
-        brief_prefix: 'Άρθρα ειδήσεων',
+        brief_note: 'Άρθρα στο τρέχον στιγμιότυπο RSS ανά περιοχή, με τους νεότερους τίτλους. Το EU δεν περιλαμβάνει UK/RU.',
+        brief_prefix: 'Άρθρα στο στιγμιότυπο',
         wire_title: 'Τελευταία άρθρα ειδήσεων',
-        wire_note: 'Ζωντανή ροή τίτλων άρθρων από διεθνή πρακτορεία.',
+        wire_note: 'Τίτλοι από διεθνή πρακτορεία, νεότερα πρώτα. Ώρες UTC.',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
-        rad_note: 'Φυσιολογικά επίπεδα ακτινοβολίας περιβάλλοντος στην Ευρώπη: ~50–150 nSv/h (live δεδομένα από Safecast).',
+        rad_note: 'Τυπικά επίπεδα ακτινοβολίας περιβάλλοντος στην Ευρώπη: ~50–150 nSv/h. Μετρήσεις Safecast/BfS· χαμηλότερες τιμές μπορεί να σημαίνουν καθαρότερο περιβάλλον ή διαφορετικό αισθητήρα.',
         mil_title: 'Στρατιωτικά Αεροσκάφη',
         mil_note: 'Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).',
         mil_source: 'Πηγή: adsb.fi ·',
         mil_more: 'Αναλυτικό Doomsday snapshot →',
         naval_title: 'Ναυτική Παρακολούθηση',
         gov_title: 'Κυβερνητικές Ειδοποιήσεις', haz_title: 'Κίνδυνοι & Σεισμοί',
+        haz_note: 'Σεισμοί USGS M4.5+ τελευταίας ημέρας. MOD = μέτριος (M4.5–5.9), HIGH = M6.0+.',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.'
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
+        feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
+        feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
+        section_as_of: 'Στιγμιότυπο', section_stale: 'παλιά δεδομένα (η πηγή δεν απάντησε στην τελευταία ενημέρωση)',
+        empty: 'Δεν υπάρχουν δεδομένα σε αυτό το στιγμιότυπο.',
+        naval_empty: 'Καμία ναυτική ειδοποίηση στο τρέχον στιγμιότυπο ειδήσεων.',
+        threat_basis: 'Άτυπος δείκτης από δημόσιο ADS-B (adsb.fi): {tracked} αεροσκάφη στο στρατιωτικό στιγμιότυπο, {jets} business/VIP jets. Δεν είναι επίσημη προειδοποίηση.',
+        threat_basis_generic: 'Άτυπος δείκτης από δημόσια δεδομένα ADS-B (adsb.fi), όχι επίσημη προειδοποίηση. Αναλυτικά στο Doomsday.',
+        date_only: 'μόνο ημερομηνία', depth: 'βάθος', on_ground: 'στο έδαφος',
+        checked: 'έλεγχος', http_only: 'μόνο έλεγχος προσβασιμότητας HTTP',
+        below_range: 'κάτω από το τυπικό εύρος', above_range: 'πάνω από το τυπικό εύρος',
+        showing_aircraft: 'Εμφανίζονται {n} αναγνωρίσιμα αεροσκάφη από το στιγμιότυπο.',
+        lang_switch: 'Switch to English'
       },
       en: {
         nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         refresh: 'REFRESH', loading: 'LOADING...',
-        threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets & Fuel Snapshot',
+        threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets Snapshot',
+        mkt_note: 'Gold, S&P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.',
         brief_title: 'Country Brief (UK / US / EU / RU)',
-        brief_note: 'Count of recent news articles per region from public RSS feeds.',
-        brief_prefix: 'News articles',
+        brief_note: 'Articles in the current RSS snapshot per region, with newest headlines. EU excludes UK/RU.',
+        brief_prefix: 'Articles in snapshot',
         wire_title: 'Latest news articles',
-        wire_note: 'Live feed of article headlines from international news agencies.',
+        wire_note: 'Headlines from international agencies, newest first. Times in UTC.',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
-        rad_note: 'Normal background radiation levels in Europe: ~50–150 nSv/h (live data from Safecast).',
+        rad_note: 'Typical background radiation in Europe: ~50–150 nSv/h. Safecast/BfS readings; lower values can mean a cleaner environment or a different sensor.',
         mil_title: 'Military Aircraft',
         mil_note: 'Public ADS-B snapshot (no full radar coverage or history log). FL = Flight Level (altitude × 100 ft).',
         mil_source: 'Source: adsb.fi ·',
         mil_more: 'Detailed Doomsday snapshot →',
         naval_title: 'Naval Watch',
         gov_title: 'Government Alerts', haz_title: 'Hazards & Quakes',
+        haz_note: 'USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.'
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
+        feed_stale: 'STALE FEED — data may not be current',
+        feed_unavailable: 'Feed unavailable — old values are not shown as current.',
+        section_as_of: 'Snapshot', section_stale: 'stale data (source did not respond at last update)',
+        empty: 'No data in this snapshot.',
+        naval_empty: 'No naval alerts in the current news snapshot.',
+        threat_basis: 'Informal indicator from public ADS-B (adsb.fi): {tracked} aircraft in the military snapshot, {jets} business/VIP jets. Not an official warning.',
+        threat_basis_generic: 'Informal indicator from public ADS-B data (adsb.fi), not an official warning. Details on the Doomsday page.',
+        date_only: 'date only', depth: 'depth', on_ground: 'on ground',
+        checked: 'checked', http_only: 'HTTP reachability check only',
+        below_range: 'below typical range', above_range: 'above typical range',
+        showing_aircraft: 'Showing {n} identifiable aircraft from the snapshot.',
+        lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
 
-    const FALLBACK_FEED = {
-      updated_at: 'local-cache',
-      threat_level: '5 · SEVERE',
-      markets: [
-        { label: 'GOLD', value: '$3,651.50' },
-        { label: 'S&P 500', value: '7,430.93' },
-        { label: 'OIL · BRENT', value: '$87.94' },
-        { label: 'BITCOIN', value: '$49,802' }
-      ],
-      briefs: [
-        { code: 'UK', summary: 'Weather & civil alerts active' },
-        { code: 'US', summary: 'NWS & CISA feeds nominal' },
-        { code: 'EU', summary: 'MeteoAlarm regional notices' },
-        { code: 'RU', summary: 'Article monitoring active' }
-      ],
-      wire: [],
-      systems: [],
-      radiation: [],
-      military: [],
-      naval: [],
-      gov_alerts: [],
-      hazards: []
+    // No fabricated fallback values: if the feed cannot be loaded the
+    // dashboard says so instead of showing invented prices/threat levels.
+    const EMPTY_FEED = {
+      updated_at: '', threat_level: '', markets: [], briefs: [], wire: [],
+      systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
+      hazards: [], doomsday: {}, section_status: {}
     };
 
-    let lang = localStorage.getItem('mw_lang') || 'el';
+    let lang = localStorage.getItem('mw_lang') ||
+      ((navigator.language || 'el').toLowerCase().startsWith('el') ? 'el' : 'en');
     let showAllWire = false;
-    let feedData = { ...FALLBACK_FEED };
-    let feedStatus = 'fallback';
+    let feedData = { ...EMPTY_FEED };
+    let feedStatus = 'loading';
 
-    function formatBriefSummary(summary) {
-      if (!summary) return '—';
-      return summary.replace(/^Wire items:/i, `${I18N[lang].brief_prefix}:`);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? esc(u) : '#');
+    const t = () => I18N[lang];
+
+    function feedDate() {
+      const raw = feedData.generated_at || feedData.updated_at || '';
+      const d = new Date(raw.replace(' UTC', 'Z').replace(' ', 'T'));
+      return isNaN(d) ? null : d;
+    }
+
+    function itemDate(item) {
+      if (item.published_at || item.captured_at || item.as_of || item.checked_at) {
+        const d = new Date(item.published_at || item.captured_at || item.as_of || item.checked_at);
+        return isNaN(d) ? null : d;
+      }
+      // Legacy feed: only "HH:MM UTC". Anchor it to the feed date; a time
+      // later than the feed itself belongs to the previous day.
+      const m = /^(\d{2}):(\d{2})/.exec(item.time || '');
+      const base = feedDate();
+      if (!m || !base) return null;
+      const d = new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate(), +m[1], +m[2]));
+      if (d > base) d.setUTCDate(d.getUTCDate() - 1);
+      return d;
+    }
+
+    function fmtDate(item) {
+      const d = itemDate(item);
+      if (!d) return '';
+      const date = d.toISOString().slice(0, 10);
+      if (item.date_only) return `${date} (${t().date_only})`;
+      const time = d.toISOString().slice(11, 16);
+      const mins = Math.round((Date.now() - d) / 60000);
+      let age = '';
+      if (mins >= 0 && mins < 60) age = ` · ${t().feed_age_min.replace('{n}', mins)}`;
+      else if (mins >= 60 && mins < 2880) age = ` · ${t().feed_age_h.replace('{n}', Math.round(mins / 60))}`;
+      return `${date} ${time} UTC${age}`;
+    }
+
+    function sectionMeta(elId, key, sourceText) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const st = (feedData.section_status || {})[key];
+      const parts = [];
+      if (sourceText) parts.push(sourceText);
+      if (st && st.as_of) {
+        const d = new Date(String(st.as_of).replace(' UTC', 'Z').replace(' ', 'T'));
+        parts.push(`${t().section_as_of}: ${isNaN(d) ? esc(st.as_of) : d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC'}`);
+        if (st.stale) parts.push(`<span class="stale">${t().section_stale}</span>`);
+      }
+      el.innerHTML = parts.join(' · ');
     }
 
     function applyLang() {
@@ -412,132 +511,184 @@
         const key = el.getAttribute('data-i18n');
         if (I18N[lang][key]) el.textContent = I18N[lang][key];
       });
-      document.getElementById('toggleWireBtn').textContent = showAllWire ? I18N[lang].show_less : I18N[lang].show_all;
+      const langBtn = document.getElementById('langBtn');
+      langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
+      langBtn.setAttribute('aria-label', t().lang_switch);
+      document.getElementById('toggleWireBtn').textContent = showAllWire ? t().show_less : t().show_all;
       renderFeed();
     }
 
-    function renderList(elId, rows, formatter) {
+    function renderList(elId, rows, formatter, emptyText) {
       const el = document.getElementById(elId);
       if (!rows || !rows.length) {
-        el.innerHTML = '<div class="meta">—</div>';
+        el.innerHTML = `<div class="meta">${esc(emptyText || t().empty)}</div>`;
         return;
       }
       el.innerHTML = rows.map(formatter).join('');
     }
 
+    function briefHeadlines(b) {
+      if (Array.isArray(b.headlines) && b.headlines.length) return b.headlines;
+      // Legacy feed without headlines: derive from the wire, newest first.
+      const match = (x) => b.code === 'UK' ? x.country === 'United Kingdom'
+        : b.code === 'US' ? x.country === 'United States'
+        : b.code === 'RU' ? x.country === 'Russia'
+        : x.region === 'Europe' && x.country !== 'United Kingdom' && x.country !== 'Russia';
+      return sortedWire().filter(match).slice(0, 3);
+    }
+
+    function sortedWire() {
+      return [...(feedData.wire || [])].sort((a, b) => {
+        const da = itemDate(a), db = itemDate(b);
+        if (!da && !db) return 0;
+        if (!da) return 1;
+        if (!db) return -1;
+        return db - da;
+      });
+    }
+
     function renderFeed() {
+      const banner = document.getElementById('threatBanner');
+      const level = parseInt((feedData.threat_level || '').match(/[1-5]/)?.[0] || '0', 10);
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
-      document.getElementById('updatedMeta').textContent =
-        `feed.json (${feedStatus}) · ${feedData.updated_at || ''}`;
+      banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
+      const drv = (feedData.doomsday || {}).drivers;
+      document.getElementById('threatNote').textContent = !feedData.threat_level ? ''
+        : drv ? t().threat_basis.replace('{tracked}', drv.tracked_total).replace('{jets}', drv.business_jets)
+        : t().threat_basis_generic;
 
-      renderList('mktGrid', feedData.markets, (m) => `
-        <div class="card" style="padding:10px;">
-          <div class="kpi-label">${m.label}</div>
-          <div class="kpi-val">${m.value}</div>
-        </div>
-      `);
+      const fd = feedDate();
+      const metaEl = document.getElementById('updatedMeta');
+      if (feedStatus === 'unavailable') {
+        metaEl.innerHTML = `<span class="stale">${t().feed_unavailable}</span>`;
+      } else if (fd) {
+        const mins = Math.max(0, Math.round((Date.now() - fd) / 60000));
+        const age = mins < 60 ? t().feed_age_min.replace('{n}', mins)
+          : t().feed_age_h.replace('{n}', Math.round(mins / 60));
+        const stale = mins > 75 ? ` · <span class="stale">${t().feed_stale}</span>` : '';
+        metaEl.innerHTML = `${t().feed_updated}: ${fd.toISOString().slice(0, 16).replace('T', ' ')} UTC (${age})${stale}`;
+      } else {
+        metaEl.textContent = feedData.updated_at || '';
+      }
 
-      renderList('briefGrid', feedData.briefs, (b) => `
-        <div class="card" style="padding:10px;">
-          <div class="kpi-label">${b.code}</div>
-          <div style="font-size:0.84rem;margin-top:4px;">${formatBriefSummary(b.summary)}</div>
-        </div>
-      `);
+      renderList('mktGrid', feedData.markets, (m) => {
+        const chg = typeof m.change_pct === 'number'
+          ? `<div class="meta ${m.change_pct >= 0 ? 'change-up' : 'change-down'}">${m.change_pct >= 0 ? '▲' : '▼'} ${Math.abs(m.change_pct)}%${m.change_basis ? ` (${esc(m.change_basis)})` : ''}</div>` : '';
+        const src = [m.source, fmtDate(m)].filter(Boolean).join(' · ');
+        return `<div class="card" style="padding:10px;">
+          <div class="kpi-label">${esc(m.label)}</div>
+          <div class="kpi-val">${esc(m.value)}</div>${chg}
+          ${src ? `<div class="meta">${esc(src)}</div>` : ''}
+        </div>`;
+      });
+      sectionMeta('mktMeta', 'markets', 'Yahoo Finance / Stooq / CoinGecko');
 
-      const wireRows = showAllWire ? (feedData.wire || []) : (feedData.wire || []).slice(0, 12);
-      renderList('wireList', wireRows, (item) => `
+      renderList('briefGrid', feedData.briefs, (b) => {
+        const count = b.count ?? (String(b.summary || '').match(/\d+/)?.[0] ?? '—');
+        const heads = briefHeadlines(b).map((h) =>
+          `<li><a href="${safeUrl(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>
+           <div class="meta">${esc(h.source || '')}${fmtDate(h) ? ' · ' + esc(fmtDate(h)) : ''}</div></li>`).join('');
+        return `<div class="card" style="padding:10px;">
+          <div class="kpi-label">${esc(b.code)}</div>
+          <div style="font-size:0.84rem;margin-top:4px;">${esc(t().brief_prefix)}: ${esc(count)}</div>
+          ${heads ? `<ul class="brief-headlines">${heads}</ul>` : ''}
+        </div>`;
+      });
+      sectionMeta('briefMeta', 'wire', 'RSS: BBC, Guardian, Al Jazeera, CISA, MARAD');
+
+      const wire = sortedWire();
+      renderList('wireList', showAllWire ? wire : wire.slice(0, 12), (item) => `
         <div class="wire-item">
-          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.title || ''}</a>
-          <div class="meta">${item.source || ''} · ${item.time || ''}</div>
-        </div>
-      `);
+          <a href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+          <div class="meta">${esc(item.source || '')}${fmtDate(item) ? ' · ' + esc(fmtDate(item)) : ''}</div>
+        </div>`);
+      sectionMeta('wireMeta', 'wire', '');
+
+      renderList('govList', [...(feedData.gov_alerts || [])].sort((a, b) =>
+        (itemDate(b) || 0) - (itemDate(a) || 0)), (g) => `
+        <div class="row">
+          <span><a href="${safeUrl(g.url)}" target="_blank" rel="noopener noreferrer">${esc(g.title)}</a>
+          <div class="meta">${esc(g.source || '')}${fmtDate(g) ? ' · ' + esc(fmtDate(g)) : ''}</div></span>
+          <span class="badge">${esc(g.level || 'OFFICIAL')}</span>
+        </div>`);
+      sectionMeta('govMeta', 'gov_alerts', 'GDACS / CISA / MARAD / NWS / Cloudflare Radar');
+
+      renderList('hazList', [...(feedData.hazards || [])].sort((a, b) =>
+        (itemDate(b) || 0) - (itemDate(a) || 0)), (h) => {
+        const title = h.url
+          ? `<a href="${safeUrl(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>`
+          : esc(h.title);
+        const extra = [fmtDate(h), h.depth_km != null ? `${t().depth} ${h.depth_km} km` : '']
+          .filter(Boolean).join(' · ');
+        return `<div class="row"><span>${title}${extra ? `<div class="meta">${esc(extra)}</div>` : ''}</span>
+          <span class="badge">${esc(h.severity || '')}</span></div>`;
+      });
+      sectionMeta('hazMeta', 'hazards', 'USGS');
 
       renderList('sysList', feedData.systems, (s) => {
         const st = (s.status || 'unknown').toLowerCase();
         const dotCls = st === 'down' ? 'dot-crit' : st === 'degraded' ? 'dot-warn' : st === 'unknown' ? 'dot-unknown' : 'dot-ok';
         const badgeCls = st === 'down' ? 'badge-crit' : st === 'degraded' ? 'badge-warn' : st === 'unknown' ? 'badge-unknown' : 'badge-ok';
-        return `<div class="row"><span><span class="dot ${dotCls}"></span>${s.name}</span><span class="badge ${badgeCls}">${st}</span></div>`;
+        const name = s.url
+          ? `<a href="${safeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`
+          : esc(s.name);
+        const detail = s.detail === 'HTTP reachability check only' ? t().http_only : (s.detail || '');
+        const sub = [detail, s.checked_at ? `${t().checked} ${fmtDate(s)}` : ''].filter(Boolean).join(' · ');
+        return `<div class="row"><span><span class="dot ${dotCls}"></span>${name}
+          ${sub ? `<div class="meta">${esc(sub)}</div>` : ''}</span>
+          <span class="badge ${badgeCls}">${esc(st)}</span></div>`;
+      });
+      sectionMeta('sysMeta', 'systems', '');
+
+      renderList('radList', feedData.radiation, (r) => {
+        const flag = r.value < 50 ? ` · ${t().below_range}` : r.value > 150 ? ` · ${t().above_range}` : '';
+        const sub = [r.source, fmtDate(r)].filter(Boolean).join(' · ');
+        return `<div class="row"><span>${esc(r.station)}${sub ? `<div class="meta">${esc(sub)}</div>` : ''}</span>
+          <span>${esc(r.value)} nSv/h${esc(flag)}</span></div>`;
+      });
+      sectionMeta('radMeta', 'radiation', 'Safecast / BfS ODL-Info');
+
+      const mil = (feedData.military || []).filter((a) =>
+        (a.callsign && !/^[@_\-\s]+$/.test(a.callsign)) || a.type);
+      renderList('milList', mil, (a) => {
+        const alt = a.on_ground || a.alt === 0 ? t().on_ground : a.alt != null ? `FL${a.alt}` : 'FL—';
+        return `<div class="row"><span>${esc(a.callsign && !/^[@_\-\s]+$/.test(a.callsign) ? a.callsign : (a.hex || '—'))} · ${esc(a.type || 'type n/a')}</span>
+          <span class="badge">${esc(alt)}</span></div>`;
       });
 
-      renderList('radList', feedData.radiation, (r) =>
-        `<div class="row"><span>${r.station}</span><span>${r.value} nSv/h</span></div>`
-      );
-
-      renderList('milList', feedData.military, (a) =>
-        `<div class="row"><span>${a.callsign || a.hex} · ${a.type || 'type n/a'}</span><span class="badge">FL${a.alt ?? '—'}</span></div>`
-      );
-
-      renderList('navalList', feedData.naval, (n) =>
-        `<div class="row"><a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer">${n.title || ''}</a><span class="badge">${n.zone || n.source || 'NAVAL'}</span></div>`
-      );
-
-      renderList('govList', feedData.gov_alerts, (g) =>
-        `<div class="row"><a href="${g.url || '#'}" target="_blank" rel="noopener noreferrer">${g.title}</a><span class="badge">${g.level || 'OFFICIAL'}</span></div>`
-      );
-
-      renderList('hazList', feedData.hazards, (h) =>
-        `<div class="row"><span>${h.title}</span><span class="badge">${h.severity || ''}</span></div>`
-      );
-    }
-
-    function mergeMarkets(remoteMarkets) {
-      const live = Array.isArray(remoteMarkets) ? remoteMarkets.filter((m) => m && m.label) : [];
-      const merged = [...live];
-      for (const fb of FALLBACK_FEED.markets) {
-        if (!merged.some((m) => m.label === fb.label)) {
-          merged.push({ ...fb, value: `${fb.value} (cache)` });
-        }
-      }
-      return merged;
-    }
-
-    function mergeFeed(remote) {
-      const pickArray = (key) =>
-        Array.isArray(remote[key]) && remote[key].length ? remote[key] : FALLBACK_FEED[key];
-
-      return {
-        ...FALLBACK_FEED,
-        ...remote,
-        updated_at: remote.updated_at || FALLBACK_FEED.updated_at,
-        threat_level: remote.threat_level || FALLBACK_FEED.threat_level,
-        markets: mergeMarkets(remote.markets),
-        briefs: pickArray('briefs'),
-        wire: pickArray('wire'),
-        systems: pickArray('systems'),
-        radiation: pickArray('radiation'),
-        military: pickArray('military'),
-        naval: pickArray('naval'),
-        gov_alerts: pickArray('gov_alerts'),
-        hazards: pickArray('hazards')
-      };
+      renderList('navalList', [...(feedData.naval || [])].sort((a, b) =>
+        (itemDate(b) || 0) - (itemDate(a) || 0)), (n) => `
+        <div class="row">
+          <span><a href="${safeUrl(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a>
+          <div class="meta">${esc(n.source || '')}${fmtDate(n) ? ' · ' + esc(fmtDate(n)) : ''}</div></span>
+          <span class="badge">${esc(n.zone || n.source || 'NAVAL')}</span>
+        </div>`, t().naval_empty);
+      sectionMeta('navalMeta', 'naval', 'MARAD / RSS keywords');
     }
 
     async function loadFeed(isManual = false) {
       const btn = document.getElementById('refreshBtn');
       if (isManual && btn) {
         btn.disabled = true;
-        btn.textContent = I18N[lang].loading;
+        btn.textContent = t().loading;
       }
-
       try {
         const res = await fetch('./feed.json?t=' + Date.now(), { cache: 'no-store' });
         if (res.ok) {
-          const remote = await res.json();
-          feedData = mergeFeed(remote);
+          feedData = { ...EMPTY_FEED, ...(await res.json()) };
           feedStatus = 'live';
         } else {
-          feedStatus = `http ${res.status}`;
+          feedStatus = 'unavailable';
         }
       } catch (_) {
-        feedStatus = 'offline/fallback';
+        feedStatus = 'unavailable';
       }
       renderFeed();
-
       if (isManual && btn) {
-        btn.textContent = '✓ OK';
+        btn.textContent = feedStatus === 'live' ? '✓ OK' : '✗';
         setTimeout(() => {
           btn.disabled = false;
-          btn.textContent = I18N[lang].refresh;
+          btn.textContent = t().refresh;
         }, 1200);
       }
     }
@@ -558,6 +709,7 @@
 
     applyLang();
     loadFeed();
+    setInterval(renderFeed, 60000); // keep feed age / relative times honest
   </script>
 </body>
 </html>

@@ -268,6 +268,14 @@
 
     let lang = localStorage.getItem('mw_lang') || 'el';
     let feedData = { updated_at: 'awaiting feed.json', countries: [], wire: [] };
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? esc(u) : '#');
+    const itemTime = (item) => {
+      if (item.published_at) return item.date_only ? item.published_at.slice(0, 10)
+        : item.published_at.slice(0, 16).replace('T', ' ') + ' UTC';
+      return item.time || '';
+    };
     let selectedCountry = null;
 
     function applyLang() {
@@ -297,12 +305,12 @@
         grid.innerHTML = `<div class="card meta">${I18N[lang].no_countries}</div>`;
       } else {
         grid.innerHTML = filteredCountries.map((c) => `
-          <div class="country-card ${selectedCountry === c.name ? 'selected' : ''}" data-country="${c.name}">
+          <div class="country-card ${selectedCountry === c.name ? 'selected' : ''}" data-country="${esc(c.name)}">
             <div class="country-head">
-              <span>${c.name}</span>
-              ${c.alert ? `<span class="badge badge-alert">${I18N[lang].alert_lbl}</span>` : `<span class="badge">${c.count} ${I18N[lang].items_lbl}</span>`}
+              <span>${esc(c.name)}</span>
+              ${c.alert ? `<span class="badge badge-alert">${I18N[lang].alert_lbl}</span>` : `<span class="badge">${esc(c.count)} ${I18N[lang].items_lbl}</span>`}
             </div>
-            <div class="meta" style="margin-top:4px;">${c.region || ''} · ${c.count} ${I18N[lang].items_lbl}</div>
+            <div class="meta" style="margin-top:4px;">${esc(c.region || '')} · ${esc(c.count)} ${I18N[lang].items_lbl}</div>
           </div>
         `).join('');
 
@@ -315,7 +323,9 @@
         });
       }
 
-      const wireRows = (feedData.wire || []).filter((item) => {
+      const wireRows = [...(feedData.wire || [])]
+        .sort((a, b) => String(b.published_at || '').localeCompare(String(a.published_at || '')))
+        .filter((item) => {
         if (selectedCountry) return item.country === selectedCountry;
         if (region !== 'ALL' && item.region !== region) return false;
         if (q && !(item.country || '').toLowerCase().includes(q) && !(item.title || '').toLowerCase().includes(q)) return false;
@@ -330,8 +340,8 @@
       wireList.innerHTML = wireRows.length
         ? wireRows.map((item) => `
             <div class="wire-item">
-              <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer">${item.title || ''}</a>
-              <div class="meta">${item.source || ''} · ${item.country || ''} · ${item.time || ''}</div>
+              <a href="${safeUrl(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '')}</a>
+              <div class="meta">${esc(item.source || '')} · ${esc(item.country || '')} · ${esc(itemTime(item))}</div>
             </div>
           `).join('')
         : `<div class="meta">${I18N[lang].no_wire}</div>`;

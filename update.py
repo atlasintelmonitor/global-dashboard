@@ -5,7 +5,7 @@ import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 OUTPUT_FILE = "feed.json"
@@ -131,6 +131,34 @@ def format_time(raw: str) -> str:
         return raw[:16]
 
 
+def parse_datetime(raw: str):
+    """Return (iso_utc, date_only) for RSS/Atom dates, or (None, False)."""
+    if not raw:
+        return None, False
+    raw = raw.strip()
+    # Date-only values must not be presented as a precise time of day.
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        try:
+            dt = datetime.fromisoformat(raw).replace(tzinfo=timezone.utc)
+            return dt.isoformat().replace("+00:00", "Z"), True
+        except ValueError:
+            return None, False
+    try:
+        dt = parsedate_to_datetime(raw)
+    except Exception:
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except Exception:
+            return None, False
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"), False
+
+
+def iso_now() -> str:
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
 def detect_country(text: str, source: str = ""):
     for name, region, pattern, ignore_case in COUNTRY_RULES:
         flags = re.I if ignore_case else 0
@@ -164,11 +192,18 @@ def parse_rss_items(xml_data: str, limit: int = 20):
             if atom_link is not None:
                 link = (atom_link.attrib.get("href") or "").strip()
 
-        pub_el = item.find("pubDate")
-        if pub_el is None:
-            pub_el = item.find("updated")
-        pub_time = format_time(pub_el.text if pub_el is not None and pub_el.text else "")
-        parsed.append((title, link, pub_time))
+        pub_el = None
+        for tag in ("pubDate", "published", "updated", "date",
+                    "{http://www.w3.org/2005/Atom}published",
+                    "{http://www.w3.org/2005/Atom}updated",
+                    "{http://purl.org/dc/elements/1.1/}date"):
+            pub_el = item.find(tag)
+            if pub_el is not None and pub_el.text:
+                break
+        raw_date = pub_el.text.strip() if pub_el is not None and pub_el.text else ""
+        published_at, date_only = parse_datetime(raw_date)
+        pub_time = "" if date_only else format_time(raw_date)
+        parsed.append((title, link, pub_time, published_at, date_only))
     return parsed
 
 
@@ -187,7 +222,7 @@ def load_wire_and_countries():
         except Exception:
             continue
 
-        for title, link, pub_time in items:
+        for title, link, pub_time, published_at, date_only in items:
             title_key = title.strip().lower()
             if title_key in seen_titles:
                 continue
@@ -209,6 +244,8 @@ def load_wire_and_countries():
                 "url": link,
                 "source": source,
                 "time": pub_time,
+                "published_at": published_at,
+                "date_only": date_only,
                 "country": country,
                 "region": region,
                 "category": "Naval" if is_naval else ("Alert" if is_alert else "Wire"),
@@ -223,7 +260,14 @@ def load_wire_and_countries():
                     "url": link,
                     "zone": country if country != "World" else region,
                     "source": source,
+                    "time": pub_time,
+                    "published_at": published_at,
+                    "date_only": date_only,
                 })
+
+    # Newest first; undated items go last rather than looking current.
+    wire.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    naval.sort(key=lambda x: x.get("published_at") or "", reverse=True)
 
     countries = [
         {
@@ -255,10 +299,14 @@ def load_cloudflare_radar_outages():
             loc_str = ", ".join(locs[:2]) if locs else "Global"
             outage_type = ((ann.get("outage") or {}).get("outageType") or "OUTAGE").upper()
             title = f"Internet Outage ({loc_str}): {desc[:90]}" if desc else f"Internet Outage ({loc_str}) · {outage_type}"
+            published_at, date_only = parse_datetime(ann.get("startDate") or ann.get("start_date") or "")
             outages.append({
                 "title": title,
                 "url": ann.get("linkedUrl") or "https://radar.cloudflare.com/outage-center",
                 "level": "RADAR",
+                "source": "Cloudflare Radar",
+                "published_at": published_at,
+                "date_only": date_only,
             })
     except Exception:
         pass
@@ -277,7 +325,7 @@ def load_gov_alerts(wire):
     for source, url, level in GOV_FEEDS:
         try:
             xml_data = fetch_text(url, timeout=12)
-            for title, link, _ in parse_rss_items(xml_data, limit=6):
+            for title, link, pub_time, published_at, date_only in parse_rss_items(xml_data, limit=6):
                 if title in seen:
                     continue
                 seen.add(title)
@@ -285,6 +333,10 @@ def load_gov_alerts(wire):
                     "title": title,
                     "url": link or "#",
                     "level": level,
+                    "source": source,
+                    "time": pub_time,
+                    "published_at": published_at,
+                    "date_only": date_only,
                 })
         except Exception:
             continue
@@ -296,10 +348,15 @@ def load_gov_alerts(wire):
             headline = props.get("headline") or props.get("event") or ""
             if headline and headline not in seen:
                 seen.add(headline)
+                published_at, date_only = parse_datetime(props.get("sent") or props.get("effective") or "")
                 alerts.append({
                     "title": headline,
                     "url": props.get("@id") or "https://www.weather.gov/",
                     "level": "NWS",
+                    "source": "NWS",
+                    "published_at": published_at,
+                    "date_only": date_only,
+                    "expires_at": parse_datetime(props.get("expires") or "")[0],
                 })
     except Exception:
         pass
@@ -312,10 +369,14 @@ def load_gov_alerts(wire):
                     "title": item["title"],
                     "url": item["url"] or "#",
                     "level": "OFFICIAL",
+                    "source": item.get("source"),
+                    "published_at": item.get("published_at"),
+                    "date_only": item.get("date_only", False),
                 })
             if len(alerts) >= 12:
                 break
 
+    alerts.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     return alerts[:15]
 
 
@@ -345,9 +406,13 @@ def load_radiation():
                     nsvh = round(num * 1000.0, 1)
                 else:
                     nsvh = round(num, 1)
+                captured_at, _ = parse_datetime(rec.get("captured_at") or "")
                 stations.append({
                     "station": label,
                     "value": nsvh,
+                    "source": "Safecast",
+                    "captured_at": captured_at,
+                    "device_id": rec.get("device_id"),
                 })
                 break
         except Exception:
@@ -369,9 +434,14 @@ def load_radiation():
                 if val is None:
                     continue
                 nsvh = round(float(val) * 1000.0, 1)
+                captured_at, _ = parse_datetime(
+                    props.get("end_measure") or props.get("start_measure") or props.get("date") or ""
+                )
                 stations.append({
                     "station": f"{name} (BfS EU)",
                     "value": nsvh,
+                    "source": "BfS ODL-Info",
+                    "captured_at": captured_at,
                 })
                 if len(stations) >= 6:
                     break
@@ -395,7 +465,14 @@ def load_markets():
             meta = data["chart"]["result"][0]["meta"]
             val = meta.get("regularMarketPrice")
             if val is not None:
-                markets.append({"label": label, "value": f"{prefix}{float(val):,.2f}"})
+                entry = {"label": label, "value": f"{prefix}{float(val):,.2f}", "source": "Yahoo Finance"}
+                prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+                if prev:
+                    entry["change_pct"] = round((float(val) - float(prev)) / float(prev) * 100, 2)
+                ts = meta.get("regularMarketTime")
+                if isinstance(ts, (int, float)):
+                    entry["as_of"] = datetime.fromtimestamp(ts, timezone.utc).isoformat().replace("+00:00", "Z")
+                markets.append(entry)
         except Exception:
             continue
 
@@ -415,15 +492,35 @@ def load_markets():
                 parts = lines[1].split(",")
                 if len(parts) >= 7 and parts[6] not in ("N/D", ""):
                     val = float(parts[6])
-                    markets.append({"label": label, "value": f"{prefix}{val:,.2f}"})
+                    entry = {"label": label, "value": f"{prefix}{val:,.2f}", "source": "Stooq"}
+                    as_of, _ = parse_datetime(f"{parts[1]}T{parts[2]}Z" if len(parts) > 2 else parts[1])
+                    if as_of:
+                        entry["as_of"] = as_of
+                    if len(parts) >= 4 and parts[3] not in ("N/D", "") and float(parts[3]):
+                        entry["change_pct"] = round((val - float(parts[3])) / float(parts[3]) * 100, 2)
+                        entry["change_basis"] = "vs open"
+                    markets.append(entry)
         except Exception:
             continue
 
     try:
-        btc = fetch_json("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd", timeout=10)
-        price = btc.get("bitcoin", {}).get("usd")
+        btc = fetch_json(
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd"
+            "&include_24hr_change=true&include_last_updated_at=true",
+            timeout=10,
+        )
+        coin = btc.get("bitcoin", {})
+        price = coin.get("usd")
         if price is not None:
-            markets.append({"label": "BITCOIN", "value": f"${price:,.0f}"})
+            entry = {"label": "BITCOIN", "value": f"${price:,.0f}", "source": "CoinGecko"}
+            if coin.get("usd_24h_change") is not None:
+                entry["change_pct"] = round(float(coin["usd_24h_change"]), 2)
+                entry["change_basis"] = "24h"
+            if isinstance(coin.get("last_updated_at"), (int, float)):
+                entry["as_of"] = datetime.fromtimestamp(
+                    coin["last_updated_at"], timezone.utc
+                ).isoformat().replace("+00:00", "Z")
+            markets.append(entry)
     except Exception:
         pass
 
@@ -434,32 +531,51 @@ def load_hazards():
     hazards = []
     try:
         data = fetch_json("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson", timeout=12)
-        for feat in (data.get("features") or [])[:10]:
+        features = sorted(
+            data.get("features") or [],
+            key=lambda f: (f.get("properties") or {}).get("time") or 0,
+            reverse=True,
+        )
+        for feat in features[:10]:
             props = feat.get("properties") or {}
             mag = props.get("mag")
             place = props.get("place") or "Quake"
-            hazards.append({
+            coords = (feat.get("geometry") or {}).get("coordinates") or []
+            entry = {
                 "title": f"M{mag} · {place}",
                 "severity": "HIGH" if (mag or 0) >= 6.0 else "MOD",
-            })
+                "source": "USGS",
+                "url": props.get("url"),
+                "magnitude": mag,
+            }
+            if isinstance(props.get("time"), (int, float)):
+                entry["published_at"] = datetime.fromtimestamp(
+                    props["time"] / 1000, timezone.utc
+                ).isoformat().replace("+00:00", "Z")
+            if len(coords) >= 3 and isinstance(coords[2], (int, float)):
+                entry["depth_km"] = round(float(coords[2]), 1)
+            hazards.append(entry)
     except Exception:
         pass
     return hazards
 
 
-def check_statuspage(url: str) -> str:
+def check_statuspage(url: str):
+    """Return (status, detail) from a Statuspage-style JSON endpoint."""
     last_err = None
     for attempt in range(2):
         try:
             data = fetch_json(url, timeout=15)
-            ind = ((data.get("status") or {}).get("indicator") or "").lower()
+            status_obj = data.get("status") or {}
+            ind = (status_obj.get("indicator") or "").lower()
+            detail = (status_obj.get("description") or "").strip() or None
             if ind in ("major", "critical"):
-                return "down"
+                return "down", detail
             if ind in ("minor", "maintenance"):
-                return "degraded"
+                return "degraded", detail
             if ind in ("none", "operational", ""):
-                return "operational"
-            return "degraded"
+                return "operational", detail
+            return "degraded", detail
         except Exception as exc:
             last_err = exc
             if attempt == 0:
@@ -468,9 +584,10 @@ def check_statuspage(url: str) -> str:
     # Fallback: απλός HTTP έλεγχος στη βασική σελίδα status αν το JSON δεν απάντησε
     base_url = url.split("/api/v2/")[0]
     try:
-        return "operational" if check_http_ok(base_url, timeout=15) else "down"
+        ok = check_http_ok(base_url, timeout=15)
+        return ("operational" if ok else "down"), "status API unreachable; HTTP check only"
     except Exception:
-        return "unknown"
+        return "unknown", "status check failed"
 
 
 def load_systems():
@@ -480,15 +597,26 @@ def load_systems():
         url = entry[1]
         kind = entry[2] if len(entry) > 2 else "statuspage"
 
+        detail = None
         try:
             if kind == "http":
+                # A reachable status page is not proof the service is healthy;
+                # say so instead of presenting this as a real status feed.
                 status = "operational" if check_http_ok(url, timeout=15) else "down"
+                detail = "HTTP reachability check only"
             else:
-                status = check_statuspage(url)
+                status, detail = check_statuspage(url)
         except Exception:
             status = "unknown"
+            detail = "status check failed"
 
-        systems.append({"name": name, "status": status})
+        systems.append({
+            "name": name,
+            "status": status,
+            "url": url.split("/api/v2/")[0] if kind == "statuspage" else url,
+            "checked_at": iso_now(),
+            "detail": detail,
+        })
     return systems
 
 
@@ -498,6 +626,7 @@ def load_aircraft_and_doomsday():
     model_counts = Counter()
     jets_count = 0
     untracked_count = 0
+    military_count = 0
     ac_list = []
 
     for endpoint in MIL_ENDPOINTS:
@@ -515,9 +644,12 @@ def load_aircraft_and_doomsday():
     for ac in ac_list:
         hex_code = (ac.get("hex") or "").strip().upper()
         callsign = (ac.get("flight") or "").strip()
+        if re.fullmatch(r"[@_\-\s]+", callsign):
+            callsign = ""
         ac_type = (ac.get("t") or "").strip().upper()
         alt_baro = ac.get("alt_baro")
-        alt_fl = round(alt_baro / 100) if isinstance(alt_baro, (int, float)) else None
+        on_ground = alt_baro == "ground" or alt_baro == 0
+        alt_fl = round(alt_baro / 100) if isinstance(alt_baro, (int, float)) and alt_baro else None
         speed = ac.get("gs")
 
         is_jet = ac_type.startswith(jet_prefixes)
@@ -526,8 +658,10 @@ def load_aircraft_and_doomsday():
 
         if is_jet:
             jets_count += 1
-        if is_untracked:
+        elif is_untracked:
             untracked_count += 1
+        else:
+            military_count += 1
         if ac_type:
             model_counts[ac_type] += 1
 
@@ -537,11 +671,15 @@ def load_aircraft_and_doomsday():
             "type": ac_type,
             "category": category,
             "alt": alt_fl,
+            "on_ground": on_ground,
             "speed": round(speed) if isinstance(speed, (int, float)) else None,
         }
         aircraft.append(entry)
-        if len(military) < 15:
-            military.append(entry)
+
+    military = sorted(
+        aircraft,
+        key=lambda a: (not (a["callsign"] or a["type"]), a["category"] == "Untracked"),
+    )[:15]
 
     mil_count = len(ac_list)
     if mil_count >= 250 or jets_count >= 15:
@@ -558,13 +696,61 @@ def load_aircraft_and_doomsday():
     doomsday = {
         "level": level,
         "business_jets": jets_count,
-        "military": mil_count,
+        # Category counts must add up to tracked_total; previously
+        # "military" held the total, double-counting jets/untracked.
+        "military": military_count,
         "untracked": untracked_count,
-        "delta": f"{mil_count} mil live",
+        "tracked_total": mil_count,
+        "aircraft_shown": min(60, len(aircraft)),
+        "delta": f"{mil_count} tracked live",
+        "drivers": {
+            "tracked_total": mil_count,
+            "business_jets": jets_count,
+            "military": military_count,
+            "untracked": untracked_count,
+            "basis": "adsb.fi military snapshot count + business/VIP jet count thresholds",
+        },
         "top_models": top_models,
         "aircraft": aircraft[:60],
     }
     return military, doomsday, len(ac_list) > 0
+
+
+def build_briefs(wire):
+    """Counts + top headlines per region from the current wire snapshot.
+
+    EU excludes UK/Russia so the four boxes do not double-count each other.
+    Counts cover the articles in this snapshot, not a fixed time window;
+    the UI says so rather than implying "last 24h".
+    """
+    def matches(code, item):
+        if code == "UK":
+            return item["country"] == "United Kingdom"
+        if code == "US":
+            return item["country"] == "United States"
+        if code == "RU":
+            return item["country"] == "Russia"
+        return item["region"] == "Europe" and item["country"] not in ("United Kingdom", "Russia")
+
+    briefs = []
+    for code in ("UK", "US", "EU", "RU"):
+        items = [x for x in wire if matches(code, x)]
+        briefs.append({
+            "code": code,
+            "count": len(items),
+            "summary": f"Wire items: {len(items)}",
+            "headlines": [
+                {
+                    "title": x["title"],
+                    "url": x["url"],
+                    "source": x["source"],
+                    "published_at": x.get("published_at"),
+                    "date_only": x.get("date_only", False),
+                }
+                for x in items[:3]
+            ],
+        })
+    return briefs
 
 
 def main():
@@ -576,34 +762,70 @@ def main():
         except Exception:
             previous = {}
 
-    wire, countries, naval = load_wire_and_countries()
-    markets = load_markets() or previous.get("markets") or []
-    hazards = load_hazards() or previous.get("hazards") or []
-    systems = load_systems() or previous.get("systems") or []
-    radiation = load_radiation() or previous.get("radiation") or []
-    military, doomsday, mil_ok = load_aircraft_and_doomsday()
-    gov_alerts = load_gov_alerts(wire) or previous.get("gov_alerts") or []
+    generated_at = iso_now()
+    prev_at = previous.get("generated_at") or previous.get("updated_at")
+
+    def choose(fresh, key):
+        """Fresh data, else previous data flagged stale with its own time."""
+        if fresh:
+            return fresh, {"as_of": generated_at, "stale": False}
+        return previous.get(key) or [], {"as_of": prev_at, "stale": True}
+
+    wire_raw, countries_raw, naval = load_wire_and_countries()
+    wire, wire_status = choose(wire_raw, "wire")
+    countries, _ = choose(countries_raw, "countries")
+    markets, markets_status = choose(load_markets(), "markets")
+    hazards, hazards_status = choose(load_hazards(), "hazards")
+    systems, systems_status = choose(load_systems(), "systems")
+    radiation, radiation_status = choose(load_radiation(), "radiation")
+    military_raw, doomsday, mil_ok = load_aircraft_and_doomsday()
+    gov_alerts, gov_status = choose(load_gov_alerts(wire_raw), "gov_alerts")
+
+    if mil_ok:
+        military = military_raw
+        threat_level = doomsday["level"]
+        mil_status = {"as_of": generated_at, "stale": False}
+    else:
+        military = previous.get("military") or []
+        doomsday = previous.get("doomsday") or doomsday
+        threat_level = previous.get("threat_level") or doomsday["level"]
+        mil_status = {"as_of": prev_at, "stale": True}
+
+    # Naval comes from the same wire snapshot: if the wire loaded and no
+    # naval items matched, that is a real empty state, not a reason to
+    # resurrect an old headline as if it were current.
+    if wire_raw:
+        naval_status = {"as_of": generated_at, "stale": False}
+    else:
+        naval = previous.get("naval") or []
+        naval_status = {"as_of": prev_at, "stale": True}
 
     now_str = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     payload = {
         "updated_at": now_str,
-        "threat_level": doomsday["level"] if mil_ok else (previous.get("threat_level") or doomsday["level"]),
+        "generated_at": generated_at,
+        "threat_level": threat_level,
         "markets": markets,
-        "briefs": [
-            {"code": "UK", "summary": f"Wire items: {sum(1 for x in wire if x['country']=='United Kingdom')}"},
-            {"code": "US", "summary": f"Wire items: {sum(1 for x in wire if x['country']=='United States')}"},
-            {"code": "EU", "summary": f"Wire items: {sum(1 for x in wire if x['region']=='Europe')}"},
-            {"code": "RU", "summary": f"Wire items: {sum(1 for x in wire if x['country']=='Russia')}"},
-        ],
-        "wire": wire or previous.get("wire") or [],
-        "countries": countries or previous.get("countries") or [],
+        "briefs": build_briefs(wire),
+        "wire": wire,
+        "countries": countries,
         "systems": systems,
         "radiation": radiation,
-        "military": military if mil_ok else (previous.get("military") or []),
-        "naval": naval or previous.get("naval") or [],
+        "military": military,
+        "naval": naval,
         "gov_alerts": gov_alerts,
         "hazards": hazards,
-        "doomsday": doomsday if mil_ok else (previous.get("doomsday") or doomsday),
+        "doomsday": doomsday,
+        "section_status": {
+            "wire": wire_status,
+            "markets": markets_status,
+            "systems": systems_status,
+            "radiation": radiation_status,
+            "military": mil_status,
+            "naval": naval_status,
+            "gov_alerts": gov_status,
+            "hazards": hazards_status,
+        },
     }
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:

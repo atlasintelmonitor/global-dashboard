@@ -31,6 +31,10 @@
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    section, .card { scroll-margin-top: 76px; }
 
     header {
       position: sticky;
@@ -74,7 +78,7 @@
       border-radius: 6px;
       font-size: 0.78rem;
       white-space: nowrap;
-      min-height: 36px;
+      min-height: 40px;
       display: inline-flex;
       align-items: center;
     }
@@ -92,7 +96,7 @@
       padding: 7px 11px;
       font-family: inherit;
       font-size: 0.8rem;
-      min-height: 36px;
+      min-height: 40px;
     }
     button { cursor: pointer; font-weight: 600; }
     button:hover, input:focus, select:focus { outline: none; border-color: var(--accent); }
@@ -261,7 +265,7 @@
           </div>
           <div class="meta" id="lastUpdateLine" style="margin-top:6px;"></div>
         </div>
-        <div id="levelPill" class="level-pill">Emergency level 1/5</div>
+        <div id="levelPill" class="level-pill">—</div>
       </div>
 
       <div class="scale-grid" id="scaleGrid"></div>
@@ -269,19 +273,19 @@
 
     <section class="grid-4">
       <div class="card">
-        <div class="meta" data-i18n="kpi_airborne">Planes Airborne</div>
-        <div id="kpiAirborne" class="kpi-val">1,132 / 32,137</div>
-        <div class="kpi-sub" data-i18n="kpi_airborne_sub">Tracked / total snapshot</div>
+        <div class="meta" data-i18n="kpi_airborne">Tracked in Snapshot</div>
+        <div id="kpiAirborne" class="kpi-val">—</div>
+        <div class="kpi-sub" data-i18n="kpi_airborne_sub">Aircraft in adsb.fi military snapshot</div>
       </div>
       <div class="card">
-        <div class="meta" data-i18n="kpi_pax">Max People Airborne</div>
-        <div id="kpiPax" class="kpi-val">12,365</div>
-        <div class="kpi-sub" data-i18n="kpi_pax_sub">Estimated occupancy ceiling</div>
+        <div class="meta" data-i18n="kpi_pax">Military Category</div>
+        <div id="kpiPax" class="kpi-val">—</div>
+        <div class="kpi-sub" data-i18n="kpi_pax_sub">Excluding business/VIP and untracked</div>
       </div>
       <div class="card">
-        <div class="meta" data-i18n="kpi_dev">Deviation</div>
-        <div id="kpiDev" class="kpi-val">+83 (+1.6σ)</div>
-        <div class="kpi-sub" data-i18n="kpi_dev_sub">Delta vs rolling baseline</div>
+        <div class="meta" data-i18n="kpi_dev">Untracked</div>
+        <div id="kpiDev" class="kpi-val">—</div>
+        <div class="kpi-sub" data-i18n="kpi_dev_sub">No callsign and no type in snapshot</div>
       </div>
       <div class="card">
         <div class="meta" data-i18n="kpi_jets">Business / Private Jets</div>
@@ -308,7 +312,7 @@
     <section class="card">
       <h2 data-i18n="airborne_title">Airborne Snapshot</h2>
       <div class="toolbar">
-        <input id="searchInput" type="search" placeholder="Callsign / Hex / Type..." />
+        <input id="searchInput" type="search" aria-label="Search aircraft" placeholder="Callsign / Hex / Type..." />
         <select id="catFilter">
           <option value="ALL" data-i18n="filter_all">All categories</option>
           <option value="Military">Military</option>
@@ -316,6 +320,7 @@
           <option value="Untracked">Untracked</option>
         </select>
       </div>
+      <div class="meta" id="tableMeta" style="margin-bottom:8px;"></div>
       <div class="table-wrap">
         <table>
           <thead>
@@ -354,22 +359,22 @@
         back_footer: '← Επιστροφή στην αρχική',
         refresh: 'ΑΝΑΝΕΩΣΗ',
         about_title: 'Τι βλέπετε σε αυτή τη σελίδα',
-        about_text: 'Ζωντανό στιγμιότυπο (snapshot) της τρέχουσας εναέριας δραστηριότητας, βασισμένο στην ιδέα του Kyle McDonald. Ο δείκτης παρακολουθεί σε πραγματικό χρόνο τον αριθμό των ιδιωτικών / VIP τζετ που πετούν ταυτόχρονα (καθώς και στρατιωτικά και μη ταυτοποιημένα αεροσκάφη) από δημόσια δεδομένα ADS-B (adsb.fi). Η απότομη αύξηση ιδιωτικών τζετ ή στρατιωτικών πτήσεων χρησιμοποιείται ως άτυπος δείκτης αυξημένης γεωπολιτικής κινητικότητας, δεν αποτελεί επίσημη στρατιωτική ή κρατική προειδοποίηση. Η ιδέα είναι ότι αν συμβεί κάποιο τρομακτικό γεγονός, οι έχοντες τον πλούτο και πρόσβαση σε εμπιστευτικές πληροφορίες (intelligence), θα απογειωθούν αμέσως με τα ιδιωτικά Jet τους για να αποφύγουν οποιαδήποτε επίθεση/καταστροφή.',
-        title: 'Doomsday Tracker — Παγκόσμια Αεροπλοΐα & Κίνδυνος',
-        subtitle: 'Αναλυτική εικόνα πτήσεων, αποκλίσεων από τη βάση (σ) και κινδύνου, εμπνευσμένη από το Apocalypse Early Warning System.',
-        last_update: 'Τελευταία ενημέρωση',
-        level_prefix: 'Επίπεδο έκτακτης ανάγκης',
-        kpi_airborne: 'Αεροσκάφη στον αέρα',
-        kpi_airborne_sub: 'Ενεργά / σύνολο στιγμιότυπου',
-        kpi_pax: 'Μέγιστοι επιβάτες στον αέρα',
-        kpi_pax_sub: 'Εκτίμηση χωρητικότητας',
-        kpi_dev: 'Απόκλιση (Deviation)',
-        kpi_dev_sub: 'Διαφορά από κυλιόμενη βάση',
+        about_text: 'Στιγμιότυπο (snapshot) δημόσιων δεδομένων ADS-B από το adsb.fi, εμπνευσμένο από την ιδέα του Kyle McDonald. Μετράμε πόσα αεροσκάφη εμφανίζονται στο στρατιωτικό στιγμιότυπο και πόσα από αυτά είναι business/VIP jets. Απότομη αύξηση μπορεί να δείχνει αυξημένη κινητικότητα, αλλά είναι άτυπος δείκτης — όχι επίσημη στρατιωτική ή κρατική προειδοποίηση, και η κάλυψη ADS-B δεν είναι πλήρης.',
+        title: 'Doomsday Tracker — Στρατιωτικό Στιγμιότυπο ADS-B',
+        subtitle: 'Πλήθη από το τρέχον feed.json. Το επίπεδο βγαίνει από απλά κατώφλια πλήθους (δες FAQ), όχι από στατιστική απόκλιση.',
+        last_update: 'Τελευταία ενημέρωση feed',
+        level_prefix: 'Επίπεδο',
+        kpi_airborne: 'Στο στιγμιότυπο',
+        kpi_airborne_sub: 'Αεροσκάφη στο στρατιωτικό snapshot adsb.fi',
+        kpi_pax: 'Κατηγορία Military',
+        kpi_pax_sub: 'Χωρίς business/VIP και χωρίς ταυτότητα',
+        kpi_dev: 'Χωρίς ταυτότητα',
+        kpi_dev_sub: 'Χωρίς callsign και χωρίς τύπο',
         kpi_jets: 'Ιδιωτικά / Business Jets',
         kpi_jets_sub: 'Αεροσκάφη αυξημένου ενδιαφέροντος',
         breakdown_title: 'Κατανομή Στόλου',
-        models_title: 'Κυρίαρχα Μοντέλα',
-        metrics_title: 'Σήματα Τηλεμετρίας',
+        models_title: 'Κυρίαρχα Μοντέλα (όλο το στιγμιότυπο)',
+        metrics_title: 'Σήματα Στιγμιότυπου',
         airborne_title: 'Στιγμιότυπο Πτήσεων',
         filter_all: 'Όλες οι κατηγορίες',
         search_ph: 'Αναζήτηση callsign / hex / τύπου...',
@@ -378,21 +383,28 @@
         col_category: 'Κατηγορία',
         col_alt: 'Ύψος',
         col_speed: 'Ταχύτητα',
-        faq_title: 'Συχνές Ερωτήσεις (F.A.Q.) & Όροι',
+        faq_title: 'Συχνές Ερωτήσεις (F.A.Q.) & Μεθοδολογία',
         credits: 'Πηγές: adsb.fi & feed.json · Έμπνευση: Apocalypse Early Warning System του Kyle McDonald (MIT License).',
+        feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιά νούμερα ως τρέχοντα.',
+        stale: 'ΠΑΛΙΟ FEED',
+        age_min: 'πριν {n} λεπτά', age_h: 'πριν {n} ώρες',
+        table_meta: 'Εμφανίζονται {shown} από {rows} εγγραφές πίνακα · σύνολο στιγμιότυπου {total}. Τα Top Models μετρούν όλο το στιγμιότυπο, γι’ αυτό μπορεί να διαφέρουν από τον πίνακα.',
+        no_rows: 'Δεν υπάρχουν εγγραφές που να ταιριάζουν.',
+        on_ground: 'στο έδαφος',
+        sig_source: 'Πηγή', sig_rows: 'Εγγραφές πίνακα', sig_total: 'Σύνολο στιγμιότυπου',
         scale: [
-          ['1/5 · Normal', 'Κανονική κίνηση εντός αναμενόμενου εύρους.'],
-          ['2/5 · Elevated', 'Ήπια αύξηση ή τοπικές αποκλίσεις.'],
-          ['3/5 · Moderate', 'Αισθητή απόκλιση ή κύκλοι αναμονής.'],
-          ['4/5 · High', 'Έντονη δραστηριότητα· απαιτεί έλεγχο.'],
-          ['5/5 · Critical', 'Ακραία απόκλιση· άμεση διασταύρωση.']
+          ['1/5 · Normal', 'Κανένα αεροσκάφος στο στιγμιότυπο.'],
+          ['2/5 · Elevated', 'Κάποια δραστηριότητα, κάτω από τα κατώφλια του 3.'],
+          ['3/5 · Guarded', '≥120 στο στιγμιότυπο ή ≥5 business/VIP jets.'],
+          ['4/5 · High', '≥250 στο στιγμιότυπο ή ≥15 business/VIP jets.'],
+          ['5/5 · Critical', 'Δεν παράγεται από το τρέχον μοντέλο — κρατημένο για μελλοντική χρήση.']
         ],
         faq: [
-          ['Τι σημαίνει το +83 (+1.6σ);', 'Το σ (τυπική απόκλιση) δείχνει πόσο μακριά βρίσκεται το τρέχον πλήθος πτήσεων από τον ιστορικό μέσο όρο. Έως ±2σ θεωρείται συχνά φυσιολογική διακύμανση.'],
-          ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Διαφέρουν τα βάρη των κανόνων, το παράθυρο σύγκρισης (ώρα/ημέρα), τα φίλτρα ποιότητας ADS-B και το αν μετριέται το σύνολο ή μόνο στρατιωτικά/VIP.'],
-          ['Πώς υπολογίζεται το Max People Airborne;', 'Είναι εκτίμηση ανώτατου ορίου από τους τύπους αεροσκαφών που εκπέμπουν σήμα και δεν αποτελεί επιβεβαιωμένη λίστα επιβατών.'],
-          ['Altitude / Orbit / Squawk', 'Altitude: ύψος (FL / ft). Orbit: επαναλαμβανόμενοι κύκλοι αναμονής. Squawk: κωδικός ταυτότητας πομπού.'],
-          ['Κενό ραντάρ ή πραγματική απειλή;', 'Οι απώλειες σήματος οφείλονται συχνά σε κάλυψη σταθμών, γεωγραφικό ανάγλυφο ή χαμηλό ύψος—όχι απαραίτητα σε έκτακτο περιστατικό.']
+          ['Πώς υπολογίζεται το επίπεδο;', 'Με απλά κατώφλια πάνω στο στιγμιότυπο adsb.fi: επίπεδο 4 αν υπάρχουν ≥250 αεροσκάφη ή ≥15 business/VIP jets, επίπεδο 3 αν ≥120 ή ≥5 jets, επίπεδο 2 αν υπάρχει οποιαδήποτε δραστηριότητα, αλλιώς 1. Το 5 δεν παράγεται ακόμη. Δεν υπάρχει ιστορική βάση ή στατιστική απόκλιση (σ) σε αυτό το μοντέλο.'],
+          ['Γιατί διαφέρουν τα νούμερα πίνακα και Top Models;', 'Ο πίνακας δείχνει υποσύνολο εγγραφών του feed, ενώ τα Top Models και τα KPI μετρούν ολόκληρο το στιγμιότυπο. Η γραμμή πάνω από τον πίνακα λέει πόσα εμφανίζονται από πόσα.'],
+          ['Γιατί διαφέρει ο δείκτης από άλλες σελίδες;', 'Διαφέρουν οι πηγές, η κάλυψη ADS-B, τα φίλτρα και τα κατώφλια. Αυτός εδώ είναι ένας απλός, διαφανής κανόνας πλήθους.'],
+          ['Altitude / FL / Squawk', 'FL = Flight Level, ύψος σε εκατοντάδες πόδια. «Στο έδαφος» σημαίνει ότι το ADS-B ανέφερε ground/μηδενικό ύψος.'],
+          ['Κενό ραντάρ ή πραγματική απειλή;', 'Οι απώλειες σήματος οφείλονται συχνά σε κάλυψη σταθμών, γεωγραφικό ανάγλυφο ή χαμηλό ύψος — όχι απαραίτητα σε έκτακτο περιστατικό.']
         ]
       },
       en: {
@@ -402,22 +414,22 @@
         back_footer: '← Back to dashboard',
         refresh: 'REFRESH',
         about_title: 'What you are seeing on this page',
-        about_text: 'A live snapshot of current airborne activity, inspired by Kyle McDonald. This tracker monitors the real-time count of private / VIP jets flying simultaneously (alongside military and untracked aircraft) from public ADS-B data (adsb.fi). Spikes in private jets or military flights serve as an informal indicator of heightened geopolitical movement and are not an official military or government alert. The idea is that if a major, terrifying event is about to unfold, those with wealth and access to privileged intelligence would take off immediately in their private jets to avoid an attack or catastrophe.',
-        title: 'Doomsday Tracker — Global Aviation & Flight Risk',
-        subtitle: 'Detailed flight snapshot, baseline deviation (σ), and risk breakdown inspired by the Apocalypse Early Warning System.',
-        last_update: 'Last Update',
-        level_prefix: 'Emergency level',
-        kpi_airborne: 'Planes Airborne',
-        kpi_airborne_sub: 'Tracked / total snapshot',
-        kpi_pax: 'Max People Airborne',
-        kpi_pax_sub: 'Estimated occupancy ceiling',
-        kpi_dev: 'Deviation',
-        kpi_dev_sub: 'Delta vs rolling baseline',
+        about_text: 'A snapshot of public ADS-B data from adsb.fi, inspired by Kyle McDonald. We count how many aircraft appear in the military snapshot and how many of them are business/VIP jets. A sharp rise can indicate heightened movement, but this is an informal indicator — not an official military or government warning, and ADS-B coverage is incomplete.',
+        title: 'Doomsday Tracker — Military ADS-B Snapshot',
+        subtitle: 'Counts from the current feed.json. The level comes from simple count thresholds (see FAQ), not a statistical deviation.',
+        last_update: 'Feed last updated',
+        level_prefix: 'Level',
+        kpi_airborne: 'Tracked in Snapshot',
+        kpi_airborne_sub: 'Aircraft in adsb.fi military snapshot',
+        kpi_pax: 'Military Category',
+        kpi_pax_sub: 'Excluding business/VIP and untracked',
+        kpi_dev: 'Untracked',
+        kpi_dev_sub: 'No callsign and no type in snapshot',
         kpi_jets: 'Business / Private Jets',
         kpi_jets_sub: 'High-interest airframes',
         breakdown_title: 'Fleet Breakdown',
-        models_title: 'Top Airframes',
-        metrics_title: 'Telemetry Signals',
+        models_title: 'Top Airframes (whole snapshot)',
+        metrics_title: 'Snapshot Signals',
         airborne_title: 'Airborne Snapshot',
         filter_all: 'All categories',
         search_ph: 'Search callsign / hex / type...',
@@ -428,166 +440,185 @@
         col_speed: 'Speed',
         faq_title: 'F.A.Q. & Methodology',
         credits: 'Sources: adsb.fi & feed.json · Inspiration: Apocalypse Early Warning System by Kyle McDonald (MIT License).',
+        feed_unavailable: 'Feed unavailable — old numbers are not shown as current.',
+        stale: 'STALE FEED',
+        age_min: '{n} min ago', age_h: '{n} h ago',
+        table_meta: 'Showing {shown} of {rows} table rows · snapshot total {total}. Top Models count the whole snapshot, so they can differ from the table.',
+        no_rows: 'No matching aircraft rows.',
+        on_ground: 'on ground',
+        sig_source: 'Source', sig_rows: 'Table rows', sig_total: 'Snapshot total',
         scale: [
-          ['1/5 · Normal', 'Baseline traffic within normal bounds.'],
-          ['2/5 · Elevated', 'Mild uptick or localized anomalies.'],
-          ['3/5 · Moderate', 'Noticeable deviation or holding orbits.'],
-          ['4/5 · High', 'Elevated activity; cross-check sources.'],
-          ['5/5 · Critical', 'Extreme outlier; verify immediately.']
+          ['1/5 · Normal', 'No aircraft in the snapshot.'],
+          ['2/5 · Elevated', 'Some activity, below level-3 thresholds.'],
+          ['3/5 · Guarded', '≥120 tracked or ≥5 business/VIP jets.'],
+          ['4/5 · High', '≥250 tracked or ≥15 business/VIP jets.'],
+          ['5/5 · Critical', 'Not produced by the current model — reserved for future use.']
         ],
         faq: [
-          ['What does +83 (+1.6σ) mean?', 'Sigma (σ) measures how many standard deviations current traffic sits from the rolling baseline. Within ±2σ is often normal variance.'],
-          ['Why does the score differ from Kyle’s or other trackers?', 'Rule weights, comparison windows, ADS-B coverage filters, and whether totals or VIP/military subsets are scored all differ.'],
-          ['How is Max People Airborne estimated?', 'It is a ceiling estimate derived from aircraft types in the snapshot, not a confirmed passenger manifest.'],
-          ['Altitude / Orbit / Squawk', 'Altitude: flight level/feet. Orbit: repeated holding loops. Squawk: transponder identification code.'],
+          ['How is the level calculated?', 'With simple thresholds on the adsb.fi snapshot: level 4 at ≥250 tracked aircraft or ≥15 business/VIP jets, level 3 at ≥120 or ≥5 jets, level 2 for any activity, otherwise 1. Level 5 is not produced yet. There is no historical baseline or sigma (σ) deviation in this model.'],
+          ['Why do table and Top Models numbers differ?', 'The table shows a subset of feed rows, while Top Models and the KPIs count the whole snapshot. The line above the table says how many of how many are shown.'],
+          ['Why does the score differ from other trackers?', 'Sources, ADS-B coverage, filters and thresholds all differ. This one is a simple, transparent count rule.'],
+          ['Altitude / FL / Squawk', 'FL = Flight Level, altitude in hundreds of feet. “On ground” means ADS-B reported ground/zero altitude.'],
           ['Radar gap or active threat?', 'Dropouts usually reflect receiver coverage, terrain, or low altitude rather than an emergency.']
         ]
       }
     };
 
-    const DEFAULTS = {
-      updated_at: 'Dec 27, 2:00 PM GMT+0',
-      emergency_level: 1,
-      planes_airborne: 1132,
-      planes_total: 32137,
-      max_people_airborne: 12365,
-      deviation_text: '+83 (+1.6σ)',
-      business_jets: 5,
-      military: 67,
-      untracked: 7,
-      altitude_ref: 'FL280–340',
-      orbits: '2 active',
-      squawk: 'Normal',
-      top_models: [
-        { model: 'TWR', count: 9 },
-        { model: 'C17', count: 4 },
-        { model: 'C130', count: 3 },
-        { model: 'A319', count: 2 }
-      ],
-      aircraft: []
-    };
+    // No hardcoded fallback numbers: an unavailable feed shows "—".
+    let lang = localStorage.getItem('mw_lang') ||
+      ((navigator.language || 'el').toLowerCase().startsWith('el') ? 'el' : 'en');
+    let data = null;
+    let feedOk = false;
 
-    let lang = localStorage.getItem('mw_lang') || 'el';
-    let data = { ...DEFAULTS };
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const t = () => I18N[lang];
+    const num = (v) => (typeof v === 'number' ? v.toLocaleString() : '—');
 
     function render() {
-      const t = I18N[lang];
       document.documentElement.lang = lang;
       localStorage.setItem('mw_lang', lang);
-
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
-        if (t[k]) el.textContent = t[k];
+        if (t()[k]) el.textContent = t()[k];
       });
-      document.getElementById('searchInput').placeholder = t.search_ph;
+      const langBtn = document.getElementById('langBtn');
+      langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
+      document.getElementById('searchInput').placeholder = t().search_ph;
 
-      const lvl = Number(data.emergency_level) || 1;
+      const d = data || {};
+      const lvl = d.emergency_level || 0;
       const pill = document.getElementById('levelPill');
-      pill.textContent = `${t.level_prefix} ${lvl}/5`;
+      pill.textContent = lvl ? `${t().level_prefix} ${lvl}/5` : '—';
       pill.className = 'level-pill' + (lvl >= 4 ? ' crit' : lvl >= 2 ? ' warn' : '');
 
-      document.getElementById('lastUpdateLine').textContent = `${t.last_update}: ${data.updated_at}`;
-      document.getElementById('kpiAirborne').textContent =
-        `${Number(data.planes_airborne).toLocaleString()} / ${Number(data.planes_total).toLocaleString()}`;
-      document.getElementById('kpiPax').textContent = Number(data.max_people_airborne).toLocaleString();
-      document.getElementById('kpiDev').textContent = data.deviation_text;
-      document.getElementById('kpiJets').textContent = data.business_jets ?? '—';
+      const upd = document.getElementById('lastUpdateLine');
+      if (!feedOk) {
+        upd.textContent = t().feed_unavailable;
+      } else if (d.feed_date) {
+        const mins = Math.max(0, Math.round((Date.now() - d.feed_date) / 60000));
+        const age = mins < 60 ? t().age_min.replace('{n}', mins)
+          : t().age_h.replace('{n}', Math.round(mins / 60));
+        upd.textContent = `${t().last_update}: ${d.feed_date.toISOString().slice(0, 16).replace('T', ' ')} UTC (${age})`
+          + (mins > 75 ? ` · ${t().stale}` : '');
+      } else {
+        upd.textContent = `${t().last_update}: ${d.updated_at || '—'}`;
+      }
 
-      document.getElementById('scaleGrid').innerHTML = t.scale
+      document.getElementById('kpiAirborne').textContent = num(d.tracked_total);
+      document.getElementById('kpiPax').textContent = num(d.military);
+      document.getElementById('kpiDev').textContent = num(d.untracked);
+      document.getElementById('kpiJets').textContent = num(d.business_jets);
+
+      document.getElementById('scaleGrid').innerHTML = t().scale
         .map(([head, desc], i) => `
           <div class="scale-box ${i + 1 === lvl ? 'active' : ''}">
-            <strong>${head}</strong>
-            <span class="meta">${desc}</span>
-          </div>
-        `).join('');
+            <strong>${esc(head)}</strong>
+            <span class="meta">${esc(desc)}</span>
+          </div>`).join('');
 
-      const totalCats = Math.max(1, (data.military || 0) + (data.business_jets || 0) + (data.untracked || 0));
-      const bars = [
-        [lang === 'el' ? 'Στρατιωτικά' : 'Military', data.military || 0],
-        [lang === 'el' ? 'Business / VIP' : 'Business / VIP', data.business_jets || 0],
-        [lang === 'el' ? 'Χωρίς ταυτότητα' : 'Untracked', data.untracked || 0]
+      const cats = [
+        [lang === 'el' ? 'Στρατιωτικά' : 'Military', d.military],
+        [lang === 'el' ? 'Business / VIP' : 'Business / VIP', d.business_jets],
+        [lang === 'el' ? 'Χωρίς ταυτότητα' : 'Untracked', d.untracked]
       ];
-      document.getElementById('breakdownBars').innerHTML = bars
-        .map(([label, val]) => {
-          const pct = Math.round((val / totalCats) * 100);
-          return `
-            <div class="bar-row">
-              <div class="bar-head"><span>${label}</span><span>${val} (${pct}%)</span></div>
+      const totalCats = cats.reduce((a, [, v]) => a + (v || 0), 0);
+      document.getElementById('breakdownBars').innerHTML = totalCats
+        ? cats.map(([label, val]) => {
+            const pct = Math.round(((val || 0) / totalCats) * 100);
+            return `<div class="bar-row">
+              <div class="bar-head"><span>${esc(label)}</span><span>${val || 0} (${pct}%)</span></div>
               <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-            </div>
-          `;
-        }).join('');
+            </div>`;
+          }).join('')
+        : '<div class="meta">—</div>';
 
-      const models = data.top_models || [];
+      const models = d.top_models || [];
       document.getElementById('modelsList').innerHTML = models.length
-        ? models.map((m) => `<div class="row"><span>${m.model}</span><span class="meta">${m.count}</span></div>`).join('')
+        ? models.map((m) => `<div class="row"><span>${esc(m.model)}</span><span class="meta">${esc(m.count)}</span></div>`).join('')
         : '<div class="meta">—</div>';
 
       const signals = [
-        ['Altitude Ref', data.altitude_ref || '—'],
-        ['Orbit', data.orbits || '—'],
-        ['Squawk', data.squawk || '—']
+        [t().sig_source, 'adsb.fi'],
+        [t().sig_total, num(d.tracked_total)],
+        [t().sig_rows, (d.aircraft || []).length]
       ];
       document.getElementById('signalsList').innerHTML = signals
-        .map(([k, v]) => `<div class="row"><span>${k}</span><span class="meta">${v}</span></div>`).join('');
+        .map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span class="meta">${esc(v)}</span></div>`).join('');
 
       renderAircraftTable();
 
-      document.getElementById('faqList').innerHTML = t.faq
+      document.getElementById('faqList').innerHTML = t().faq
         .map(([q, a], idx) => `
           <details class="faq-item" ${idx === 0 ? 'open' : ''}>
-            <summary>${q}</summary>
-            <p>${a}</p>
-          </details>
-        `).join('');
+            <summary>${esc(q)}</summary>
+            <p>${esc(a)}</p>
+          </details>`).join('');
     }
 
     function renderAircraftTable() {
+      const d = data || {};
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const cat = document.getElementById('catFilter').value;
-      const rows = (data.aircraft || []).filter((a) => {
-        const matchCat = cat === 'ALL' || (a.category || '').toLowerCase().includes(cat.toLowerCase());
+      const rows = (d.aircraft || []).filter((a) => {
+        const matchCat = cat === 'ALL' || (a.category || '') === cat;
         const hay = `${a.callsign || ''} ${a.hex || ''} ${a.type || ''}`.toLowerCase();
         return matchCat && (!q || hay.includes(q));
       });
+      const shown = rows.slice(0, 50);
+      document.getElementById('tableMeta').textContent = t().table_meta
+        .replace('{shown}', shown.length)
+        .replace('{rows}', (d.aircraft || []).length)
+        .replace('{total}', d.tracked_total ?? '—');
 
-      document.getElementById('aircraftBody').innerHTML = rows.length
-        ? rows.slice(0, 50).map((a) => `
-            <tr>
-              <td>${a.callsign || a.hex || '—'}</td>
-              <td>${a.type || '—'}</td>
-              <td>${a.category || '—'}</td>
-              <td>${a.alt != null ? `FL${a.alt}` : '—'}</td>
-              <td>${a.speed != null ? `${a.speed} kt` : '—'}</td>
-            </tr>
-          `).join('')
-        : `<tr><td colspan="5" class="meta">${lang === 'el' ? 'Δεν υπάρχουν εγγραφές πτήσεων στο feed.json (εμφανίζονται συγκεντρωτικά KPIs).' : 'No aircraft rows in feed.json (showing aggregate KPIs).'}</td></tr>`;
+      document.getElementById('aircraftBody').innerHTML = shown.length
+        ? shown.map((a) => {
+            const callsign = a.callsign && !/^[@_\-\s]+$/.test(a.callsign) ? a.callsign : (a.hex || '—');
+            const alt = a.on_ground || a.alt === 0 ? t().on_ground : a.alt != null ? `FL${a.alt}` : '—';
+            return `<tr>
+              <td>${esc(callsign)}</td>
+              <td>${esc(a.type || '—')}</td>
+              <td>${esc(a.category || '—')}</td>
+              <td>${esc(alt)}</td>
+              <td>${a.speed != null ? `${esc(a.speed)} kt` : '—'}</td>
+            </tr>`;
+          }).join('')
+        : `<tr><td colspan="5" class="meta">${esc(t().no_rows)}</td></tr>`;
     }
 
     async function loadFeed() {
       try {
         const res = await fetch('./feed.json?t=' + Date.now(), { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error(res.status);
         const json = await res.json();
         const d = json.doomsday || {};
-        const milList = Array.isArray(json.military) ? json.military : [];
-
-        const parsedLevel = parseInt(String(d.level || '').match(/[1-5]/)?.[0] || d.emergency_level || DEFAULTS.emergency_level, 10);
+        const rawDate = json.generated_at || json.updated_at || '';
+        const feedDate = new Date(String(rawDate).replace(' UTC', 'Z').replace(' ', 'T'));
+        // Legacy feeds stored the snapshot total in "military"; derive the
+        // category count so the breakdown adds up either way.
+        const tracked = d.tracked_total ?? d.military ?? null;
+        const jets = d.business_jets ?? null;
+        const untracked = d.untracked ?? null;
+        const military = d.tracked_total != null ? d.military
+          : (tracked != null && jets != null && untracked != null)
+            ? Math.max(0, tracked - jets - untracked) : null;
         data = {
-          ...DEFAULTS,
-          updated_at: d.last_update || json.updated_at || DEFAULTS.updated_at,
-          emergency_level: parsedLevel,
-          planes_airborne: d.planes_airborne ?? DEFAULTS.planes_airborne,
-          planes_total: d.planes_total ?? DEFAULTS.planes_total,
-          max_people_airborne: d.max_people_airborne ?? DEFAULTS.max_people_airborne,
-          deviation_text: d.deviation_text || d.delta || DEFAULTS.deviation_text,
-          business_jets: d.business_jets ?? DEFAULTS.business_jets,
-          military: d.military ?? DEFAULTS.military,
-          untracked: d.untracked ?? DEFAULTS.untracked,
-          top_models: Array.isArray(d.top_models) && d.top_models.length ? d.top_models : DEFAULTS.top_models,
-          aircraft: Array.isArray(d.aircraft) && d.aircraft.length ? d.aircraft : milList
+          updated_at: json.updated_at,
+          feed_date: isNaN(feedDate) ? null : feedDate,
+          emergency_level: parseInt(String(d.level || '').match(/[1-5]/)?.[0] || '0', 10),
+          tracked_total: tracked,
+          military,
+          business_jets: jets,
+          untracked,
+          top_models: Array.isArray(d.top_models) ? d.top_models : [],
+          aircraft: Array.isArray(d.aircraft) && d.aircraft.length ? d.aircraft
+            : (Array.isArray(json.military) ? json.military : [])
         };
-      } catch (_) {}
+        feedOk = true;
+      } catch (_) {
+        feedOk = false;
+        data = null;
+      }
       render();
     }
 
@@ -605,6 +636,7 @@
 
     render();
     loadFeed();
+    setInterval(render, 60000);
   </script>
 </body>
 </html>
