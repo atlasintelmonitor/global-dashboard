@@ -77,9 +77,13 @@ STATUS_CHECKS = [
     ("ADSB.fi", "https://opendata.adsb.fi/api/v2/mil", "http"),
 ]
 
+# (source name, URL). adsb.lol is a different aggregator with similar
+# coverage and the same response format; it is used only when adsb.fi
+# fails, and counts may differ slightly between the two.
+# (The old https://api.adsb.fi/v2/mil endpoint now returns 404.)
 MIL_ENDPOINTS = [
-    "https://opendata.adsb.fi/api/v2/mil",
-    "https://api.adsb.fi/v2/mil",
+    ("adsb.fi", "https://opendata.adsb.fi/api/v2/mil"),
+    ("adsb.lol", "https://api.adsb.lol/v2/mil"),
 ]
 
 RAD_TARGETS = [
@@ -767,13 +771,22 @@ def load_aircraft_and_doomsday():
     untracked_count = 0
     military_count = 0
     ac_list = []
+    source = None
 
-    for endpoint in MIL_ENDPOINTS:
+    # Up to 3 attempts total: adsb.fi, then the adsb.lol fallback, then
+    # adsb.fi again — a single transient failure or rate limit should not
+    # mark the whole aircraft component unavailable. Backoff 3s/8s and a
+    # 10s per-attempt timeout bound the worst case to ~41s.
+    attempts = [MIL_ENDPOINTS[0], MIL_ENDPOINTS[1], MIL_ENDPOINTS[0]]
+    for attempt, (name, endpoint) in enumerate(attempts):
+        if attempt:
+            time.sleep(3 if attempt == 1 else 8)
         try:
-            data = fetch_json(endpoint, timeout=15)
+            data = fetch_json(endpoint, timeout=10)
             candidate = data.get("ac") or []
             if candidate:
                 ac_list = candidate
+                source = name
                 break
         except Exception:
             continue
@@ -847,7 +860,12 @@ def load_aircraft_and_doomsday():
             "business_jets": jets_count,
             "military": military_count,
             "untracked": untracked_count,
-            "basis": "adsb.fi military snapshot count + business/VIP jet count thresholds",
+            "source": source,
+            "basis": (
+                f"{source} military snapshot count + business/VIP jet count thresholds"
+                if source else
+                "adsb.fi/adsb.lol military snapshot unavailable"
+            ),
         },
         "top_models": top_models,
         "aircraft": aircraft[:60],
