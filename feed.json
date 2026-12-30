@@ -1,578 +1,350 @@
 {
-  "updated_at": "2026-12-30 15:42 UTC",
-  "threat_level": "LEVEL 3 · GUARDED",
+  "updated_at": "2026-12-30 16:29 UTC",
+  "generated_at": "2026-12-30T16:29:47.925733Z",
+  "threat_level": "LEVEL 2 · ELEVATED",
+  "threat": {
+    "score": 39.2,
+    "level_number": 2,
+    "level": "LEVEL 2 · ELEVATED",
+    "weights": {
+      "news": 30,
+      "aircraft": 30,
+      "alerts": 20,
+      "hazards": 10,
+      "systems": 10
+    },
+    "components": {
+      "news": {
+        "weight": 30,
+        "available": true,
+        "score": 51.1,
+        "contribution": 15.3,
+        "drivers": [
+          {
+            "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+            "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+            "source": "BBC World",
+            "points": 13.9
+          },
+          {
+            "title": "Germany questions legality of US strikes on Cuba",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+            "source": "Al Jazeera",
+            "points": 11.0
+          },
+          {
+            "title": "Israel joining UNICEF board despite killing more than 20,000 children",
+            "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
+            "source": "Al Jazeera",
+            "points": 6.0
+          }
+        ],
+        "stories_scored": 16
+      },
+      "aircraft": {
+        "weight": 30,
+        "available": true,
+        "score": 46.9,
+        "contribution": 14.1,
+        "tracked_total": 208,
+        "business_jets": 4,
+        "tracked_score": 66.6,
+        "jets_score_raw": 41.7,
+        "jets_score_adjusted": 22.9,
+        "seasonal_factor": 0.55,
+        "seasonal_window": "christmas_new_year",
+        "doomsday_level": "LEVEL 3 · GUARDED"
+      },
+      "alerts": {
+        "weight": 20,
+        "available": true,
+        "score": 20.5,
+        "contribution": 4.1,
+        "drivers": [
+          {
+            "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+            "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+            "source": "CISA",
+            "points": 5.3
+          },
+          {
+            "title": "Green forest fire notification in Central African Republic",
+            "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034798",
+            "source": "GDACS",
+            "points": 3.0
+          },
+          {
+            "title": "Green forest fire notification in Australia",
+            "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796",
+            "source": "GDACS",
+            "points": 3.0
+          }
+        ],
+        "alerts_scored": 6
+      },
+      "hazards": {
+        "weight": 10,
+        "available": true,
+        "score": 43.1,
+        "contribution": 4.3,
+        "drivers": [
+          {
+            "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+            "magnitude": 6,
+            "points": 19.3
+          },
+          {
+            "title": "M5.1 · 88 km S of Lata, Solomon Islands",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay",
+            "magnitude": 5.1,
+            "points": 4.5
+          },
+          {
+            "title": "M4.6 · 28 km S of Palaióchora, Greece",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9df",
+            "magnitude": 4.6,
+            "points": 4.2
+          }
+        ],
+        "hazards_scored": 9
+      },
+      "systems": {
+        "weight": 10,
+        "available": true,
+        "score": 14.0,
+        "contribution": 1.4,
+        "drivers": [
+          {
+            "title": "Cloudflare",
+            "status": "degraded",
+            "http_only": false,
+            "points": 14.0
+          }
+        ],
+        "systems_affected": 1
+      }
+    },
+    "drivers": [
+      {
+        "component": "news",
+        "contribution": 15.3,
+        "score": 51.1,
+        "top": {
+          "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC World",
+          "points": 13.9
+        }
+      },
+      {
+        "component": "aircraft",
+        "contribution": 14.1,
+        "score": 46.9
+      },
+      {
+        "component": "hazards",
+        "contribution": 4.3,
+        "score": 43.1,
+        "top": {
+          "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
+          "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+          "magnitude": 6,
+          "points": 19.3
+        }
+      },
+      {
+        "component": "alerts",
+        "contribution": 4.1,
+        "score": 20.5,
+        "top": {
+          "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+          "source": "CISA",
+          "points": 5.3
+        }
+      },
+      {
+        "component": "systems",
+        "contribution": 1.4,
+        "score": 14.0,
+        "top": {
+          "title": "Cloudflare",
+          "status": "degraded",
+          "http_only": false,
+          "points": 14.0
+        }
+      }
+    ],
+    "coverage_pct": 100,
+    "confidence": "high",
+    "capped_by_coverage": false,
+    "seasonal": {
+      "window": "christmas_new_year",
+      "factor": 0.55,
+      "business_jets": 4,
+      "jets_score_raw": 41.7,
+      "jets_score_adjusted": 22.9,
+      "note": "Calendar adjustment only (Christmas/New Year travel dampening); no historical jet-count baseline exists yet."
+    },
+    "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards/quakes (10%) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
+    "generated_at": "2026-12-30T16:29:47.925733Z"
+  },
   "markets": [
     {
       "label": "GOLD",
-      "value": "$3,555.80"
+      "value": "$3,543.70",
+      "source": "Yahoo Finance",
+      "change_pct": -0.58,
+      "as_of": "2026-12-30T16:04:58Z"
     },
     {
       "label": "S&P 500",
-      "value": "7,367.91"
+      "value": "7,351.86",
+      "source": "Yahoo Finance",
+      "change_pct": -0.56,
+      "as_of": "2026-12-30T16:29:48Z"
     },
     {
       "label": "OIL · BRENT",
-      "value": "$85.06"
+      "value": "$84.88",
+      "source": "Yahoo Finance",
+      "change_pct": -2.64,
+      "as_of": "2026-12-30T16:04:45Z"
     },
     {
       "label": "BITCOIN",
-      "value": "$48,839"
+      "value": "$48,809",
+      "source": "CoinGecko",
+      "change_pct": 1.44,
+      "change_basis": "24h",
+      "as_of": "2026-12-30T16:29:25Z"
     }
   ],
   "briefs": [
     {
       "code": "UK",
-      "summary": "Wire items: 20"
+      "count": 20,
+      "summary": "Wire items: 20",
+      "headlines": [
+        {
+          "title": "'Giant of Northern Soul' Russ Winstanley dies",
+          "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC UK",
+          "published_at": "2026-12-30T16:27:22Z",
+          "date_only": false
+        },
+        {
+          "title": "Man charged with murder of his mother in south-east London",
+          "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC UK",
+          "published_at": "2026-12-30T15:34:27Z",
+          "date_only": false
+        },
+        {
+          "title": "Teen who murdered ex-girlfriend with rock in woodland set for parole hearing",
+          "url": "https://www.bbc.co.uk/news/articles/cjy55n5xrlrxo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC UK",
+          "published_at": "2026-12-30T13:58:13Z",
+          "date_only": false
+        }
+      ]
     },
     {
       "code": "US",
-      "summary": "Wire items: 8"
+      "count": 7,
+      "summary": "Wire items: 7",
+      "headlines": [
+        {
+          "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
+          "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+          "source": "Guardian World",
+          "published_at": "2026-12-30T16:15:11Z",
+          "date_only": false
+        },
+        {
+          "title": "DSA praise of Cuba’s ‘alternative to US capitalism’ draws criticism from some Democrats",
+          "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
+          "source": "Guardian World",
+          "published_at": "2026-12-30T15:37:27Z",
+          "date_only": false
+        },
+        {
+          "title": "Which countries support US aggression towards Cuba, and why?",
+          "url": "https://www.aljazeera.com/news/2026/12/30/which-countries-support-us-aggression-towards-cuba-and-why?traffic_source=rss",
+          "source": "Al Jazeera",
+          "published_at": "2026-12-30T14:02:56Z",
+          "date_only": false
+        }
+      ]
     },
     {
       "code": "EU",
-      "summary": "Wire items: 40"
+      "count": 16,
+      "summary": "Wire items: 16",
+      "headlines": [
+        {
+          "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+          "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+          "source": "BBC World",
+          "published_at": "2026-12-30T16:25:19Z",
+          "date_only": false
+        },
+        {
+          "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+          "source": "Al Jazeera",
+          "published_at": "2026-12-30T15:31:35Z",
+          "date_only": false
+        },
+        {
+          "title": "Germany questions legality of US strikes on Cuba",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+          "source": "Al Jazeera",
+          "published_at": "2026-12-30T15:02:12Z",
+          "date_only": false
+        }
+      ]
     },
     {
       "code": "RU",
-      "summary": "Wire items: 5"
+      "count": 5,
+      "summary": "Wire items: 5",
+      "headlines": [
+        {
+          "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+          "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Europe",
+          "published_at": "2026-12-29T16:44:33Z",
+          "date_only": false
+        },
+        {
+          "title": "Putin admits Russian cruise missile entered Finnish airspace",
+          "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Europe",
+          "published_at": "2026-12-28T20:03:17Z",
+          "date_only": false
+        },
+        {
+          "title": "What Russia thinks of US strikes on Cuba",
+          "url": "https://www.bbc.co.uk/news/videos/c6744epz0vk0o?at_medium=RSS&at_campaign=rss",
+          "source": "BBC Europe",
+          "published_at": "2026-12-28T15:26:43Z",
+          "date_only": false
+        }
+      ]
     }
   ],
   "wire": [
     {
-      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "07:34 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
-      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "21:34 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "13:14 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
       "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "15:10 UTC",
+      "time": "16:27 UTC",
+      "published_at": "2026-12-30T16:27:31Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "10:47 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
-      "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "15:32 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
-      "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "08:25 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Bishop says more than 30 Christians beheaded in Mozambique",
-      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "15:35 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Resident investigated after eight killed in German building collapse",
-      "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "11:30 UTC",
-      "country": "Germany",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
-      "url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "10:28 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Corsican crime figure shot dead in French Riviera",
-      "url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "11:50 UTC",
-      "country": "France",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "New Dune film to be released in China despite cancellation of premiere",
-      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "12:51 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
-      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "13:03 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "11:56 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
-      "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "07:09 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
-      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "02:07 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
-      "url": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "05:02 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
-      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "12:01 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "01:41 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "One dead and five injured after California Sikh temple shooting",
-      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "14:27 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "A Ukrainian's double life as a stage director and air defence volunteer",
-      "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "13:02 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "New UK-funded French task force to target small boat crossings from remote spots",
-      "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "08:27 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
-      "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "13:52 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Putin admits Russian cruise missile entered Finnish airspace",
-      "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "20:03 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Pope welcomes Chow Chow puppy Max to Vatican",
-      "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "11:19 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Serbia's student-led movement declares victory in presidential election",
-      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "03:10 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
-      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:48 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Historic Paris BHV department store closes after 170 years",
-      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:09 UTC",
-      "country": "France",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Small boat arrivals fell in 2026 - what might be behind the drop?",
-      "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "05:48 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "German voice actors who fear being dubbed out of existence by AI",
-      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "00:15 UTC",
-      "country": "Germany",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Why the world's seemingly unshakeable powers may be more fragile than they look",
-      "url": "https://www.bbc.co.uk/news/articles/c6rrg41ljqe8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "00:02 UTC",
-      "country": "Europe",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "What we know about Ukraine's new ballistic missile",
-      "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "20:04 UTC",
-      "country": "Ukraine",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "18:35 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "16:44 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "What Russia thinks of US strikes on Cuba",
-      "url": "https://www.bbc.co.uk/news/videos/c6744epz0vk0o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC Europe",
-      "time": "15:26 UTC",
-      "country": "Russia",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Family sentenced for keeping 84 dogs in squalor",
-      "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:37 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
-      "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:29 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man charged with murder of his mother in south-east London",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:34 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Vikings lead thousands in torchlight procession through Edinburgh",
-      "url": "https://www.bbc.co.uk/news/articles/c60rrzk1dlkno?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "11:54 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Deportation review hearing for mother of Henry Nowak killer",
-      "url": "https://www.bbc.co.uk/news/articles/cm2dd4wnnnpko?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "12:45 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Stolen Christmas presents returned to family",
-      "url": "https://www.bbc.co.uk/news/articles/cm79982l7r3yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "10:54 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Teen who murdered ex-girlfriend with rock in woodland set for parole hearing",
-      "url": "https://www.bbc.co.uk/news/articles/cjy55n5xrlrxo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:58 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Barra faces empty supermarket shelves into the new year as ferries cancelled",
-      "url": "https://www.bbc.co.uk/news/articles/ckp88y0j2e47o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "10:47 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Newly released government files show concerns over George Best's funeral funding",
-      "url": "https://www.bbc.co.uk/news/articles/cry88nx8y7nqo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "01:20 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Mum gives birth on Christmas Day for second year running",
-      "url": "https://www.bbc.co.uk/news/articles/ckn99v0r0z3go?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:32 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "'Delirious' tourist trapped on mountain rescued after Royal Marines hear cry for help",
-      "url": "https://www.bbc.co.uk/news/articles/cwm22j2y36jyo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:11 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man in his 30s stabbed to death in south London",
-      "url": "https://www.bbc.co.uk/news/articles/cv1jjp6lwnp7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "10:02 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Doctor banned from consulting female patients without chaperone",
-      "url": "https://www.bbc.co.uk/news/articles/cwz0k0m4g1xmo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "06:04 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Cyber attacks are a question of 'when, not if', expert warns",
-      "url": "https://www.bbc.co.uk/news/articles/crx277q3d048o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "06:18 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -581,7 +353,9 @@
       "title": "'Giant of Northern Soul' Russ Winstanley dies",
       "url": "https://www.bbc.co.uk/news/articles/cm1dd4z990keo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "08:32 UTC",
+      "time": "16:27 UTC",
+      "published_at": "2026-12-30T16:27:22Z",
+      "date_only": false,
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -589,109 +363,25 @@
       "critical": false
     },
     {
-      "title": "Billionaire's staff cottages plans branded 'feudal'",
-      "url": "https://www.bbc.co.uk/news/articles/cr2kkgql1k2do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "17:03 UTC",
-      "country": "United Kingdom",
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "16:25 UTC",
+      "published_at": "2026-12-30T16:25:19Z",
+      "date_only": false,
+      "country": "Ukraine",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
-      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "16:45 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Watch: Beaches covered by thousands of seals in pupping season",
-      "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "13:59 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Watch: Thousands gather on beaches for festive swims",
-      "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "14:02 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
-      "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
-      "source": "Guardian World",
-      "time": "13:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
-      "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
-      "source": "Guardian World",
-      "time": "05:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
-      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-      "source": "Guardian World",
-      "time": "16:48 UTC",
-      "country": "France",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
-      "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
-      "source": "Guardian World",
-      "time": "11:27 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
-      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
-      "source": "Guardian World",
-      "time": "07:15 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "DSA statement praising Cuban regime draws criticism from some Democrats",
-      "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
-      "source": "Guardian World",
-      "time": "15:37 UTC",
+      "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
+      "url": "https://www.aljazeera.com/news/2026/12/30/south-korean-regulator-blocks-navers-11b-purchase-of-crypto-exchange?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "16:23 UTC",
+      "published_at": "2026-12-30T16:23:27Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -702,7 +392,9 @@
       "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
       "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
       "source": "Guardian World",
-      "time": "15:15 UTC",
+      "time": "16:15 UTC",
+      "published_at": "2026-12-30T16:15:11Z",
+      "date_only": false,
       "country": "United States",
       "region": "Americas",
       "category": "Alert",
@@ -712,23 +404,64 @@
       "critical": true
     },
     {
-      "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
-      "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "16:12 UTC",
+      "published_at": "2026-12-30T16:12:12Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Global temperatures rise again as record-breaking El Niño wreaks havoc",
+      "url": "https://www.theguardian.com/environment/2026/dec/30/temperatures-rise-again-el-nino-wreaks-havoc-pacific",
       "source": "Guardian World",
-      "time": "13:02 UTC",
+      "time": "16:02 UTC",
+      "published_at": "2026-12-30T16:02:15Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
+      "url": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "15:56 UTC",
+      "published_at": "2026-12-30T15:56:32Z",
+      "date_only": false,
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "DSA praise of Cuba’s ‘alternative to US capitalism’ draws criticism from some Democrats",
+      "url": "https://www.theguardian.com/us-news/2026/dec/30/dsa-statement-cuba-democrats-criticism",
+      "source": "Guardian World",
+      "time": "15:37 UTC",
+      "published_at": "2026-12-30T15:37:27Z",
+      "date_only": false,
       "country": "United States",
       "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
+      "category": "Wire",
+      "tags": [],
+      "critical": false
     },
     {
-      "title": "Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say",
-      "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
-      "source": "Guardian World",
-      "time": "08:00 UTC",
+      "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+      "url": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "15:35 UTC",
+      "published_at": "2026-12-30T15:35:16Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -736,45 +469,25 @@
       "critical": false
     },
     {
-      "title": "US isolated as UN security council members condemn attack on Cuba",
-      "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
-      "source": "Guardian World",
-      "time": "06:05 UTC",
-      "country": "United States",
-      "region": "Americas",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "Dune: Part Three gets China release despite row over Dalai Lama remarks",
-      "url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks",
-      "source": "Guardian World",
-      "time": "05:40 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
+      "title": "Man charged with murder of his mother in south-east London",
+      "url": "https://www.bbc.co.uk/news/articles/cmlyyj0w9ld4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "15:34 UTC",
+      "published_at": "2026-12-30T15:34:27Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "China nearing completion of new military runway in disputed South China Sea",
-      "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
-      "source": "Guardian World",
-      "time": "04:00 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Extreme snowfall kills at least nine in Kashmir region",
-      "url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
-      "source": "Guardian World",
-      "time": "09:36 UTC",
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "15:32 UTC",
+      "published_at": "2026-12-30T15:32:19Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -782,76 +495,25 @@
       "critical": false
     },
     {
-      "title": "China hopes boosting childcare will address looming demographic crisis",
-      "url": "https://www.theguardian.com/world/2026/dec/26/china-targets-childcare-to-arrest-population-decline",
-      "source": "Guardian World",
-      "time": "10:00 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
+      "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "15:31 UTC",
+      "published_at": "2026-12-30T15:31:35Z",
+      "date_only": false,
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
-      "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
-      "source": "Guardian World",
-      "time": "05:00 UTC",
-      "country": "China",
-      "region": "Asia-Pacific",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/31/australias-arts-sector-sounds-alarm-on-ai-copyright-plans-after-invite-only-government-briefing",
-      "source": "Guardian World",
-      "time": "14:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Woman who was Tasered at high school aged 16 secures secret settlement from state of Queensland",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/31/woman-tasered-high-school-aged-16-secures-secret-settlement-state-queensland-ntwnfb",
-      "source": "Guardian World",
-      "time": "14:00 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Sydney swelters ahead of cool change as BoM forecasts chilly ‘jacket’ weather for many on New Year’s Eve",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
-      "source": "Guardian World",
-      "time": "07:41 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Driver dies after car erupts in flames on Sydney Harbour Bridge",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/30/driver-dead-car-fire-flames-sydney-habour-bridge-closed-police",
-      "source": "Guardian World",
-      "time": "23:05 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
-      "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
-      "source": "Guardian World",
-      "time": "22:09 UTC",
+      "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
+      "url": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "15:25 UTC",
+      "published_at": "2026-12-30T15:25:56Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -863,6 +525,8 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "15:08 UTC",
+      "published_at": "2026-12-30T15:08:04Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -874,6 +538,8 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "15:02 UTC",
+      "published_at": "2026-12-30T15:02:12Z",
+      "date_only": false,
       "country": "Germany",
       "region": "Europe",
       "category": "Wire",
@@ -885,6 +551,8 @@
       "url": "https://www.aljazeera.com/video/witness/2026/12/30/expedition-to-chernobyl-a-cultural-journey-into-the-exclusion-zone-2?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "15:00 UTC",
+      "published_at": "2026-12-30T15:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -896,6 +564,8 @@
       "url": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "14:26 UTC",
+      "published_at": "2026-12-30T14:26:40Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -907,6 +577,8 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tourist-bypasses-security-and-parachutes-from-tower-of-pisa?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "14:05 UTC",
+      "published_at": "2026-12-30T14:05:55Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -918,8 +590,36 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/which-countries-support-us-aggression-towards-cuba-and-why?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "14:02 UTC",
+      "published_at": "2026-12-30T14:02:56Z",
+      "date_only": false,
       "country": "United States",
       "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/31/australias-arts-sector-sounds-alarm-on-ai-copyright-plans-after-invite-only-government-briefing",
+      "source": "Guardian World",
+      "time": "14:00 UTC",
+      "published_at": "2026-12-30T14:00:25Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Woman who was Tasered at high school aged 16 secures secret settlement from state of Queensland",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/31/woman-tasered-high-school-aged-16-secures-secret-settlement-state-queensland-ntwnfb",
+      "source": "Guardian World",
+      "time": "14:00 UTC",
+      "published_at": "2026-12-30T14:00:22Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -929,8 +629,23 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/ben-gvir-appointment-head-of-knesset-child-rights-body-draws-criticism?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:59 UTC",
+      "published_at": "2026-12-30T13:59:10Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Teen who murdered ex-girlfriend with rock in woodland set for parole hearing",
+      "url": "https://www.bbc.co.uk/news/articles/cjy55n5xrlrxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:58 UTC",
+      "published_at": "2026-12-30T13:58:13Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -940,6 +655,8 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:56 UTC",
+      "published_at": "2026-12-30T13:56:46Z",
+      "date_only": false,
       "country": "Israel",
       "region": "Middle East",
       "category": "Wire",
@@ -951,8 +668,49 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:51 UTC",
+      "published_at": "2026-12-30T13:51:50Z",
+      "date_only": false,
       "country": "United States",
       "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Family sentenced for keeping 84 dogs in squalor",
+      "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:37 UTC",
+      "published_at": "2026-12-30T13:37:22Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Mum gives birth on Christmas Day for second year running",
+      "url": "https://www.bbc.co.uk/news/articles/ckn99v0r0z3go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:32 UTC",
+      "published_at": "2026-12-30T13:32:16Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Storm Eric to bring New Year's Day snow to parts of England and Wales",
+      "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:29 UTC",
+      "published_at": "2026-12-30T13:29:04Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -962,8 +720,23 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/train-crashes-into-suv-stuck-on-railway-tracks-in-new-york?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:13 UTC",
+      "published_at": "2026-12-30T13:13:07Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "'Delirious' tourist trapped on mountain rescued after Royal Marines hear cry for help",
+      "url": "https://www.bbc.co.uk/news/articles/cwm22j2y36jyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:11 UTC",
+      "published_at": "2026-12-30T13:11:10Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -973,8 +746,51 @@
       "url": "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "13:10 UTC",
+      "published_at": "2026-12-30T13:10:22Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee",
+      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "13:03 UTC",
+      "published_at": "2026-12-30T13:03:45Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
+      "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+      "source": "Guardian World",
+      "time": "13:02 UTC",
+      "published_at": "2026-12-30T13:02:45Z",
+      "date_only": false,
+      "country": "United States",
+      "region": "Americas",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "A Ukrainian's double life as a stage director and air defence volunteer",
+      "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "13:02 UTC",
+      "published_at": "2026-12-30T13:02:34Z",
+      "date_only": false,
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -984,8 +800,23 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/how-2027-will-be-year-of-the-machines-with-fewer-jobs-for-brits-report?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "12:53 UTC",
+      "published_at": "2026-12-30T12:53:38Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "New Dune film to be released in China despite cancellation of premiere",
+      "url": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:51 UTC",
+      "published_at": "2026-12-30T12:51:21Z",
+      "date_only": false,
+      "country": "China",
+      "region": "Asia-Pacific",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -995,7 +826,22 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "12:49 UTC",
+      "published_at": "2026-12-30T12:49:36Z",
+      "date_only": false,
       "country": "Germany",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Deportation review hearing for mother of Henry Nowak killer",
+      "url": "https://www.bbc.co.uk/news/articles/cm2dd4wnnnpko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "12:45 UTC",
+      "published_at": "2026-12-30T12:45:14Z",
+      "date_only": false,
+      "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -1006,6 +852,8 @@
       "url": "https://www.aljazeera.com/news/2026/12/30/why-is-israel-joining-unicefs-board-despite-killing-21000-children?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "12:23 UTC",
+      "published_at": "2026-12-30T12:23:20Z",
+      "date_only": false,
       "country": "Israel",
       "region": "Middle East",
       "category": "Wire",
@@ -1017,8 +865,23 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tensions-flare-in-beirut-as-hezbollah-supporters-block-major-roads?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "12:18 UTC",
+      "published_at": "2026-12-30T12:18:53Z",
+      "date_only": false,
       "country": "Israel",
       "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+      "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "12:01 UTC",
+      "published_at": "2026-12-30T12:01:59Z",
+      "date_only": false,
+      "country": "United States",
+      "region": "Americas",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1028,6 +891,8 @@
       "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/giant-hailstones-pelt-argentina-during-severe-storm?traffic_source=rss",
       "source": "Al Jazeera",
       "time": "11:59 UTC",
+      "published_at": "2026-12-30T11:59:18Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1035,10 +900,12 @@
       "critical": false
     },
     {
-      "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
-      "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:51 UTC",
+      "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:56 UTC",
+      "published_at": "2026-12-30T11:56:25Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1046,10 +913,64 @@
       "critical": false
     },
     {
-      "title": "Fan violence halts football game in Mogadishu",
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/fan-violence-halts-football-game-in-mogadishu?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:33 UTC",
+      "title": "Vikings lead thousands in torchlight procession through Edinburgh",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrzk1dlkno?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "11:54 UTC",
+      "published_at": "2026-12-30T11:54:15Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Corsican crime figure shot dead in French Riviera",
+      "url": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:50 UTC",
+      "published_at": "2026-12-30T11:50:23Z",
+      "date_only": false,
+      "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Resident investigated after eight killed in German building collapse",
+      "url": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "11:30 UTC",
+      "published_at": "2026-12-30T11:30:30Z",
+      "date_only": false,
+      "country": "Germany",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Stolen Christmas presents returned to family",
+      "url": "https://www.bbc.co.uk/news/articles/cm79982l7r3yo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "10:54 UTC",
+      "published_at": "2026-12-30T10:54:22Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "10:47 UTC",
+      "published_at": "2026-12-30T10:47:35Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1057,23 +978,287 @@
       "critical": false
     },
     {
-      "title": "Iraq says progress made in al-Zaidi’s talks with Iran-aligned armed group",
-      "url": "https://www.aljazeera.com/news/2026/12/30/iraq-says-progress-made-in-al-zaidis-talks-with-iran-aligned-armed-group?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "11:28 UTC",
-      "country": "Iran",
-      "region": "Middle East",
+      "title": "Barra faces empty supermarket shelves into the new year as ferries cancelled",
+      "url": "https://www.bbc.co.uk/news/articles/ckp88y0j2e47o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "10:47 UTC",
+      "published_at": "2026-12-30T10:47:17Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "Bangladesh launches security crackdown after Sheikh Hasina’s failed return",
-      "url": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "10:53 UTC",
+      "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
+      "url": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "10:28 UTC",
+      "published_at": "2026-12-30T10:28:38Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Man in his 30s stabbed to death in south London",
+      "url": "https://www.bbc.co.uk/news/articles/cv1jjp6lwnp7o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "10:02 UTC",
+      "published_at": "2026-12-30T10:02:41Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "New UK-funded French task force to target small boat crossings from remote spots",
+      "url": "https://www.bbc.co.uk/news/articles/cky887z36686o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "08:27 UTC",
+      "published_at": "2026-12-30T08:27:38Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+      "url": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "08:25 UTC",
+      "published_at": "2026-12-30T08:25:19Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Trump’s ‘fever dream’ of making Cuba a second Venezuela will fail, experts say",
+      "url": "https://www.theguardian.com/world/2026/dec/30/donald-trump-fever-dream-cuba-former-latin-america-expert",
+      "source": "Guardian World",
+      "time": "08:00 UTC",
+      "published_at": "2026-12-30T08:00:13Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Sydney swelters ahead of cool change as BoM forecasts chilly ‘jacket’ weather for many on New Year’s Eve",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
+      "source": "Guardian World",
+      "time": "07:41 UTC",
+      "published_at": "2026-12-30T07:41:27Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+      "url": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "07:09 UTC",
+      "published_at": "2026-12-30T07:09:20Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Cyber attacks are a question of 'when, not if', expert warns",
+      "url": "https://www.bbc.co.uk/news/articles/crx277q3d048o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:18 UTC",
+      "published_at": "2026-12-30T06:18:55Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Doctor banned from consulting female patients without chaperone",
+      "url": "https://www.bbc.co.uk/news/articles/cwz0k0m4g1xmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:04 UTC",
+      "published_at": "2026-12-30T06:04:33Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Dune: Part Three gets China release despite row over Dalai Lama remarks",
+      "url": "https://www.theguardian.com/world/2026/dec/30/dune-part-three-shows-china-despite-row-dalai-lama-remarks",
+      "source": "Guardian World",
+      "time": "05:40 UTC",
+      "published_at": "2026-12-30T05:40:44Z",
+      "date_only": false,
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
+      "url": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "05:02 UTC",
+      "published_at": "2026-12-30T05:02:01Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "China nearing completion of new military runway in disputed South China Sea",
+      "url": "https://www.theguardian.com/world/2026/dec/30/china-nearing-completion-military-runway-disputed-south-china-sea",
+      "source": "Guardian World",
+      "time": "04:00 UTC",
+      "published_at": "2026-12-30T04:00:10Z",
+      "date_only": false,
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+      "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "02:07 UTC",
+      "published_at": "2026-12-30T02:07:07Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Newly released government files show concerns over George Best's funeral funding",
+      "url": "https://www.bbc.co.uk/news/articles/cry88nx8y7nqo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "01:20 UTC",
+      "published_at": "2026-12-30T01:20:21Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Driver dies after car erupts in flames on Sydney Harbour Bridge",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/30/driver-dead-car-fire-flames-sydney-habour-bridge-closed-police",
+      "source": "Guardian World",
+      "time": "23:05 UTC",
+      "published_at": "2026-12-29T23:05:41Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Australian writer who won multiple literary prizes in his debut year accused of wholesale use of generative AI",
+      "url": "https://www.theguardian.com/technology/2026/dec/30/australian-writer-who-won-multiple-literary-prizes-in-his-debut-year-accused-of-wholesale-use-of-generative-ai",
+      "source": "Guardian World",
+      "time": "22:09 UTC",
+      "published_at": "2026-12-29T22:09:49Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "21:34 UTC",
+      "published_at": "2026-12-29T21:34:32Z",
+      "date_only": false,
+      "country": "United States",
+      "region": "Americas",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Billionaire's staff cottages plans branded 'feudal'",
+      "url": "https://www.bbc.co.uk/news/articles/cr2kkgql1k2do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "17:03 UTC",
+      "published_at": "2026-12-29T17:03:23Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+      "url": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "16:44 UTC",
+      "published_at": "2026-12-29T16:44:33Z",
+      "date_only": false,
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "One dead and five injured after California Sikh temple shooting",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "14:27 UTC",
+      "published_at": "2026-12-29T14:27:41Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+      "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "13:52 UTC",
+      "published_at": "2026-12-29T13:52:30Z",
+      "date_only": false,
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1083,6 +1268,86 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-29T12:00:00Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Pope welcomes Chow Chow puppy Max to Vatican",
+      "url": "https://www.bbc.co.uk/news/articles/cq7778nxlre4o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "11:19 UTC",
+      "published_at": "2026-12-29T11:19:52Z",
+      "date_only": false,
+      "country": "Europe",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Small boat arrivals fell in 2026 - what might be behind the drop?",
+      "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "05:48 UTC",
+      "published_at": "2026-12-29T05:48:49Z",
+      "date_only": false,
+      "country": "Europe",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+      "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "01:41 UTC",
+      "published_at": "2026-12-29T01:41:10Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Putin admits Russian cruise missile entered Finnish airspace",
+      "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "20:03 UTC",
+      "published_at": "2026-12-28T20:03:17Z",
+      "date_only": false,
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "What Russia thinks of US strikes on Cuba",
+      "url": "https://www.bbc.co.uk/news/videos/c6744epz0vk0o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "15:26 UTC",
+      "published_at": "2026-12-28T15:26:43Z",
+      "date_only": false,
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘It never ended’: former imperial powers accused of perpetuating colonialism",
+      "url": "https://www.theguardian.com/news/2026/dec/28/former-imperial-powers-accused-perpetuating-colonialism",
+      "source": "Guardian World",
+      "time": "13:00 UTC",
+      "published_at": "2026-12-28T13:00:20Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1094,8 +1359,218 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-28T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Extreme snowfall kills at least nine in Kashmir region",
+      "url": "https://www.theguardian.com/world/2026/dec/28/extreme-snowfall-deaths-kashmir-india-japan",
+      "source": "Guardian World",
+      "time": "09:36 UTC",
+      "published_at": "2026-12-28T09:36:50Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "‘Controlled chaos’: the South African spinners looking to take motorsport to new heights",
+      "url": "https://www.theguardian.com/world/2026/dec/28/south-africa-spinning-motorsport",
+      "source": "Guardian World",
+      "time": "05:00 UTC",
+      "published_at": "2026-12-28T05:00:10Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Serbia's student-led movement declares victory in presidential election",
+      "url": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "03:10 UTC",
+      "published_at": "2026-12-28T03:10:33Z",
+      "date_only": false,
+      "country": "Europe",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "At least 21 die in Cameroon stadium crush before show by French rapper Tiakola",
+      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
+      "source": "Guardian World",
+      "time": "16:48 UTC",
+      "published_at": "2026-12-27T16:48:23Z",
+      "date_only": false,
+      "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Historic Paris BHV department store closes after 170 years",
+      "url": "https://www.bbc.co.uk/news/articles/c60rrq5gnxpro?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "16:09 UTC",
+      "published_at": "2026-12-27T16:09:39Z",
+      "date_only": false,
+      "country": "France",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Economic hardship bites as Nigeria’s president ‘T-Pain’ seeks re-election",
+      "url": "https://www.theguardian.com/world/2026/dec/26/nigera-election-economic-hardship-bola-tinubu",
+      "source": "Guardian World",
+      "time": "11:27 UTC",
+      "published_at": "2026-12-27T11:27:19Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "16:48 UTC",
+      "published_at": "2026-12-26T16:48:08Z",
+      "date_only": false,
+      "country": "Russia",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "16:45 UTC",
+      "published_at": "2026-12-26T16:45:35Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Thousands gather on beaches for festive swims",
+      "url": "https://www.bbc.co.uk/news/videos/cmz77qnp82rdo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "14:02 UTC",
+      "published_at": "2026-12-26T14:02:08Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Beaches covered by thousands of seals in pupping season",
+      "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:59 UTC",
+      "published_at": "2026-12-26T13:59:17Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "China hopes boosting childcare will address looming demographic crisis",
+      "url": "https://www.theguardian.com/world/2026/dec/26/china-targets-childcare-to-arrest-population-decline",
+      "source": "Guardian World",
+      "time": "10:00 UTC",
+      "published_at": "2026-12-26T10:00:18Z",
+      "date_only": false,
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Boko Haram kills 56 Chadian soldiers amid surge in jihadist violence",
+      "url": "https://www.theguardian.com/world/2026/dec/26/boko-haram-attack-chad-military",
+      "source": "Guardian World",
+      "time": "07:15 UTC",
+      "published_at": "2026-12-26T07:15:27Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "German voice actors who fear being dubbed out of existence by AI",
+      "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "00:15 UTC",
+      "published_at": "2026-12-26T00:15:05Z",
+      "date_only": false,
+      "country": "Germany",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Rare all-white panda in China makes ‘amazing’ survival into adulthood",
+      "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+      "source": "Guardian World",
+      "time": "05:00 UTC",
+      "published_at": "2026-12-25T05:00:46Z",
+      "date_only": false,
+      "country": "China",
+      "region": "Asia-Pacific",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Why the world's seemingly unshakeable powers may be more fragile than they look",
+      "url": "https://www.bbc.co.uk/news/articles/c6rrg41ljqe8o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "00:02 UTC",
+      "published_at": "2026-12-25T00:02:53Z",
+      "date_only": false,
+      "country": "Europe",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "What we know about Ukraine's new ballistic missile",
+      "url": "https://www.bbc.co.uk/news/videos/c9lyylzgen4xo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "20:04 UTC",
+      "published_at": "2026-12-22T20:04:03Z",
+      "date_only": false,
+      "country": "Ukraine",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1105,8 +1580,23 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-22T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
+      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC Europe",
+      "time": "18:35 UTC",
+      "published_at": "2026-12-21T18:35:49Z",
+      "date_only": false,
+      "country": "Russia",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1116,6 +1606,8 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-18T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1127,6 +1619,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1138,6 +1632,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1149,6 +1645,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-02",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1160,6 +1658,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-01",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1171,6 +1671,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1182,6 +1684,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1193,6 +1697,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1204,6 +1710,8 @@
       "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-01",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1215,6 +1723,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-04",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1226,6 +1736,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1237,6 +1749,8 @@
       "url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-351-02",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1248,6 +1762,8 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-16T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1259,6 +1775,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-15T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1270,6 +1788,8 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-12",
       "source": "CISA Alerts",
       "time": "12:00 UTC",
+      "published_at": "2026-12-15T12:00:00Z",
+      "date_only": false,
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -1287,8 +1807,14 @@
     {
       "name": "United States",
       "region": "Americas",
-      "count": 8,
+      "count": 7,
       "alert": true
+    },
+    {
+      "name": "Ukraine",
+      "region": "Europe",
+      "count": 5,
+      "alert": false
     },
     {
       "name": "China",
@@ -1300,12 +1826,6 @@
       "name": "Russia",
       "region": "Europe",
       "count": 5,
-      "alert": false
-    },
-    {
-      "name": "Ukraine",
-      "region": "Europe",
-      "count": 4,
       "alert": false
     },
     {
@@ -1321,102 +1841,153 @@
       "alert": false
     },
     {
+      "name": "Israel",
+      "region": "Middle East",
+      "count": 4,
+      "alert": false
+    },
+    {
       "name": "France",
       "region": "Europe",
       "count": 3,
-      "alert": false
-    },
-    {
-      "name": "Israel",
-      "region": "Middle East",
-      "count": 3,
-      "alert": false
-    },
-    {
-      "name": "Iran",
-      "region": "Middle East",
-      "count": 1,
       "alert": false
     }
   ],
   "systems": [
     {
       "name": "Cloudflare",
-      "status": "degraded"
+      "status": "degraded",
+      "url": "https://www.cloudflarestatus.com",
+      "checked_at": "2026-12-30T16:29:49.355961Z",
+      "detail": "Partially Degraded Service"
     },
     {
       "name": "GitHub",
-      "status": "degraded"
+      "status": "operational",
+      "url": "https://www.githubstatus.com",
+      "checked_at": "2026-12-30T16:29:49.536290Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "OpenAI",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://status.openai.com",
+      "checked_at": "2026-12-30T16:29:49.728916Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Discord",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://discordstatus.com",
+      "checked_at": "2026-12-30T16:29:49.958946Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Reddit",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://www.redditstatus.com",
+      "checked_at": "2026-12-30T16:29:50.148576Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "DigitalOcean",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://status.digitalocean.com",
+      "checked_at": "2026-12-30T16:29:50.393153Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Atlassian",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://status.atlassian.com",
+      "checked_at": "2026-12-30T16:29:50.565120Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Zoom",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://status.zoom.us",
+      "checked_at": "2026-12-30T16:29:51.009043Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Vercel",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://www.vercel-status.com",
+      "checked_at": "2026-12-30T16:29:51.243617Z",
+      "detail": "All Systems Operational"
     },
     {
       "name": "Microsoft 365",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://status.cloud.microsoft/",
+      "checked_at": "2026-12-30T16:29:51.286169Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "Microsoft Azure",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://azure.status.microsoft/",
+      "checked_at": "2026-12-30T16:29:51.574807Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "Meta",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://metastatus.com/",
+      "checked_at": "2026-12-30T16:29:51.603694Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "Google Workspace",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://www.google.com/appsstatus/dashboard/",
+      "checked_at": "2026-12-30T16:29:51.627038Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "AWS",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://health.aws.amazon.com/health/status",
+      "checked_at": "2026-12-30T16:29:51.703852Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "USGS Quakes",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
+      "checked_at": "2026-12-30T16:29:51.721695Z",
+      "detail": "HTTP reachability check only"
     },
     {
       "name": "ADSB.fi",
-      "status": "operational"
+      "status": "operational",
+      "url": "https://opendata.adsb.fi/api/v2/mil",
+      "checked_at": "2026-12-30T16:29:51.871085Z",
+      "detail": "HTTP reachability check only"
     }
   ],
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 33.0
+      "value": 63.0,
+      "source": "Safecast",
+      "captured_at": "2026-10-19T10:37:45Z",
+      "device_id": 221
     },
     {
       "station": "Edinburgh (Safecast)",
-      "value": 99.0
+      "value": 99.0,
+      "source": "Safecast",
+      "captured_at": "2017-07-21T18:07:55Z",
+      "device_id": null
     },
     {
       "station": "Vienna (Safecast)",
-      "value": 114.0
+      "value": 114.0,
+      "source": "Safecast",
+      "captured_at": "2022-12-05T16:01:31Z",
+      "device_id": null
     }
   ],
   "military": [
@@ -1426,258 +1997,359 @@
       "type": "A310",
       "category": "Military",
       "alt": null,
+      "on_ground": true,
       "speed": 0
     },
     {
+      "hex": "AE5D86",
+      "callsign": "20892",
+      "type": "H60",
+      "category": "Military",
+      "alt": 65,
+      "on_ground": false,
+      "speed": 108
+    },
+    {
+      "hex": "AE63DD",
+      "callsign": "RECCE01",
+      "type": "T38",
+      "category": "Military",
+      "alt": 22,
+      "on_ground": false,
+      "speed": 246
+    },
+    {
+      "hex": "AE06D9",
+      "callsign": "STMPD61",
+      "type": "BE20",
+      "category": "Military",
+      "alt": 250,
+      "on_ground": false,
+      "speed": 335
+    },
+    {
       "hex": "A2B320",
-      "callsign": "JANET30",
+      "callsign": "JANET53",
       "type": "B736",
       "category": "Military",
-      "alt": 92,
-      "speed": 273
+      "alt": 120,
+      "on_ground": false,
+      "speed": 270
+    },
+    {
+      "hex": "ABCAC9",
+      "callsign": "JANET17",
+      "type": "B736",
+      "category": "Military",
+      "alt": 73,
+      "on_ground": false,
+      "speed": 234
+    },
+    {
+      "hex": "AE6358",
+      "callsign": "G72480",
+      "type": "EC45",
+      "category": "Military",
+      "alt": 43,
+      "on_ground": false,
+      "speed": 65
+    },
+    {
+      "hex": "AE06DB",
+      "callsign": "VM559",
+      "type": "BE20",
+      "category": "Military",
+      "alt": 230,
+      "on_ground": false,
+      "speed": 325
     },
     {
       "hex": "AE06E1",
       "callsign": "VM553",
       "type": "BE20",
       "category": "Military",
-      "alt": 210,
-      "speed": 301
+      "alt": 168,
+      "on_ground": false,
+      "speed": 296
     },
     {
-      "hex": "ADFB92",
-      "callsign": "PHXT01",
-      "type": "TWR",
-      "category": "Military",
-      "alt": -10,
-      "speed": 1
-    },
-    {
-      "hex": "C2B599",
-      "callsign": "CFC3922",
-      "type": "C30J",
-      "category": "Military",
-      "alt": 239,
-      "speed": 244
-    },
-    {
-      "hex": "AE4BE3",
-      "callsign": "KING79",
-      "type": "C30J",
-      "category": "Military",
-      "alt": 210,
-      "speed": 344
-    },
-    {
-      "hex": "AE4BE0",
-      "callsign": "CROWN79",
-      "type": "C30J",
-      "category": "Military",
-      "alt": 230,
-      "speed": 344
-    },
-    {
-      "hex": "AAB0E9",
-      "callsign": "N7882N",
-      "type": "C172",
-      "category": "Military",
-      "alt": 65,
-      "speed": 81
-    },
-    {
-      "hex": "AE5D65",
-      "callsign": "LS20860",
+      "hex": "AE6C43",
+      "callsign": "SKULL77",
       "type": "H60",
       "category": "Military",
-      "alt": null,
-      "speed": 0
+      "alt": 61,
+      "on_ground": false,
+      "speed": 116
     },
     {
       "hex": "AE59C5",
       "callsign": "BK02",
       "type": "H47",
       "category": "Military",
-      "alt": 42,
-      "speed": 54
+      "alt": 37,
+      "on_ground": false,
+      "speed": 1
     },
     {
-      "hex": "AABBA5",
-      "callsign": "N7909N",
+      "hex": "AE5D3C",
+      "callsign": "AA21",
+      "type": "H60",
+      "category": "Military",
+      "alt": 52,
+      "on_ground": false,
+      "speed": 101
+    },
+    {
+      "hex": "ADFE71",
+      "callsign": "MAFFS3",
+      "type": "C130",
+      "category": "Military",
+      "alt": 126,
+      "on_ground": false,
+      "speed": 253
+    },
+    {
+      "hex": "ADB8C0",
+      "callsign": "N98306",
       "type": "C172",
       "category": "Military",
-      "alt": 154,
-      "speed": 59
+      "alt": 78,
+      "on_ground": false,
+      "speed": 103
     },
     {
-      "hex": "AAAA07",
-      "callsign": "N7866N",
-      "type": "C172",
-      "category": "Military",
-      "alt": 65,
-      "speed": 81
-    },
-    {
-      "hex": "AE29DC",
-      "callsign": "",
+      "hex": "AE29D7",
+      "callsign": "STALK72",
       "type": "C30J",
       "category": "Military",
-      "alt": 180,
-      "speed": 344
-    },
-    {
-      "hex": "ADFEC0",
-      "callsign": "QUESO88",
-      "type": "C560",
-      "category": "Military",
-      "alt": 227,
-      "speed": 325
-    },
-    {
-      "hex": "AE62FE",
-      "callsign": "BLZR286",
-      "type": "HAWK",
-      "category": "Military",
-      "alt": 178,
-      "speed": 386
+      "alt": null,
+      "on_ground": true,
+      "speed": 0
     }
   ],
-  "naval": [
-    {
-      "title": "Why Iran has warned South Korea over naval operations near Hormuz",
-      "url": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
-      "zone": "Iran",
-      "source": "Al Jazeera"
-    }
-  ],
+  "naval": [],
   "gov_alerts": [
     {
-      "title": "Green earthquake (Magnitude 6M, Depth:186.875km) in Argentina 30/12/2026 13:08 UTC, Few people affected in MMI IV.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1585181",
-      "level": "GLOBAL"
+      "title": "Green forest fire notification in Central African Republic",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034798",
+      "level": "GLOBAL",
+      "source": "GDACS",
+      "time": "16:03 UTC",
+      "published_at": "2026-12-30T16:03:19Z",
+      "date_only": false
     },
     {
       "title": "Green forest fire notification in Australia",
       "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034796",
-      "level": "GLOBAL"
+      "level": "GLOBAL",
+      "source": "GDACS",
+      "time": "16:02 UTC",
+      "published_at": "2026-12-30T16:02:46Z",
+      "date_only": false
     },
     {
-      "title": "Green earthquake (Magnitude 5.6M, Depth:618.708km) in Fiji 28/12/2026 07:08 UTC, 2 thousand in 100km.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752",
-      "level": "GLOBAL"
+      "title": "Green earthquake (Magnitude 6M, Depth:186.875km) in Argentina 30/12/2026 13:08 UTC, Few people affected in MMI IV.",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1585181",
+      "level": "GLOBAL",
+      "source": "GDACS",
+      "time": "13:27 UTC",
+      "published_at": "2026-12-30T13:27:41Z",
+      "date_only": false
     },
     {
       "title": "Green flood alert in Seychelles",
       "url": "http://www.gdacs.org/report.aspx?eventtype=FL&eventid=1104341",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green forest fire notification in Central African Republic",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034794",
-      "level": "GLOBAL"
-    },
-    {
-      "title": "Green earthquake (Magnitude 5.7M, Depth:10km) in Papua New Guinea 27/12/2026 21:43 UTC, Few people affected in MMI III.",
-      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584679",
-      "level": "GLOBAL"
+      "level": "GLOBAL",
+      "source": "GDACS",
+      "time": "07:39 UTC",
+      "published_at": "2026-12-30T07:39:56Z",
+      "date_only": false
     },
     {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
-      "level": "CYBER"
+      "level": "CYBER",
+      "source": "CISA",
+      "time": "12:00 UTC",
+      "published_at": "2026-12-29T12:00:00Z",
+      "date_only": false
     },
     {
       "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
-      "level": "CYBER"
+      "level": "CYBER",
+      "source": "CISA",
+      "time": "12:00 UTC",
+      "published_at": "2026-12-28T12:00:00Z",
+      "date_only": false
+    },
+    {
+      "title": "Green earthquake (Magnitude 5.6M, Depth:618.708km) in Fiji 28/12/2026 07:08 UTC, 2 thousand in 100km.",
+      "url": "http://www.gdacs.org/report.aspx?eventtype=EQ&eventid=1584752",
+      "level": "GLOBAL",
+      "source": "GDACS",
+      "time": "07:25 UTC",
+      "published_at": "2026-12-28T07:25:32Z",
+      "date_only": false
     },
     {
       "title": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
-      "level": "CYBER"
+      "level": "CYBER",
+      "source": "CISA",
+      "time": "12:00 UTC",
+      "published_at": "2026-12-22T12:00:00Z",
+      "date_only": false
     },
     {
       "title": "CISA Adds 10 Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/18/cisa-adds-10-known-exploited-vulnerabilities-catalog",
-      "level": "CYBER"
+      "level": "CYBER",
+      "source": "CISA",
+      "time": "12:00 UTC",
+      "published_at": "2026-12-18T12:00:00Z",
+      "date_only": false
     },
     {
       "title": "Inductive Automation Ignition",
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-03",
-      "level": "CYBER"
+      "level": "CYBER",
+      "source": "CISA",
+      "time": "12:00 UTC",
+      "published_at": "2026-12-17T12:00:00Z",
+      "date_only": false
     }
   ],
   "hazards": [
     {
+      "title": "M4.6 · 28 km S of Palaióchora, Greece",
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9df",
+      "magnitude": 4.6,
+      "published_at": "2026-12-30T15:26:58.186000Z",
+      "depth_km": 52.6
+    },
+    {
       "title": "M4.6 · 11 km N of Cortes, Philippines",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d9",
+      "magnitude": 4.6,
+      "published_at": "2026-12-30T14:11:07.320000Z",
+      "depth_km": 78.4
     },
     {
       "title": "M6 · 50 km WNW of San Antonio de los Cobres, Argentina",
-      "severity": "HIGH"
+      "severity": "HIGH",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9d2",
+      "magnitude": 6,
+      "published_at": "2026-12-30T13:08:41.538000Z",
+      "depth_km": 186.9
     },
     {
       "title": "M5.1 · 88 km S of Lata, Solomon Islands",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ay",
+      "magnitude": 5.1,
+      "published_at": "2026-12-30T04:22:47.732000Z",
+      "depth_km": 10.0
     },
     {
       "title": "M5 · West Chile Rise",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9an",
+      "magnitude": 5,
+      "published_at": "2026-12-30T03:48:10.847000Z",
+      "depth_km": 10.0
     },
     {
       "title": "M5.1 · 13 km SSE of Aomori, Japan",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9ah",
+      "magnitude": 5.1,
+      "published_at": "2026-12-30T02:14:09.215000Z",
+      "depth_km": 10.3
     },
     {
       "title": "M4.9 · South Sandwich Islands region",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u99t",
+      "magnitude": 4.9,
+      "published_at": "2026-12-29T23:12:44.433000Z",
+      "depth_km": 10.0
     },
     {
       "title": "M5 · 103 km W of Lata, Solomon Islands",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u983",
+      "magnitude": 5,
+      "published_at": "2026-12-29T17:01:53.715000Z",
+      "depth_km": 77.2
     },
     {
       "title": "M4.5 · Bonin Islands, Japan region",
-      "severity": "MOD"
+      "severity": "MOD",
+      "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u984",
+      "magnitude": 4.5,
+      "published_at": "2026-12-29T16:59:05.709000Z",
+      "depth_km": 20.1
     }
   ],
   "doomsday": {
     "level": "LEVEL 3 · GUARDED",
-    "business_jets": 2,
-    "military": 192,
-    "untracked": 4,
-    "delta": "192 mil live",
+    "business_jets": 4,
+    "military": 198,
+    "untracked": 6,
+    "tracked_total": 208,
+    "aircraft_shown": 60,
+    "delta": "208 tracked live",
+    "drivers": {
+      "tracked_total": 208,
+      "business_jets": 4,
+      "military": 198,
+      "untracked": 6,
+      "basis": "adsb.fi military snapshot count + business/VIP jet count thresholds"
+    },
     "top_models": [
       {
         "model": "TEX2",
-        "count": 17
+        "count": 18
       },
       {
         "model": "H60",
-        "count": 12
-      },
-      {
-        "model": "TWR",
-        "count": 11
+        "count": 17
       },
       {
         "model": "BE20",
+        "count": 15
+      },
+      {
+        "model": "C30J",
         "count": 10
       },
       {
         "model": "HAWK",
-        "count": 10
-      },
-      {
-        "model": "C30J",
         "count": 9
       },
       {
         "model": "C17",
-        "count": 8
+        "count": 9
       },
       {
-        "model": "C560",
-        "count": 7
+        "model": "TWR",
+        "count": 9
+      },
+      {
+        "model": "T38",
+        "count": 6
       }
     ],
     "aircraft": [
@@ -1687,39 +2359,143 @@
         "type": "A310",
         "category": "Military",
         "alt": null,
+        "on_ground": true,
         "speed": 0
       },
       {
+        "hex": "AE5D86",
+        "callsign": "20892",
+        "type": "H60",
+        "category": "Military",
+        "alt": 65,
+        "on_ground": false,
+        "speed": 108
+      },
+      {
+        "hex": "AE63DD",
+        "callsign": "RECCE01",
+        "type": "T38",
+        "category": "Military",
+        "alt": 22,
+        "on_ground": false,
+        "speed": 246
+      },
+      {
+        "hex": "AE06D9",
+        "callsign": "STMPD61",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 250,
+        "on_ground": false,
+        "speed": 335
+      },
+      {
         "hex": "A2B320",
-        "callsign": "JANET30",
+        "callsign": "JANET53",
         "type": "B736",
         "category": "Military",
-        "alt": 92,
-        "speed": 273
+        "alt": 120,
+        "on_ground": false,
+        "speed": 270
+      },
+      {
+        "hex": "ABCAC9",
+        "callsign": "JANET17",
+        "type": "B736",
+        "category": "Military",
+        "alt": 73,
+        "on_ground": false,
+        "speed": 234
+      },
+      {
+        "hex": "AE6358",
+        "callsign": "G72480",
+        "type": "EC45",
+        "category": "Military",
+        "alt": 43,
+        "on_ground": false,
+        "speed": 65
+      },
+      {
+        "hex": "AE06DB",
+        "callsign": "VM559",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 230,
+        "on_ground": false,
+        "speed": 325
       },
       {
         "hex": "AE06E1",
         "callsign": "VM553",
         "type": "BE20",
         "category": "Military",
-        "alt": 210,
-        "speed": 301
+        "alt": 168,
+        "on_ground": false,
+        "speed": 296
       },
       {
-        "hex": "ADFB92",
-        "callsign": "PHXT01",
-        "type": "TWR",
+        "hex": "AE6C43",
+        "callsign": "SKULL77",
+        "type": "H60",
         "category": "Military",
-        "alt": -10,
+        "alt": 61,
+        "on_ground": false,
+        "speed": 116
+      },
+      {
+        "hex": "AE59C5",
+        "callsign": "BK02",
+        "type": "H47",
+        "category": "Military",
+        "alt": 37,
+        "on_ground": false,
         "speed": 1
       },
       {
-        "hex": "C2B599",
-        "callsign": "CFC3922",
+        "hex": "AE5D3C",
+        "callsign": "AA21",
+        "type": "H60",
+        "category": "Military",
+        "alt": 52,
+        "on_ground": false,
+        "speed": 101
+      },
+      {
+        "hex": "ADFE71",
+        "callsign": "MAFFS3",
+        "type": "C130",
+        "category": "Military",
+        "alt": 126,
+        "on_ground": false,
+        "speed": 253
+      },
+      {
+        "hex": "ADB8C0",
+        "callsign": "N98306",
+        "type": "C172",
+        "category": "Military",
+        "alt": 78,
+        "on_ground": false,
+        "speed": 103
+      },
+      {
+        "hex": "AE29D7",
+        "callsign": "STALK72",
         "type": "C30J",
         "category": "Military",
-        "alt": 239,
-        "speed": 244
+        "alt": null,
+        "on_ground": true,
+        "speed": 0
+      },
+      {
+        "hex": "AAAA07",
+        "callsign": "N7866N",
+        "type": "C172",
+        "category": "Military",
+        "alt": 71,
+        "on_ground": false,
+        "speed": 85
       },
       {
         "hex": "AE4BE3",
@@ -1727,7 +2503,17 @@
         "type": "C30J",
         "category": "Military",
         "alt": 210,
-        "speed": 344
+        "on_ground": false,
+        "speed": 338
+      },
+      {
+        "hex": "ADFEC0",
+        "callsign": "QUESO88",
+        "type": "C560",
+        "category": "Military",
+        "alt": 380,
+        "on_ground": false,
+        "speed": 317
       },
       {
         "hex": "AE4BE0",
@@ -1735,86 +2521,61 @@
         "type": "C30J",
         "category": "Military",
         "alt": 230,
-        "speed": 344
+        "on_ground": false,
+        "speed": 328
       },
       {
-        "hex": "AAB0E9",
-        "callsign": "N7882N",
-        "type": "C172",
+        "hex": "AE2FD0",
+        "callsign": "TROY701",
+        "type": "DRON",
         "category": "Military",
-        "alt": 65,
-        "speed": 81
+        "alt": 98,
+        "on_ground": false,
+        "speed": 141
       },
       {
-        "hex": "AE5D65",
-        "callsign": "LS20860",
-        "type": "H60",
+        "hex": "AE11DE",
+        "callsign": "SNTRY60",
+        "type": "E3TF",
         "category": "Military",
-        "alt": null,
-        "speed": 0
+        "alt": 300,
+        "on_ground": false,
+        "speed": 471
       },
       {
-        "hex": "AE59C5",
-        "callsign": "BK02",
-        "type": "H47",
-        "category": "Military",
-        "alt": 42,
-        "speed": 54
-      },
-      {
-        "hex": "AABBA5",
-        "callsign": "N7909N",
-        "type": "C172",
-        "category": "Military",
-        "alt": 154,
-        "speed": 59
-      },
-      {
-        "hex": "AAAA07",
-        "callsign": "N7866N",
-        "type": "C172",
-        "category": "Military",
-        "alt": 65,
-        "speed": 81
-      },
-      {
-        "hex": "AE29DC",
-        "callsign": "",
-        "type": "C30J",
-        "category": "Military",
-        "alt": 180,
-        "speed": 344
-      },
-      {
-        "hex": "ADFEC0",
-        "callsign": "QUESO88",
-        "type": "C560",
-        "category": "Military",
-        "alt": 227,
-        "speed": 325
-      },
-      {
-        "hex": "AE62FE",
-        "callsign": "BLZR286",
+        "hex": "AE631E",
+        "callsign": "BLZR264",
         "type": "HAWK",
         "category": "Military",
-        "alt": 178,
-        "speed": 386
+        "alt": 148,
+        "on_ground": false,
+        "speed": 371
       },
       {
-        "hex": "AE6260",
-        "callsign": "SPIN202",
+        "hex": "AE631A",
+        "callsign": "BLZR260",
         "type": "HAWK",
         "category": "Military",
-        "alt": 64,
-        "speed": 212
+        "alt": 151,
+        "on_ground": false,
+        "speed": 362
       },
       {
-        "hex": "AE62B3",
-        "callsign": "HAWK211",
+        "hex": "AE6319",
+        "callsign": "BLZR258",
         "type": "HAWK",
         "category": "Military",
-        "alt": 58,
+        "alt": 158,
+        "on_ground": false,
+        "speed": 398
+      },
+      {
+        "hex": "AE5775",
+        "callsign": "WING59",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 220,
+        "on_ground": false,
         "speed": 247
       },
       {
@@ -1823,183 +2584,143 @@
         "type": "HAWK",
         "category": "Military",
         "alt": null,
-        "speed": 247
+        "on_ground": false,
+        "speed": null
       },
       {
-        "hex": "AE1EB9",
-        "callsign": "RNGR733",
-        "type": "TEX2",
+        "hex": "AE62B3",
+        "callsign": "HAWK211",
+        "type": "HAWK",
         "category": "Military",
-        "alt": 111,
-        "speed": 116
+        "alt": 8,
+        "on_ground": false,
+        "speed": 348
       },
       {
-        "hex": "AE1ED9",
-        "callsign": "BMR866Z",
+        "hex": "AE1EB0",
+        "callsign": "RFNK750",
         "type": "TEX2",
         "category": "Military",
-        "alt": 5,
+        "alt": 58,
+        "on_ground": false,
+        "speed": 202
+      },
+      {
+        "hex": "AE1EB7",
+        "callsign": "RNGR831",
+        "type": "TEX2",
+        "category": "Military",
+        "alt": 14,
+        "on_ground": false,
         "speed": 134
       },
       {
-        "hex": "AE2ED7",
-        "callsign": "RNGR814",
+        "hex": "AEDA18",
+        "callsign": "STGRY07",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 18,
+        "on_ground": false,
+        "speed": 168
+      },
+      {
+        "hex": "AE845E",
+        "callsign": "",
+        "type": "E6",
+        "category": "Military",
+        "alt": 41,
+        "on_ground": false,
+        "speed": 258
+      },
+      {
+        "hex": "AE14B7",
+        "callsign": "MNTNA76",
+        "type": "BE9L",
+        "category": "Military",
+        "alt": 38,
+        "on_ground": false,
+        "speed": 151
+      },
+      {
+        "hex": "AE58DF",
+        "callsign": "MX854",
         "type": "TEX2",
         "category": "Military",
-        "alt": 2,
-        "speed": 109
+        "alt": 72,
+        "on_ground": false,
+        "speed": 156
       },
       {
         "hex": "AE4A14",
         "callsign": "BOMR727",
         "type": "TEX2",
         "category": "Military",
-        "alt": 0,
-        "speed": 93
+        "alt": 4,
+        "on_ground": false,
+        "speed": 127
       },
       {
-        "hex": "AE2EF5",
-        "callsign": "BOMR714",
-        "type": "TEX2",
+        "hex": "AE14C0",
+        "callsign": "MNTNA44",
+        "type": "BE9L",
         "category": "Military",
-        "alt": 52,
-        "speed": 232
+        "alt": 20,
+        "on_ground": false,
+        "speed": 146
+      },
+      {
+        "hex": "AF20C1",
+        "callsign": "BGST360",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 47,
+        "on_ground": false,
+        "speed": 190
+      },
+      {
+        "hex": "AF83ED",
+        "callsign": "STGRY11",
+        "type": "BE20",
+        "category": "Military",
+        "alt": 68,
+        "on_ground": false,
+        "speed": 156
+      },
+      {
+        "hex": "AE52DA",
+        "callsign": "TANDM20",
+        "type": "H47",
+        "category": "Military",
+        "alt": 5,
+        "on_ground": false,
+        "speed": 54
+      },
+      {
+        "hex": "AE6487",
+        "callsign": "KOTA02",
+        "type": "H60",
+        "category": "Military",
+        "alt": null,
+        "on_ground": true,
+        "speed": 0
+      },
+      {
+        "hex": "AEE5D8",
+        "callsign": "",
+        "type": "E6",
+        "category": "Military",
+        "alt": 270,
+        "on_ground": false,
+        "speed": 419
       },
       {
         "hex": "AE01D3",
         "callsign": "TOPCT29",
         "type": "R135",
         "category": "Military",
-        "alt": 17,
-        "speed": 186
-      },
-      {
-        "hex": "AE62E9",
-        "callsign": "TALON11",
-        "type": "HAWK",
-        "category": "Military",
-        "alt": 260,
-        "speed": 348
-      },
-      {
-        "hex": "AE5775",
-        "callsign": "WING59",
-        "type": "BE20",
-        "category": "Military",
-        "alt": 220,
-        "speed": 237
-      },
-      {
-        "hex": "AE7457",
-        "callsign": "RUNNR01",
-        "type": "B737",
-        "category": "Military",
-        "alt": 410,
-        "speed": 505
-      },
-      {
-        "hex": "0B4116",
-        "callsign": "FAG630",
-        "type": "C208",
-        "category": "Military",
-        "alt": 75,
+        "alt": 28,
+        "on_ground": false,
         "speed": 139
-      },
-      {
-        "hex": "AE016D",
-        "callsign": "SWIFT55",
-        "type": "LJ35",
-        "category": "Military",
-        "alt": null,
-        "speed": 0
-      },
-      {
-        "hex": "AE01AA",
-        "callsign": "SWIFT27",
-        "type": "LJ35",
-        "category": "Military",
-        "alt": null,
-        "speed": 0
-      },
-      {
-        "hex": "B9C2CF",
-        "callsign": "TALON41",
-        "type": "HAWK",
-        "category": "Military",
-        "alt": 135,
-        "speed": 363
-      },
-      {
-        "hex": "AE62A8",
-        "callsign": "TALON61",
-        "type": "HAWK",
-        "category": "Military",
-        "alt": 84,
-        "speed": 298
-      },
-      {
-        "hex": "AE58E2",
-        "callsign": "RN237",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 37,
-        "speed": 158
-      },
-      {
-        "hex": "AE4E03",
-        "callsign": "C6051",
-        "type": "H60",
-        "category": "Military",
-        "alt": 2,
-        "speed": 99
-      },
-      {
-        "hex": "AE269E",
-        "callsign": "C6572",
-        "type": "AS65",
-        "category": "Military",
-        "alt": 1,
-        "speed": 52
-      },
-      {
-        "hex": "A33D33",
-        "callsign": "WOLF31",
-        "type": "B738",
-        "category": "Military",
-        "alt": 22,
-        "speed": 168
-      },
-      {
-        "hex": "AE26A3",
-        "callsign": "C6577",
-        "type": "AS65",
-        "category": "Military",
-        "alt": -1,
-        "speed": 98
-      },
-      {
-        "hex": "AE5C77",
-        "callsign": "EASY19",
-        "type": "B350",
-        "category": "Military",
-        "alt": 210,
-        "speed": 311
-      },
-      {
-        "hex": "AE0654",
-        "callsign": "",
-        "type": "K35R",
-        "category": "Military",
-        "alt": 240,
-        "speed": 397
-      },
-      {
-        "hex": "AE1142",
-        "callsign": "KATT930",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 250,
-        "speed": 348
       },
       {
         "hex": "ADFEB3",
@@ -2007,151 +2728,71 @@
         "type": "B742",
         "category": "Military",
         "alt": 300,
-        "speed": 467
+        "on_ground": false,
+        "speed": 492
       },
       {
-        "hex": "AE1148",
-        "callsign": "KATT11",
-        "type": "TEX2",
+        "hex": "AE595D",
+        "callsign": "HIVE61",
+        "type": "C30J",
         "category": "Military",
-        "alt": 2,
-        "speed": 134
+        "alt": 76,
+        "on_ground": false,
+        "speed": 252
       },
       {
-        "hex": "AE4E94",
-        "callsign": "BB171",
-        "type": "TEX2",
+        "hex": "AE1BF4",
+        "callsign": "CHEAT21",
+        "type": "C30J",
         "category": "Military",
-        "alt": 140,
-        "speed": 280
+        "alt": 136,
+        "on_ground": false,
+        "speed": 293
       },
       {
-        "hex": "AE1E7C",
-        "callsign": "SH030",
-        "type": "TEX2",
+        "hex": "AE143A",
+        "callsign": "LOBO715",
+        "type": "C560",
         "category": "Military",
-        "alt": 87,
-        "speed": 117
+        "alt": 21,
+        "on_ground": false,
+        "speed": 190
       },
       {
-        "hex": "AE1155",
-        "callsign": "KATT18",
-        "type": "TEX2",
+        "hex": "AE4E0F",
+        "callsign": "E15734",
+        "type": "C30J",
         "category": "Military",
-        "alt": 11,
-        "speed": 206
+        "alt": 270,
+        "on_ground": false,
+        "speed": 291
       },
       {
-        "hex": "000001",
-        "callsign": "UGLY01",
-        "type": "",
+        "hex": "AE61C5",
+        "callsign": "RIVER21",
+        "type": "F5",
         "category": "Military",
-        "alt": 7,
-        "speed": 115
+        "alt": 30,
+        "on_ground": false,
+        "speed": 365
       },
       {
-        "hex": "AE742A",
-        "callsign": "EB743",
-        "type": "A119",
+        "hex": "AE01AA",
+        "callsign": "SWIFT27",
+        "type": "LJ35",
         "category": "Military",
-        "alt": 2,
-        "speed": 57
+        "alt": null,
+        "on_ground": true,
+        "speed": 0
       },
       {
-        "hex": "AE6D47",
-        "callsign": "BR621",
-        "type": "A119",
+        "hex": "AE016D",
+        "callsign": "SWIFT55",
+        "type": "LJ35",
         "category": "Military",
-        "alt": 7,
-        "speed": 94
-      },
-      {
-        "hex": "AE73F8",
-        "callsign": "LY261",
-        "type": "A119",
-        "category": "Military",
-        "alt": 4,
-        "speed": 75
-      },
-      {
-        "hex": "0D000F",
-        "callsign": "XCNPF",
-        "type": "B722",
-        "category": "Military",
-        "alt": 63,
-        "speed": 230
-      },
-      {
-        "hex": "AE6D4E",
-        "callsign": "FH628",
-        "type": "A119",
-        "category": "Military",
-        "alt": 18,
-        "speed": 120
-      },
-      {
-        "hex": "AE4EA8",
-        "callsign": "",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 12,
-        "speed": 119
-      },
-      {
-        "hex": "AE6D5B",
-        "callsign": "EB260",
-        "type": "A119",
-        "category": "Military",
-        "alt": 19,
-        "speed": 114
-      },
-      {
-        "hex": "AE5B6D",
-        "callsign": "DRAGN50",
-        "type": "PC12",
-        "category": "Military",
-        "alt": 67,
-        "speed": 177
-      },
-      {
-        "hex": "A7A451",
-        "callsign": "N5916J",
-        "type": "C172",
-        "category": "Military",
-        "alt": 5,
-        "speed": 70
-      },
-      {
-        "hex": "AE4EA2",
-        "callsign": "BB051",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 62,
-        "speed": 215
-      },
-      {
-        "hex": "AE4E9C",
-        "callsign": "BB178",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 94,
-        "speed": 137
-      },
-      {
-        "hex": "AE1E83",
-        "callsign": "",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 33,
-        "speed": 129
-      },
-      {
-        "hex": "AE1ED3",
-        "callsign": "RN078",
-        "type": "TEX2",
-        "category": "Military",
-        "alt": 5,
-        "speed": 125
+        "alt": null,
+        "on_ground": true,
+        "speed": 0
       },
       {
         "hex": "AE0404",
@@ -2159,8 +2800,133 @@
         "type": "BE20",
         "category": "Military",
         "alt": 240,
-        "speed": 230
+        "on_ground": false,
+        "speed": 237
+      },
+      {
+        "hex": "AE62E5",
+        "callsign": "TALON71",
+        "type": "HAWK",
+        "category": "Military",
+        "alt": 127,
+        "on_ground": false,
+        "speed": 181
+      },
+      {
+        "hex": "AE1E9F",
+        "callsign": "MAFIA91",
+        "type": "TEX2",
+        "category": "Military",
+        "alt": 97,
+        "on_ground": false,
+        "speed": 246
+      },
+      {
+        "hex": "AE4EAE",
+        "callsign": "BB196",
+        "type": "TEX2",
+        "category": "Military",
+        "alt": 200,
+        "on_ground": false,
+        "speed": 250
+      },
+      {
+        "hex": "ADFF7E",
+        "callsign": "NINJA09",
+        "type": "T38",
+        "category": "Military",
+        "alt": 112,
+        "on_ground": false,
+        "speed": 421
+      },
+      {
+        "hex": "AE6267",
+        "callsign": "ROKT21",
+        "type": "HAWK",
+        "category": "Military",
+        "alt": 47,
+        "on_ground": false,
+        "speed": 354
+      },
+      {
+        "hex": "AE1739",
+        "callsign": "SKUNK11",
+        "type": "TEX2",
+        "category": "Military",
+        "alt": 109,
+        "on_ground": false,
+        "speed": 201
+      },
+      {
+        "hex": "AE0894",
+        "callsign": "SKUNK42",
+        "type": "TEX2",
+        "category": "Military",
+        "alt": 98,
+        "on_ground": false,
+        "speed": 246
+      },
+      {
+        "hex": "AE269E",
+        "callsign": "C6572",
+        "type": "AS65",
+        "category": "Military",
+        "alt": 16,
+        "on_ground": false,
+        "speed": 91
+      },
+      {
+        "hex": "A33D33",
+        "callsign": "WOLF31",
+        "type": "B738",
+        "category": "Military",
+        "alt": 0,
+        "on_ground": false,
+        "speed": 136
+      },
+      {
+        "hex": "AE270A",
+        "callsign": "C2312",
+        "type": "CN35",
+        "category": "Military",
+        "alt": 32,
+        "on_ground": false,
+        "speed": 156
       }
     ]
+  },
+  "section_status": {
+    "wire": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "markets": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "systems": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "radiation": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "military": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "naval": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "gov_alerts": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    },
+    "hazards": {
+      "as_of": "2026-12-30T16:29:47.925733Z",
+      "stale": false
+    }
   }
 }
