@@ -1,14 +1,22 @@
 {
-  "updated_at": "2026-12-30 01:55 UTC",
+  "updated_at": "2026-12-30 02:44 UTC",
   "threat_level": "LEVEL 3 · GUARDED",
   "markets": [
+    {
+      "label": "GOLD",
+      "value": "$3,561.80"
+    },
     {
       "label": "S&P 500",
       "value": "7,393.40"
     },
     {
+      "label": "OIL · BRENT",
+      "value": "$86.29"
+    },
+    {
       "label": "BITCOIN",
-      "value": "$48,205"
+      "value": "$48,043"
     }
   ],
   "briefs": [
@@ -69,7 +77,7 @@
       "title": "Google says cutting-edge AI code stolen in Christmas hack",
       "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "01:21 UTC",
+      "time": "02:07 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -99,10 +107,10 @@
       "critical": false
     },
     {
-      "title": "Four dead after storms in US northeast as West Coast braces for more severe weather",
+      "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
       "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "23:46 UTC",
+      "time": "02:28 UTC",
       "country": "United States",
       "region": "Americas",
       "category": "Wire",
@@ -113,7 +121,7 @@
       "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
       "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
-      "time": "17:54 UTC",
+      "time": "02:07 UTC",
       "country": "World",
       "region": "Global",
       "category": "Wire",
@@ -488,6 +496,17 @@
       "critical": false
     },
     {
+      "title": "Newly released government files show concerns over George Best's funeral funding",
+      "url": "https://www.bbc.co.uk/news/articles/cry88nx8y7nqo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "01:20 UTC",
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "Billionaire's staff cottages plans branded 'feudal'",
       "url": "https://www.bbc.co.uk/news/articles/cr2kkgql1k2do?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -565,19 +584,6 @@
       "critical": false
     },
     {
-      "title": "Be vigilant for end-of-year heart attack spike, NHS warns",
-      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "03:21 UTC",
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
       "title": "Watch: Are Boxing Day sales as popular as they used to be?",
       "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
@@ -622,10 +628,10 @@
       "critical": false
     },
     {
-      "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
-      "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
+      "title": "Will shops open on New Year's Day and are trains running? Your festive guide",
+      "url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "00:28 UTC",
+      "time": "02:22 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -633,10 +639,10 @@
       "critical": false
     },
     {
-      "title": "Samantha Morton says being in The Odyssey 'has changed my life'",
-      "url": "https://www.bbc.co.uk/news/articles/cm3ww8xqgqjlo?at_medium=RSS&at_campaign=rss",
+      "title": "The Papers: 'Isolated tyrant' and 'over-65s to outnumber under-18s in UK'",
+      "url": "https://www.bbc.co.uk/news/articles/cqdjjymzr2mvo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "04:56 UTC",
+      "time": "00:28 UTC",
       "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
@@ -879,6 +885,17 @@
       "critical": false
     },
     {
+      "title": "Nigerian presidential candidate pledges to restore fuel subsidies",
+      "url": "https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "02:19 UTC",
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
       "url": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
       "source": "Al Jazeera",
@@ -1090,17 +1107,6 @@
       "critical": false
     },
     {
-      "title": "MSF suspends South Sudan clinics after staff attacks",
-      "url": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "20:01 UTC",
-      "country": "World",
-      "region": "Global",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "CISA Adds Four Known Exploited Vulnerabilities to Catalog",
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
       "source": "CISA Alerts",
@@ -1304,7 +1310,7 @@
       "name": "United Kingdom",
       "region": "Europe",
       "count": 20,
-      "alert": true
+      "alert": false
     },
     {
       "name": "United States",
@@ -1442,7 +1448,7 @@
   "radiation": [
     {
       "station": "Athens (Safecast)",
-      "value": 66.0
+      "value": 57.0
     },
     {
       "station": "Edinburgh (Safecast)",
@@ -1641,6 +1647,10 @@
     }
   ],
   "hazards": [
+    {
+      "title": "M5.1 · 13 km SSE of Aomori, Japan",
+      "severity": "MOD"
+    },
     {
       "title": "M4.9 · South Sandwich Islands region",
       "severity": "MOD"
