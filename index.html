@@ -620,6 +620,19 @@
         sw_alerts: 'Πρόσφατες ειδοποιήσεις NOAA ({n})',
         sw_no_alerts: 'Καμία πρόσφατη ειδοποίηση NOAA.',
         sw_valid_until: 'ισχύει έως {when}',
+        sw_sum_quiet: 'Ήσυχα αυτή τη στιγμή. Τίποτα εδώ δεν επηρεάζει την καθημερινότητα.',
+        sw_sum_unsettled: 'Λίγο ασταθής δραστηριότητα, αλλά κάτω από επίπεδο καταιγίδας. Για τους περισσότερους δεν αλλάζει τίποτα. Όσοι κυνηγούν σέλας στον μακρινό βορρά ίσως δουν περισσότερη κίνηση.',
+        sw_sum_storm1: 'Είναι σε εξέλιξη μια ήπια γεωμαγνητική καταιγίδα. Το σέλας ίσως φανεί πιο νότια από το συνηθισμένο. Το GPS και το ραδιόφωνο μπορεί να είναι ελαφρώς λιγότερο αξιόπιστα σε μεγάλα γεωγραφικά πλάτη, αλλά η καθημερινότητα δεν επηρεάζεται.',
+        sw_sum_storm2: 'Είναι σε εξέλιξη μια ισχυρότερη γεωμαγνητική καταιγίδα. Το σέλας μπορεί να φτάσει σε χαμηλότερα γεωγραφικά πλάτη, και το GPS, οι ραδιοεπικοινωνίες και τα δίκτυα ρεύματος μπορεί να νιώσουν επιδράσεις, κυρίως σε μεγάλα γεωγραφικά πλάτη. Οι χειριστές το παρακολουθούν στενά. Για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
+        sw_sum_sr: 'Τα επίπεδα ηλιακής ακτινοβολίας ή διακοπής ραδιοεπικοινωνιών είναι ανεβασμένα. Αυτό αφορά κυρίως πιλότους σε πολικές διαδρομές, δορυφόρους και βραχέα κύματα. Στο έδαφος, η καθημερινότητα συνεχίζεται κανονικά.',
+        sw_explain_title: 'Τι σημαίνουν αυτοί οι αριθμοί;',
+        sw_ex_kp: 'Kp: πόσο ταραγμένο είναι το μαγνητικό πεδίο της Γης, σε κλίμακα 0 έως 9. Το 0 έως 3 είναι ήσυχο, το 4 ασταθές, το 5 και πάνω σημαίνει καταιγίδα.',
+        sw_ex_g: 'G: γεωμαγνητικές καταιγίδες, από G1 ήπια έως G5 ακραία. Το Kp 5 αντιστοιχεί σε G1, το Kp 9 σε G5.',
+        sw_ex_s: 'S: καταιγίδες ηλιακής ακτινοβολίας, από S1 έως S5. Αφορούν κυρίως δορυφόρους και πτήσεις πάνω από τους πόλους.',
+        sw_ex_r: 'R: διακοπές ραδιοεπικοινωνιών, από R1 έως R5. Μια ηλιακή έκλαμψη μπορεί να σβήσει τα βραχέα κύματα στην πλευρά της Γης που έχει μέρα.',
+        sw_ex_flare: 'Εκλάμψεις: οι κατηγορίες A, B, C, M και X είναι σαν κλίμακα σεισμού. Κάθε γράμμα είναι δέκα φορές ισχυρότερο από το προηγούμενο. Οι περισσότερες μέρες έχουν μόνο μικρές εκλάμψεις A έως C.',
+        sw_ex_normal: 'Μια συνηθισμένη μέρα: Kp 0 έως 3, G0, S0, R0 και μικρές εκλάμψεις. Τίποτα από αυτά δεν γίνεται αντιληπτό στο έδαφος.',
+        sw_ex_who: 'Ποιος το παρακολουθεί πραγματικά: πιλότοι, χειριστές δορυφόρων και δικτύων ρεύματος, και όσοι κυνηγούν σέλας. Για όλους τους άλλους είναι περιέργεια, εκτός από ακραίες περιπτώσεις.',
         daily_space_kp: 'Διαστημικός καιρός: Kp {kp} ({meaning}). Κυρίως επηρεάζει ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         daily_space_warn: 'Διαστημικός καιρός: {title}. Κυρίως αφορά ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         aq_title: 'Ποιότητα Αέρα · Open-Meteo',
@@ -636,6 +649,21 @@
         aq_near_label: 'Η τοποθεσία σου',
         aq_near_loading: 'Φόρτωση ποιότητας αέρα για την τοποθεσία σου…',
         aq_near_failed: 'Δεν ήταν δυνατή η φόρτωση ποιότητας αέρα για την τοποθεσία σου τώρα.',
+        aq_sum_good: '{city}: ο αέρας είναι καλός σήμερα (US AQI {aqi}). Καλή μέρα για περπάτημα και άσκηση έξω.',
+        aq_sum_moderate: '{city}: ο αέρας είναι μέτριος σήμερα (US AQI {aqi}). Οι περισσότεροι δεν θα νιώσουν κάτι. Όσοι έχουν άσθμα ή αλλεργίες ας το έχουν υπόψη σε έντονη άσκηση έξω.',
+        aq_sum_usg: '{city}: ο αέρας είναι ανθυγιεινός για ευαίσθητες ομάδες σήμερα (US AQI {aqi}). Όσοι έχουν άσθμα ή προβλήματα καρδιάς και πνευμόνων, τα παιδιά και οι ηλικιωμένοι ας μειώσουν την έντονη ή παρατεταμένη άσκηση έξω. Οι υπόλοιποι συνήθως δεν χρειάζεται να αλλάξουν κάτι.',
+        aq_sum_unhealthy: '{city}: ο αέρας είναι ανθυγιεινός σήμερα (US AQI {aqi}). Όλοι ας μειώσουν την έντονη ή παρατεταμένη άσκηση έξω, και οι ευαίσθητες ομάδες ας την αποφύγουν. Αν υπάρχει καπνός ή σκόνη, κλείσε τα παράθυρα για λίγο.',
+        aq_sum_very: '{city}: ο αέρας είναι πολύ ανθυγιεινός σήμερα (US AQI {aqi}). Απόφυγε την έντονη άσκηση έξω και περιόρισε τον χρόνο σε εξωτερικούς χώρους. Κράτα τα παράθυρα κλειστά και, αν πρέπει να μείνεις έξω ώρα, μια καλά εφαρμοσμένη μάσκα FFP2 βοηθά.',
+        aq_sum_hazardous: '{city}: ο αέρας είναι επικίνδυνος σήμερα (US AQI {aqi}). Μείνε μέσα όσο γίνεται, με παράθυρα κλειστά, και απόφυγε κάθε έντονη δραστηριότητα έξω. Αν πρέπει να βγεις, μια καλά εφαρμοσμένη μάσκα FFP2 βοηθά. Ακολούθησε τις οδηγίες των τοπικών αρχών.',
+        aq_explain_title: 'Τι σημαίνουν αυτοί οι αριθμοί;',
+        aq_ex_us: 'US AQI: ένας δείκτης από 0 έως 500 που συνοψίζει πόσο καθαρός είναι ο αέρας. Το 0 έως 50 είναι καλό, 51 έως 100 μέτριο, 101 έως 150 ανθυγιεινό για ευαίσθητες ομάδες, 151 έως 200 ανθυγιεινό για όλους, και πάνω από 200 πολύ ανθυγιεινό. Όσο μικρότερο, τόσο καλύτερα.',
+        aq_ex_eu: 'EU AQI: ο ευρωπαϊκός δείκτης, με άλλη κλίμακα. Περίπου έως 40 είναι καλός, 40 έως 60 μέτριος, 60 έως 80 κακός και πάνω από 80 πολύ κακός. Μην συγκρίνεις τον αριθμό του απευθείας με τον US AQI, γιατί μετρούν με διαφορετικό χάρακα.',
+        aq_ex_pm25: 'PM2.5: πολύ μικρά σωματίδια, λεπτότερα από 2.5 μικρόμετρα, περίπου 30 φορές λεπτότερα από μια τρίχα. Επειδή είναι τόσο μικρά, μπορούν να φτάσουν βαθιά στους πνεύμονες. Προέρχονται κυρίως από καύσεις, όπως κίνηση, θέρμανση και φωτιές.',
+        aq_ex_pm10: 'PM10: μεγαλύτερα σωματίδια, έως 10 μικρόμετρα, όπως σκόνη και γύρη. Συνήθως σταματούν στη μύτη και τον λαιμό, αλλά μπορούν να ερεθίσουν την αναπνοή, ειδικά σε όσους έχουν άσθμα.',
+        aq_ex_unit: 'µg/m³: μικρογραμμάρια ανά κυβικό μέτρο. Είναι το βάρος των σωματιδίων μέσα σε έναν κύβο αέρα με πλευρά ενός μέτρου. Μικρός αριθμός σημαίνει καθαρότερος αέρας.',
+        aq_ex_model: 'Αυτές οι τιμές είναι εκτιμήσεις μοντέλου (CAMS), όχι μετρήσεις από σταθμό στη γειτονιά σου. Δείχνουν έναν μέσο όρο περιοχής, οπότε δίπλα σε δρόμο με κίνηση ή κοντά σε φωτιά ο αέρας μπορεί να είναι χειρότερος.',
+        aq_ex_who: 'Ποιοι να το προσέχουν περισσότερο: όσοι έχουν άσθμα ή προβλήματα καρδιάς και πνευμόνων, τα παιδιά, οι ηλικιωμένοι και όσοι γυμνάζονται ή δουλεύουν έξω για ώρα.',
+        aq_ex_do: 'Τι να κάνεις: έως 100, τίποτα ιδιαίτερο για τους περισσότερους. Από 101 έως 150, οι ευαίσθητες ομάδες ας μειώσουν την έντονη άσκηση έξω. Πάνω από 150, όλοι ας την μειώσουν. Πάνω από 200, περιόρισε τον χρόνο έξω, κλείσε παράθυρα και σκέψου μάσκα FFP2 αν πρέπει να βγεις.',
         nav_guides: 'ΟΔΗΓΟΙ', nav_rss: 'RSS',
         rss_link: 'Ειδοποιήσεις RSS',
         rss_note: 'Δωρεάν ειδοποιήσεις μέσω RSS, χωρίς λογαριασμό. Μόνο σημαντικές αλλαγές, όχι κάθε ενημέρωση.',
@@ -770,6 +798,19 @@
         sw_alerts: 'Recent NOAA alerts ({n})',
         sw_no_alerts: 'No recent NOAA alerts.',
         sw_valid_until: 'valid until {when}',
+        sw_sum_quiet: 'Quiet right now. Nothing here affects daily life.',
+        sw_sum_unsettled: 'A bit unsettled, but still below storm level. For most people this changes nothing. Aurora watchers in the far north may notice more activity.',
+        sw_sum_storm1: 'A minor geomagnetic storm is under way. Aurora may be visible further south than usual. GPS and radio can be slightly less reliable at high latitudes, but daily life is not affected.',
+        sw_sum_storm2: 'A stronger geomagnetic storm is under way. Aurora may reach lower latitudes, and GPS, radio and power grids can feel effects, mainly at high latitudes. Operators watch this closely. For most people no action is needed.',
+        sw_sum_sr: 'Solar radiation or radio blackout levels are raised. This mainly matters for pilots on polar routes, satellites and shortwave radio. On the ground, daily life carries on as normal.',
+        sw_explain_title: 'What do these numbers mean?',
+        sw_ex_kp: 'Kp: how disturbed Earth\u2019s magnetic field is, on a scale of 0 to 9. From 0 to 3 is quiet, 4 is unsettled, 5 and above means a storm.',
+        sw_ex_g: 'G: geomagnetic storms, from G1 minor to G5 extreme. Kp 5 matches G1, Kp 9 matches G5.',
+        sw_ex_s: 'S: solar radiation storms, from S1 to S5. These mainly matter for satellites and flights over the poles.',
+        sw_ex_r: 'R: radio blackouts, from R1 to R5. A solar flare can knock out shortwave radio on the sunlit side of Earth.',
+        sw_ex_flare: 'Flares: the classes A, B, C, M and X work like an earthquake scale. Each letter is ten times stronger than the one before. Most days bring only small A to C flares.',
+        sw_ex_normal: 'A normal day: Kp 0 to 3, G0, S0, R0 and small flares. None of it is noticeable on the ground.',
+        sw_ex_who: 'Who actually watches this: pilots, satellite and power grid operators, and aurora hunters. For everyone else it is curiosity, unless things turn extreme.',
         daily_space_kp: 'Space weather: Kp {kp} ({meaning}). Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         daily_space_warn: 'Space weather: {title}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         aq_title: 'Air Quality · Open-Meteo',
@@ -786,6 +827,21 @@
         aq_near_label: 'Your location',
         aq_near_loading: 'Loading air quality for your location…',
         aq_near_failed: 'Could not load air quality for your location right now.',
+        aq_sum_good: '{city}: the air is good today (US AQI {aqi}). A good day for a walk or exercise outside.',
+        aq_sum_moderate: '{city}: the air is moderate today (US AQI {aqi}). Most people will not notice anything. If you have asthma or allergies, keep it in mind during hard exercise outside.',
+        aq_sum_usg: '{city}: the air is unhealthy for sensitive groups today (US AQI {aqi}). People with asthma or heart and lung conditions, children and older people should ease off hard or long exercise outside. Everyone else usually needs to change nothing.',
+        aq_sum_unhealthy: '{city}: the air is unhealthy today (US AQI {aqi}). Everyone should ease off hard or long exercise outside, and sensitive groups should avoid it. If there is smoke or dust around, close the windows for a while.',
+        aq_sum_very: '{city}: the air is very unhealthy today (US AQI {aqi}). Avoid hard exercise outside and limit time outdoors. Keep windows closed, and if you must be out for a while, a well fitting FFP2 mask helps.',
+        aq_sum_hazardous: '{city}: the air is hazardous today (US AQI {aqi}). Stay indoors as much as you can, with windows closed, and avoid hard activity outside. If you must go out, a well fitting FFP2 mask helps. Follow local authority guidance.',
+        aq_explain_title: 'What do these numbers mean?',
+        aq_ex_us: 'US AQI: a score from 0 to 500 that sums up how clean the air is. From 0 to 50 is good, 51 to 100 moderate, 101 to 150 unhealthy for sensitive groups, 151 to 200 unhealthy for everyone, and above 200 very unhealthy. Lower is better.',
+        aq_ex_eu: 'EU AQI: the European score, on a different scale. Roughly up to 40 is good, 40 to 60 medium, 60 to 80 poor and above 80 very poor. Do not compare its number directly with US AQI, because they use different rulers.',
+        aq_ex_pm25: 'PM2.5: very tiny particles, thinner than 2.5 micrometres, about 30 times thinner than a human hair. Because they are so small, they can reach deep into the lungs. They mostly come from burning, such as traffic, heating and fires.',
+        aq_ex_pm10: 'PM10: larger particles, up to 10 micrometres, such as dust and pollen. They usually stop in the nose and throat, but they can still irritate breathing, especially for people with asthma.',
+        aq_ex_unit: 'µg/m³: micrograms per cubic metre. It is the weight of particles inside a cube of air one metre on each side. A smaller number means cleaner air.',
+        aq_ex_model: 'These values are model estimates (CAMS), not measurements from a station in your neighbourhood. They show an area average, so next to a busy road or near a fire the air can be worse.',
+        aq_ex_who: 'Who should watch this most: people with asthma or heart and lung conditions, children, older people, and anyone exercising or working outside for a long time.',
+        aq_ex_do: 'What to do: up to 100, nothing special for most people. From 101 to 150, sensitive groups should ease off hard exercise outside. Above 150, everyone should ease off. Above 200, limit time outside, close windows and consider an FFP2 mask if you must go out.',
         nav_guides: 'GUIDES', nav_rss: 'RSS',
         rss_link: 'RSS alerts',
         rss_note: 'Free alerts via RSS, no account. Only notable changes, not every update.',
@@ -1125,6 +1181,28 @@
       return t().sw_kp_quiet;
     }
 
+    function swSummary(sw) {
+      const kp = typeof sw.kp_current === 'number' ? sw.kp_current : null;
+      const g = sw.g_scale && typeof sw.g_scale.scale === 'number' ? sw.g_scale.scale : 0;
+      const s = sw.s_scale && typeof sw.s_scale.scale === 'number' ? sw.s_scale.scale : 0;
+      const r = sw.r_scale && typeof sw.r_scale.scale === 'number' ? sw.r_scale.scale : 0;
+      const parts = [];
+      if (g >= 2 || (kp !== null && kp >= 6)) parts.push(t().sw_sum_storm2);
+      else if (g >= 1 || (kp !== null && kp >= 5)) parts.push(t().sw_sum_storm1);
+      else if (kp !== null && kp >= 4) parts.push(t().sw_sum_unsettled);
+      if (s >= 2 || r >= 2) parts.push(t().sw_sum_sr);
+      if (!parts.length) parts.push(t().sw_sum_quiet);
+      return parts.join(' ');
+    }
+
+    function swExplainDetails() {
+      const entries = ['sw_ex_kp', 'sw_ex_g', 'sw_ex_s', 'sw_ex_r',
+        'sw_ex_flare', 'sw_ex_normal', 'sw_ex_who']
+        .map((k) => `<div class="row"><span>${esc(t()[k])}</span></div>`).join('');
+      return `<details class="threat-details" style="max-width:none;">` +
+        `<summary>${esc(t().sw_explain_title)}</summary>${entries}</details>`;
+    }
+
     function swActiveWarning(sw) {
       const alerts = (sw && sw.alerts) || [];
       return alerts.find((a) => {
@@ -1140,11 +1218,12 @@
       if (!el) return;
       const sw = feedData.space_weather;
       if (!sw || typeof sw !== 'object') {
-        el.innerHTML = `<div class="meta">${esc(t().sw_unavailable)}</div>`;
+        el.innerHTML = `<div class="meta">${esc(t().sw_unavailable)}</div>` +
+          swExplainDetails();
         sectionMeta('swMeta', 'space_weather', 'NOAA SWPC');
         return;
       }
-      const rows = [];
+      const rows = [`<div class="row"><span>${esc(swSummary(sw))}</span></div>`];
       if (typeof sw.kp_current === 'number') {
         const kpCls = sw.kp_current >= 7 ? 'badge-crit'
           : sw.kp_current >= 5 ? 'badge-warn' : 'badge-ok';
@@ -1178,6 +1257,7 @@
           .replace('{when}', sw.flare.max_at
             ? fmtDate({ published_at: sw.flare.max_at }) : '—'))}</div>`);
       }
+      rows.push(swExplainDetails());
       const alerts = Array.isArray(sw.alerts) ? sw.alerts.slice(0, 3) : [];
       if (alerts.length) {
         const items = alerts.map((a) => {
@@ -1225,6 +1305,38 @@
             (!worst || c.us_aqi > worst.us_aqi)) worst = c;
       });
       return worst;
+    }
+
+    // Plain-language summary. Prefers the visitor's own Near Me
+    // location when its air quality has loaded, otherwise the worst
+    // preset city, and always names the place it refers to.
+    function aqSummary() {
+      let city = null;
+      let label = '';
+      if (aqNear.key && aqNear.city &&
+          typeof aqNear.city.us_aqi === 'number') {
+        city = aqNear.city;
+        label = `${t().aq_near_label} (${aqCityName(city)})`;
+      } else {
+        city = aqWorstCity();
+        if (city) label = aqCityName(city);
+      }
+      if (!city || typeof city.us_aqi !== 'number') return '';
+      const aqi = city.us_aqi;
+      const key = aqi <= 50 ? 'aq_sum_good'
+        : aqi <= 100 ? 'aq_sum_moderate'
+        : aqi <= 150 ? 'aq_sum_usg'
+        : aqi <= 200 ? 'aq_sum_unhealthy'
+        : aqi <= 300 ? 'aq_sum_very' : 'aq_sum_hazardous';
+      return t()[key].replace('{city}', label).replace('{aqi}', aqi);
+    }
+
+    function aqExplainDetails() {
+      const entries = ['aq_ex_us', 'aq_ex_eu', 'aq_ex_pm25', 'aq_ex_pm10',
+        'aq_ex_unit', 'aq_ex_model', 'aq_ex_who', 'aq_ex_do']
+        .map((k) => `<div class="row"><span>${esc(t()[k])}</span></div>`).join('');
+      return `<details class="threat-details" style="max-width:none;">` +
+        `<summary>${esc(t().aq_explain_title)}</summary>${entries}</details>`;
     }
 
     // Active Near Me location air quality: fetched client-side from
@@ -1348,9 +1460,14 @@
         rows.push(`<div class="aq-near"><div class="meta">${esc(t().aq_near_failed)}</div></div>`);
       }
       if (!cities.length && !rows.length) {
-        el.innerHTML = `<div class="meta">${esc(t().aq_unavailable)}</div>`;
+        el.innerHTML = `<div class="meta">${esc(t().aq_unavailable)}</div>` +
+          aqExplainDetails();
         sectionMeta('aqMeta', 'air_quality', 'Open-Meteo · CAMS modelled');
         return;
+      }
+      const summary = aqSummary();
+      if (summary) {
+        rows.unshift(`<div class="row"><span>${esc(summary)}</span></div>`);
       }
       // Preset order (stable, matches Near Me presets); worst preset
       // city is called out in a summary line rather than re-sorting.
@@ -1360,6 +1477,7 @@
         rows.push(`<div class="meta" style="margin-top:6px;">${esc(t().aq_worst
           .replace('{city}', aqCityName(worst)).replace('{aqi}', worst.us_aqi))}</div>`);
       }
+      rows.push(aqExplainDetails());
       el.innerHTML = rows.join('');
       sectionMeta('aqMeta', 'air_quality', 'Open-Meteo · CAMS modelled');
     }
