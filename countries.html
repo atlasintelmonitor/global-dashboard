@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atlas Intel Monitor — Countries</title>
+  <title>Atlas Intel Monitor · Countries</title>
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
@@ -333,7 +333,7 @@
       }).slice(0, 30);
 
       document.getElementById('wireHeading').textContent = selectedCountry
-        ? `${I18N[lang].wire_title} — ${selectedCountry}`
+        ? `${I18N[lang].wire_title} · ${selectedCountry}`
         : I18N[lang].wire_title;
 
       const wireList = document.getElementById('wireList');

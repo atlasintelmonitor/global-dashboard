@@ -321,7 +321,7 @@
 
     <section class="card" id="historyCard">
       <h2 data-i18n="hist_title">Score History · 30 days</h2>
-      <div class="card-note" data-i18n="hist_note">Threat score trend — free, no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.</div>
+      <div class="card-note" data-i18n="hist_note">Threat score trend, free and with no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.</div>
       <div id="historyChart"></div>
       <div id="historyStats" class="history-stats"></div>
       <div id="historyMeta" class="section-meta"></div>
@@ -333,14 +333,14 @@
           <h2 data-i18n="daily_title">Daily Brief</h2>
           <button id="copyBriefBtn" type="button" data-i18n="daily_copy">Copy brief</button>
         </div>
-        <div class="card-note" data-i18n="daily_note">Auto-generated from the current snapshot. Free, no account — the same kind of summary paid hazard apps charge for.</div>
+        <div class="card-note" data-i18n="daily_note">Auto-generated from the current snapshot. Free, with no account. It is the same kind of summary paid hazard apps charge for.</div>
         <ul id="briefLines" class="brief-lines"></ul>
         <div id="briefMeta2" class="section-meta"></div>
       </div>
 
       <div class="card" id="nearCard">
         <h2 data-i18n="near_title">Near Me</h2>
-        <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards — free, no account, no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location's coordinates are sent to Open-Meteo (geocoding + air quality).</div>
+        <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards, free with no account and no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location's coordinates are sent to Open-Meteo (geocoding + air quality).</div>
         <div id="nearChips" class="near-chips"></div>
         <div class="near-controls">
           <button id="nearGeoBtn" type="button" data-i18n="near_use_location">Use my location</button>
@@ -411,7 +411,7 @@
         </div>
         <div class="card">
           <h2 data-i18n="fire_title">Active Fires · NASA FIRMS</h2>
-          <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass.</div>
+          <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass. Place names from OpenStreetMap contributors via Nominatim.</div>
           <div id="fireSummary" class="meta" style="margin-bottom:6px;"></div>
           <div id="fireList"></div>
           <div id="fireMeta" class="section-meta"></div>
@@ -434,7 +434,7 @@
         </div>
         <div class="card">
           <h2 data-i18n="sw_title">Space Weather · NOAA SWPC</h2>
-          <div class="card-note" data-i18n="sw_note">Geomagnetic activity, solar radiation and radio blackouts from NOAA — free, no account. Paid hazard apps charge for this; the data itself is public.</div>
+          <div class="card-note" data-i18n="sw_note">Geomagnetic activity, solar radiation and radio blackouts from NOAA, free with no account. Paid hazard apps charge for this; the data itself is public.</div>
           <div id="swBody"></div>
           <div class="meta" style="margin-top:8px;">
             <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener noreferrer">swpc.noaa.gov</a>
@@ -443,7 +443,7 @@
         </div>
         <div class="card">
           <h2 data-i18n="aq_title">Air Quality · Open-Meteo</h2>
-          <div class="card-note" data-i18n="aq_note">Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location — free, no account. Model estimates, not station measurements.</div>
+          <div class="card-note" data-i18n="aq_note">Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location, free with no account. Model estimates, not station measurements.</div>
           <div id="aqBody"></div>
           <div class="meta" style="margin-top:8px;">
             <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener noreferrer">open-meteo.com</a>
@@ -452,7 +452,7 @@
         </div>
         <div class="card">
           <h2 data-i18n="ob_title">Disease Outbreaks · WHO</h2>
-          <div class="card-note" data-i18n="ob_note">Official outbreak notices from WHO — free, no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.</div>
+          <div class="card-note" data-i18n="ob_note">Official outbreak notices from WHO, free with no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.</div>
           <div id="obBody"></div>
           <div class="meta" style="margin-top:8px;">
             <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener noreferrer">who.int</a>
@@ -488,7 +488,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./guides.html" data-i18n="guides_title">Preparedness Guides</a>
@@ -523,18 +523,19 @@
         gov_title: 'Κυβερνητικές Ειδοποιήσεις', haz_title: 'Κίνδυνοι & Σεισμοί',
         haz_note: 'Σεισμοί USGS M4.5+ τελευταίας ημέρας. MOD = μέτριος (M4.5–5.9), HIGH = M6.0+.',
         fire_title: 'Ενεργές Πυρκαγιές · NASA FIRMS',
-        fire_note: 'Δορυφορικές θερμικές ανιχνεύσεις (VIIRS) ομαδοποιημένες ανά περιοχή, ισχυρότερες πρώτα. Περιλαμβάνουν καύσεις αγρών και gas flares, όχι μόνο δασικές πυρκαγιές· καθυστέρηση ~3 ώρες από τη διέλευση του δορυφόρου.',
+        fire_note: 'Δορυφορικές θερμικές ανιχνεύσεις (VIIRS) ομαδοποιημένες ανά περιοχή, ισχυρότερες πρώτα. Περιλαμβάνουν καύσεις αγρών και gas flares, όχι μόνο δασικές πυρκαγιές· καθυστέρηση ~3 ώρες από τη διέλευση του δορυφόρου. Τα ονόματα περιοχών προέρχονται από τους συνεισφέροντες του OpenStreetMap μέσω Nominatim.',
         fire_total: '{n} ανιχνεύσεις (μέτρια/υψηλή εμπιστοσύνη) τις τελευταίες {h} ώρες παγκοσμίως· ισχυρότερες συστάδες:',
         fire_detections: 'ανιχνεύσεις', fire_latest: 'τελευταία', fire_map: 'χάρτης',
         fire_unavailable: 'Τα δεδομένα πυρκαγιών δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
         fire_empty: 'Καμία ισχυρή συστάδα πυρκαγιάς στο τελευταίο 24ωρο.',
+        fire_near_place: 'περιοχή: {place}',
         threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
-        feed_stale: 'ΠΑΛΙΟ FEED — τα δεδομένα μπορεί να μην είναι τρέχοντα',
-        feed_unavailable: 'Το feed δεν είναι διαθέσιμο — δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
+        feed_stale: 'ΠΑΛΙΟ FEED: τα δεδομένα μπορεί να μην είναι τρέχοντα',
+        feed_unavailable: 'Το feed δεν είναι διαθέσιμο. Δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
         section_as_of: 'Στιγμιότυπο', section_stale: 'παλιά δεδομένα (η πηγή δεν απάντησε στην τελευταία ενημέρωση)',
         empty: 'Δεν υπάρχουν δεδομένα σε αυτό το στιγμιότυπο.',
         naval_empty: 'Καμία ναυτική ειδοποίηση στο τρέχον στιγμιότυπο ειδήσεων.',
@@ -545,7 +546,7 @@
         threat_comp_news: 'Νέα', threat_comp_aircraft: 'Doomsday / αεροσκάφη',
         threat_comp_alerts: 'Ειδοποιήσεις', threat_comp_hazards: 'Κίνδυνοι (σεισμοί & πυρκαγιές)',
         threat_comp_systems: 'Κρίσιμα συστήματα',
-        threat_unavailable: 'μη διαθέσιμο — εξαιρέθηκε, τα βάρη ανακατανεμήθηκαν',
+        threat_unavailable: 'μη διαθέσιμο (εξαιρέθηκε, τα βάρη ανακατανεμήθηκαν)',
         threat_coverage: 'Κάλυψη δεδομένων {n}% ({conf}). Τα μη διαθέσιμα κομμάτια εξαιρούνται αντί να μετρούν ως μηδέν.',
         threat_conf_high: 'υψηλή εμπιστοσύνη', threat_conf_medium: 'μέτρια εμπιστοσύνη', threat_conf_low: 'χαμηλή εμπιστοσύνη',
         threat_seasonal: 'Εποχική διόρθωση Χριστουγέννων/Πρωτοχρονιάς: {jets} business/VIP jets, σκορ jets {raw} → {adj} (×{factor}), γιατί η εορταστική κίνηση είναι αναμενόμενη. Απλός ημερολογιακός κανόνας, όχι ιστορική βάση.',
@@ -556,12 +557,12 @@
         below_range: 'κάτω από το τυπικό εύρος', above_range: 'πάνω από το τυπικό εύρος',
         showing_aircraft: 'Εμφανίζονται {n} αναγνωρίσιμα αεροσκάφη από το στιγμιότυπο.',
         daily_title: 'Ημερήσια Σύνοψη', daily_copy: 'Αντιγραφή σύνοψης', daily_copied: 'Αντιγράφηκε ✓',
-        daily_note: 'Αυτόματη σύνοψη από το τρέχον στιγμιότυπο. Δωρεάν, χωρίς λογαριασμό — το είδος σύνοψης που χρεώνουν οι εφαρμογές κινδύνων.',
-        daily_threat: 'Επίπεδο απειλής: {level} — {score}/100',
+        daily_note: 'Αυτόματη σύνοψη από το τρέχον στιγμιότυπο. Δωρεάν, χωρίς λογαριασμό. Είναι το είδος σύνοψης που χρεώνουν οι εφαρμογές κινδύνων.',
+        daily_threat: 'Επίπεδο απειλής: {level} · {score}/100',
         daily_threat_legacy: 'Επίπεδο απειλής: {level}',
         daily_drivers: 'Κύριοι παράγοντες: {list}',
         daily_quake: 'Ισχυρότερος σεισμός: {title} ({when})',
-        daily_fire: 'Ισχυρότερη συστάδα πυρκαγιάς: {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon} (NASA FIRMS, τελευταία {when})',
+        daily_fire: 'Ισχυρότερη συστάδα πυρκαγιάς: {frp} MW FRP, {n} ανιχνεύσεις{place} στο {lat}, {lon} (NASA FIRMS, τελευταία {when})',
         daily_systems_bad: 'Κρίσιμα συστήματα με πρόβλημα: {list}',
         daily_systems_ok: 'Κανένα επιβεβαιωμένο πρόβλημα στα παρακολουθούμενα κρίσιμα συστήματα.',
         daily_systems_unknown: 'Κανένα επιβεβαιωμένο πρόβλημα στα κρίσιμα συστήματα· {n} σε άγνωστη κατάσταση.',
@@ -569,7 +570,7 @@
         daily_footer: 'Στιγμιότυπο {when}. Άτυπος δείκτης από δημόσια δεδομένα, όχι επίσημη προειδοποίηση.',
         daily_empty: 'Δεν υπάρχει διαθέσιμο στιγμιότυπο για σύνοψη.',
         near_title: 'Κοντά μου',
-        near_note: 'Αποθηκευμένες τοποθεσίες και κοντινοί κίνδυνοι — δωρεάν, χωρίς λογαριασμό ή συνδρομή. Οι τοποθεσίες μένουν σε αυτόν τον browser και το φιλτράρισμα κινδύνων γίνεται τοπικά· οι αναζητήσεις πόλης και οι συντεταγμένες της ενεργής τοποθεσίας στέλνονται στο Open-Meteo (γεωκωδικοποίηση + ποιότητα αέρα).',
+        near_note: 'Αποθηκευμένες τοποθεσίες και κοντινοί κίνδυνοι, δωρεάν, χωρίς λογαριασμό ή συνδρομή. Οι τοποθεσίες μένουν σε αυτόν τον browser και το φιλτράρισμα κινδύνων γίνεται τοπικά· οι αναζητήσεις πόλης και οι συντεταγμένες της ενεργής τοποθεσίας στέλνονται στο Open-Meteo (γεωκωδικοποίηση + ποιότητα αέρα).',
         near_use_location: 'Χρήση τοποθεσίας μου', near_add: 'Προσθήκη',
         near_search_ph: 'Αναζήτηση πόλης (π.χ. Πάτρα)', near_search_btn: 'Αναζήτηση',
         near_searching: 'Αναζήτηση…', near_no_results: 'Δεν βρέθηκε πόλη με αυτό το όνομα.',
@@ -580,17 +581,17 @@
         near_delete: 'Διαγραφή τοποθεσίας {name}',
         near_explain: 'Πρόσθεσε μια τοποθεσία για να δεις σεισμούς, συστάδες πυρκαγιάς και επίσημες ειδοποιήσεις κοντά της, με απόσταση σε km. Μέχρι 5 τοποθεσίες, αποθηκευμένες μόνο σε αυτή τη συσκευή.',
         near_empty: 'Τίποτα σε ακτίνα {r} km από {name} στο τρέχον στιγμιότυπο. Το στιγμιότυπο καλύπτει μόνο τα κορυφαία γεγονότα, όχι εξαντλητική τοπική παρακολούθηση· δεν είναι επίσημη προειδοποίηση.',
-        near_fire: 'Συστάδα πυρκαγιάς {lat}, {lon} · {frp} MW FRP · {n} ανιχνεύσεις',
+        near_fire: 'Συστάδα πυρκαγιάς{place} · {lat}, {lon} · {frp} MW FRP · {n} ανιχνεύσεις',
         near_kind_quake: 'ΣΕΙΣΜΟΣ', near_kind_fire: 'ΠΥΡΚΑΓΙΑ', near_kind_alert: 'ΕΙΔΟΠΟΙΗΣΗ',
         near_no_coords: 'Οι συντεταγμένες σεισμών δεν υπάρχουν ακόμα σε αυτό το στιγμιότυπο· εμφανίζονται μόνο όσα γεγονότα έχουν θέση.',
-        near_meta: 'Αποστάσεις ευθείας γραμμής από {name} ({lat}, {lon}), ακτίνα {r} km. Πηγές: USGS, NASA FIRMS, GDACS.',
+        near_meta: 'Αποστάσεις ευθείας γραμμής από {name} ({lat}, {lon}), ακτίνα {r} km. Πηγές: USGS, NASA FIRMS, GDACS, OpenStreetMap Nominatim.',
         near_err_geo: 'Δεν ήταν δυνατός ο εντοπισμός τοποθεσίας. Έλεγξε την άδεια του browser ή βάλε συντεταγμένες χειροκίνητα.',
         near_err_geo_unsupported: 'Ο browser δεν υποστηρίζει εντοπισμό τοποθεσίας.',
         near_err_invalid: 'Βάλε έγκυρες συντεταγμένες: πλάτος −90 έως 90, μήκος −180 έως 180.',
-        near_err_full: 'Μέχρι 5 τοποθεσίες — διέγραψε μία για να προσθέσεις άλλη.',
+        near_err_full: 'Μέχρι 5 τοποθεσίες. Διέγραψε μία για να προσθέσεις άλλη.',
         hist_title: 'Ιστορικό Σκορ · 30 ημέρες',
-        hist_note: 'Τάση του σκορ απειλής — δωρεάν, χωρίς λογαριασμό. Οι εφαρμογές κινδύνων χρεώνουν για ιστορικό πέρα από λίγες ημέρες· εδώ οι 30 ημέρες είναι ανοιχτές.',
-        hist_empty: 'Το ιστορικό ξεκινά να χτίζεται από σήμερα — δωρεάν, χωρίς λογαριασμό. Το γράφημα θα εμφανιστεί μόλις υπάρξουν τουλάχιστον δύο μετρήσεις (περίπου κάθε ώρα).',
+        hist_note: 'Τάση του σκορ απειλής, δωρεάν και χωρίς λογαριασμό. Οι εφαρμογές κινδύνων χρεώνουν για ιστορικό πέρα από λίγες ημέρες· εδώ οι 30 ημέρες είναι ανοιχτές.',
+        hist_empty: 'Το ιστορικό ξεκινά να χτίζεται από σήμερα, δωρεάν, χωρίς λογαριασμό. Το γράφημα θα εμφανιστεί μόλις υπάρξουν τουλάχιστον δύο μετρήσεις (περίπου κάθε ώρα).',
         hist_stats: 'Τελευταίο {score}/100 · {delta} {vs} · ελάχιστο {min}, μέγιστο {max}, μέσος όρος {avg} · δεδομένα από {since} ({n} μετρήσεις).',
         hist_vs_24h: 'σε σχέση με 24 ώρες πριν',
         hist_vs_hours: 'σε σχέση με {h} ώρες πριν',
@@ -601,7 +602,7 @@
         daily_trend_hours: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} σε σχέση με {h} ώρες πριν.',
         daily_trend_since: 'Τάση: τελευταίο ωριαίο σκορ {score}, {delta} από την πρώτη μέτρηση ({when})· το ιστορικό ακόμα χτίζεται.',
         sw_title: 'Διαστημικός Καιρός · NOAA SWPC',
-        sw_note: 'Γεωμαγνητική δραστηριότητα, ηλιακή ακτινοβολία και διακοπές ραδιοεπικοινωνιών από τη NOAA — δωρεάν, χωρίς λογαριασμό. Οι εφαρμογές κινδύνων το χρεώνουν· τα δεδομένα είναι δημόσια.',
+        sw_note: 'Γεωμαγνητική δραστηριότητα, ηλιακή ακτινοβολία και διακοπές ραδιοεπικοινωνιών από τη NOAA, δωρεάν, χωρίς λογαριασμό. Οι εφαρμογές κινδύνων το χρεώνουν· τα δεδομένα είναι δημόσια.',
         sw_unavailable: 'Τα δεδομένα διαστημικού καιρού δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
         sw_kp: 'Δείκτης Kp τώρα', sw_kp_max24: 'μέγιστο τελευταίου 24ώρου {n}',
         sw_kp_quiet: 'ήσυχη γεωμαγνητική δραστηριότητα',
@@ -617,10 +618,10 @@
         sw_alerts: 'Πρόσφατες ειδοποιήσεις NOAA ({n})',
         sw_no_alerts: 'Καμία πρόσφατη ειδοποίηση NOAA.',
         sw_valid_until: 'ισχύει έως {when}',
-        daily_space_kp: 'Διαστημικός καιρός: Kp {kp} — {meaning}. Κυρίως επηρεάζει ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
+        daily_space_kp: 'Διαστημικός καιρός: Kp {kp} ({meaning}). Κυρίως επηρεάζει ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         daily_space_warn: 'Διαστημικός καιρός: {title}. Κυρίως αφορά ραδιοεπικοινωνίες/GPS σε μεγάλα γεωγραφικά πλάτη· για τους περισσότερους δεν χρειάζεται καμία ενέργεια.',
         aq_title: 'Ποιότητα Αέρα · Open-Meteo',
-        aq_note: 'Μοντελοποιημένη ποιότητα αέρα (CAMS μέσω Open-Meteo) για έτοιμες πόλεις και την ενεργή τοποθεσία σου στο «Κοντά μου» — δωρεάν, χωρίς λογαριασμό. Εκτιμήσεις μοντέλου, όχι μετρήσεις σταθμών.',
+        aq_note: 'Μοντελοποιημένη ποιότητα αέρα (CAMS μέσω Open-Meteo) για έτοιμες πόλεις και την ενεργή τοποθεσία σου στο «Κοντά μου», δωρεάν, χωρίς λογαριασμό. Εκτιμήσεις μοντέλου, όχι μετρήσεις σταθμών.',
         aq_unavailable: 'Τα δεδομένα ποιότητας αέρα δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
         aq_us: 'US AQI', aq_eu: 'EU AQI',
         aq_cat_good: 'Καλή', aq_cat_moderate: 'Μέτρια',
@@ -642,10 +643,10 @@
         gear_title: 'Εξοπλισμός',
         gear_link: 'Προτάσεις εξοπλισμού →',
         ob_title: 'Επιδημίες & Εξάρσεις · WHO',
-        ob_note: 'Επίσημες ανακοινώσεις εξάρσεων από τον WHO — δωρεάν, χωρίς λογαριασμό. Οι περισσότερες εξάρσεις είναι τοπικές και παρακολουθούνται από τις υγειονομικές αρχές· η αναφορά εδώ είναι ενημέρωση, όχι προειδοποίηση για την περιοχή σου.',
+        ob_note: 'Επίσημες ανακοινώσεις εξάρσεων από τον WHO, δωρεάν, χωρίς λογαριασμό. Οι περισσότερες εξάρσεις είναι τοπικές και παρακολουθούνται από τις υγειονομικές αρχές· η αναφορά εδώ είναι ενημέρωση, όχι προειδοποίηση για την περιοχή σου.',
         ob_unavailable: 'Τα δεδομένα εξάρσεων δεν είναι διαθέσιμα σε αυτό το στιγμιότυπο.',
         daily_outbreak: 'Υγεία: {title} ({source}). Επίσημη ανακοίνωση· ακολούθησε τις οδηγίες των τοπικών υγειονομικών αρχών.',
-        daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}) — μοντελοποιημένη εκτίμηση· οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση σε εξωτερικούς χώρους.',
+        daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}), μοντελοποιημένη εκτίμηση· οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση σε εξωτερικούς χώρους.',
         lang_switch: 'Switch to English'
       },
       en: {
@@ -670,18 +671,19 @@
         gov_title: 'Government Alerts', haz_title: 'Hazards & Quakes',
         haz_note: 'USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.',
         fire_title: 'Active Fires · NASA FIRMS',
-        fire_note: 'Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass.',
+        fire_note: 'Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass. Place names from OpenStreetMap contributors via Nominatim.',
         fire_total: '{n} detections (nominal/high confidence) in the last {h} hours worldwide; strongest clusters:',
         fire_detections: 'detections', fire_latest: 'latest', fire_map: 'map',
         fire_unavailable: 'Fire data is not available in this snapshot.',
         fire_empty: 'No strong fire clusters in the last 24 hours.',
+        fire_near_place: 'near {place}',
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
-        feed_stale: 'STALE FEED — data may not be current',
-        feed_unavailable: 'Feed unavailable — old values are not shown as current.',
+        feed_stale: 'STALE FEED: data may not be current',
+        feed_unavailable: 'Feed unavailable. Old values are not shown as current.',
         section_as_of: 'Snapshot', section_stale: 'stale data (source did not respond at last update)',
         empty: 'No data in this snapshot.',
         naval_empty: 'No naval alerts in the current news snapshot.',
@@ -692,7 +694,7 @@
         threat_comp_news: 'News', threat_comp_aircraft: 'Doomsday / aircraft',
         threat_comp_alerts: 'Government alerts', threat_comp_hazards: 'Hazards (quakes & fires)',
         threat_comp_systems: 'Critical systems',
-        threat_unavailable: 'unavailable — excluded, weights renormalised',
+        threat_unavailable: 'unavailable (excluded, weights renormalised)',
         threat_coverage: 'Data coverage {n}% ({conf}). Unavailable components are excluded rather than scored as zero.',
         threat_conf_high: 'high confidence', threat_conf_medium: 'medium confidence', threat_conf_low: 'low confidence',
         threat_seasonal: 'Christmas/New Year seasonal adjustment: {jets} business/VIP jets, jet score {raw} → {adj} (×{factor}), because holiday travel is expected. A simple calendar rule, not a historical baseline.',
@@ -703,12 +705,12 @@
         below_range: 'below typical range', above_range: 'above typical range',
         showing_aircraft: 'Showing {n} identifiable aircraft from the snapshot.',
         daily_title: 'Daily Brief', daily_copy: 'Copy brief', daily_copied: 'Copied ✓',
-        daily_note: 'Auto-generated from the current snapshot. Free, no account — the same kind of summary paid hazard apps charge for.',
-        daily_threat: 'Threat level: {level} — {score}/100',
+        daily_note: 'Auto-generated from the current snapshot. Free, with no account. It is the same kind of summary paid hazard apps charge for.',
+        daily_threat: 'Threat level: {level} · {score}/100',
         daily_threat_legacy: 'Threat level: {level}',
         daily_drivers: 'Main drivers: {list}',
         daily_quake: 'Strongest quake: {title} ({when})',
-        daily_fire: 'Strongest fire cluster: {frp} MW FRP, {n} detections at {lat}, {lon} (NASA FIRMS, latest {when})',
+        daily_fire: 'Strongest fire cluster: {frp} MW FRP, {n} detections{place} at {lat}, {lon} (NASA FIRMS, latest {when})',
         daily_systems_bad: 'Critical systems with problems: {list}',
         daily_systems_ok: 'No confirmed problems in monitored critical systems.',
         daily_systems_unknown: 'No confirmed critical-system problems; {n} in unknown state.',
@@ -716,7 +718,7 @@
         daily_footer: 'Snapshot {when}. Informal indicator from public data, not an official warning.',
         daily_empty: 'No snapshot available for a brief.',
         near_title: 'Near Me',
-        near_note: 'Saved locations and nearby hazards — free, no account, no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location\'s coordinates are sent to Open-Meteo (geocoding + air quality).',
+        near_note: 'Saved locations and nearby hazards, free with no account and no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location\'s coordinates are sent to Open-Meteo (geocoding + air quality).',
         near_use_location: 'Use my location', near_add: 'Add',
         near_search_ph: 'Search city (e.g. Patras)', near_search_btn: 'Search city',
         near_searching: 'Searching…', near_no_results: 'No city found with that name.',
@@ -727,17 +729,17 @@
         near_delete: 'Delete location {name}',
         near_explain: 'Add a location to see earthquakes, fire clusters and official alerts near it, with distance in km. Up to 5 locations, stored only on this device.',
         near_empty: 'Nothing within {r} km of {name} in the current snapshot. The snapshot covers top events only, not exhaustive local monitoring; not an official warning.',
-        near_fire: 'Fire cluster {lat}, {lon} · {frp} MW FRP · {n} detections',
+        near_fire: 'Fire cluster{place} · {lat}, {lon} · {frp} MW FRP · {n} detections',
         near_kind_quake: 'QUAKE', near_kind_fire: 'FIRE', near_kind_alert: 'ALERT',
         near_no_coords: 'Earthquake coordinates are not in this snapshot yet; only events with a position are shown.',
-        near_meta: 'Straight-line distances from {name} ({lat}, {lon}), radius {r} km. Sources: USGS, NASA FIRMS, GDACS.',
+        near_meta: 'Straight-line distances from {name} ({lat}, {lon}), radius {r} km. Sources: USGS, NASA FIRMS, GDACS, OpenStreetMap Nominatim.',
         near_err_geo: 'Could not get your location. Check the browser permission or enter coordinates manually.',
         near_err_geo_unsupported: 'This browser does not support geolocation.',
         near_err_invalid: 'Enter valid coordinates: latitude −90 to 90, longitude −180 to 180.',
-        near_err_full: 'Up to 5 locations — delete one to add another.',
+        near_err_full: 'Up to 5 locations. Delete one to add another.',
         hist_title: 'Score History · 30 days',
-        hist_note: 'Threat score trend — free, no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.',
-        hist_empty: 'History starts building from today — free, no account. The chart appears once at least two measurements exist (roughly one per hour).',
+        hist_note: 'Threat score trend, free and with no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.',
+        hist_empty: 'History starts building from today, free with no account. The chart appears once at least two measurements exist (roughly one per hour).',
         hist_stats: 'Latest {score}/100 · {delta} {vs} · min {min}, max {max}, average {avg} · data since {since} ({n} measurements).',
         hist_vs_24h: 'vs 24h ago',
         hist_vs_hours: 'vs {h}h ago',
@@ -748,7 +750,7 @@
         daily_trend_hours: 'Trend: last hourly score {score}, {delta} vs {h}h ago.',
         daily_trend_since: 'Trend: last hourly score {score}, {delta} since the first measurement ({when}); history still building.',
         sw_title: 'Space Weather · NOAA SWPC',
-        sw_note: 'Geomagnetic activity, solar radiation and radio blackouts from NOAA — free, no account. Paid hazard apps charge for this; the data itself is public.',
+        sw_note: 'Geomagnetic activity, solar radiation and radio blackouts from NOAA, free with no account. Paid hazard apps charge for this; the data itself is public.',
         sw_unavailable: 'Space weather data is not available in this snapshot.',
         sw_kp: 'Kp index now', sw_kp_max24: 'max last 24h {n}',
         sw_kp_quiet: 'quiet geomagnetic activity',
@@ -764,10 +766,10 @@
         sw_alerts: 'Recent NOAA alerts ({n})',
         sw_no_alerts: 'No recent NOAA alerts.',
         sw_valid_until: 'valid until {when}',
-        daily_space_kp: 'Space weather: Kp {kp} — {meaning}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
+        daily_space_kp: 'Space weather: Kp {kp} ({meaning}). Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         daily_space_warn: 'Space weather: {title}. Mainly affects radio/GPS at high latitudes; no action needed for most people.',
         aq_title: 'Air Quality · Open-Meteo',
-        aq_note: 'Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location — free, no account. Model estimates, not station measurements.',
+        aq_note: 'Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location, free with no account. Model estimates, not station measurements.',
         aq_unavailable: 'Air quality data is not available in this snapshot.',
         aq_us: 'US AQI', aq_eu: 'EU AQI',
         aq_cat_good: 'Good', aq_cat_moderate: 'Moderate',
@@ -789,10 +791,10 @@
         gear_title: 'Gear',
         gear_link: 'Gear suggestions →',
         ob_title: 'Disease Outbreaks · WHO',
-        ob_note: 'Official outbreak notices from WHO — free, no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.',
+        ob_note: 'Official outbreak notices from WHO, free with no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.',
         ob_unavailable: 'Outbreak data is not available in this snapshot.',
         daily_outbreak: 'Health: {title} ({source}). Official notice; follow your local health authority guidance.',
-        daily_air: 'Air quality: {city} US AQI {aqi} ({cat}) — modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
+        daily_air: 'Air quality: {city} US AQI {aqi} ({cat}), a modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
       }
     };
@@ -815,6 +817,14 @@
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? esc(u) : '#');
     const t = () => I18N[lang];
+    // Localised "near {place}" for a fire cluster, or '' when the
+    // feed has no place name for it (coordinates still shown).
+    const firePlaceText = (place) => (typeof place === 'string' && place.trim())
+      ? t().fire_near_place.replace('{place}', () => place.trim()) : '';
+    const firePlaceSuffix = (place) => {
+      const text = firePlaceText(place);
+      return text ? `, ${text}` : '';
+    };
 
     function feedDate() {
       const raw = feedData.generated_at || feedData.updated_at || '';
@@ -914,7 +924,7 @@
       if (threat && typeof threat.score === 'number' && threat.components) {
         const level = threat.level_number || parseInt((threat.level || '').match(/[1-5]/)?.[0] || '0', 10);
         document.getElementById('threatText').textContent =
-          `${threat.level || feedData.threat_level || '—'} — ${threat.score}/100`;
+          `${threat.level || feedData.threat_level || '—'} · ${threat.score}/100`;
         banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
         document.getElementById('threatNote').textContent = t().threat_composite_note;
         document.getElementById('threatSummary').textContent = t().threat_how;
@@ -936,7 +946,7 @@
           let extra = '';
           if (d.component === 'aircraft') {
             const a = threat.components.aircraft || {};
-            extra = ' — ' + t().threat_jets
+            extra = ': ' + t().threat_jets
               .replace('{tracked}', a.tracked_total ?? '—')
               .replace('{jets}', a.business_jets ?? '—')
               .replace('{level}', a.doomsday_level || '—');
@@ -949,12 +959,13 @@
             const linked = d.top.url
               ? `<a href="${safeUrl(d.top.url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>`
               : esc(text);
-            extra = ` — ${linked} (NASA FIRMS)`;
+            const placeText = firePlaceText(d.top.place);
+            extra = `: ${linked}${placeText ? `, ${esc(placeText)}` : ''} (NASA FIRMS)`;
           } else if (d.top && d.top.title) {
             const title = d.top.url
               ? `<a href="${safeUrl(d.top.url)}" target="_blank" rel="noopener noreferrer">${esc(d.top.title)}</a>`
               : esc(d.top.title);
-            extra = ` — ${title}${d.top.source ? ` (${esc(d.top.source)})` : ''}${d.top.status ? ` (${esc(d.top.status)})` : ''}`;
+            extra = `: ${title}${d.top.source ? ` (${esc(d.top.source)})` : ''}${d.top.status ? ` (${esc(d.top.status)})` : ''}`;
           }
           return `<li><strong>${esc(label)}</strong> +${esc(d.contribution)}${extra}</li>`;
         }).join('');
@@ -1425,6 +1436,7 @@
       if (clusters.length) {
         const c = clusters.reduce((a, b) => ((b.frp_sum || 0) > (a.frp_sum || 0) ? b : a));
         lines.push(t().daily_fire
+          .replace('{place}', () => firePlaceSuffix(c.place))
           .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—')
           .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
           .replace('{when}', c.latest_at ? fmtDate({ published_at: c.latest_at }) : '—'));
@@ -1653,6 +1665,7 @@
         push('quake', h.title, h.url, h.lat, h.lon, h));
       ((feedData.fires && feedData.fires.clusters) || []).forEach((c) =>
         push('fire', t().near_fire
+          .replace('{place}', () => firePlaceSuffix(c.place))
           .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
           .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—'),
           c.map_url, c.lat, c.lon,
@@ -1808,14 +1821,17 @@
           const coords = c.map_url
             ? `<a href="${safeUrl(c.map_url)}" target="_blank" rel="noopener noreferrer">${esc(lat)}, ${esc(lon)} (${esc(t().fire_map)})</a>`
             : `${esc(lat)}, ${esc(lon)}`;
-          return `<div class="row"><span>${coords}<div class="meta">${esc(sub)}</div></span>
+          const place = (typeof c.place === 'string' && c.place.trim()) ? c.place.trim() : '';
+          const heading = place ? esc(place) : coords;
+          const meta = place ? `${coords} · ${esc(sub)}` : esc(sub);
+          return `<div class="row"><span>${heading}<div class="meta">${meta}</div></span>
             <span class="badge">${esc(c.frp_sum ?? '—')} MW FRP</span></div>`;
         }, t().fire_empty);
       } else {
         fireSummary.textContent = '';
         renderList('fireList', [], null, t().fire_unavailable);
       }
-      sectionMeta('fireMeta', 'fires', 'NASA FIRMS · VIIRS NOAA-20/21');
+      sectionMeta('fireMeta', 'fires', 'NASA FIRMS · VIIRS NOAA-20/21 · OpenStreetMap Nominatim');
 
       renderList('sysList', feedData.systems, (s) => {
         const st = (s.status || 'unknown').toLowerCase();
@@ -1897,7 +1913,7 @@
 
     document.getElementById('copyBriefBtn').addEventListener('click', async (ev) => {
       const fd = feedDate();
-      const header = `Atlas Intel Monitor — ${t().daily_title}` +
+      const header = `Atlas Intel Monitor · ${t().daily_title}` +
         (fd ? ` ${fd.toISOString().slice(0, 10)}` : '');
       const text = [header, ...briefLines()].join('\n');
       try {

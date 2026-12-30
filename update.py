@@ -5,6 +5,8 @@ import math
 import os
 import re
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -703,13 +705,164 @@ def _cluster_fires(detections):
     return clusters[:10]
 
 
-def load_fires():
+# Reverse geocoding for fire cluster place names via the public
+# Nominatim service (OpenStreetMap data, no API key). Usage policy:
+# at most 1 request per second, a User-Agent/Referer identifying this
+# application, and attribution where the names are shown (the fires
+# panel note, section meta and footer in index.html). Only the top 10
+# clusters are looked up, once per 30-minute feed run, and results are
+# cached in feed.json keyed by coordinates rounded to 2 decimals
+# (about 1 km) so a cluster that stays put is not looked up again.
+NOMINATIM_REVERSE_URL = "https://nominatim.openstreetmap.org/reverse"
+NOMINATIM_USER_AGENT = (
+    "AtlasIntelMonitor/1.9 "
+    "(+https://atlasintelmonitor.github.io/global-dashboard/)"
+)
+NOMINATIM_MIN_INTERVAL_S = 1.1
+NOMINATIM_TIMEOUT_S = 15
+PLACE_CACHE_MAX = 60
+
+
+def _place_cache_key(lat, lon):
+    def _fmt(value):
+        rounded = round(float(value), 2)
+        return f"{abs(rounded) if rounded == 0 else rounded:.2f}"
+    return f"{_fmt(lat)},{_fmt(lon)}"
+
+
+def _place_from_address(address):
+    """Concise place name from a Nominatim address dict, or ''.
+
+    Prefers a settlement (city/town/village/hamlet/municipality),
+    then county or state, always with the country when known, e.g.
+    "Bida, Nigeria" or "Ifelodun, Kwara State, Nigeria". The word
+    "near" is added by the frontend so it can be localised.
+    """
+    if not isinstance(address, dict):
+        return ""
+
+    def _field(name):
+        value = address.get(name)
+        return value.strip()[:60] if isinstance(value, str) else ""
+
+    locality = ""
+    for name in ("city", "town", "village", "hamlet", "municipality",
+                 "county", "state_district"):
+        locality = _field(name)
+        if locality:
+            break
+    state = _field("state") or _field("region")
+    country = _field("country")
+    parts = []
+    for part in (locality, state, country):
+        if part and part.lower() not in [p.lower() for p in parts]:
+            parts.append(part)
+    # A settlement plus country is enough; keep the state only when
+    # the locality is an administrative area that needs context.
+    if len(parts) == 3 and any(
+        _field(name) == locality
+        for name in ("city", "town", "village", "hamlet", "municipality")
+    ):
+        parts = [parts[0], parts[2]]
+    return ", ".join(parts)[:120]
+
+
+def _reverse_geocode_place(lat, lon):
+    """Place name for one coordinate pair via Nominatim.
+
+    Returns a place string, or '' when Nominatim answered but has no
+    address there (e.g. open ocean). Raises on network/HTTP errors so
+    the caller can tell a transient failure from a real no-result and
+    avoid caching the failure.
+    """
+    query = urllib.parse.urlencode({
+        "format": "jsonv2",
+        "lat": f"{lat:.5f}",
+        "lon": f"{lon:.5f}",
+        "zoom": 10,
+        "addressdetails": 1,
+        "accept-language": "en",
+    })
+    text = fetch_text(
+        f"{NOMINATIM_REVERSE_URL}?{query}",
+        timeout=NOMINATIM_TIMEOUT_S,
+        extra_headers={
+            "User-Agent": NOMINATIM_USER_AGENT,
+            "Referer": DASHBOARD_URL,
+            "Accept": "application/json",
+        },
+    )
+    data = json.loads(text)
+    if not isinstance(data, dict) or data.get("error"):
+        return ""
+    return _place_from_address(data.get("address"))
+
+
+def _add_fire_places(clusters, previous_fires):
+    """Add a `place` name to clusters where one can be found.
+
+    Reuses the previous feed's place_cache, looks up only uncached
+    clusters (at most 10, spaced to respect the 1 req/s policy), and
+    returns the cache to carry into the new feed. Any failure leaves
+    the cluster with coordinates only; this never raises.
+    """
+    previous_cache = {}
+    if isinstance(previous_fires, dict):
+        raw_cache = previous_fires.get("place_cache")
+        if isinstance(raw_cache, dict):
+            previous_cache = {
+                key: value[:120]
+                for key, value in raw_cache.items()
+                if isinstance(key, str) and isinstance(value, str)
+            }
+    cache = {}
+    last_lookup_at = None
+    consecutive_failures = 0
+    for cluster in clusters[:10]:
+        lat, lon = cluster.get("lat"), cluster.get("lon")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            continue
+        key = _place_cache_key(lat, lon)
+        if key in cache:
+            pass  # another cluster this run rounded to the same key
+        elif key in previous_cache:
+            cache[key] = previous_cache[key]
+        elif consecutive_failures < 2:
+            if last_lookup_at is not None:
+                wait = NOMINATIM_MIN_INTERVAL_S - (time.monotonic() - last_lookup_at)
+                if wait > 0:
+                    time.sleep(wait)
+            last_lookup_at = time.monotonic()
+            try:
+                cache[key] = _reverse_geocode_place(lat, lon)
+                consecutive_failures = 0
+            except urllib.error.HTTPError as exc:
+                consecutive_failures += 1
+                if exc.code in (403, 429):
+                    # Rate limited or blocked: stop asking this run.
+                    consecutive_failures = 2
+            except Exception:
+                consecutive_failures += 1
+        if cache.get(key):
+            cluster["place"] = cache[key]
+    # Carry the cache forward, current clusters first, capped so the
+    # feed does not grow without bound as clusters move.
+    for key, value in previous_cache.items():
+        if len(cache) >= PLACE_CACHE_MAX:
+            break
+        cache.setdefault(key, value)
+    return cache
+
+
+def load_fires(previous_fires=None):
     """NASA FIRMS active-fire clusters for the last 24h, or None.
 
     Returns None when no FIRMS_MAP_KEY is configured or every sensor
     failed; one working sensor is enough. Raw detections (tens of
     thousands worldwide) are aggregated here and never written to the
     feed. The key travels in the URL path, so URLs are never logged.
+    Cluster place names come from OpenStreetMap Nominatim, reusing
+    the previous feed's cache; see _add_fire_places.
     """
     key = os.environ.get("FIRMS_MAP_KEY", "").strip()
     if not key:
@@ -730,12 +883,15 @@ def load_fires():
         detections.extend(parsed)
     if not sensors_ok:
         return None
+    clusters = _cluster_fires(detections)
     return {
         "source": "NASA FIRMS (VIIRS NOAA-20/21)",
         "sensors": sensors_ok,
         "window_hours": 24,
         "total_detections": len(detections),
-        "clusters": _cluster_fires(detections),
+        "clusters": clusters,
+        "place_source": "OpenStreetMap contributors via Nominatim",
+        "place_cache": _add_fire_places(clusters, previous_fires),
         "generated_at": iso_now(),
     }
 
@@ -1728,11 +1884,13 @@ def score_fires(fires, reference):
     ))
     score = _clamp100(scored[0][0] + breadth)
     top = max(clusters, key=lambda c: c.get("frp_sum") or 0)
+    place = top.get("place") if isinstance(top.get("place"), str) else ""
     driver = {
         "title": (
             f"Active fires (NASA FIRMS): top cluster "
             f"{top.get('frp_sum')} MW FRP, {top.get('detections')} detections "
-            f"at {top.get('lat')}, {top.get('lon')}"
+            + (f"near {place} " if place else "")
+            + f"at {top.get('lat')}, {top.get('lon')}"
         ),
         "url": top.get("map_url"),
         "source": "NASA FIRMS",
@@ -1740,6 +1898,7 @@ def score_fires(fires, reference):
         "detections": top.get("detections"),
         "lat": top.get("lat"),
         "lon": top.get("lon"),
+        "place": place or None,
         "points": round(score, 1),
     }
     return score, driver, strong
@@ -2485,7 +2644,7 @@ def main():
         hazards, hazards_status = hazards_raw, {"as_of": generated_at, "stale": False}
     else:
         hazards, hazards_status = choose(None, "hazards")
-    fires_raw = load_fires()
+    fires_raw = load_fires(previous.get("fires"))
     if fires_raw is not None:
         fires, fires_status = fires_raw, {"as_of": generated_at, "stale": False}
     elif previous.get("fires"):
