@@ -91,11 +91,25 @@ MIL_ENDPOINTS = [
     ("adsb.lol", "https://api.adsb.lol/v2/mil"),
 ]
 
-RAD_TARGETS = [
-    ("Athens (Safecast)", 37.9838, 23.7275, 50000),
-    ("Edinburgh (Safecast)", 55.9533, -3.1883, 60000),
-    ("Vienna (Safecast)", 48.2082, 16.3738, 50000),
+# Radiation is shown only for cities with a verified fresh source.
+# Athens and London use Safecast crowdsourced sensors. Berlin uses the
+# official BfS network and Paris uses the official ASNR Téléray network.
+RAD_CITIES = [
+    {"city": "athens", "station": "Athens", "source": "Safecast",
+     "source_type": "crowdsourced", "attribution": "Safecast (CC0)",
+     "lat": 37.9838, "lon": 23.7275},
+    {"city": "london", "station": "London", "source": "Safecast",
+     "source_type": "crowdsourced", "attribution": "Safecast (CC0)",
+     "lat": 51.5074, "lon": -0.1278},
+    {"city": "berlin", "station": "Berlin", "source": "BfS ODL-Info",
+     "source_type": "official", "attribution": "BfS ODL-Info (dl-de/by-2-0)"},
+    {"city": "paris", "station": "Paris", "source": "ASNR Téléray",
+     "source_type": "official",
+     "attribution": "ASNR Téléray (Licence Ouverte 2.0)"},
 ]
+RAD_MAX_AGE = timedelta(hours=48)
+RAD_MIN_NSVH = 5.0
+RAD_MAX_NSVH = 10000.0
 
 
 def fetch_text(url: str, timeout: int = 15, extra_headers=None) -> str:
@@ -419,75 +433,233 @@ def load_gov_alerts(wire):
     return alerts[:15]
 
 
-def load_radiation():
-    stations = []
+def _rad_datetime(raw):
+    iso, _ = parse_datetime(str(raw or ""))
+    if not iso:
+        return None
+    try:
+        return datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except Exception:
+        return None
 
-    for label, lat, lon, dist in RAD_TARGETS:
-        try:
-            url = (
-                f"https://api.safecast.org/measurements.json"
-                f"?distance={dist}&latitude={lat}&longitude={lon}&order=captured_at+desc&per_page=5"
-            )
-            data = fetch_json(url, timeout=12)
-            if not isinstance(data, list):
-                continue
-            for rec in data:
-                val = rec.get("value")
-                unit = (rec.get("unit") or "").lower()
-                if val is None:
-                    continue
-                num = float(val)
-                if num <= 0:
-                    continue
-                if unit == "cpm":
-                    nsvh = round(num * 3.0, 1)
-                elif "usv" in unit or "µsv" in unit or "μsv" in unit:
-                    nsvh = round(num * 1000.0, 1)
-                else:
-                    nsvh = round(num, 1)
-                captured_at, _ = parse_datetime(rec.get("captured_at") or "")
-                stations.append({
-                    "station": label,
-                    "value": nsvh,
-                    "source": "Safecast",
-                    "captured_at": captured_at,
-                    "device_id": rec.get("device_id"),
-                })
-                break
-        except Exception:
+
+def _rad_median(values):
+    vals = sorted(values)
+    if not vals:
+        return None
+    mid = len(vals) // 2
+    if len(vals) % 2:
+        return vals[mid]
+    return (vals[mid - 1] + vals[mid]) / 2.0
+
+
+def _rad_number(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        num = float(value)
+    except Exception:
+        return None
+    return num if math.isfinite(num) else None
+
+
+def _rad_row(meta, value=None, captured_at=None, sample_count=0, now=None):
+    now = now or datetime.now(timezone.utc)
+    captured = _rad_datetime(captured_at) if isinstance(captured_at, str) else captured_at
+    fresh = bool(
+        value is not None
+        and RAD_MIN_NSVH <= value <= RAD_MAX_NSVH
+        and captured is not None
+        and now - RAD_MAX_AGE <= captured <= now + timedelta(hours=1)
+    )
+    return {
+        "city": meta["city"],
+        "station": meta["station"],
+        "value": round(float(value), 1) if fresh else None,
+        "unit": "nSv/h",
+        "source": meta["source"],
+        "source_type": meta["source_type"],
+        "attribution": meta["attribution"],
+        "captured_at": (
+            captured.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+            if captured else None
+        ),
+        "sample_count": int(sample_count or 0) if fresh else 0,
+        "fresh": fresh,
+    }
+
+
+def _safecast_radiation(meta, now):
+    # The order parameter is ignored by Safecast and old records come
+    # first. A bounded captured_after/captured_before window is required;
+    # captured_before also excludes future-dated junk records.
+    start = now - timedelta(hours=2)
+    query = urllib.parse.urlencode({
+        "distance": 50000,
+        "latitude": meta["lat"],
+        "longitude": meta["lon"],
+        "captured_after": start.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "captured_before": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "per_page": 500,
+    })
+    data = fetch_json(
+        f"https://api.safecast.org/measurements.json?{query}", timeout=15
+    )
+    if not isinstance(data, list):
+        return _rad_row(meta, now=now)
+    samples = []
+    for rec in data:
+        if not isinstance(rec, dict):
             continue
+        captured = _rad_datetime(rec.get("captured_at"))
+        num = _rad_number(rec.get("value"))
+        unit = str(rec.get("unit") or "").strip().lower()
+        if captured is None or num is None:
+            continue
+        if unit == "cpm":
+            # Safecast bGeigie conversion is about 334 cpm per µSv/h.
+            nsvh = num * 1000.0 / 334.0
+        elif unit in ("usv/h", "µsv/h", "μsv/h", "usv", "µsv", "μsv"):
+            nsvh = num * 1000.0
+        elif unit in ("nsv/h", "nsv"):
+            nsvh = num
+        else:
+            continue
+        if RAD_MIN_NSVH <= nsvh <= RAD_MAX_NSVH:
+            samples.append((captured, nsvh))
+    if len(samples) < 3:
+        return _rad_row(meta, now=now)
+    newest = max(captured for captured, _ in samples)
+    recent = [value for captured, value in samples
+              if captured >= newest - timedelta(hours=1)]
+    if len(recent) < 3:
+        recent = [value for _, value in samples]
+    return _rad_row(meta, _rad_median(recent), newest, len(recent), now=now)
 
-    if len(stations) < 3:
+
+def _bfs_berlin_radiation(meta, now):
+    query = urllib.parse.urlencode({
+        "service": "WFS",
+        "version": "1.1.0",
+        "request": "GetFeature",
+        "typeName": "opendata:odlinfo_odl_1h_latest",
+        "outputFormat": "application/json",
+        "bbox": "13.0,52.3,13.8,52.7,EPSG:4326",
+    })
+    data = fetch_json(f"https://www.imis.bfs.de/ogc/opendata/ows?{query}", timeout=15)
+    features = data.get("features") if isinstance(data, dict) else None
+    samples = []
+    for feat in features or []:
+        props = feat.get("properties") if isinstance(feat, dict) else None
+        if not isinstance(props, dict):
+            continue
+        if not str(props.get("name") or "").startswith("Berlin"):
+            continue
+        if str(props.get("unit") or "").lower() not in ("µsv/h", "μsv/h", "usv/h"):
+            continue
+        value = _rad_number(props.get("value"))
+        captured = _rad_datetime(props.get("end_measure") or props.get("start_measure"))
+        if value is None or captured is None:
+            continue
+        nsvh = value * 1000.0
+        if RAD_MIN_NSVH <= nsvh <= RAD_MAX_NSVH:
+            samples.append((captured, nsvh))
+    if not samples:
+        return _rad_row(meta, now=now)
+    newest = max(captured for captured, _ in samples)
+    recent = [value for captured, value in samples
+              if captured >= newest - timedelta(hours=2)]
+    return _rad_row(meta, _rad_median(recent), newest, len(recent), now=now)
+
+
+def _teleray_paris_radiation(meta, now):
+    start = now - timedelta(hours=2)
+    query = urllib.parse.urlencode({
+        "bbox": "2.2,48.8,2.5,48.95",
+        "datetime": (
+            start.strftime("%Y-%m-%dT%H:%M:%SZ")
+            + "/"
+            + now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        ),
+        "limit": 500,
+    })
+    data = fetch_json(
+        f"https://api.teleray.asnr.fr/wfs/collections/measures/items?{query}",
+        timeout=15,
+    )
+    features = data.get("features") if isinstance(data, dict) else None
+    latest_by_station = {}
+    for feat in features or []:
+        props = feat.get("properties") if isinstance(feat, dict) else None
+        if not isinstance(props, dict):
+            continue
+        if str(props.get("validation") or "").lower() not in ("valide", "valid"):
+            continue
+        value = _rad_number(props.get("doseRateRaw"))
+        captured = _rad_datetime(props.get("measurementDate"))
+        station = props.get("irsnId") or props.get("publicName")
+        if value is None or captured is None or station is None:
+            continue
+        if not RAD_MIN_NSVH <= value <= RAD_MAX_NSVH:
+            continue
+        old = latest_by_station.get(station)
+        if old is None or captured > old[0]:
+            latest_by_station[station] = (captured, value)
+    if not latest_by_station:
+        return _rad_row(meta, now=now)
+    samples = list(latest_by_station.values())
+    newest = max(captured for captured, _ in samples)
+    recent = [value for captured, value in samples
+              if captured >= newest - timedelta(minutes=30)]
+    return _rad_row(meta, _rad_median(recent), newest, len(recent), now=now)
+
+
+def load_radiation(previous=None, now=None):
+    """Return four city rows, or None if no city has a fresh value.
+
+    Returning None lets main() use the previous section as stale fallback.
+    The frontend applies the same 48 hour barrier, so a fallback value can
+    never be presented as current after it ages out. A single failed source
+    keeps its previous city row while that row is still within 48 hours.
+    """
+    now = now or datetime.now(timezone.utc)
+    loaders = {
+        "athens": _safecast_radiation,
+        "london": _safecast_radiation,
+        "berlin": _bfs_berlin_radiation,
+        "paris": _teleray_paris_radiation,
+    }
+    previous_by_city = {}
+    for row in previous or []:
+        if not isinstance(row, dict):
+            continue
+        city = str(row.get("city") or "").lower()
+        if not city:
+            station = str(row.get("station") or "").lower()
+            city = next((m["city"] for m in RAD_CITIES
+                         if station.startswith(m["city"])), "")
+        if city:
+            previous_by_city[city] = row
+
+    rows = []
+    for meta in RAD_CITIES:
         try:
-            bfs_url = (
-                "https://www.imis.bfs.de/ogc/opendata/ows"
-                "?service=WFS&version=1.1.0&request=GetFeature"
-                "&typeName=opendata:odlinfo_odl_1h_latest"
-                "&outputFormat=application/json&maxFeatures=3"
-            )
-            data = fetch_json(bfs_url, timeout=12)
-            for feat in (data.get("features") or []):
-                props = feat.get("properties") or {}
-                name = props.get("name") or props.get("id") or "EU Station"
-                val = props.get("value")
-                if val is None:
-                    continue
-                nsvh = round(float(val) * 1000.0, 1)
-                captured_at, _ = parse_datetime(
-                    props.get("end_measure") or props.get("start_measure") or props.get("date") or ""
-                )
-                stations.append({
-                    "station": f"{name} (BfS EU)",
-                    "value": nsvh,
-                    "source": "BfS ODL-Info",
-                    "captured_at": captured_at,
-                })
-                if len(stations) >= 6:
-                    break
+            row = loaders[meta["city"]](meta, now)
         except Exception:
-            pass
-
-    return stations
+            row = _rad_row(meta, now=now)
+        if not row["fresh"]:
+            old = previous_by_city.get(meta["city"]) or {}
+            old_row = _rad_row(
+                meta,
+                _rad_number(old.get("value")),
+                old.get("captured_at"),
+                old.get("sample_count") or 0,
+                now=now,
+            )
+            if old_row["fresh"]:
+                row = old_row
+        rows.append(row)
+    return rows if any(row["fresh"] for row in rows) else None
 
 
 def load_markets():
@@ -2681,7 +2853,9 @@ def main():
         outbreaks, outbreaks_status = None, {"as_of": prev_at, "stale": True}
     systems_raw = load_systems()
     systems, systems_status = choose(systems_raw, "systems")
-    radiation, radiation_status = choose(load_radiation(), "radiation")
+    radiation, radiation_status = choose(
+        load_radiation(previous.get("radiation")), "radiation"
+    )
     military_raw, doomsday, mil_ok = load_aircraft_and_doomsday()
     gov_raw = load_gov_alerts(wire_raw)
     gov_alerts, gov_status = choose(gov_raw, "gov_alerts")

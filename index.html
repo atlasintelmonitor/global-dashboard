@@ -427,7 +427,7 @@
         <div class="card">
           <h2 data-i18n="rad_title">Radiation</h2>
           <div class="card-note" data-i18n="rad_note">
-            Φυσιολογικά επίπεδα ακτινοβολίας περιβάλλοντος στην Ευρώπη: ~50–150 nSv/h (live δεδομένα από Safecast).
+            Τυπικά επίπεδα ακτινοβολίας περιβάλλοντος είναι περίπου 50-150 nSv/h και διαφέρουν ανάλογα με τη γεωλογία. Εμφανίζονται μόνο μετρήσεις των τελευταίων 48 ωρών. Η Αθήνα και το Λονδίνο προέρχονται από crowdsourced αισθητήρες Safecast, το Βερολίνο και το Παρίσι από επίσημα δίκτυα. Δεν είναι κρίση ασφάλειας. Για οδηγίες, ακολούθησε τις επίσημες αρχές.
           </div>
           <div id="radList"></div>
           <div id="radMeta" class="section-meta"></div>
@@ -514,7 +514,9 @@
         wire_title: 'Τελευταία άρθρα ειδήσεων',
         wire_note: 'Τίτλοι από διεθνή πρακτορεία, νεότερα πρώτα. Ώρες UTC.',
         sys_title: 'Κρίσιμα Συστήματα', rad_title: 'Ραδιενέργεια',
-        rad_note: 'Τυπικά επίπεδα ακτινοβολίας περιβάλλοντος στην Ευρώπη: ~50–150 nSv/h. Μετρήσεις Safecast/BfS· χαμηλότερες τιμές μπορεί να σημαίνουν καθαρότερο περιβάλλον ή διαφορετικό αισθητήρα.',
+        rad_note: 'Τυπικά επίπεδα ακτινοβολίας περιβάλλοντος είναι περίπου 50-150 nSv/h και διαφέρουν ανάλογα με τη γεωλογία. Εμφανίζονται μόνο μετρήσεις των τελευταίων 48 ωρών. Η Αθήνα και το Λονδίνο προέρχονται από crowdsourced αισθητήρες Safecast, το Βερολίνο και το Παρίσι από επίσημα δίκτυα. Δεν είναι κρίση ασφάλειας. Για οδηγίες, ακολούθησε τις επίσημες αρχές.',
+        rad_no_recent: 'καμία πρόσφατη μέτρηση', rad_official: 'επίσημο δίκτυο',
+        rad_crowdsourced: 'crowdsourced αισθητήρες', rad_samples: '{n} μετρήσεις/σταθμοί',
         mil_title: 'Στρατιωτικά Αεροσκάφη',
         mil_note: 'Δημόσιο στιγμιότυπο ADS-B (όχι πλήρης ραντάρ κάλυψη ή ιστορικό). FL = Flight Level (ύψος × 100 ft).',
         mil_source: 'Πηγή: adsb.fi ·',
@@ -532,7 +534,7 @@
         threat_fire_driver: 'Κορυφαία συστάδα πυρκαγιάς {frp} MW FRP, {n} ανιχνεύσεις στο {lat}, {lon}',
         show_all: 'Εμφάνιση όλων', show_less: 'Λιγότερα',
         back_home: '← Επιστροφή στην αρχική',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, ASNR Téléray, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΟ FEED: τα δεδομένα μπορεί να μην είναι τρέχοντα',
         feed_unavailable: 'Το feed δεν είναι διαθέσιμο. Δεν εμφανίζονται παλιές τιμές ως τρέχουσες.',
@@ -662,7 +664,9 @@
         wire_title: 'Latest news articles',
         wire_note: 'Headlines from international agencies, newest first. Times in UTC.',
         sys_title: 'Critical Systems Watch', rad_title: 'Radiation',
-        rad_note: 'Typical background radiation in Europe: ~50–150 nSv/h. Safecast/BfS readings; lower values can mean a cleaner environment or a different sensor.',
+        rad_note: 'Typical background radiation is roughly 50-150 nSv/h and varies with local geology. Only measurements from the last 48 hours are shown. Athens and London use crowdsourced Safecast sensors, Berlin and Paris use official networks. This is not a safety judgement. For guidance, follow official authorities.',
+        rad_no_recent: 'no recent measurement', rad_official: 'official network',
+        rad_crowdsourced: 'crowdsourced sensors', rad_samples: '{n} samples/stations',
         mil_title: 'Military Aircraft',
         mil_note: 'Public ADS-B snapshot (no full radar coverage or history log). FL = Flight Level (altitude × 100 ft).',
         mil_source: 'Source: adsb.fi ·',
@@ -680,7 +684,7 @@
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         back_home: '← Back to dashboard',
-        sources: 'Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
+        sources: 'Sources: Safecast, BfS ODL-Info, ASNR Téléray, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.',
         feed_updated: 'Updated', feed_age_min: '{n} min ago', feed_age_h: '{n} h ago',
         feed_stale: 'STALE FEED: data may not be current',
         feed_unavailable: 'Feed unavailable. Old values are not shown as current.',
@@ -1848,13 +1852,36 @@
       });
       sectionMeta('sysMeta', 'systems', '');
 
-      renderList('radList', feedData.radiation, (r) => {
-        const flag = r.value < 50 ? ` · ${t().below_range}` : r.value > 150 ? ` · ${t().above_range}` : '';
-        const sub = [r.source, fmtDate(r)].filter(Boolean).join(' · ');
-        return `<div class="row"><span>${esc(r.station)}${sub ? `<div class="meta">${esc(sub)}</div>` : ''}</span>
-          <span>${esc(r.value)} nSv/h${esc(flag)}</span></div>`;
+      const radCities = [
+        { city: 'athens', label: t().aq_city_athens, source: 'Safecast' },
+        { city: 'london', label: t().aq_city_london, source: 'Safecast' },
+        { city: 'berlin', label: t().aq_city_berlin, source: 'BfS ODL-Info' },
+        { city: 'paris', label: t().aq_city_paris, source: 'ASNR Téléray' },
+      ];
+      const radRows = Array.isArray(feedData.radiation) ? feedData.radiation : [];
+      renderList('radList', radCities, (city) => {
+        const r = radRows.find((row) => row && (
+          String(row.city || '').toLowerCase() === city.city ||
+          String(row.station || '').toLowerCase().startsWith(city.city)
+        )) || {};
+        const captured = r.captured_at ? new Date(r.captured_at) : null;
+        const ageMs = captured && !isNaN(captured) ? Date.now() - captured : null;
+        const value = typeof r.value === 'number' && isFinite(r.value) ? r.value : null;
+        const fresh = value !== null && ageMs !== null &&
+          ageMs >= -3600000 && ageMs <= 48 * 3600000;
+        const kind = r.source_type === 'official' ? t().rad_official
+          : r.source_type === 'crowdsourced' ? t().rad_crowdsourced : '';
+        const samples = fresh && r.sample_count
+          ? t().rad_samples.replace('{n}', r.sample_count) : '';
+        const sub = fresh
+          ? [r.attribution || r.source || city.source, kind, samples, fmtDate(r)]
+              .filter(Boolean).join(' · ')
+          : [city.source, kind].filter(Boolean).join(' · ');
+        const shown = fresh ? `${esc(value)} nSv/h` : esc(t().rad_no_recent);
+        return `<div class="row"><span>${esc(city.label)}${sub ? `<div class="meta">${esc(sub)}</div>` : ''}</span>
+          <span>${shown}</span></div>`;
       });
-      sectionMeta('radMeta', 'radiation', 'Safecast / BfS ODL-Info');
+      sectionMeta('radMeta', 'radiation', 'Safecast / BfS ODL-Info / ASNR Téléray');
 
       const mil = (feedData.military || []).filter((a) =>
         (a.callsign && !/^[@_\-\s]+$/.test(a.callsign)) || a.type);
