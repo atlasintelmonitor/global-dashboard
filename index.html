@@ -294,6 +294,39 @@
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
   
+
+    /* Collapsible homepage panels */
+    .grid-2 { align-items: start; }
+    .panel-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel-tools button { min-height: 44px; }
+    .panel-heading { margin: 0 0 6px !important; }
+    .panel-toggle {
+      display: flex; align-items: center; gap: 8px; width: 100%;
+      min-height: 44px; padding: 6px 2px; background: none; border: 0;
+      color: inherit; font: inherit; letter-spacing: inherit;
+      text-transform: inherit; text-align: left; cursor: pointer;
+    }
+    .panel-toggle:hover { border-color: transparent; }
+    .panel-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .panel-title { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+    .panel-chevron { flex: 0 0 auto; font-size: 1rem; line-height: 1;
+      transition: transform 0.15s ease; }
+    .panel-open > .panel-heading .panel-chevron,
+    .panel-open .panel-head .panel-chevron,
+    .threat-banner.panel-open .panel-chevron { transform: rotate(180deg); }
+    .panel-summary { color: var(--muted); font-size: 0.84rem;
+      overflow-wrap: anywhere; padding-bottom: 4px; }
+    .panel-open > .panel-summary,
+    .threat-banner.panel-open .panel-summary { display: none; }
+    .panel-closed > .panel-body,
+    .threat-banner.panel-closed .panel-body { display: none; }
+    .panel-closed .panel-head button:not(.panel-toggle) { display: none; }
+    @media print {
+      .panel-tools, .panel-chevron, .panel-summary { display: none !important; }
+      .panel-closed > .panel-body,
+      .threat-banner.panel-closed .panel-body { display: block !important; }
+      .panel-closed .panel-head button:not(.panel-toggle) { display: none !important; }
+    }
     /* Section colours: one calm accent per topic, same across the site. */
     :root { --page-accent: #38bdf8; }
     .accent-home { --section: #2dd4bf; }
@@ -400,6 +433,11 @@
       </div>
     </section>
 
+    <div class="panel-tools">
+      <button id="expandAllBtn" type="button" data-i18n="panels_expand_all">Expand all</button>
+      <button id="collapseAllBtn" type="button" data-i18n="panels_collapse_all">Collapse all</button>
+    </div>
+
     <section class="card accent-home" id="homeCard">
       <h2 data-i18n="home_title">In your area today</h2>
       <div class="card-note" data-i18n="home_note">Your area, the air, your home and your next small step, together in one calm card. It uses only what you saved on this device, with no account.</div>
@@ -460,7 +498,7 @@
       </div>
     </section>
 
-    <section class="card accent-markets">
+    <section class="card accent-markets" id="marketsCard">
       <h2 data-i18n="mkt_title">Markets Snapshot</h2>
       <div class="card-note" data-i18n="mkt_note">Gold, S&amp;P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.</div>
       <div id="mktPlain" class="card-note"></div>
@@ -471,7 +509,7 @@
       <div id="mktMeta" class="section-meta"></div>
     </section>
 
-    <section class="card accent-countries">
+    <section class="card accent-countries" id="countriesCard">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
       <div class="card-note" data-i18n="brief_note">
         Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Στο EU δεν μπαίνουν UK και RU.
@@ -484,8 +522,8 @@
 
     <section class="grid-2">
       <div style="display:grid;gap:14px;align-content:start;">
-      <div class="card accent-news">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div class="card accent-news" id="newsCard">
+        <div class="panel-head">
           <h2 style="margin:0;" data-i18n="wire_title">Latest news articles</h2>
           <button id="toggleWireBtn" type="button">Show all</button>
         </div>
@@ -497,14 +535,14 @@
         <div id="wireExplain"></div>
         <div id="wireMeta" class="section-meta"></div>
       </div>
-        <div class="card accent-alerts">
+        <div class="card accent-alerts" id="alertsCard">
           <h2 data-i18n="gov_title">Government Alerts</h2>
           <div id="govPlain" class="card-note"></div>
           <div id="govList"></div>
           <div id="govExplain"></div>
           <div id="govMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-hazards">
+        <div class="card accent-hazards" id="hazardsCard">
           <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
           <div class="card-note" data-i18n="haz_note">USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.</div>
           <div id="hazPlain" class="card-note"></div>
@@ -512,7 +550,7 @@
           <div id="hazExplain"></div>
           <div id="hazMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-fires">
+        <div class="card accent-fires" id="firesCard">
           <h2 data-i18n="fire_title">Active Fires · NASA FIRMS</h2>
           <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass. Place names from OpenStreetMap contributors via Nominatim.</div>
           <div id="fireSummary" class="meta" style="margin-bottom:6px;"></div>
@@ -524,14 +562,14 @@
       </div>
 
       <div style="display:grid;gap:14px;align-content:start;">
-        <div class="card accent-systems">
+        <div class="card accent-systems" id="systemsCard">
           <h2 data-i18n="sys_title">Critical Systems Watch</h2>
           <div id="sysPlain" class="card-note"></div>
           <div id="sysList"></div>
           <div id="sysExplain"></div>
           <div id="sysMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-radiation">
+        <div class="card accent-radiation" id="radiationCard">
           <h2 data-i18n="rad_title">Radiation</h2>
           <div class="card-note" data-i18n="rad_note">
             Το συνηθισμένο επίπεδο ακτινοβολίας στο περιβάλλον είναι περίπου 50-150 nSv/h και αλλάζει ανάλογα με τη γεωλογία της περιοχής. Δείχνουμε μόνο μετρήσεις των τελευταίων 48 ωρών. Για την Αθήνα και το Λονδίνο οι αισθητήρες είναι από πολίτες, μέσω Safecast. Για το Βερολίνο και το Παρίσι είναι από επίσημα δίκτυα. Αυτό δεν λέει αν μια περιοχή είναι ασφαλής. Για οδηγίες, ακολούθησε τις επίσημες αρχές.
@@ -541,7 +579,7 @@
           <div id="radExplain"></div>
           <div id="radMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-space">
+        <div class="card accent-space" id="spaceCard">
           <h2 data-i18n="sw_title">Space Weather · NOAA SWPC</h2>
           <div class="card-note" data-i18n="sw_note">Geomagnetic activity, solar radiation and radio blackouts from NOAA, free with no account. Paid hazard apps charge for this; the data itself is public.</div>
           <div id="swBody"></div>
@@ -550,7 +588,7 @@
           </div>
           <div id="swMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-air">
+        <div class="card accent-air" id="airCard">
           <h2 data-i18n="aq_title">Air Quality · Open-Meteo</h2>
           <div class="card-note" data-i18n="aq_note">Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location, free with no account. Model estimates, not station measurements.</div>
           <div id="aqBody"></div>
@@ -559,7 +597,7 @@
           </div>
           <div id="aqMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-outbreaks">
+        <div class="card accent-outbreaks" id="outbreaksCard">
           <h2 data-i18n="ob_title">Disease Outbreaks · WHO</h2>
           <div class="card-note" data-i18n="ob_note">Official outbreak notices from WHO, free with no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.</div>
           <div id="obBody"></div>
@@ -568,7 +606,7 @@
           </div>
           <div id="obMeta" class="section-meta"></div>
         </div>
-        <div class="card accent-aircraft">
+        <div class="card accent-aircraft" id="aircraftCard">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
           <div class="card-note" data-i18n="mil_note">
             Δημόσια δεδομένα ADS-B για αυτή τη στιγμή. Δεν είναι πλήρης κάλυψη ραντάρ ούτε ιστορικό. FL σημαίνει Flight Level, δηλαδή ύψος σε μονάδες των 100 ποδιών.
@@ -581,7 +619,7 @@
             <a href="./doomsday.html" data-i18n="mil_more">Δες περισσότερα στη σελίδα Doomsday →</a>
           </div>
         </div>
-        <div class="card accent-naval">
+        <div class="card accent-naval" id="navalCard">
           <h2 data-i18n="naval_title">Naval Watch</h2>
           <div id="navalPlain" class="card-note"></div>
           <div id="navalList"></div>
@@ -592,31 +630,31 @@
       </div>
     </section>
 
-    <section class="card accent-map" aria-label="Atlas Map" data-i18n-aria="aria_map_card">
+    <section class="card accent-map" id="mapCard" aria-label="Atlas Map" data-i18n-aria="aria_map_card">
       <h2 data-i18n="map_title">Atlas Map</h2>
       <div class="card-note" data-i18n="map_note">Earthquakes, satellite heat spots, official alerts, aircraft, cameras and your areas on one free map. Other services charge for a map like this.</div>
       <a href="./map.html" data-i18n="map_link">Open the map →</a>
     </section>
 
-    <section class="card accent-readiness" aria-label="Home Readiness" data-i18n-aria="aria_ready_card">
+    <section class="card accent-readiness" id="readinessCard" aria-label="Home Readiness" data-i18n-aria="aria_ready_card">
       <h2 data-i18n="ready_title">Home Readiness</h2>
       <div class="card-note" data-i18n="ready_note">How many days can your home manage on its own? A calm check, what is missing first, and a four-week plan, free, no account. Your answers stay on your device.</div>
       <a href="./readiness.html" data-i18n="ready_link">Check your home →</a>
     </section>
 
-    <section class="card accent-plan" aria-label="Household Plan" data-i18n-aria="aria_plan_card">
+    <section class="card accent-plan" id="planCard" aria-label="Household Plan" data-i18n-aria="aria_plan_card">
       <h2 data-i18n="plan_title">Our Household Plan</h2>
       <div class="card-note" data-i18n="plan_note">Meeting points, important phone numbers and a printable pack for every member of the home. Free, no account, and your details stay on your device.</div>
       <a href="./plan.html" data-i18n="plan_link">Make our plan →</a>
     </section>
 
-    <section class="card accent-stock" aria-label="Home Stock" data-i18n-aria="aria_stock_card">
+    <section class="card accent-stock" id="stockCard" aria-label="Home Stock" data-i18n-aria="aria_stock_card">
       <h2 data-i18n="stock_title">Home Stock</h2>
       <div class="card-note" data-i18n="stock_note">What you have, where it is and what expires first. Scan barcodes, keep a shopping list and print it, free, no account. Your list stays on your device.</div>
       <a href="./inventory.html" data-i18n="stock_link">Check your stock →</a>
     </section>
 
-    <section class="card accent-guides" aria-label="Preparedness Guides" data-i18n-aria="aria_guides_card">
+    <section class="card accent-guides" id="guidesCard" aria-label="Preparedness Guides" data-i18n-aria="aria_guides_card">
       <h2 data-i18n="guides_title">Preparedness Guides</h2>
       <div class="card-note" data-i18n="guides_note">Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.</div>
       <a href="./guides.html" data-i18n="guides_link">Open the guides →</a>
@@ -674,6 +712,26 @@
         fire_near_place: 'κοντά: {place}',
         threat_fire_driver: 'Ισχυρότερη ομάδα θερμών σημείων {frp} MW FRP, {n} θερμά σημεία στις συντεταγμένες {lat}, {lon}',
         show_all: 'Δείξε όλα', show_less: 'Δείξε λιγότερα',
+        panels_expand_all: 'Άνοιξε όλα', panels_collapse_all: 'Κλείσε όλα',
+        sum_history: 'Τελευταίο σκορ {score}/100, {delta} {vs}.',
+        sum_history_empty: 'Το ιστορικό μαζεύεται ακόμη, περίπου μία μέτρηση κάθε ώρα.',
+        sum_near: '{name}: γεγονότα σε ακτίνα {r} km: {n}.',
+        sum_near_none: 'Δεν έχεις βάλει περιοχή ακόμη. Πάτα για να βάλεις την περιοχή σου.',
+        sum_markets: 'Χρυσός {gold} · Πετρέλαιο Brent {oil} · Bitcoin {btc}',
+        sum_countries: 'Άρθρα: UK {uk} · US {us} · EU {eu} · RU {ru}',
+        sum_news: 'Άρθρα: {n}. Νεότερο: {title}',
+        sum_alerts: 'Επίσημες ειδοποιήσεις: {n}. Τελευταία: {title}',
+        sum_alerts_none: 'Καμία επίσημη ειδοποίηση τώρα.',
+        sum_hazards: 'Ισχυρότερος σεισμός: {title}',
+        sum_hazards_none: 'Κανένας σεισμός M4.5 και πάνω την τελευταία ημέρα.',
+        sum_fires: 'Ισχυρότερη ομάδα θερμών σημείων: {place}, {frp} MW.',
+        sum_systems_ok: 'Και τα {n} συστήματα φαίνονται εντάξει.',
+        sum_systems_bad: 'Συστήματα με πρόβλημα: {n} ({names}).',
+        sum_radiation: 'Φρέσκες τιμές από {min} έως {max} nSv/h. Το συνηθισμένο είναι 50 έως 150.',
+        sum_space: 'Kp {kp}. {summary}',
+        sum_outbreaks: 'Ανακοινώσεις: {n}. Τελευταία {date}: {title}',
+        sum_aircraft: '{n} αεροσκάφη φαίνονται τώρα στα δημόσια δεδομένα.',
+        sum_naval: 'Ειδοποιήσεις: {n}. Τελευταία: {title}',
         back_home: '← Επιστροφή στην αρχική',
         oss_note: 'Ανοιχτός κώδικας. Ο κώδικας αυτής της σελίδας είναι ελεύθερο λογισμικό με την άδεια GNU AGPL v3. Όποιος θέλει μπορεί να τον διαβάσει, να ελέγξει πώς βγαίνουν οι αριθμοί, να τον χρησιμοποιήσει ξανά και να τον βελτιώσει, αρκεί οι βελτιώσεις να μένουν ανοιχτές με την ίδια άδεια. Η άδεια αφορά τον κώδικα. Τα δεδομένα ανήκουν στις αντίστοιχες πηγές τους και ισχύουν οι δικοί τους όροι.',
         oss_code: 'Δες τον κώδικα',
@@ -986,6 +1044,26 @@
         fire_near_place: 'near {place}',
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
+        panels_expand_all: 'Expand all', panels_collapse_all: 'Collapse all',
+        sum_history: 'Latest score {score}/100, {delta} {vs}.',
+        sum_history_empty: 'History is still collecting, about one measurement every hour.',
+        sum_near: '{name}: events within {r} km: {n}.',
+        sum_near_none: 'No area saved yet. Open to add your area.',
+        sum_markets: 'Gold {gold} · Brent oil {oil} · Bitcoin {btc}',
+        sum_countries: 'Articles: UK {uk} · US {us} · EU {eu} · RU {ru}',
+        sum_news: 'Articles: {n}. Latest: {title}',
+        sum_alerts: 'Official alerts: {n}. Latest: {title}',
+        sum_alerts_none: 'No official alerts right now.',
+        sum_hazards: 'Strongest quake: {title}',
+        sum_hazards_none: 'No M4.5 or stronger quake in the last day.',
+        sum_fires: 'Strongest heat spot group: {place}, {frp} MW.',
+        sum_systems_ok: 'All {n} systems look fine.',
+        sum_systems_bad: 'Systems with a problem: {n} ({names}).',
+        sum_radiation: 'Fresh readings from {min} to {max} nSv/h. The usual range is 50 to 150.',
+        sum_space: 'Kp {kp}. {summary}',
+        sum_outbreaks: 'Notices: {n}. Latest {date}: {title}',
+        sum_aircraft: '{n} aircraft visible now in the public data.',
+        sum_naval: 'Alerts: {n}. Latest: {title}',
         back_home: '← Back to dashboard',
         oss_note: 'Open source. The code behind this site is free software under the GNU AGPL v3 license. Anyone can read it, check how the numbers are made, reuse it and improve it, as long as improvements stay open under the same license. The license covers the code. The data belongs to its respective sources under their own terms.',
         oss_code: 'Source code',
@@ -1362,14 +1440,247 @@
       naval_title: '⚓', map_title: '🗺', guides_title: '🧭', ready_title: '🏠', plan_title: '📋', stock_title: '📦',
     };
     function addPanelIcons() {
-      document.querySelectorAll('h2[data-i18n]').forEach((el) => {
+      document.querySelectorAll('h2[data-i18n], .panel-title[data-i18n]').forEach((el) => {
         const icon = PANEL_ICONS[el.getAttribute('data-i18n')];
-        if (!icon || el.querySelector('.panel-icon')) return;
+        const host = el.classList.contains('panel-title') ? el.parentElement : el;
+        if (!icon || !host || host.querySelector('.panel-icon')) return;
         const span = document.createElement('span');
         span.className = 'panel-icon';
         span.setAttribute('aria-hidden', 'true');
         span.textContent = icon;
-        el.prepend(span);
+        host.insertBefore(span, el.classList.contains('panel-title') ? el : host.firstChild);
+      });
+    }
+
+    // ---- Collapsible homepage panels ----
+    // Default open: threat, home area, daily brief. Everything else
+    // starts closed with a one-line plain summary. The visitor's own
+    // choices are remembered on this device only.
+    const PANEL_DEFAULT_OPEN = { threatBanner: true, homeCard: true, dailyBriefCard: true };
+    let panelState = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem('atlas_panels_v1') || '{}');
+      if (raw && typeof raw === 'object' && !Array.isArray(raw)) panelState = raw;
+    } catch (_) { panelState = {}; }
+
+    function panelIsOpen(id) {
+      return typeof panelState[id] === 'boolean' ? panelState[id] : !!PANEL_DEFAULT_OPEN[id];
+    }
+    function savePanelState() {
+      try { localStorage.setItem('atlas_panels_v1', JSON.stringify(panelState)); } catch (_) {}
+    }
+    function setPanelOpen(card, open, save = true) {
+      if (!card || !card.id) return;
+      card.classList.toggle('panel-open', open);
+      card.classList.toggle('panel-closed', !open);
+      const btn = card.querySelector('.panel-toggle');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (save) { panelState[card.id] = open; savePanelState(); }
+    }
+    function panelCards() {
+      return [...document.querySelectorAll('#threatBanner, main .card[class*="accent-"]')];
+    }
+    function makePanelToggle(card, h2, bodyNodes, bodyHost) {
+      const key = h2.getAttribute('data-i18n');
+      const title = document.createElement('span');
+      title.className = 'panel-title';
+      if (key) title.setAttribute('data-i18n', key);
+      title.textContent = h2.textContent.trim();
+      h2.removeAttribute('data-i18n');
+      h2.classList.add('panel-heading');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'panel-toggle';
+      btn.setAttribute('aria-controls', card.id + 'Body');
+      const chevron = document.createElement('span');
+      chevron.className = 'panel-chevron';
+      chevron.setAttribute('aria-hidden', 'true');
+      chevron.textContent = '▾';
+      btn.append(title, chevron);
+      h2.replaceChildren(btn);
+      const summary = document.createElement('div');
+      summary.className = 'panel-summary';
+      const body = document.createElement('div');
+      body.className = 'panel-body';
+      body.id = card.id + 'Body';
+      bodyNodes.forEach((n) => body.appendChild(n));
+      bodyHost.after(summary, body);
+      btn.addEventListener('click', () =>
+        setPanelOpen(card, !card.classList.contains('panel-open')));
+      setPanelOpen(card, panelIsOpen(card.id), false);
+    }
+    function setupPanels() {
+      panelCards().forEach((card) => {
+        if (!card.id || card.dataset.panelReady) return;
+        const h2 = card.querySelector('h2');
+        if (!h2) return;
+        card.dataset.panelReady = '1';
+        if (card.id === 'threatBanner') {
+          const nodes = [...h2.parentElement.children].filter((n) => n !== h2);
+          makePanelToggle(card, h2, nodes, h2);
+          return;
+        }
+        const header = h2.parentElement === card ? h2 : h2.parentElement;
+        const nodes = [];
+        let n = header.nextElementSibling;
+        while (n) { const next = n.nextElementSibling; nodes.push(n); n = next; }
+        makePanelToggle(card, h2, nodes, header);
+      });
+      const expand = document.getElementById('expandAllBtn');
+      const collapse = document.getElementById('collapseAllBtn');
+      if (expand) expand.addEventListener('click', () =>
+        panelCards().forEach((c) => setPanelOpen(c, true)));
+      if (collapse) collapse.addEventListener('click', () =>
+        panelCards().forEach((c) => setPanelOpen(c, false)));
+      const openFromHash = () => {
+        const id = decodeURIComponent((location.hash || '').slice(1));
+        if (!id) return;
+        const target = document.getElementById(id);
+        const card = target && (target.closest('#threatBanner, main .card[class*="accent-"]'));
+        if (card) setPanelOpen(card, true);
+      };
+      window.addEventListener('hashchange', openFromHash);
+      document.addEventListener('click', (ev) => {
+        const a = ev.target.closest && ev.target.closest('a[href^="#"]');
+        if (!a) return;
+        const target = document.getElementById(a.getAttribute('href').slice(1));
+        const card = target && target.closest('#threatBanner, main .card[class*="accent-"]');
+        if (card) setPanelOpen(card, true);
+      });
+      openFromHash();
+    }
+
+    function panelSummaryText(id) {
+      const fd = feedData;
+      const cut = (v, n = 72) => truncate(String(v || ''), n);
+      switch (id) {
+        case 'threatBanner': {
+          const th = fd.threat;
+          return th && typeof th.score === 'number'
+            ? `${th.level || fd.threat_level || ''} · ${th.score}/100`
+            : (fd.threat_level || '');
+        }
+        case 'homeCard':
+          return document.getElementById('homeHeadline')?.textContent || '';
+        case 'historyCard': {
+          const info = trendInfo();
+          return info ? fill(t().sum_history, {
+            score: info.latest.score, delta: fmtDelta(info.delta), vs: info.vs,
+          }) : t().sum_history_empty;
+        }
+        case 'dailyBriefCard':
+          return cut(briefLines()[0] || '', 110);
+        case 'nearCard': {
+          const loc = nearState.locations[nearState.active];
+          if (!loc) return t().sum_near_none;
+          return fill(t().sum_near, {
+            name: loc.name, n: nearEvents(loc).length, r: nearState.radius,
+          });
+        }
+        case 'marketsCard': {
+          const find = (label) => (fd.markets || []).find((m) => m.label === label)?.value || '—';
+          return fill(t().sum_markets, {
+            gold: find('GOLD'), oil: find('OIL · BRENT'), btc: find('BITCOIN'),
+          });
+        }
+        case 'countriesCard': {
+          const count = (code) => (fd.briefs || []).find((b) => b.code === code)?.count ?? '—';
+          return fill(t().sum_countries, {
+            uk: count('UK'), us: count('US'), eu: count('EU'), ru: count('RU'),
+          });
+        }
+        case 'newsCard': {
+          const wire = sortedWire();
+          return wire.length ? fill(t().sum_news, {
+            n: wire.length, title: cut(wire[0].title),
+          }) : t().empty;
+        }
+        case 'alertsCard': {
+          const alerts = [...(fd.gov_alerts || [])].sort((a, b) =>
+            (itemDate(b) || 0) - (itemDate(a) || 0));
+          return alerts.length ? fill(t().sum_alerts, {
+            n: alerts.length, title: cut(alerts[0].title),
+          }) : t().sum_alerts_none;
+        }
+        case 'hazardsCard': {
+          const hz = [...(fd.hazards || [])].sort((a, b) =>
+            (b.magnitude || 0) - (a.magnitude || 0));
+          return hz.length ? fill(t().sum_hazards, { title: cut(hz[0].title, 90) })
+            : t().sum_hazards_none;
+        }
+        case 'firesCard': {
+          const clusters = fd.fires && Array.isArray(fd.fires.clusters) ? fd.fires.clusters : null;
+          if (!clusters) return t().fire_unavailable;
+          if (!clusters.length) return t().fire_empty;
+          const top = [...clusters].sort((a, b) => (b.frp_sum || 0) - (a.frp_sum || 0))[0];
+          const place = (top.place && top.place.trim()) || `${top.lat}, ${top.lon}`;
+          return fill(t().sum_fires, { place: cut(place, 60), frp: top.frp_sum ?? '—' });
+        }
+        case 'systemsCard': {
+          const systems = fd.systems || [];
+          const bad = systems.filter((s) =>
+            ['degraded', 'down'].includes(String(s.status || '').toLowerCase()));
+          return bad.length ? fill(t().sum_systems_bad, {
+            n: bad.length, names: cut(bad.map((s) => s.name).join(', '), 80),
+          }) : fill(t().sum_systems_ok, { n: systems.length });
+        }
+        case 'radiationCard': {
+          const fresh = (fd.radiation || []).filter((r) => {
+            const at = r.captured_at ? new Date(r.captured_at) : null;
+            return typeof r.value === 'number' && at && !isNaN(at) &&
+              Date.now() - at >= -3600000 && Date.now() - at <= 48 * 3600000;
+          }).map((r) => r.value);
+          return fresh.length ? fill(t().sum_radiation, {
+            min: Math.min(...fresh), max: Math.max(...fresh),
+          }) : t().rad_no_recent;
+        }
+        case 'spaceCard': {
+          const sw = fd.space_weather;
+          if (!sw || typeof sw.kp_current !== 'number') return t().sw_unavailable;
+          return fill(t().sum_space, {
+            kp: sw.kp_current, summary: swSummary(sw).split('. ')[0] + '.',
+          });
+        }
+        case 'airCard': {
+          const worst = aqWorstCity();
+          return worst ? t().aq_worst.replace('{city}', aqCityName(worst))
+            .replace('{aqi}', worst.us_aqi) : t().aq_unavailable;
+        }
+        case 'outbreaksCard': {
+          const items = outbreakItems();
+          if (!items.length) return t().ob_unavailable || t().empty;
+          return fill(t().sum_outbreaks, {
+            n: items.length,
+            date: String(items[0].published_at || '').slice(0, 10),
+            title: cut(items[0].title, 64),
+          });
+        }
+        case 'aircraftCard': {
+          const mil = (fd.military || []).filter((a) =>
+            (a.callsign && !/^[@_\-\s]+$/.test(a.callsign)) || a.type);
+          return fill(t().sum_aircraft, { n: mil.length });
+        }
+        case 'navalCard': {
+          const naval = [...(fd.naval || [])].sort((a, b) =>
+            (itemDate(b) || 0) - (itemDate(a) || 0));
+          return naval.length ? fill(t().sum_naval, {
+            n: naval.length, title: cut(naval[0].title),
+          }) : t().naval_empty;
+        }
+        case 'mapCard': return cut(t().map_note, 100);
+        case 'readinessCard': return cut(t().ready_note, 100);
+        case 'planCard': return cut(t().plan_note, 100);
+        case 'stockCard': return cut(t().stock_note, 100);
+        case 'guidesCard': return cut(t().guides_note, 100);
+        default: return '';
+      }
+    }
+    function renderPanelSummaries() {
+      panelCards().forEach((card) => {
+        const el = card.querySelector(':scope > .panel-summary, .panel-summary');
+        if (!el) return;
+        try { el.textContent = panelSummaryText(card.id) || ''; }
+        catch (_) { el.textContent = ''; }
       });
     }
 
@@ -1534,7 +1845,7 @@
         const level = threat.level_number || parseInt((threat.level || '').match(/[1-5]/)?.[0] || '0', 10);
         document.getElementById('threatText').textContent =
           `${threat.level || feedData.threat_level || '—'} · ${threat.score}/100`;
-        banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
+        banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open');
         setPlain('threatPlain', fill(t()['threat_plain_' + Math.min(5, Math.max(1, level || 1))],
           { score: threat.score }));
         setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
@@ -1605,7 +1916,7 @@
       details.hidden = true;
       const level = parseInt((feedData.threat_level || '').match(/[1-5]/)?.[0] || '0', 10);
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
-      banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '');
+      banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open');
       const drv = (feedData.doomsday || {}).drivers;
       setPlain('threatPlain', feedData.threat_level ? t().threat_plain_legacy : '');
       setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
@@ -2610,6 +2921,7 @@
         `<a href="./map.html">${esc(t().home_link_map)}</a>` +
         `<a href="./readiness.html">${esc(t().home_link_ready)}</a>` +
         `<a href="#nearCard">${esc(t().home_link_near)}</a>`;
+      renderPanelSummaries();
     }
 
     function renderFeed() {
@@ -2785,6 +3097,7 @@
           <span class="badge">${esc(n.zone || n.source || 'NAVAL')}</span>
         </div>`, t().naval_empty);
       sectionMeta('navalMeta', 'naval', 'gCaptain / MARAD / RSS keywords');
+      renderPanelSummaries();
     }
 
     async function loadFeed(isManual = false) {
@@ -2938,6 +3251,7 @@
       }
     });
 
+    setupPanels();
     applyLang();
     loadFeed();
     setInterval(renderFeed, 60000); // keep feed age / relative times honest
