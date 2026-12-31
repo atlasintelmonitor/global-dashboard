@@ -299,6 +299,7 @@
         <a class="active" href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
         <a href="./live.html" data-i18n="nav_live">CCTV</a>
+        <a href="./map.html" data-i18n="nav_map">MAP</a>
         <a href="./doomsday.html" data-i18n="nav_doomsday">DOOMSDAY</a>
         <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
         <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
@@ -517,6 +518,12 @@
       </div>
     </section>
 
+    <section class="card" aria-label="Atlas Map">
+      <h2 data-i18n="map_title">Atlas Map</h2>
+      <div class="card-note" data-i18n="map_note">Earthquakes, satellite heat spots, official alerts, aircraft, cameras and your areas on one free map. Other services charge for a map like this.</div>
+      <a href="./map.html" data-i18n="map_link">Open the map →</a>
+    </section>
+
     <section class="card" aria-label="Preparedness Guides">
       <h2 data-i18n="guides_title">Preparedness Guides</h2>
       <div class="card-note" data-i18n="guides_note">Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.</div>
@@ -541,7 +548,7 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ',
+        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ',
         refresh: 'ΑΝΑΝΕΩΣΗ', loading: 'ΦΟΡΤΩΣΗ...',
@@ -710,6 +717,9 @@
         nav_guides: 'ΟΔΗΓΟΙ', nav_rss: 'RSS',
         rss_link: 'Ειδοποιήσεις RSS',
         rss_note: 'Δωρεάν ειδοποιήσεις μέσω RSS, χωρίς λογαριασμό. Μόνο σημαντικές αλλαγές, όχι κάθε ενημέρωση.',
+        map_title: '🗺 Χάρτης Atlas',
+        map_note: 'Σεισμοί, θερμά σημεία από δορυφόρο, επίσημες ειδοποιήσεις, αεροσκάφη, κάμερες και οι περιοχές σου σε έναν δωρεάν χάρτη. Άλλες υπηρεσίες χρεώνουν για τέτοιο χάρτη.',
+        map_link: 'Άνοιξε τον χάρτη →',
         guides_title: 'Οδηγοί προετοιμασίας',
         guides_note: 'Απλές, πρακτικές οδηγίες για σεισμό, πυρκαγιά, πλημμύρα, καύσωνα, διακοπή ρεύματος και κιτ 72 ωρών, δωρεάν και χωρίς λογαριασμό. Άλλες εφαρμογές χρεώνουν για τέτοιες οδηγίες. Εδώ είναι ανοιχτές και μπορείς να τις εκτυπώσεις.',
         guides_link: 'Άνοιξε τους οδηγούς →',
@@ -821,7 +831,7 @@
         lang_switch: 'Switch to English'
       },
       en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV',
+        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         refresh: 'REFRESH', loading: 'LOADING...',
@@ -990,6 +1000,9 @@
         nav_guides: 'GUIDES', nav_rss: 'RSS',
         rss_link: 'RSS alerts',
         rss_note: 'Free alerts via RSS, no account. Only notable changes, not every update.',
+        map_title: '🗺 Atlas Map',
+        map_note: 'Earthquakes, satellite heat spots, official alerts, aircraft, cameras and your areas on one free map. Other services charge for a map like this.',
+        map_link: 'Open the map →',
         guides_title: 'Preparedness Guides',
         guides_note: 'Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.',
         guides_link: 'Open the guides →',

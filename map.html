@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>Atlas Intel Monitor · Map</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <style>
+    :root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#38bdf8;--warn:#f59e0b;--crit:#ef4444;--ok:#22c55e}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.5}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    header{position:sticky;top:0;z-index:1000;background:rgba(11,15,20,.95);border-bottom:1px solid var(--border)}
+    .topbar{max-width:1380px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .brand{font-weight:700;letter-spacing:.06em;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+    .brand-logo{width:28px;height:28px;border-radius:6px}
+    nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;padding-bottom:2px}
+    nav::-webkit-scrollbar{display:none}
+    nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+    nav a.active,nav a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
+    button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 11px;font-family:inherit;font-size:.8rem;cursor:pointer;min-height:40px}
+    main{max-width:1380px;margin:0 auto;padding:16px 14px 28px}
+    h1{font-size:1.35rem;margin:4px 0 6px}
+    .note{color:var(--muted);max-width:900px;margin:0 0 14px}
+    .layout{display:grid;grid-template-columns:300px 1fr;gap:14px;align-items:start}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px}
+    .card h2{font-size:.95rem;margin:0 0 10px;letter-spacing:.04em}
+    .layer{display:flex;align-items:center;gap:10px;padding:9px 8px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer;min-height:48px;background:var(--panel2)}
+    .layer input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+    .dot{width:13px;height:13px;border-radius:50%;flex:none;border:2px solid #fff3}
+    .layer .name{flex:1}
+    .count{color:var(--muted);font-size:.82rem;white-space:nowrap}
+    .meta{color:var(--muted);font-size:.82rem;margin-top:10px}
+    #map{height:72vh;min-height:480px;border:1px solid var(--border);border-radius:10px;background:#0d131c;z-index:0}
+    .leaflet-popup-content{font-family:inherit;font-size:.86rem;line-height:1.45}
+    .leaflet-popup-content b{font-size:.95rem}
+    .leaflet-container{background:#0d131c}
+    .legend{margin-top:12px;color:var(--muted);font-size:.84rem}
+    .legend div{margin:5px 0}
+    footer{max-width:1380px;margin:0 auto;padding:0 14px 28px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}#map{height:62vh;min-height:420px}.layers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.layer{margin:0}}
+    @media(max-width:520px){.layers{grid-template-columns:1fr}#map{min-height:380px}}
+  </style>
+</head>
+<body>
+<header><div class="topbar">
+  <a class="brand" href="./index.html"><img class="brand-logo" src="./logo.svg" alt="" aria-hidden="true" width="28" height="28" />ATLAS INTEL MONITOR</a>
+  <nav aria-label="Main navigation">
+    <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
+    <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
+    <a href="./live.html" data-i18n="nav_live">CCTV</a>
+    <a class="active" href="./map.html" data-i18n="nav_map">MAP</a>
+    <a href="./doomsday.html">DOOMSDAY</a>
+    <a href="./comms.html" data-i18n="nav_comms">COMMS</a>
+    <a href="./gear.html" data-i18n="nav_gear">GEAR</a>
+    <a href="./travel.html" data-i18n="nav_travel">TRAVEL</a>
+    <a href="./area.html" data-i18n="nav_area">MY AREA</a>
+    <a href="./guides.html" data-i18n="nav_guides">GUIDES</a>
+    <a href="./rss.xml">RSS</a>
+  </nav>
+  <button id="langBtn" type="button">EN / ΕΛ</button>
+</div></header>
+
+<main>
+  <h1 id="pageTitle">🗺 Χάρτης Atlas</h1>
+  <p class="note" id="pageNote"></p>
+  <div class="layout">
+    <section class="card" aria-label="Map layers">
+      <h2 id="layersTitle"></h2>
+      <div class="layers" id="layerList"></div>
+      <div class="meta" id="updated"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <div id="map" role="application" aria-label="Atlas map"></div>
+  </div>
+  <p class="note" id="privacy" style="margin-top:14px"></p>
+</main>
+
+<footer>
+  <span id="sources"></span>
+  <span><span id="oss"></span>
+    <a href="https://github.com/atlasintelmonitor/global-dashboard" target="_blank" rel="noopener" id="ossCode"></a> ·
+    <a href="https://github.com/atlasintelmonitor/global-dashboard/blob/main/LICENSE" target="_blank" rel="noopener" id="ossLicense"></a>
+  </span>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const I18N = {
+  el: {
+    nav_dash:'ΠΙΝΑΚΑΣ',nav_countries:'ΧΩΡΕΣ',nav_live:'ΚΑΜΕΡΕΣ',nav_map:'ΧΑΡΤΗΣ',
+    nav_comms:'ΕΠΙΚΟΙΝΩΝΙΕΣ',nav_gear:'ΕΞΟΠΛΙΣΜΟΣ',nav_travel:'ΤΑΞΙΔΙΑ',
+    nav_area:'Η ΠΕΡΙΟΧΗ ΜΟΥ',nav_guides:'ΟΔΗΓΟΙ',
+    title:'🗺 Χάρτης Atlas',
+    note:'Όλα τα βασικά στοιχεία του Atlas σε έναν χάρτη, δωρεάν και χωρίς λογαριασμό. Άνοιξε ή κλείσε ό,τι θέλεις να βλέπεις και πάτα ένα σημείο για απλή εξήγηση.',
+    layers:'Τι να δείχνει ο χάρτης',
+    quakes:'Σεισμοί',fires:'Θερμά σημεία από δορυφόρο',alerts:'Επίσημες ειδοποιήσεις',
+    aircraft:'Στρατιωτικά αεροσκάφη',radiation:'Ακτινοβολία',air:'Ποιότητα αέρα',
+    cams:'Κάμερες',near:'Οι περιοχές μου',
+    updated:'Τελευταία στοιχεία: ',loading:'Φορτώνω τα τελευταία στοιχεία…',
+    load_err:'Δεν μπόρεσα να φορτώσω τα τελευταία στοιχεία. Οι κάμερες και οι περιοχές σου φαίνονται κανονικά.',
+    none:'κανένα τώρα',points:'σημεία',
+    legend:'<div>Μεγαλύτερος κύκλος σεισμού σημαίνει μεγαλύτερος σεισμός.</div><div>Στις πυρκαγιές, ο δορυφόρος βλέπει θερμότητα. Μπορεί να είναι καύση χωραφιού, όχι μόνο δασική πυρκαγιά.</div><div>Οι κάμερες δείχνουν περίπου την πόλη, όχι το ακριβές σημείο της κάμερας.</div>',
+    privacy:'Οι περιοχές που έχεις αποθηκεύσει μένουν μόνο σε αυτή τη συσκευή. Για να φορτώσει ο χάρτης, ο browser ζητάει εικόνες χάρτη από την CARTO και το OpenStreetMap, οπότε αυτοί βλέπουν ποια κομμάτια χάρτη κοιτάς, όπως σε κάθε χάρτη στο διαδίκτυο.',
+    sources:'Πηγές: USGS, NASA FIRMS, GDACS, adsb.fi ή adsb.lol, Safecast, BfS, ASNR, Open-Meteo, OpenStreetMap.',
+    oss:'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
+    oss_code:'Δες τον κώδικα',oss_license:'Άδεια',
+    mag:'Μέγεθος',depth:'Βάθος',km:'χλμ.',when:'Πότε',source:'Πηγή',more:'Περισσότερα',
+    fire_plain:'Ο δορυφόρος είδε εδώ πολλά θερμά σημεία τις τελευταίες 24 ώρες. Δεν σημαίνει απαραίτητα μία μεγάλη δασική πυρκαγιά.',
+    hotspots:'Θερμά σημεία',heat:'Συνολική θερμότητα',latest:'Τελευταία εικόνα δορυφόρου',
+    alert_plain:'Επίσημη ειδοποίηση για φυσικό κίνδυνο σε αυτή την περιοχή.',
+    plane_plain:'Αεροσκάφος που φαίνεται τώρα στα δημόσια δεδομένα. Η θέση αλλάζει γρήγορα.',
+    callsign:'Όνομα πτήσης',type:'Τύπος',alt:'Ύψος',speed:'Ταχύτητα',ground:'στο έδαφος',
+    rad_plain:'Συνηθισμένο υπόβαθρο είναι περίπου 50 έως 150 nSv/h. Αυτό δεν λέει αν μια περιοχή είναι ασφαλής.',
+    samples:'μετρήσεις ή σταθμοί',
+    air_plain:'Τιμές από μοντέλο για την περιοχή, όχι μέτρηση σε έναν δρόμο. Κάτω από 50 είναι καλός αέρας, 51 έως 100 μέτριος.',
+    cam_plain:'Ζωντανή κάμερα περίπου σε αυτή την πόλη.',watch:'Δες την κάμερα',
+    near_plain:'Περιοχή που αποθήκευσες στο «Κοντά μου». Ο κύκλος δείχνει την ακτίνα που διάλεξες.',
+    radius:'Ακτίνα',no_near:'Δεν έχεις αποθηκεύσει περιοχή ακόμα. Μπορείς να βάλεις μία στην αρχική σελίδα, στο «Κοντά μου».',
+    no_aircraft:'Τα αεροσκάφη θα φανούν εδώ μετά την επόμενη ενημέρωση των στοιχείων, όταν θα έχουν και θέση στον χάρτη.'
+  },
+  en: {
+    nav_dash:'DASHBOARD',nav_countries:'COUNTRIES',nav_live:'CCTV',nav_map:'MAP',
+    nav_comms:'COMMS',nav_gear:'GEAR',nav_travel:'TRAVEL',
+    nav_area:'MY AREA',nav_guides:'GUIDES',
+    title:'🗺 Atlas Map',
+    note:'The main Atlas information on one map, free and with no account. Turn layers on or off and tap a point for a plain explanation.',
+    layers:'What the map shows',
+    quakes:'Earthquakes',fires:'Satellite heat spots',alerts:'Official alerts',
+    aircraft:'Military aircraft',radiation:'Radiation',air:'Air quality',
+    cams:'Cameras',near:'My areas',
+    updated:'Latest data: ',loading:'Loading the latest data…',
+    load_err:'The latest data could not load. Cameras and your areas still show.',
+    none:'none now',points:'points',
+    legend:'<div>A bigger earthquake circle means a bigger quake.</div><div>For fires, the satellite sees heat. It can be field burning, not only a wildfire.</div><div>Cameras show roughly the city, not the exact camera spot.</div>',
+    privacy:'Areas you saved stay only on this device. To load the map, your browser asks CARTO and OpenStreetMap for map images, so they can see which parts of the map you look at, as with any online map.',
+    sources:'Sources: USGS, NASA FIRMS, GDACS, adsb.fi or adsb.lol, Safecast, BfS, ASNR, Open-Meteo, OpenStreetMap.',
+    oss:'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
+    oss_code:'Source code',oss_license:'License',
+    mag:'Magnitude',depth:'Depth',km:'km',when:'When',source:'Source',more:'More',
+    fire_plain:'The satellite saw many heat spots here in the last 24 hours. It does not always mean one big wildfire.',
+    hotspots:'Heat spots',heat:'Total heat',latest:'Latest satellite image',
+    alert_plain:'Official alert for a natural hazard in this area.',
+    plane_plain:'Aircraft visible now in public data. Its position changes fast.',
+    callsign:'Flight name',type:'Type',alt:'Altitude',speed:'Speed',ground:'on the ground',
+    rad_plain:'A usual background is about 50 to 150 nSv/h. This does not say whether an area is safe.',
+    samples:'readings or stations',
+    air_plain:'Model values for the area, not a measurement on one street. Below 50 is good air, 51 to 100 is moderate.',
+    cam_plain:'Live camera roughly in this city.',watch:'Watch the camera',
+    near_plain:'An area you saved in Near Me. The circle shows the radius you chose.',
+    radius:'Radius',no_near:'You have not saved an area yet. You can add one on the home page, in Near Me.',
+    no_aircraft:'Aircraft will show here after the next data update, when they also carry a map position.'
+  }
+};
+
+let lang = localStorage.getItem('mw_lang') === 'en' ? 'en' : 'el';
+const t = () => I18N[lang];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = (u) => {
+  try { const x = new URL(String(u)); return ['http:','https:'].includes(x.protocol) ? x.href : ''; }
+  catch (_) { return ''; }
+};
+const valid = (lat, lon) => Number.isFinite(+lat) && Number.isFinite(+lon) &&
+  +lat >= -90 && +lat <= 90 && +lon >= -180 && +lon <= 180;
+const fmtTime = (iso) => {
+  const d = new Date(iso);
+  return isNaN(d) ? '' : d.toISOString().slice(0,16).replace('T',' ') + ' UTC';
+};
+const link = (url, label) => {
+  const u = safeUrl(url);
+  return u ? `<br><a href="${esc(u)}" target="_blank" rel="noopener">${esc(label)} →</a>` : '';
+};
+
+// Approximate city positions for the 27 CCTV cameras. The global
+// camera has no single place, so it is not plotted.
+const CAMS = [
+  ['London, Abbey Road',51.532,-0.178,'https://www.youtube.com/watch?v=zMCea32gpmg'],
+  ['Athens, Hellenic Parliament',37.975,23.735,'https://www.skylinewebcams.com/en/webcam/ellada/atiki/athina/hellenic-parliament.html'],
+  ['Thessaloniki, Aristotelous Square',40.633,22.941,'https://www.skylinewebcams.com/en/webcam/ellada/makedonia/thessaloniki/plateia-aristotelous.html'],
+  ['Paris, Eiffel Tower',48.858,2.294,'https://www.youtube.com/watch?v=QI-PPEW2Bgc'],
+  ['Paris, Sacré-Cœur',48.886,2.343,'https://www.youtube.com/watch?v=bnp-e484Ksc'],
+  ['Dublin, Temple Bar',53.345,-6.264,'https://www.youtube.com/watch?v=3nyPER2kzqk'],
+  ['Munich, Marienplatz',48.137,11.575,'https://www.youtube.com/watch?v=VAS9A0LRGHA'],
+  ['Vatican City',41.902,12.454,'https://www.youtube.com/watch?v=EEM7a3mHMR4'],
+  ['Venice',45.440,12.316,'https://www.youtube.com/watch?v=a1mcaV3Sf9U'],
+  ['Saint Petersburg',59.934,30.335,'https://www.youtube.com/watch?v=VhGdKCs5KIA'],
+  ['Moscow, Novokosino',55.740,37.860,'https://www.youtube.com/watch?v=mFOFyCzV8wM'],
+  ['Saint Petersburg, Nevsky Avenue',59.935,30.330,'https://www.youtube.com/watch?v=w_Dg2vC0tUE'],
+  ['Washington DC, White House',38.898,-77.036,'https://www.youtube.com/watch?v=5p_KGD4fJZs'],
+  ['New York, Times Square',40.758,-73.985,'https://www.youtube.com/watch?v=ZxCeWQ3Lcig'],
+  ['New York, Times Square Crossroads',40.757,-73.986,'https://www.youtube.com/watch?v=KHy_n-EMWY8'],
+  ['Los Angeles, Hollywood',34.101,-118.326,'https://www.youtube.com/watch?v=YHWJd_DNgKY'],
+  ['Los Angeles, Venice Beach',33.985,-118.473,'https://www.youtube.com/watch?v=EO_1LWqsCNE'],
+  ['Mexico City, Zócalo',19.432,-99.133,'https://www.youtube.com/watch?v=_3HCFccLKCw'],
+  ['Taipei 101',25.033,121.565,'https://www.youtube.com/watch?v=z_fY1pj1VBw'],
+  ['Seoul Station',37.554,126.970,'https://www.youtube.com/watch?v=C3hW1VrwmNc'],
+  ['Seoul, Han River',37.530,126.970,'https://www.youtube.com/watch?v=vk5BHoDxXf0'],
+  ['Tokyo, Kabukicho',35.693,139.703,'https://www.youtube.com/watch?v=gFRtAAmiFbE'],
+  ['Tokyo Bay',35.650,139.770,'https://www.youtube.com/watch?v=_k-5U7IeK8g'],
+  ['Jerusalem, Western Wall',31.776,35.234,'https://www.youtube.com/watch?v=LAo1ww3zkkQ'],
+  ['Jerusalem, Western Wall Park',31.775,35.235,'https://www.youtube.com/watch?v=zp6LNSoq000'],
+  ['Jerusalem, Kotel',31.777,35.233,'https://www.youtube.com/watch?v=AKGqd20ik_A']
+];
+const RAD_CITY_COORDS = {
+  athens:[37.984,23.727], london:[51.507,-0.128],
+  berlin:[52.520,13.405], paris:[48.857,2.352]
+};
+
+const LAYERS = [
+  {id:'quakes', color:'#f59e0b', on:true},
+  {id:'fires', color:'#ef4444', on:true},
+  {id:'alerts', color:'#f97316', on:true},
+  {id:'aircraft', color:'#38bdf8', on:false},
+  {id:'radiation', color:'#a78bfa', on:false},
+  {id:'air', color:'#22c55e', on:false},
+  {id:'cams', color:'#e6edf3', on:false},
+  {id:'near', color:'#38bdf8', on:true}
+];
+const checked = Object.fromEntries(LAYERS.map((l) => [l.id, l.on]));
+let feed = null;
+let feedError = false;
+
+const map = L.map('map', {worldCopyJump:true}).setView([28, 12], 2);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+const groups = Object.fromEntries(LAYERS.map((l) => [l.id, L.layerGroup()]));
+
+function circle(lat, lon, color, radius, popup) {
+  return L.circleMarker([lat, lon], {
+    radius, color:'#0b0f14', weight:1.5, fillColor:color, fillOpacity:.88
+  }).bindPopup(popup);
+}
+
+function buildLayers() {
+  const counts = {};
+  for (const g of Object.values(groups)) g.clearLayers();
+  const f = feed || {};
+
+  const quakes = (f.hazards || []).filter((h) => valid(h.lat, h.lon));
+  counts.quakes = quakes.length;
+  for (const h of quakes) {
+    const mag = Number(h.magnitude) || 0;
+    groups.quakes.addLayer(circle(+h.lat, +h.lon, '#f59e0b',
+      Math.max(6, Math.min(20, mag * 2.6)),
+      `<b>${esc(h.title)}</b><br>${t().mag}: ${esc(mag || '')}` +
+      (h.depth_km != null ? `<br>${t().depth}: ${esc(h.depth_km)} ${t().km}` : '') +
+      `<br>${t().when}: ${esc(fmtTime(h.published_at))}<br>${t().source}: USGS` +
+      link(h.url, t().more)));
+  }
+
+  const clusters = ((f.fires || {}).clusters || []).filter((c) => valid(c.lat, c.lon));
+  counts.fires = clusters.length;
+  for (const c of clusters) {
+    groups.fires.addLayer(circle(+c.lat, +c.lon, '#ef4444',
+      Math.max(7, Math.min(20, Math.sqrt(Number(c.frp_sum) || 0) / 4)),
+      `<b>♨ ${esc(c.place || (c.lat + ', ' + c.lon))}</b><br>${esc(t().fire_plain)}` +
+      `<br>${t().hotspots}: ${esc(c.detections)}<br>${t().heat}: ${esc(Math.round(c.frp_sum || 0))} MW` +
+      `<br>${t().latest}: ${esc(fmtTime(c.latest_at))}<br>${t().source}: NASA FIRMS` +
+      link(c.map_url, 'OpenStreetMap')));
+  }
+
+  const alerts = (f.gov_alerts || []).filter((a) => valid(a.lat, a.lon));
+  counts.alerts = alerts.length;
+  for (const a of alerts) {
+    groups.alerts.addLayer(circle(+a.lat, +a.lon, '#f97316', 9,
+      `<b>⚠ ${esc(a.title)}</b><br>${esc(t().alert_plain)}` +
+      `<br>${t().when}: ${esc(fmtTime(a.published_at))}<br>${t().source}: ${esc(a.source || 'GDACS')}` +
+      link(a.url, t().more)));
+  }
+
+  const planes = (((f.doomsday || {}).aircraft) || f.military || [])
+    .filter((a) => valid(a.lat, a.lon));
+  counts.aircraft = planes.length;
+  for (const a of planes) {
+    groups.aircraft.addLayer(circle(+a.lat, +a.lon, '#38bdf8', 6,
+      `<b>✈ ${esc(a.callsign || a.type || a.hex || '')}</b><br>${esc(t().plane_plain)}` +
+      (a.type ? `<br>${t().type}: ${esc(a.type)}` : '') +
+      `<br>${t().alt}: ${a.on_ground ? esc(t().ground) : esc(a.alt > 0 ? 'FL' + a.alt : '')}` +
+      (a.speed != null ? `<br>${t().speed}: ${esc(a.speed)} kt` : '') +
+      `<br>${t().source}: ${esc(((f.doomsday || {}).drivers || {}).source || 'adsb.fi')}`));
+  }
+
+  const rad = (f.radiation || []).filter((r) => {
+    const c = RAD_CITY_COORDS[r.city];
+    return c && r.value != null;
+  });
+  counts.radiation = rad.length;
+  for (const r of rad) {
+    const [lat, lon] = RAD_CITY_COORDS[r.city];
+    groups.radiation.addLayer(circle(lat, lon, '#a78bfa', 9,
+      `<b>☢ ${esc(r.station)}</b>: ${esc(r.value)} ${esc(r.unit || 'nSv/h')}` +
+      `<br>${esc(t().rad_plain)}<br>${t().when}: ${esc(fmtTime(r.captured_at))}` +
+      `<br>${t().source}: ${esc(r.source)}` +
+      (r.sample_count ? ` · ${esc(r.sample_count)} ${esc(t().samples)}` : '')));
+  }
+
+  const airCities = ((f.air_quality || {}).cities || []).filter((c) => valid(c.lat, c.lon));
+  counts.air = airCities.length;
+  for (const c of airCities) {
+    const aqi = Number(c.us_aqi);
+    const color = !Number.isFinite(aqi) ? '#94a3b8' : aqi <= 50 ? '#22c55e' : aqi <= 100 ? '#f59e0b' : '#ef4444';
+    groups.air.addLayer(circle(+c.lat, +c.lon, color, 10,
+      `<b>≋ ${esc(c.name)}</b>: US AQI ${esc(c.us_aqi ?? '')} · EU AQI ${esc(c.eu_aqi ?? '')}` +
+      `<br>PM2.5 ${esc(c.pm2_5 ?? '')} · PM10 ${esc(c.pm10 ?? '')} µg/m³` +
+      `<br>${esc(t().air_plain)}<br>${t().when}: ${esc(fmtTime(c.time))}` +
+      `<br>${t().source}: Open-Meteo`));
+  }
+
+  counts.cams = CAMS.length;
+  for (const [name, lat, lon, url] of CAMS) {
+    groups.cams.addLayer(circle(lat, lon, '#e6edf3', 6,
+      `<b>◉ ${esc(name)}</b><br>${esc(t().cam_plain)}` + link(url, t().watch)));
+  }
+
+  let near = {locations:[], radius:500};
+  try {
+    const raw = JSON.parse(localStorage.getItem('atlas_near_locations') || 'null');
+    if (raw && Array.isArray(raw.locations)) near = raw;
+  } catch (_) {}
+  const locs = (near.locations || []).filter((l) => valid(l.lat, l.lon)).slice(0,5);
+  counts.near = locs.length;
+  for (const l of locs) {
+    groups.near.addLayer(L.circle([+l.lat, +l.lon], {
+      radius: (Number(near.radius) || 500) * 1000,
+      color:'#38bdf8', weight:1.5, fillColor:'#38bdf8', fillOpacity:.07
+    }));
+    groups.near.addLayer(circle(+l.lat, +l.lon, '#38bdf8', 8,
+      `<b>⌖ ${esc(l.name)}</b><br>${esc(t().near_plain)}` +
+      `<br>${t().radius}: ${esc(near.radius || 500)} ${t().km}`));
+  }
+  return counts;
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.title = 'Atlas Intel Monitor · ' + (lang === 'el' ? 'Χάρτης' : 'Map');
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const k = el.getAttribute('data-i18n');
+    if (t()[k]) el.textContent = t()[k];
+  });
+  document.getElementById('pageTitle').textContent = t().title;
+  document.getElementById('pageNote').textContent = t().note;
+  document.getElementById('layersTitle').textContent = t().layers;
+  document.getElementById('legend').innerHTML = t().legend;
+  document.getElementById('privacy').textContent = t().privacy;
+  document.getElementById('sources').textContent = t().sources;
+  document.getElementById('oss').textContent = t().oss;
+  document.getElementById('ossCode').textContent = t().oss_code;
+  document.getElementById('ossLicense').textContent = t().oss_license;
+
+  const counts = buildLayers();
+  const list = document.getElementById('layerList');
+  list.innerHTML = '';
+  for (const layer of LAYERS) {
+    const label = document.createElement('label');
+    label.className = 'layer';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = checked[layer.id];
+    input.addEventListener('change', () => {
+      checked[layer.id] = input.checked;
+      if (input.checked) groups[layer.id].addTo(map);
+      else map.removeLayer(groups[layer.id]);
+    });
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = layer.color;
+    const name = document.createElement('span');
+    name.className = 'name';
+    name.textContent = t()[layer.id];
+    const count = document.createElement('span');
+    count.className = 'count';
+    count.textContent = counts[layer.id] ? counts[layer.id] + ' ' + t().points : t().none;
+    label.append(input, dot, name, count);
+    list.appendChild(label);
+    if (checked[layer.id]) groups[layer.id].addTo(map);
+    else map.removeLayer(groups[layer.id]);
+  }
+  const upd = document.getElementById('updated');
+  if (feedError) upd.textContent = t().load_err;
+  else if (!feed) upd.textContent = t().loading;
+  else {
+    let extra = '';
+    if (!counts.aircraft) extra = ' ' + t().no_aircraft;
+    if (!counts.near) extra += ' ' + t().no_near;
+    upd.textContent = t().updated + fmtTime(feed.generated_at || feed.updated_at) + extra;
+  }
+}
+
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'el' ? 'en' : 'el';
+  localStorage.setItem('mw_lang', lang);
+  render();
+});
+
+render();
+fetch('./feed.json', {cache:'no-store'})
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((data) => { feed = data; render(); })
+  .catch(() => { feedError = true; render(); });
+</script>
+</body>
+</html>

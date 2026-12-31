@@ -1662,6 +1662,15 @@ def load_aircraft_and_doomsday():
             "on_ground": on_ground,
             "speed": round(speed) if isinstance(speed, (int, float)) else None,
         }
+        # Position for the map page, when the public feed carries it.
+        lat, lon = ac.get("lat"), ac.get("lon")
+        if (isinstance(lat, (int, float)) and isinstance(lon, (int, float))
+                and -90 <= lat <= 90 and -180 <= lon <= 180):
+            entry["lat"] = round(lat, 4)
+            entry["lon"] = round(lon, 4)
+        track = ac.get("track")
+        if isinstance(track, (int, float)):
+            entry["track"] = round(track)
         aircraft.append(entry)
 
     military = sorted(
