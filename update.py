@@ -60,7 +60,22 @@ COUNTRY_RULES = [
 ]
 
 NAVAL_KEYWORDS = re.compile(
-    r"\b(maritime|naval|navy|vessel|ship|tanker|cargo|piracy|strait|hormuz|red sea|bab el-mandeb|suez|malacca|bosphorus|aegean|coast guard|subsea|cable)\b",
+    r"\b(maritime|naval|navy|vessels?|ships?|tankers?|cargo|piracy|pirates?|hijack\w*|strait|hormuz|red sea|bab el-mandeb|suez|malacca|bosphorus|aegean|coast guard|subsea|cables?|shipping|merchant|carrier)\b",
+    re.I,
+)
+
+# Maritime specialist feed used only for Naval Watch, not the general wire
+# or threat score. MARAD's own RSS returns 403 to automated requests, and
+# general news headlines rarely carry naval keywords, which left the panel
+# permanently empty. gCaptain covers shipping security incidents directly.
+NAVAL_FEEDS = [
+    ("gCaptain", "https://gcaptain.com/feed/"),
+]
+
+# Specialist feed items must also look security related, so ordinary
+# shipping business news stays out of Naval Watch.
+NAVAL_SECURITY = re.compile(
+    r"\b(attack\w*|threat\w*|security|piracy|pirates?|hijack\w*|warning|navy|naval|hormuz|red sea|bab el-mandeb|suez|malacca|strait|ablaze|seized|boarding|missile|drone|houthi|sanctions?)\b",
     re.I,
 )
 
@@ -316,9 +331,36 @@ def load_wire_and_countries():
                     "date_only": date_only,
                 })
 
+    # Specialist maritime feed, Naval Watch only.
+    for source, url in NAVAL_FEEDS:
+        try:
+            items = parse_rss_items(fetch_text(url), limit=20)
+        except Exception:
+            continue
+        for title, link, pub_time, published_at, date_only, _geo in items:
+            title_key = title.strip().lower()
+            if title_key in seen_titles or not (NAVAL_KEYWORDS.search(title) and NAVAL_SECURITY.search(title)):
+                continue
+            seen_titles.add(title_key)
+            country, region = detect_country(title, source=source)
+            naval.append({
+                "title": title,
+                "url": link,
+                "zone": country if country != "World" else region,
+                "source": source,
+                "time": pub_time,
+                "published_at": published_at,
+                "date_only": date_only,
+            })
+
+    # Keep Naval Watch to the last 7 days so old items do not look current.
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    naval = [n for n in naval if not n.get("published_at") or n["published_at"] >= cutoff]
+
     # Newest first; undated items go last rather than looking current.
     wire.sort(key=lambda x: x.get("published_at") or "", reverse=True)
     naval.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    naval = naval[:15]
 
     countries = [
         {

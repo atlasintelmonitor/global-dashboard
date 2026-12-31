@@ -856,7 +856,7 @@
         mil_ex_fl: "FL σημαίνει Flight Level. FL350 είναι περίπου 35.000 πόδια ύψος. Callsign είναι το αναγνωριστικό της πτήσης και type το μοντέλο του αεροσκάφους.",
         naval_plain: "Με απλά λόγια: υπάρχουν {n} ναυτικές ειδοποιήσεις ή σχετικές ειδήσεις στα τελευταία στοιχεία. Δεν είναι χάρτης πλοίων.",
         naval_plain_none: "Με απλά λόγια: δεν υπάρχουν ναυτικές ειδοποιήσεις στις τελευταίες ειδήσεις.",
-        naval_ex_source: "Οι ειδοποιήσεις έρχονται από τη MARAD, την υπηρεσία ναυτιλίας των ΗΠΑ, και από τίτλους ειδήσεων με λέξεις για τη θάλασσα και τα πλοία.",
+        naval_ex_source: "Οι ειδοποιήσεις έρχονται από το gCaptain, που καλύπτει τη ναυτιλία, από τη MARAD, την υπηρεσία ναυτιλίας των ΗΠΑ, όταν απαντά, και από τίτλους ειδήσεων με λέξεις για τη θάλασσα και τα πλοία. Κρατάμε μόνο τις τελευταίες 7 μέρες.",
         naval_ex_keyword: "Επειδή μέρος της λίστας φτιάχνεται ψάχνοντας λέξεις στους τίτλους, μπορεί να μπει άσχετος τίτλος ή να λείψει σχετικός. Άνοιξε την πηγή πριν βγάλεις συμπέρασμα.",
         naval_ex_notships: "Αυτό το πλαίσιο στη σελίδα δεν δείχνει πλοία ζωντανά ούτε στόλους. Δείχνει ανακοινώσεις και ειδήσεις που μπορεί να αφορούν ναυτιλία ή ασφάλεια στη θάλασσα.",
         brief_plain_one: "Με απλά λόγια: βρέθηκε 1 άρθρο για αυτές τις περιοχές στα τελευταία στοιχεία. Περισσότερα άρθρα σημαίνουν περισσότερη κάλυψη από τα μέσα, όχι απαραίτητα μεγαλύτερο κίνδυνο.",
@@ -1162,7 +1162,7 @@
         mil_ex_fl: "FL means Flight Level. FL350 is about 35,000 feet altitude. Callsign is the flight identifier and type is the aircraft model.",
         naval_plain: "In plain words: there are {n} naval alerts or related news items in the snapshot. This is not a ship map.",
         naval_plain_none: "In plain words: there are no naval alerts in this news snapshot.",
-        naval_ex_source: "Entries come from MARAD, the US maritime administration, and from news headlines with naval keywords.",
+        naval_ex_source: "Entries come from gCaptain, which covers shipping, from MARAD, the US maritime administration, when it responds, and from news headlines with naval keywords. Only the last 7 days are kept.",
         naval_ex_keyword: "Because part of the list is keyword based, an unrelated headline can appear or a relevant one can be missed. Open the source before drawing conclusions.",
         naval_ex_notships: "This panel does not track live ships and does not show fleets. It shows notices and news that may concern shipping or safety at sea.",
         brief_plain_one: "In plain words: 1 article was found across these regions in the current snapshot. More articles mean more coverage, not necessarily more danger.",
@@ -2695,7 +2695,7 @@
           <div class="meta">${esc(n.source || '')}${fmtDate(n) ? ' · ' + esc(fmtDate(n)) : ''}</div></span>
           <span class="badge">${esc(n.zone || n.source || 'NAVAL')}</span>
         </div>`, t().naval_empty);
-      sectionMeta('navalMeta', 'naval', 'MARAD / RSS keywords');
+      sectionMeta('navalMeta', 'naval', 'gCaptain / MARAD / RSS keywords');
     }
 
     async function loadFeed(isManual = false) {
