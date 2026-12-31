@@ -39,6 +39,7 @@
     .leaflet-popup-content{font-family:inherit;font-size:.86rem;line-height:1.45}
     .leaflet-popup-content b{font-size:.95rem}
     .leaflet-container{background:#0d131c}
+    .leaflet-tile-pane{filter:invert(90%) hue-rotate(180deg) brightness(95%) contrast(90%)}
     .legend{margin-top:12px;color:var(--muted);font-size:.84rem}
     .legend div{margin:5px 0}
     footer{max-width:1380px;margin:0 auto;padding:0 14px 28px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
@@ -106,7 +107,7 @@ const I18N = {
     load_err:'Δεν μπόρεσα να φορτώσω τα τελευταία στοιχεία. Οι κάμερες και οι περιοχές σου φαίνονται κανονικά.',
     none:'κανένα τώρα',points:'σημεία',
     legend:'<div>Μεγαλύτερος κύκλος σεισμού σημαίνει μεγαλύτερος σεισμός.</div><div>Στις πυρκαγιές, ο δορυφόρος βλέπει θερμότητα. Μπορεί να είναι καύση χωραφιού, όχι μόνο δασική πυρκαγιά.</div><div>Οι κάμερες δείχνουν περίπου την πόλη, όχι το ακριβές σημείο της κάμερας.</div>',
-    privacy:'Οι περιοχές που έχεις αποθηκεύσει μένουν μόνο σε αυτή τη συσκευή. Για να φορτώσει ο χάρτης, ο browser ζητάει εικόνες χάρτη από την CARTO και το OpenStreetMap, οπότε αυτοί βλέπουν ποια κομμάτια χάρτη κοιτάς, όπως σε κάθε χάρτη στο διαδίκτυο.',
+    privacy:'Οι περιοχές που έχεις αποθηκεύσει μένουν μόνο σε αυτή τη συσκευή. Για να φορτώσει ο χάρτης, ο browser ζητάει εικόνες χάρτη από το OpenStreetMap, οπότε αυτό βλέπει ποια κομμάτια χάρτη κοιτάς, όπως σε κάθε χάρτη στο διαδίκτυο.',
     sources:'Πηγές: USGS, NASA FIRMS, GDACS, adsb.fi ή adsb.lol, Safecast, BfS, ASNR, Open-Meteo, OpenStreetMap.',
     oss:'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
     oss_code:'Δες τον κώδικα',oss_license:'Άδεια',
@@ -138,7 +139,7 @@ const I18N = {
     load_err:'The latest data could not load. Cameras and your areas still show.',
     none:'none now',points:'points',
     legend:'<div>A bigger earthquake circle means a bigger quake.</div><div>For fires, the satellite sees heat. It can be field burning, not only a wildfire.</div><div>Cameras show roughly the city, not the exact camera spot.</div>',
-    privacy:'Areas you saved stay only on this device. To load the map, your browser asks CARTO and OpenStreetMap for map images, so they can see which parts of the map you look at, as with any online map.',
+    privacy:'Areas you saved stay only on this device. To load the map, your browser asks OpenStreetMap for map images, so it can see which parts of the map you look at, as with any online map.',
     sources:'Sources: USGS, NASA FIRMS, GDACS, adsb.fi or adsb.lol, Safecast, BfS, ASNR, Open-Meteo, OpenStreetMap.',
     oss:'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
     oss_code:'Source code',oss_license:'License',
@@ -227,9 +228,9 @@ let feed = null;
 let feedError = false;
 
 const map = L.map('map', {worldCopyJump:true}).setView([28, 12], 2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 const groups = Object.fromEntries(LAYERS.map((l) => [l.id, L.layerGroup()]));
 
