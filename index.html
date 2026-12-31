@@ -279,6 +279,11 @@
     .near-dist { font-weight: 700; white-space: nowrap; }
     .aq-near { border: 1px solid var(--accent); border-radius: 8px;
       padding: 2px 10px; margin-bottom: 8px; }
+    .home-headline { font-size: 1rem; font-weight: 700; margin: 2px 0 10px; overflow-wrap: anywhere; }
+    .home-tile { background: var(--panel-2); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px; min-width: 0; overflow-wrap: anywhere; }
+    .home-tile .kpi-val { font-size: 1rem; }
+    .home-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 10px; font-size: 0.84rem; }
     .history-chart { width: 100%; height: auto; display: block; }
     .history-stats { font-size: 0.84rem; margin-top: 6px; overflow-wrap: anywhere; }
 
@@ -333,6 +338,14 @@
         <a href="./feed.json">feed.json</a>
         <div id="updatedMeta"></div>
       </div>
+    </section>
+
+    <section class="card" id="homeCard">
+      <h2 data-i18n="home_title">In your area today</h2>
+      <div class="card-note" data-i18n="home_note">Your area, the air, your home and your next small step, together in one calm card. It uses only what you saved on this device, with no account.</div>
+      <div id="homeHeadline" class="home-headline"></div>
+      <div id="homeGrid" class="grid-4"></div>
+      <div id="homeLinks" class="home-links"></div>
     </section>
 
     <section class="card" id="historyCard">
@@ -649,6 +662,26 @@
         near_err_geo_unsupported: 'Ο περιηγητής (browser) δεν υποστηρίζει εντοπισμό τοποθεσίας.',
         near_err_invalid: 'Βάλε έγκυρες συντεταγμένες: γεωγραφικό πλάτος −90 έως 90, γεωγραφικό μήκος −180 έως 180.',
         near_err_full: 'Μέχρι 5 τοποθεσίες. Διέγραψε μία για να προσθέσεις άλλη.',
+        home_title: 'Στην περιοχή σου σήμερα',
+        home_note: 'Η περιοχή σου, ο αέρας, το σπίτι σου και το επόμενο μικρό βήμα, μαζί σε μία ήρεμη κάρτα. Χρησιμοποιεί μόνο όσα έχεις αποθηκεύσει σε αυτή τη συσκευή, χωρίς λογαριασμό.',
+        home_calm: 'Τίποτα σημαντικό κοντά σου σήμερα, με βάση τα τελευταία στοιχεία.',
+        home_look: 'Αξίζει να ρίξεις μια ματιά σε κάτι κοντά σου.',
+        home_no_area_head: 'Βάλε την περιοχή σου για να δεις τι γίνεται κοντά σου.',
+        home_area: 'Η περιοχή σου', home_no_area: 'Δεν έχεις βάλει περιοχή ακόμα.',
+        home_add_area: 'Πρόσθεσέ την στο «Κοντά μου» πιο κάτω.',
+        home_events_none: 'Κανένα σημαντικό γεγονός σε ακτίνα {r} km στα τελευταία στοιχεία.',
+        home_events_one: '1 σημαντικό γεγονός σε ακτίνα {r} km.',
+        home_events_many: '{n} σημαντικά γεγονότα σε ακτίνα {r} km.',
+        home_closest: 'Πιο κοντά: {kind}, {dist} km. {title}',
+        home_air: 'Ποιότητα αέρα', home_air_none: 'Δεν έχουμε τιμή για την περιοχή σου αυτή τη στιγμή.',
+        home_air_value: '{cat} · US AQI {aqi}',
+        home_ready: 'Ετοιμότητα σπιτιού', home_ready_none: 'Δεν έχεις κάνει τον γρήγορο έλεγχο ακόμα.',
+        home_ready_value: '{score}/100',
+        home_ready_days: 'Νερό για {water} μέρες, φαγητό για {food} μέρες.',
+        home_next: 'Επόμενο βήμα', home_next_done: 'Τελείωσες το πλάνο 4 εβδομάδων. Ξαναδές το σε έξι μήνες.',
+        home_next_week: 'Εβδομάδα {week}: {step}',
+        home_link_map: 'Δες τον χάρτη', home_link_ready: 'Ετοιμότητα και πλάνο',
+        home_link_near: 'Η περιοχή μου στο «Κοντά μου»',
         hist_title: 'Ιστορικό σκορ · 30 ημέρες',
         hist_note: 'Πώς κινείται το σκορ απειλής, δωρεάν και χωρίς λογαριασμό. Άλλες εφαρμογές χρεώνουν για ιστορικό πέρα από λίγες ημέρες. Εδώ είναι ανοιχτές και οι 30 ημέρες.',
         hist_empty: 'Το ιστορικό αρχίζει να μαζεύεται από σήμερα, δωρεάν, χωρίς λογαριασμό. Το γράφημα θα εμφανιστεί μόλις μαζευτούν τουλάχιστον δύο μετρήσεις (περίπου μία κάθε ώρα).',
@@ -935,6 +968,26 @@
         near_err_geo_unsupported: 'This browser does not support geolocation.',
         near_err_invalid: 'Enter valid coordinates: latitude −90 to 90, longitude −180 to 180.',
         near_err_full: 'Up to 5 locations. Delete one to add another.',
+        home_title: 'In your area today',
+        home_note: 'Your area, the air, your home and your next small step, together in one calm card. It uses only what you saved on this device, with no account.',
+        home_calm: 'Nothing important near you today, based on the latest information.',
+        home_look: 'Something near you is worth a look.',
+        home_no_area_head: 'Add your area to see what is happening near you.',
+        home_area: 'Your area', home_no_area: 'You have not added an area yet.',
+        home_add_area: 'Add it in Near Me below.',
+        home_events_none: 'No important event within {r} km in the latest information.',
+        home_events_one: '1 important event within {r} km.',
+        home_events_many: '{n} important events within {r} km.',
+        home_closest: 'Closest: {kind}, {dist} km. {title}',
+        home_air: 'Air quality', home_air_none: 'We do not have a value for your area right now.',
+        home_air_value: '{cat} · US AQI {aqi}',
+        home_ready: 'Home readiness', home_ready_none: 'You have not done the quick home check yet.',
+        home_ready_value: '{score}/100',
+        home_ready_days: 'Water for {water} days, food for {food} days.',
+        home_next: 'Next step', home_next_done: 'You finished the four week plan. Look at it again in six months.',
+        home_next_week: 'Week {week}: {step}',
+        home_link_map: 'See the map', home_link_ready: 'Readiness and plan',
+        home_link_near: 'My area in Near Me',
         hist_title: 'Score History · 30 days',
         hist_note: 'Threat score trend, free and with no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.',
         hist_empty: 'History starts building from today, free with no account. The chart appears once at least two measurements exist (roughly one per hour).',
@@ -1217,7 +1270,7 @@
     }
 
     const PANEL_ICONS = {
-      threat_label: '◉', hist_title: '⌁', daily_title: '☀', near_title: '⌖',
+      threat_label: '◉', home_title: '⌂', hist_title: '⌁', daily_title: '☀', near_title: '⌖',
       mkt_title: '↗', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
       haz_title: '∿', fire_title: '♨', sys_title: '⚙', rad_title: '☢',
       sw_title: '☀', aq_title: '≋', ob_title: '✚', mil_title: '✈',
@@ -1834,11 +1887,13 @@
             { key, fetched_at: aqNear.fetchedAt, city }));
         } catch (_) {}
         renderAirQuality();
+        renderHomeSummary();
       }).catch(() => {
         if (aqNear.key !== key) return;
         aqNear = { key, city: aqNear.city, fetchedAt: aqNear.fetchedAt,
           failedAt: Date.now(), inflight: null };
         renderAirQuality();
+        renderHomeSummary();
       });
     }
 
@@ -2198,20 +2253,24 @@
 
     function nearEvents(loc) {
       const events = [];
-      const push = (kind, title, url, lat, lon, whenItem) => {
+      const push = (kind, title, url, lat, lon, whenItem, extra) => {
         if (!validCoord(lat, lon)) return;
         const dist = haversineKm(loc.lat, loc.lon, lat, lon);
-        if (dist <= nearState.radius) events.push({ kind, title, url, dist, whenItem });
+        if (dist <= nearState.radius) {
+          events.push({ kind, title, url, dist, whenItem, ...(extra || {}) });
+        }
       };
       (feedData.hazards || []).forEach((h) =>
-        push('quake', h.title, h.url, h.lat, h.lon, h));
+        push('quake', h.title, h.url, h.lat, h.lon, h,
+          { magnitude: typeof h.magnitude === 'number' ? h.magnitude : null }));
       ((feedData.fires && feedData.fires.clusters) || []).forEach((c) =>
         push('fire', t().near_fire
           .replace('{place}', () => firePlaceSuffix(c.place))
           .replace('{lat}', c.lat ?? '—').replace('{lon}', c.lon ?? '—')
           .replace('{frp}', c.frp_sum ?? '—').replace('{n}', c.detections ?? '—'),
           c.map_url, c.lat, c.lon,
-          c.latest_at ? { published_at: c.latest_at } : {}));
+          c.latest_at ? { published_at: c.latest_at } : {},
+          { frp: typeof c.frp_sum === 'number' ? c.frp_sum : null }));
       (feedData.gov_alerts || []).forEach((g) =>
         push('alert', g.title, g.url, g.lat, g.lon, g));
       return events.sort((a, b) => a.dist - b.dist).slice(0, 20);
@@ -2243,6 +2302,7 @@
         results.innerHTML = `<div class="meta">${esc(t().near_explain)}</div>`;
         meta.textContent = '';
         renderAirQuality();
+        renderHomeSummary();
         return;
       }
       const events = nearEvents(loc);
@@ -2267,6 +2327,200 @@
         .replace('{name}', loc.name).replace('{lat}', loc.lat.toFixed(3))
         .replace('{lon}', loc.lon.toFixed(3)).replace('{r}', nearState.radius);
       renderAirQuality();
+      renderHomeSummary();
+    }
+
+
+    // ---- Home summary: area + air + readiness + next plan step.
+    // Reads only localStorage written by Near Me and readiness.html.
+    const HOME_PLAN_STEPS = {
+      el: [
+        'Κάνε απογραφή νερού, φαγητού, φαρμάκων, μπαταριών και φακών.',
+        'Βάλε σημαντικά έγγραφα σε ένα σημείο και φωτογράφισέ τα.',
+        'Γράψε σε χαρτί τα βασικά τηλέφωνα.',
+        'Διάλεξε δύο σημεία συνάντησης.',
+        'Ετοίμασε μία τσάντα για μία νύχτα κοντά στην έξοδο.',
+        'Δοκιμή: βρες φακό, έγγραφα και τσάντα στο σκοτάδι.',
+        'Υπολόγισε το νερό για τρεις μέρες.',
+        'Αποθήκευσε νερό και κράτα ταμπλέτες καθαρισμού.',
+        'Διάλεξε φαγητό που τρώτε και κρατάει.',
+        'Βάλε κανόνα ανανέωσης στα αποθέματα.',
+        'Σκέψου ειδικές ανάγκες στο σπίτι.',
+        'Δοκιμή: φτιάξε γεύμα από τα αποθέματα χωρίς ρεύμα.',
+        'Έλεγξε φακούς και μπαταρίες.',
+        'Ετοίμασε ζέστη χωρίς ρεύμα, με ασφάλεια.',
+        'Βρες τρόπο να ζεστάνεις νερό και φαγητό έξω.',
+        'Φόρτισε power bank και κράτα ραδιόφωνο με μπαταρίες.',
+        'Πάγωσε δοχεία νερού για την κατάψυξη.',
+        'Δοκιμή: ένα βράδυ χωρίς φώτα και οθόνες για δύο ώρες.',
+        'Έλεγξε φαρμακείο και φάρμακα μίας εβδομάδας.',
+        'Ετοίμασε υγιεινή χωρίς νερό και σακούλες έκτακτης τουαλέτας.',
+        'Κράτα λίγα μετρητά σε μικρά χαρτονομίσματα.',
+        'Μίλα με έναν γείτονα για βοήθεια και κλειδί.',
+        'Γράψε το πλάνο σε μία σελίδα.',
+        'Δοκιμή: εξήγησε το πλάνο σε πέντε λεπτά.',
+      ],
+      en: [
+        'Take stock of water, food, medicines, batteries and torches.',
+        'Keep key documents in one place and photograph them.',
+        'Write the key phone numbers on paper.',
+        'Choose two meeting points.',
+        'Prepare one grab bag for one night near the door.',
+        'Test: find the torch, documents and bag in the dark.',
+        'Work out water for three days.',
+        'Store water and keep purification tablets.',
+        'Choose food you eat that keeps well.',
+        'Use a rotation rule for stored food.',
+        'Think about special needs at home.',
+        'Test: make a meal from stored food with no power.',
+        'Check torches and batteries.',
+        'Prepare safe warmth without power.',
+        'Find a way to heat water and food outdoors.',
+        'Charge a power bank and keep a battery radio.',
+        'Freeze containers of water for the freezer.',
+        'Test: one evening with no lights or screens for two hours.',
+        'Check the first aid kit and one week of medicines.',
+        'Prepare hygiene without water and emergency toilet bags.',
+        'Keep some cash in small notes.',
+        'Talk to a neighbour about help and a spare key.',
+        'Write the plan on one page.',
+        'Test: explain the plan in five minutes.',
+      ],
+    };
+    const HOME_PLAN_KEYS = [1, 2, 3, 4].flatMap((week) =>
+      [1, 2, 3, 4, 5].map((step) => `w${week}s${step}`).concat(`w${week}t`));
+
+    function homeStored(key) {
+      try { return JSON.parse(localStorage.getItem(key) || 'null'); }
+      catch (_) { return null; }
+    }
+
+    function homeReadiness() {
+      const check = homeStored('atlas_readiness_v1');
+      if (!check || typeof check !== 'object') return null;
+      const items = (check.items && typeof check.items === 'object') ? check.items : {};
+      const hasItem = Object.values(items).some(Boolean);
+      const water = Number(check.water) || 0;
+      const food = Number(check.food) || 0;
+      if (!hasItem && water <= 0 && food <= 0 && (!check.pet || check.pet === 'na')) {
+        return null;
+      }
+      const clampHome = (v, a, b) => Math.min(b, Math.max(a, v));
+      const people = clampHome(Math.round(Number(check.people)) || 1, 1, 30);
+      const waterDays = clampHome(water, 0, 10000) / (people * 3);
+      const foodDays = clampHome(food, 0, 365);
+      let score = 25 * clampHome(waterDays / 3, 0, 1) +
+        20 * clampHome(foodDays / 3, 0, 1);
+      [['meds', 8], ['torch', 8], ['meeting', 7], ['docs', 7],
+       ['power', 7], ['heating', 7], ['cash', 5]].forEach(([id, points]) => {
+        if (items[id]) score += points;
+      });
+      if (check.pet === 'yes' || check.pet === 'na' || !check.pet) score += 6;
+      return {
+        score: Math.round(clampHome(score, 0, 100)),
+        waterDays, foodDays,
+      };
+    }
+
+    function homeNextStep() {
+      const plan = homeStored('atlas_four_weeks_v1') || {};
+      const idx = HOME_PLAN_KEYS.findIndex((key) => !plan[key]);
+      if (idx < 0) return null;
+      return { week: Math.floor(idx / 6) + 1, step: HOME_PLAN_STEPS[lang][idx] };
+    }
+
+    function homeAir(loc) {
+      if (!loc) return null;
+      if (aqNear.key === aqNearKey(loc) && aqNear.city &&
+          typeof aqNear.city.us_aqi === 'number') return aqNear.city;
+      const cached = homeStored(AQ_NEAR_CACHE_KEY);
+      if (cached && cached.key === aqNearKey(loc)) {
+        const city = aqValidCity(cached.city);
+        if (city && typeof city.us_aqi === 'number') return city;
+      }
+      const cities = (feedData.air_quality &&
+        Array.isArray(feedData.air_quality.cities))
+        ? feedData.air_quality.cities : [];
+      let best = null;
+      cities.forEach((city) => {
+        if (!city || typeof city.us_aqi !== 'number' ||
+            !validCoord(Number(city.lat), Number(city.lon))) return;
+        const dist = haversineKm(loc.lat, loc.lon, Number(city.lat), Number(city.lon));
+        if (dist <= 30 && (!best || dist < best.dist)) best = { city, dist };
+      });
+      return best ? best.city : null;
+    }
+
+    function homeFmtDays(n) {
+      const text = (Math.round(n * 10) / 10).toString();
+      return lang === 'el' ? text.replace('.', ',') : text;
+    }
+
+    function renderHomeSummary() {
+      const headline = document.getElementById('homeHeadline');
+      const grid = document.getElementById('homeGrid');
+      const links = document.getElementById('homeLinks');
+      if (!headline || !grid || !links) return;
+      const loc = nearState.locations[nearState.active] || null;
+      const events = loc ? nearEvents(loc) : [];
+      const air = homeAir(loc);
+      const ready = homeReadiness();
+      const next = homeNextStep();
+      const worthLook = events.some((e) =>
+        e.kind === 'alert' ||
+        (e.kind === 'quake' && e.magnitude != null &&
+          (e.magnitude >= 5 || (e.magnitude >= 4.5 && e.dist <= 100))) ||
+        (e.kind === 'fire' && e.frp != null && e.frp >= 1000 && e.dist <= 100)) ||
+        (air && air.us_aqi >= 101);
+      headline.textContent = !loc ? t().home_no_area_head
+        : worthLook ? t().home_look : t().home_calm;
+
+      const tile = (label, value, sub) =>
+        `<div class="home-tile"><div class="kpi-label">${esc(label)}</div>` +
+        `<div class="kpi-val">${esc(value)}</div>` +
+        (sub ? `<div class="meta">${esc(sub)}</div>` : '') + '</div>';
+
+      let areaSub = t().home_add_area;
+      if (loc) {
+        areaSub = !events.length
+          ? fill(t().home_events_none, { r: nearState.radius })
+          : events.length === 1
+            ? fill(t().home_events_one, { r: nearState.radius })
+            : fill(t().home_events_many, {
+                n: events.length >= 20 ? '20+' : events.length,
+                r: nearState.radius,
+              });
+        const closest = events[0];
+        if (closest) {
+          areaSub += ' ' + fill(t().home_closest, {
+            kind: t()['near_kind_' + closest.kind] || closest.kind,
+            dist: Math.round(closest.dist),
+            title: String(closest.title || '').slice(0, 120),
+          });
+        }
+      }
+      const airCat = air ? aqCategory(air.us_aqi) : null;
+      grid.innerHTML =
+        tile(t().home_area, loc ? loc.name : t().home_no_area, areaSub) +
+        tile(t().home_air,
+          air ? fill(t().home_air_value, {
+            cat: airCat ? t()[airCat.key] : '', aqi: air.us_aqi,
+          }) : t().home_air_none,
+          air && air.time ? fmtDate({ published_at: air.time }) : '') +
+        tile(t().home_ready,
+          ready ? fill(t().home_ready_value, { score: ready.score })
+            : t().home_ready_none,
+          ready ? fill(t().home_ready_days, {
+            water: homeFmtDays(ready.waterDays),
+            food: homeFmtDays(ready.foodDays),
+          }) : '') +
+        tile(t().home_next,
+          next ? fill(t().home_next_week, { week: next.week, step: next.step })
+            : t().home_next_done, '');
+      links.innerHTML =
+        `<a href="./map.html">${esc(t().home_link_map)}</a>` +
+        `<a href="./readiness.html">${esc(t().home_link_ready)}</a>` +
+        `<a href="#nearCard">${esc(t().home_link_near)}</a>`;
     }
 
     function renderFeed() {
@@ -2276,6 +2530,7 @@
       renderNearMe();
       renderSpaceWeather();
       renderAirQuality();
+      renderHomeSummary();
       renderOutbreaks();
       renderPlainPanels();
 
@@ -2585,6 +2840,14 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
+
+    window.addEventListener('storage', (ev) => {
+      if (['atlas_near_locations', 'atlas_aq_near_v1',
+           'atlas_readiness_v1', 'atlas_four_weeks_v1'].includes(ev.key)) {
+        nearState = loadNearState();
+        renderNearMe();
+      }
+    });
 
     applyLang();
     loadFeed();
