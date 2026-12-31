@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0f14"><title>Household Plan · Atlas Intel Monitor</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg"><link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#38bdf8;--warn:#f59e0b;--ok:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:var(--accent)}header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.95);border-bottom:1px solid var(--border)}
+.topbar{max-width:1100px;margin:auto;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.brand{font-weight:700;color:var(--text);text-decoration:none;display:inline-flex;gap:8px;align-items:center}.brand img{width:28px;height:28px;border-radius:6px}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;order:3}nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+nav a.active{color:var(--text);border-color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:18px 14px 36px}h1{font-size:1.35rem}h2{font-size:1.05rem}.note{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem}
+input,textarea,select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font:inherit;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:74px}button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.member{border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0;background:var(--panel2)}
+.point{border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0}
+#map{height:380px;border-radius:10px;border:1px solid var(--border);overflow:hidden;background:#101722}
+.warnbox{border:1px solid var(--warn);border-radius:8px;padding:12px}.results button{display:block;width:100%;text-align:left;margin:6px 0}
+footer{max-width:1100px;margin:auto;padding:0 14px 30px;color:var(--muted);font-size:.82rem}
+#printPack{display:none}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#map{height:320px}}
+@page{size:A4;margin:14mm}
+@media print{
+ header,main,footer{display:none!important}
+ body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:11pt}
+ #printPack{display:block}
+ .page{page-break-after:always;break-after:page}.page:last-child{page-break-after:auto}
+ .phead{display:flex;align-items:center;gap:10px;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px}
+ .phead img{width:42px;height:42px}.phead h1{font-size:20pt;margin:0}.phead .date{margin-left:auto;text-align:right;font-size:9pt}
+ h2{font-size:14pt;border-bottom:1px solid #999;padding-bottom:4px}h3{font-size:12pt;margin:14px 0 6px}
+ table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #999;padding:6px;text-align:left;vertical-align:top}
+ .blank{border-bottom:1px solid #999;min-height:22px}.line{margin:10px 0}.big{font-size:22pt;font-weight:bold}
+ .check{font-size:13pt}.small{font-size:9pt;color:#333}ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+}
+</style></head><body>
+<header><div class="topbar">
+<a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
+<nav id="mainNav" aria-label="Main navigation"></nav>
+<span><button id="langBtn" type="button">EN / ΕΛ</button> <button id="printTop" type="button"></button></span>
+</div></header>
+<main id="app"></main>
+<section id="printPack" aria-hidden="true"></section>
+<footer id="foot"></footer>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+const NAV=[['./index.html','ΠΙΝΑΚΑΣ','DASHBOARD'],['./countries.html','ΧΩΡΕΣ','COUNTRIES'],['./live.html','ΚΑΜΕΡΕΣ','CCTV'],['./map.html','ΧΑΡΤΗΣ','MAP'],['./doomsday.html','DOOMSDAY','DOOMSDAY'],['./comms.html','ΕΠΙΚΟΙΝΩΝΙΕΣ','COMMS'],['./gear.html','ΕΞΟΠΛΙΣΜΟΣ','GEAR'],['./travel.html','ΤΑΞΙΔΙΑ','TRAVEL'],['./area.html','Η ΠΕΡΙΟΧΗ ΜΟΥ','MY AREA'],['./guides.html','ΟΔΗΓΟΙ','GUIDES'],['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./plan.html','ΠΛΑΝΟ','PLAN'],['./rss.xml','RSS','RSS']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(_){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+let lang=localStorage.getItem('mw_lang')==='en'?'en':'el';
+let data=load('atlas_household_plan_v1',{members:[{name:'',phone:'',notes:''}],emergency:'',doctor:'',vet:'',address:'',notes:'',includeSensitive:false,points:{home:{name:'',lat:'',lon:''},near:{name:'',lat:'',lon:''},far:{name:'',lat:'',lon:''},alt:{name:'',lat:'',lon:''}}});
+const T={
+el:{print:'Εκτύπωση πακέτου',title:'🧭 Το πλάνο του σπιτιού μας',intro:'Ένα απλό πλάνο για όλο το σπίτι: ποιος καλεί ποιον, πού συναντιόμαστε και τι κάνουμε πρώτα. Συμπλήρωσέ το μία φορά, τύπωσε αντίγραφο για κάθε μέλος και βάλε ένα στο ψυγείο ή μέσα σε ντουλάπι. Αν μείνεις χωρίς κινητό ή ρεύμα, το χαρτί δουλεύει πάντα.',privacy:'Όλα μένουν μόνο σε αυτή τη συσκευή. Χωρίς λογαριασμό και χωρίς email. Μόνο η αναζήτηση πόλης και, αν πατήσεις το κουμπί διαδρομής, οι συντεταγμένες των σημείων στέλνονται στις υπηρεσίες που εξηγούνται παρακάτω.',people:'Τα μέλη του σπιτιού',name:'Όνομα',phone:'Τηλέφωνο',notes:'Σημειώσεις, αλλεργίες ή φάρμακα',add:'Πρόσθεσε μέλος',remove:'Αφαίρεση',sensitive:'Προσοχή: αλλεργίες και φάρμακα είναι ευαίσθητες πληροφορίες. Μένουν στη συσκευή, αλλά αν τα τυπώσεις θα τα δει όποιος κρατάει το χαρτί. Τύπωσέ τα μόνο αν το θέλεις πραγματικά.',include:'Να τυπωθούν οι σημειώσεις υγείας',contacts:'Σημαντικά τηλέφωνα',emergency:'Άτομο έκτακτης ανάγκης εκτός σπιτιού, όνομα και τηλέφωνο',doctor:'Γιατρός ή φαρμακείο',vet:'Κτηνίατρος, αν έχεις κατοικίδιο',address:'Διεύθυνση ή περιοχή σπιτιού',points:'Σημεία συνάντησης',pointHelp:'Διάλεξε σημείο με αναζήτηση πόλης ή περιοχής, με τη θέση σου, ή γράψε συντεταγμένες. Η αναζήτηση στέλνει το κείμενο που γράφεις στο Open-Meteo για να βρεθεί το μέρος.',search:'Αναζήτηση μέρους',searchBtn:'Βρες',useLoc:'Χρήση της θέσης μου',lat:'Γεωγραφικό πλάτος',lon:'Γεωγραφικό μήκος',place:'Όνομα μέρους',dist:'Απόσταση από το σπίτι σε ευθεία γραμμή',route:'Υπολογισμός διαδρομής',routeNote:'Μόνο αν πατήσεις το κουμπί, οι συντεταγμένες σπιτιού και σημείου στέλνονται στο OSRM για υπολογισμό διαδρομής με τα πόδια και με αυτοκίνητο. Τίποτα δεν στέλνεται από μόνο του.',gpx:'Κατέβασε τα σημεία για χάρτη κινητού (GPX)',clear:'Καθαρισμός όλων',confirm:'Να καθαριστεί το πλάνο από αυτή τη συσκευή;',pack:'Το εκτυπώσιμο πακέτο',packNote:'Τέσσερις σελίδες A4: πλάνο σπιτιού, ετοιμότητα και τι λείπει, πλάνο τεσσάρων εβδομάδων, γρήγοροι οδηγοί. Ό,τι αφήσεις κενό τυπώνεται με γραμμές για να το γράψεις με το χέρι. Τύπωσε ένα αντίγραφο για κάθε μέλος.',links:'Δες επίσης τον <a href="./map.html">χάρτη</a>, την <a href="./readiness.html">ετοιμότητα σπιτιού</a> και τους <a href="./guides.html">οδηγούς</a>.',routeFail:'Η διαδρομή δεν υπολογίστηκε τώρα. Η απόσταση σε ευθεία γραμμή φαίνεται παραπάνω.',walking:'Με τα πόδια',driving:'Με αυτοκίνητο',minutes:'λεπτά',km:'χλμ.',noPoint:'Δεν έχει οριστεί ακόμα σημείο.',oss:'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.'},
+en:{print:'Print the pack',title:'🧭 Our household plan',intro:'A simple plan for the whole home: who calls whom, where we meet and what we do first. Fill it in once, print a copy for each member and put one on the fridge or inside a cupboard. If you are without a phone or power, paper always works.',privacy:'Everything stays only on this device. No account and no email. Only a place search and, if you press the route button, the point coordinates are sent to the services explained below.',people:'Household members',name:'Name',phone:'Phone',notes:'Notes, allergies or medicines',add:'Add a member',remove:'Remove',sensitive:'Careful: allergies and medicines are sensitive information. They stay on this device, but if you print them, anyone holding the paper can read them. Print them only if you really want to.',include:'Print the health notes',contacts:'Important phone numbers',emergency:'Emergency contact outside the home, name and phone',doctor:'Doctor or pharmacy',vet:'Vet, if you have a pet',address:'Home address or area',points:'Meeting points',pointHelp:'Choose a point by searching for a town or area, by using your location, or by typing coordinates. A search sends the text you type to Open-Meteo to find the place.',search:'Search for a place',searchBtn:'Find',useLoc:'Use my location',lat:'Latitude',lon:'Longitude',place:'Place name',dist:'Straight-line distance from home',route:'Work out the route',routeNote:'Only if you press the button, the home and point coordinates are sent to OSRM to work out walking and driving routes. Nothing is sent on its own.',gpx:'Download the points for a phone map (GPX)',clear:'Clear everything',confirm:'Clear the plan from this device?',pack:'The printable pack',packNote:'Four A4 pages: household plan, readiness and what is missing, the four-week plan, quick guides. Anything you leave empty prints with lines so you can write it by hand. Print one copy for each member.',links:'See also the <a href="./map.html">map</a>, <a href="./readiness.html">home readiness</a> and the <a href="./guides.html">guides</a>.',routeFail:'The route could not be worked out now. The straight-line distance is shown above.',walking:'Walking',driving:'Driving',minutes:'minutes',km:'km',noPoint:'No point set yet.',oss:'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.'}};
+const POINTS={el:{home:'Σπίτι',near:'Σημείο συνάντησης κοντά στο σπίτι',far:'Σημείο συνάντησης εκτός περιοχής',alt:'Εναλλακτικό μέρος για να μείνουμε'},en:{home:'Home',near:'Meeting point near home',far:'Meeting point outside the area',alt:'Alternative place to stay'}};
+const WEEKS={
+el:[['Εβδομάδα 1: Γνώρισε το σπίτι σου',['Απογραφή νερού, φαγητού, φαρμάκων, φακών','Έγγραφα σε ένα σημείο και φωτογραφίες στο κινητό','Τηλέφωνα γραμμένα σε χαρτί','Δύο σημεία συνάντησης','Τσάντα έτοιμη για μία νύχτα'],'Δοκιμή: βρες φακό, έγγραφα και τσάντα στο σκοτάδι σε πέντε λεπτά.'],
+['Εβδομάδα 2: Νερό και φαγητό',['Περίπου 5 λίτρα νερό τη μέρα για κάθε άτομο','Καθαρά δοχεία με ημερομηνία, ταμπλέτες νερού','Φαγητά που τρώμε ήδη και κρατάνε','Κανόνας ανανέωσης, το μπροστινό τρώγεται πρώτο','Ειδικές ανάγκες: μωρό, κατοικίδιο, αλλεργίες'],'Δοκιμή: γεύμα μόνο από αποθέματα, χωρίς ρεύμα.'],
+['Εβδομάδα 3: Όταν κόβεται το ρεύμα',['Φακός για κάθε άτομο και μπαταρίες','Κουβέρτες, ζεστά ρούχα, ένα δωμάτιο','Ζέσταμα νερού και φαγητού με ασφάλεια έξω','Power bank, καλώδια, ραδιόφωνο μπαταρίας','Ψυγείο και κατάψυξη κλειστά, πάγος στα κενά'],'Δοκιμή: δύο ώρες χωρίς φώτα και οθόνες.'],
+['Εβδομάδα 4: Υγεία, επικοινωνία και πλάνο',['Φαρμακείο και φάρμακα για μία εβδομάδα','Υγιεινή χωρίς νερό και σακούλες τουαλέτας','Μετρητά σε μικρά χαρτονομίσματα','Γείτονας, βοήθεια, εργαλεία, κλειδί','Πλάνο σε μία σελίδα και έλεγχος σε έξι μήνες'],'Δοκιμή: εξήγησε το πλάνο σε πέντε λεπτά.']],
+en:[['Week 1: Know your home',['Stocktake of water, food, medicines, torches','Documents in one place and photos on a phone','Phone numbers written on paper','Two meeting points','Grab bag ready for one night'],'Test: find torch, documents and bag in the dark in five minutes.'],
+['Week 2: Water and food',['About 5 litres of water a day for each person','Clean dated containers, water tablets','Food we already eat that keeps','Rotation rule, front item eaten first','Special needs: baby, pet, allergies'],'Test: a meal only from stored food, with no power.'],
+['Week 3: When the power goes out',['A torch for each person and batteries','Blankets, warm clothes, one room','Heat water and food safely outdoors','Power bank, cables, battery radio','Fridge and freezer shut, ice in the gaps'],'Test: two hours with no lights or screens.'],
+['Week 4: Health, communication and a plan',['First aid kit and medicines for one week','Hygiene without water and toilet bags','Cash in small notes','Neighbour, help, tools, spare key','Plan on one page and check again in six months'],'Test: explain the plan in five minutes.']]};
+const GUIDES={
+el:[['Σεισμός',['Πέσε κάτω, κάλυψε κεφάλι και λαιμό, κρατήσου από γερό έπιπλο.','Μείνε μακριά από παράθυρα και πράγματα που πέφτουν.','Μετά, βγες προσεκτικά και πήγαινε σε ανοιχτό χώρο.']],
+['Πυρκαγιά',['Αν δεις καπνό ή φωτιά κοντά, φύγε νωρίς. Μην περιμένεις.','Κλείσε πόρτες και παράθυρα φεύγοντας, αν προλαβαίνεις με ασφάλεια.','Πάρε νερό, φάρμακα, έγγραφα και κατοικίδια.']],
+['Πλημμύρα',['Μην περνάς ποτέ μέσα από νερό που κινείται, ούτε με αυτοκίνητο.','Ανέβα σε ψηλότερο σημείο και κάλεσε 112 αν κινδυνεύεις.','Κλείσε ρεύμα μόνο αν το κάνεις με ασφάλεια και με στεγνά χέρια.']],
+['Καύσωνας',['Πίνε νερό τακτικά, ακόμα κι αν δεν διψάς πολύ.','Μείνε σε σκιά και δροσερό χώρο τις ζεστές ώρες.','Πρόσεξε ηλικιωμένους, παιδιά και κατοικίδια.']],
+['Διακοπή ρεύματος',['Χρησιμοποίησε φακό, όχι κεριά χωρίς επίβλεψη.','Κράτα ψυγείο και κατάψυξη κλειστά.','Ποτέ γεννήτρια ή ψησταριά μέσα στο σπίτι.']],
+['Τσάντα 72 ωρών',['Νερό, φαγητό που κρατάει, φάρμακα, φακός, μπαταρίες.','Αντίγραφα εγγράφων, μετρητά, φορτιστής και power bank.','Ζεστά ρούχα, είδη υγιεινής και ανάγκες κατοικιδίου.']]],
+en:[['Earthquake',['Drop down, cover your head and neck, hold on to strong furniture.','Stay away from windows and things that can fall.','Afterwards, leave carefully and go to open ground.']],
+['Wildfire',['If you see smoke or fire nearby, leave early. Do not wait.','Close doors and windows as you leave, if you can do it safely.','Take water, medicines, documents and pets.']],
+['Flood',['Never walk or drive through moving water.','Move to higher ground and call 112 if you are in danger.','Switch power off only if you can do it safely with dry hands.']],
+['Heatwave',['Drink water regularly, even if you are not very thirsty.','Stay in shade and a cool place in the hottest hours.','Check on older people, children and pets.']],
+['Power cut',['Use a torch, not candles left alone.','Keep the fridge and freezer shut.','Never use a generator or barbecue indoors.']],
+['72-hour bag',['Water, long-life food, medicines, torch, batteries.','Copies of documents, cash, charger and power bank.','Warm clothes, hygiene items and pet needs.']]]};
+const t=()=>T[lang];
+function persist(){save('atlas_household_plan_v1',data)}
+function validPoint(p){return p&&isFinite(+p.lat)&&isFinite(+p.lon)&&Math.abs(+p.lat)<=90&&Math.abs(+p.lon)<=180&&p.lat!==''&&p.lon!==''}
+function haversine(a,b){const R=6371,d=x=>x*Math.PI/180;const la=d(b.lat-a.lat),lo=d(b.lon-a.lon);const h=Math.sin(la/2)**2+Math.cos(d(a.lat))*Math.cos(d(b.lat))*Math.sin(lo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+/*CALC_START*/
+function computeReadiness(s){
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ const people=clamp(Math.round(+s.people)||1,1,30),water=clamp(+s.water||0,0,10000),food=clamp(+s.food||0,0,365);
+ const waterDays=water/(people*3);let score=25*clamp(waterDays/3,0,1)+20*clamp(food/3,0,1);const missing=[];
+ if(waterDays<3)missing.push('water');if(food<3)missing.push('food');
+ const items=[['meds',8],['torch',8],['meeting',7],['docs',7],['power',7],['heating',7],['cash',5]];
+ for(const [id,pts] of items){if(s.items&&s.items[id])score+=pts;else missing.push(id)}
+ if(s.pet==='no')missing.push('pet');else score+=6;
+ return {score:Math.round(clamp(score,0,100)),waterDays,foodDays:food,missing,people};
+}
+function buildGpx(points,names){
+ const escx=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+ const wpts=Object.keys(points).filter(k=>points[k]&&points[k].lat!==''&&points[k].lon!=='').map(k=>'<wpt lat="'+(+points[k].lat)+'" lon="'+(+points[k].lon)+'"><name>'+escx(points[k].name||names[k]||k)+'</name></wpt>').join('');
+ return '<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="Atlas Intel Monitor" xmlns="http://www.topografix.com/GPX/1/1">'+wpts+'</gpx>';
+}
+/*CALC_END*/
+const MISSING={el:{water:'Περισσότερο πόσιμο νερό για τρεις μέρες',food:'Φαγητό που κρατάει για τρεις μέρες',meds:'Φάρμακα για τουλάχιστον μία εβδομάδα',torch:'Φακός και μπαταρίες',meeting:'Σημείο συνάντησης που ξέρουν όλοι',docs:'Αντίγραφα βασικών εγγράφων',power:'Power bank φορτισμένο με καλώδια',heating:'Ασφαλής τρόπος να ζεσταθούμε χωρίς ρεύμα',cash:'Λίγα μετρητά σε μικρά χαρτονομίσματα',pet:'Φαγητό, νερό και φάρμακα κατοικιδίου για τρεις μέρες'},
+en:{water:'More drinking water for three days',food:'Long-life food for three days',meds:'Medicines for at least one week',torch:'Torch and batteries',meeting:'A meeting point everyone knows',docs:'Copies of key documents',power:'Charged power bank with cables',heating:'A safe way to stay warm without power',cash:'Some cash in small notes',pet:'Pet food, water and medicine for three days'}};
+let map=null,markers=[];
+function renderNav(){$('mainNav').innerHTML=NAV.map(n=>'<a href="'+n[0]+'"'+(n[0]==='./plan.html'?' class="active"':'')+'>'+esc(lang==='el'?n[1]:n[2])+'</a>').join('')}
+function field(label,id,value,area){return '<label class="field"><span>'+esc(label)+'</span>'+(area?'<textarea id="'+id+'">'+esc(value)+'</textarea>':'<input id="'+id+'" value="'+esc(value)+'">')+'</label>'}
+function render(){
+ document.documentElement.lang=lang;renderNav();$('printTop').textContent=t().print;
+ const members=data.members.map((m,i)=>'<div class="member"><div class="grid">'+
+  field(t().name,'m-name-'+i,m.name)+field(t().phone,'m-phone-'+i,m.phone)+'</div>'+
+  field(t().notes,'m-notes-'+i,m.notes,true)+
+  '<div class="actions"><button type="button" data-remove="'+i+'">'+esc(t().remove)+'</button></div></div>').join('');
+ const points=Object.keys(POINTS[lang]).map(k=>{const p=data.points[k]||{name:'',lat:'',lon:''};
+  const d=(k!=='home'&&validPoint(data.points.home)&&validPoint(p))?'<p class="note">'+esc(t().dist)+': '+haversine(data.points.home,p).toFixed(1).replace('.',lang==='el'?',':'.')+' '+esc(t().km)+'</p>':'';
+  return '<div class="point"><h3>'+esc(POINTS[lang][k])+'</h3><div class="grid">'+
+  field(t().place,'p-name-'+k,p.name)+
+  '<label class="field"><span>'+esc(t().search)+'</span><span style="display:flex;gap:6px"><input id="p-q-'+k+'" placeholder="'+esc(t().search)+'"><button type="button" data-search="'+k+'">'+esc(t().searchBtn)+'</button></span></label>'+
+  field(t().lat,'p-lat-'+k,p.lat)+field(t().lon,'p-lon-'+k,p.lon)+'</div>'+
+  '<div class="results" id="p-results-'+k+'"></div>'+d+
+  '<div class="actions"><button type="button" data-loc="'+k+'">'+esc(t().useLoc)+'</button>'+
+  (k!=='home'?'<button type="button" data-route="'+k+'">'+esc(t().route)+'</button>':'')+'</div>'+
+  '<p class="note" id="p-route-'+k+'"></p></div>'}).join('');
+ $('app').innerHTML='<h1>'+esc(t().title)+'</h1><p class="note">'+esc(t().intro)+'</p><p class="note">'+esc(t().privacy)+'</p>'+
+ '<section class="card"><h2>'+esc(t().people)+'</h2>'+members+'<div class="actions"><button id="addMember" type="button">'+esc(t().add)+'</button></div>'+
+ '<p class="warnbox">'+esc(t().sensitive)+'</p><label><input type="checkbox" id="includeSensitive" '+(data.includeSensitive?'checked':'')+' style="width:22px;height:22px;vertical-align:middle"> '+esc(t().include)+'</label></section>'+
+ '<section class="card"><h2>'+esc(t().contacts)+'</h2><div class="grid">'+field(t().emergency,'emergency',data.emergency)+field(t().doctor,'doctor',data.doctor)+field(t().vet,'vet',data.vet)+field(t().address,'address',data.address)+'</div></section>'+
+ '<section class="card"><h2>'+esc(t().points)+'</h2><p class="note">'+esc(t().pointHelp)+'</p><div id="map" aria-label="Map"></div>'+points+
+ '<p class="note">'+esc(t().routeNote)+'</p>'+field(lang==='el'?'Σημειώσεις διαδρομών':'Route notes','notes',data.notes,true)+
+ '<div class="actions"><button id="gpxBtn" type="button">'+esc(t().gpx)+'</button></div></section>'+
+ '<section class="card"><h2>'+esc(t().pack)+'</h2><p class="note">'+esc(t().packNote)+'</p><p class="note">'+t().links+'</p>'+
+ '<div class="actions"><button id="printBtn" type="button">'+esc(t().print)+'</button><button id="clearBtn" type="button">'+esc(t().clear)+'</button></div></section>';
+ $('foot').textContent=t().oss;
+ bind();initMap();renderPrint();
+}
+function collect(){
+ data.members=data.members.map((m,i)=>({name:$('m-name-'+i)?.value||'',phone:$('m-phone-'+i)?.value||'',notes:$('m-notes-'+i)?.value||''}));
+ data.emergency=$('emergency').value;data.doctor=$('doctor').value;data.vet=$('vet').value;data.address=$('address').value;data.notes=$('notes').value;
+ data.includeSensitive=$('includeSensitive').checked;
+ for(const k of Object.keys(POINTS[lang]))data.points[k]={name:$('p-name-'+k).value,lat:$('p-lat-'+k).value,lon:$('p-lon-'+k).value};
+ persist();
+}
+function bind(){
+ document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('change',()=>{collect();renderPrint();drawMarkers()}));
+ $('addMember').onclick=()=>{collect();data.members.push({name:'',phone:'',notes:''});persist();render()};
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{collect();data.members.splice(+b.dataset.remove,1);if(!data.members.length)data.members=[{name:'',phone:'',notes:''}];persist();render()});
+ document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>searchPlace(b.dataset.search));
+ document.querySelectorAll('[data-loc]').forEach(b=>b.onclick=()=>useLocation(b.dataset.loc));
+ document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>routeTo(b.dataset.route));
+ $('gpxBtn').onclick=()=>{collect();const blob=new Blob([buildGpx(data.points,POINTS[lang])],{type:'application/gpx+xml'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='atlas-household-plan.gpx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+ $('printBtn').onclick=doPrint;$('printTop').onclick=doPrint;
+ $('clearBtn').onclick=()=>{if(confirm(t().confirm)){localStorage.removeItem('atlas_household_plan_v1');location.reload()}};
+}
+async function searchPlace(k){
+ const q=$('p-q-'+k).value.trim();if(q.length<3)return;
+ const box=$('p-results-'+k);box.textContent='…';
+ try{
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=5&language='+lang+'&format=json');
+  const j=await r.json();const res=j.results||[];
+  box.innerHTML=res.length?res.map((x,i)=>'<button type="button" data-pick="'+k+':'+i+'">'+esc([x.name,x.admin1,x.country].filter(Boolean).join(', '))+'</button>').join(''):'<p class="note">'+esc(lang==='el'?'Δεν βρέθηκε μέρος.':'No place found.')+'</p>';
+  box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const x=res[+b.dataset.pick.split(':')[1]];collect();data.points[k]={name:[x.name,x.admin1,x.country].filter(Boolean).join(', '),lat:String(x.latitude),lon:String(x.longitude)};persist();render()});
+ }catch(_){box.innerHTML='<p class="note">'+esc(lang==='el'?'Η αναζήτηση δεν δούλεψε τώρα.':'Search did not work now.')+'</p>'}
+}
+function useLocation(k){
+ if(!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(pos=>{collect();data.points[k].lat=pos.coords.latitude.toFixed(6);data.points[k].lon=pos.coords.longitude.toFixed(6);if(!data.points[k].name)data.points[k].name=POINTS[lang][k];persist();render()},()=>{});
+}
+async function routeTo(k){
+ collect();const a=data.points.home,b=data.points[k],out=$('p-route-'+k);
+ if(!validPoint(a)||!validPoint(b)){out.textContent=t().noPoint;return}
+ out.textContent='…';
+ const one=async profile=>{const r=await fetch('https://router.project-osrm.org/route/v1/'+profile+'/'+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false');const j=await r.json();return j.routes&&j.routes[0]};
+ try{
+  const [walk,drive]=await Promise.all([one('foot'),one('driving')]);
+  const fmt=r=>r?(r.distance/1000).toFixed(1).replace('.',lang==='el'?',':'.')+' '+t().km+', '+Math.round(r.duration/60)+' '+t().minutes:'';
+  out.textContent=[walk?t().walking+': '+fmt(walk):'',drive?t().driving+': '+fmt(drive):''].filter(Boolean).join(' · ')||t().routeFail;
+ }catch(_){out.textContent=t().routeFail}
+}
+function initMap(){
+ if(!window.maplibregl)return;
+ if(map){map.remove();map=null}
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[23.7,38],zoom:4});
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
+ map.on('load',()=>{recolor();drawMarkers()});
+}
+function recolor(){
+ try{const s=map.getStyle();for(const layer of s.layers){
+  if(layer.type==='background')map.setPaintProperty(layer.id,'background-color','#101722');
+  if(layer.type==='fill'&&/water/i.test(layer.id))map.setPaintProperty(layer.id,'fill-color','#0e2233');
+  if(layer.type==='symbol'){map.setPaintProperty(layer.id,'text-color','#dbe7f3');map.setPaintProperty(layer.id,'text-halo-color','#101722');
+   map.setLayoutProperty(layer.id,'text-field',['coalesce',['get','name:'+lang],['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]);}
+ }}catch(_){}
+}
+function drawMarkers(){
+ if(!map)return;markers.forEach(m=>m.remove());markers=[];
+ const bounds=new maplibregl.LngLatBounds();let any=false;
+ for(const k of Object.keys(POINTS[lang])){const p=data.points[k];if(!validPoint(p))continue;
+  const m=new maplibregl.Marker({color:k==='home'?'#38bdf8':'#f59e0b'}).setLngLat([+p.lon,+p.lat])
+   .setPopup(new maplibregl.Popup().setHTML('<b>'+esc(POINTS[lang][k])+'</b><br>'+esc(p.name||''))).addTo(map);
+  markers.push(m);bounds.extend([+p.lon,+p.lat]);any=true;}
+ if(any)map.fitBounds(bounds,{padding:50,maxZoom:13});
+}
+function blank(v){return v?esc(v):'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'}
+function renderPrint(){
+ const date=new Date().toLocaleDateString(lang==='el'?'el-GR':'en-GB');
+ const head=title=>'<div class="phead"><img src="./logo.svg" alt=""><div><h1>'+esc(title)+'</h1><div class="small">Atlas Intel Monitor</div></div><div class="date">'+esc(lang==='el'?'Τυπώθηκε':'Printed')+'<br>'+esc(date)+'</div></div>';
+ const members=data.members.length?data.members:[{name:'',phone:'',notes:''}];
+ const memberRows=members.map(m=>'<tr><td>'+blank(m.name)+'</td><td>'+blank(m.phone)+'</td>'+(data.includeSensitive?'<td>'+blank(m.notes)+'</td>':'')+'</tr>').join('');
+ const pointRows=Object.keys(POINTS[lang]).map(k=>{const p=data.points[k]||{};const d=(k!=='home'&&validPoint(data.points.home)&&validPoint(p))?haversine(data.points.home,p).toFixed(1)+' '+t().km:'';
+  return '<tr><td><strong>'+esc(POINTS[lang][k])+'</strong></td><td>'+blank(p.name)+'</td><td>'+(validPoint(p)?esc(p.lat)+', '+esc(p.lon):blank(''))+'</td><td>'+esc(d)+'</td></tr>'}).join('');
+ const readiness=load('atlas_readiness_v1',null);
+ let readyHtml;
+ if(readiness&&(readiness.water!==''||readiness.food!=='')){
+  const r=computeReadiness(readiness);
+  readyHtml='<p class="big">'+r.score+'/100</p><p>'+esc(lang==='el'?'Νερό':'Water')+': '+r.waterDays.toFixed(1)+' '+(lang==='el'?'μέρες':'days')+' · '+esc(lang==='el'?'Φαγητό':'Food')+': '+r.foodDays+' '+(lang==='el'?'μέρες':'days')+'</p>'+
+  '<h3>'+esc(lang==='el'?'Τι λείπει, με σειρά σημασίας':'What is missing, in order of importance')+'</h3>'+
+  (r.missing.length?'<ol>'+r.missing.map(id=>'<li>'+esc(MISSING[lang][id]||id)+'</li>').join('')+'</ol>':'<p>'+esc(lang==='el'?'Τίποτα βασικό δεν λείπει για τρεις μέρες.':'Nothing basic is missing for three days.')+'</p>');
+ }else{
+  readyHtml='<p>'+esc(lang==='el'?'Δεν έχει γίνει ακόμα ο έλεγχος ετοιμότητας. Κάνε τον στη σελίδα ΕΤΟΙΜΟΤΗΤΑ του Atlas ή συμπλήρωσε εδώ με το χέρι.':'The readiness check has not been done yet. Do it on the Atlas READY page or fill this in by hand.')+'</p>'+
+  '<p class="line">'+esc(lang==='el'?'Άτομα στο σπίτι':'People at home')+': '+blank('')+'</p><p class="line">'+esc(lang==='el'?'Λίτρα πόσιμου νερού':'Litres of drinking water')+': '+blank('')+'</p><p class="line">'+esc(lang==='el'?'Μέρες φαγητού που κρατάει':'Days of long-life food')+': '+blank('')+'</p>'+
+  '<h3>'+esc(lang==='el'?'Τι λείπει':'What is missing')+'</h3>'+'<p class="blank">&nbsp;</p>'.repeat(6);
+ }
+ const progress=load('atlas_four_weeks_v1',{});
+ let done=0;
+ const weeksHtml=WEEKS[lang].map((w,wi)=>{
+  const steps=w[1].map((s,si)=>{const id='w'+(wi+1)+'s'+(si+1);const checked=!!progress[id];if(checked)done++;
+   return '<div class="line"><span class="check">'+(checked?'☑':'☐')+'</span> '+esc(s)+'</div>'}).join('');
+  const testId='w'+(wi+1)+'t';const testChecked=!!progress[testId];if(testChecked)done++;
+  return '<h3>'+esc(w[0])+'</h3>'+steps+'<div class="line"><span class="check">'+(testChecked?'☑':'☐')+'</span> <strong>'+esc(w[2])+'</strong></div>';
+ }).join('');
+ const guidesHtml=GUIDES[lang].map(g=>'<h3>'+esc(g[0])+'</h3><ul>'+g[1].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('');
+ $('printPack').innerHTML=
+ '<div class="page">'+head(t().title.replace('🧭 ',''))+
+ '<p><strong>'+esc(lang==='el'?'Σε έκτακτη ανάγκη κάλεσε 112.':'In an emergency call 112.')+'</strong> '+esc(lang==='el'?'Οι οδηγίες των τοπικών αρχών έχουν πάντα προτεραιότητα.':'Instructions from local authorities always take precedence.')+'</p>'+
+ '<h2>'+esc(t().people)+'</h2><table><tr><th>'+esc(t().name)+'</th><th>'+esc(t().phone)+'</th>'+(data.includeSensitive?'<th>'+esc(t().notes)+'</th>':'')+'</tr>'+memberRows+'</table>'+
+ '<h2>'+esc(t().contacts)+'</h2>'+
+ '<p class="line"><strong>'+esc(t().emergency)+':</strong> '+blank(data.emergency)+'</p>'+
+ '<p class="line"><strong>'+esc(t().doctor)+':</strong> '+blank(data.doctor)+'</p>'+
+ '<p class="line"><strong>'+esc(t().vet)+':</strong> '+blank(data.vet)+'</p>'+
+ '<p class="line"><strong>'+esc(t().address)+':</strong> '+blank(data.address)+'</p>'+
+ '<h2>'+esc(t().points)+'</h2><table><tr><th></th><th>'+esc(t().place)+'</th><th>'+esc(lang==='el'?'Συντεταγμένες':'Coordinates')+'</th><th>'+esc(t().dist)+'</th></tr>'+pointRows+'</table>'+
+ '<h3>'+esc(lang==='el'?'Σημειώσεις διαδρομών':'Route notes')+'</h3>'+(data.notes?'<p>'+esc(data.notes)+'</p>':'<p class="blank">&nbsp;</p>'.repeat(4))+
+ '<p class="small">'+esc(lang==='el'?'Τύπωσε ένα αντίγραφο για κάθε μέλος του σπιτιού.':'Print one copy for each household member.')+'</p></div>'+
+ '<div class="page">'+head(lang==='el'?'Ετοιμότητα σπιτιού':'Home readiness')+readyHtml+'</div>'+
+ '<div class="page">'+head(lang==='el'?'Τέσσερις εβδομάδες, ένα πιο έτοιμο σπίτι':'Four weeks, a readier home')+
+ '<p>'+esc(lang==='el'?'Πρόοδος':'Progress')+': '+done+'/24</p>'+weeksHtml+'</div>'+
+ '<div class="page">'+head(lang==='el'?'Γρήγοροι οδηγοί':'Quick guides')+
+ '<p><strong>'+esc(lang==='el'?'Σε έκτακτη ανάγκη κάλεσε 112.':'In an emergency call 112.')+'</strong></p>'+guidesHtml+
+ '<p class="small">'+esc(lang==='el'?'Γενικές πληροφορίες, όχι επίσημες οδηγίες. Οι τοπικές αρχές έχουν πάντα προτεραιότητα.':'General information, not official instruction. Local authorities always take precedence.')+'</p></div>';
+}
+function doPrint(){collect();renderPrint();window.print()}
+$('langBtn').onclick=()=>{collect();lang=lang==='el'?'en':'el';localStorage.setItem('mw_lang',lang);render()};
+render();
+</script></body></html>
