@@ -297,9 +297,22 @@
 
     /* Collapsible homepage panels */
     .grid-2 { align-items: start; }
-    .panel-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .panel-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .panel-tools button { min-height: 44px; }
-    .panel-heading { margin: 0 0 6px !important; }
+    .panel-tools .view-label { color: var(--muted); font-size: 0.84rem; font-weight: 700; }
+    .panel-tools button[aria-pressed="true"] {
+      border-color: var(--accent); color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+    }
+    .panel-tools .view-note { color: var(--muted); font-size: 0.8rem; flex-basis: 100%; }
+    .panel-view-hidden, .view-grid-empty { display: none !important; }
+    .grid-2.view-grid-single { grid-template-columns: minmax(0, 1fr); }
+    .panel-heading { margin: 0 0 6px !important; display: flex; align-items: center; gap: 6px; }
+    .panel-head .panel-heading { flex: 1 1 auto; min-width: 0; }
+    .panel-heading .panel-toggle { flex: 1 1 auto; width: auto; min-width: 0; }
+    .panel-hide { flex: 0 0 auto; min-height: 44px; padding: 6px 10px;
+      font-size: 0.78rem; color: var(--muted); }
+    body[data-view-mode="calm"] .panel-hide { display: none; }
     .panel-toggle {
       display: flex; align-items: center; gap: 8px; width: 100%;
       min-height: 44px; padding: 6px 2px; background: none; border: 0;
@@ -320,12 +333,13 @@
     .threat-banner.panel-open .panel-summary { display: none; }
     .panel-closed > .panel-body,
     .threat-banner.panel-closed .panel-body { display: none; }
-    .panel-closed .panel-head button:not(.panel-toggle) { display: none; }
+    .panel-closed .panel-head button:not(.panel-toggle):not(.panel-hide) { display: none; }
     @media print {
-      .panel-tools, .panel-chevron, .panel-summary { display: none !important; }
+      .panel-tools, .panel-chevron, .panel-summary, .panel-hide { display: none !important; }
+      .panel-view-hidden, .view-grid-empty { display: none !important; }
       .panel-closed > .panel-body,
       .threat-banner.panel-closed .panel-body { display: block !important; }
-      .panel-closed .panel-head button:not(.panel-toggle) { display: none !important; }
+      .panel-closed .panel-head button:not(.panel-toggle):not(.panel-hide) { display: none !important; }
     }
     /* Section colours: one calm accent per topic, same across the site. */
     :root { --page-accent: #38bdf8; }
@@ -437,9 +451,16 @@
       </div>
     </section>
 
-    <div class="panel-tools">
+    <div class="panel-tools" role="group" aria-label="Homepage view" data-i18n-aria="aria_view">
+      <span class="view-label" data-i18n="view_label">View:</span>
+      <button id="viewCalmBtn" type="button" aria-pressed="false" data-i18n="view_calm">Calm view</button>
+      <button id="viewFullBtn" type="button" aria-pressed="true" data-i18n="view_full">Full view</button>
+      <button id="viewCustomBtn" type="button" aria-pressed="false" data-i18n="view_custom">Custom</button>
       <button id="expandAllBtn" type="button" data-i18n="panels_expand_all">Expand all</button>
       <button id="collapseAllBtn" type="button" data-i18n="panels_collapse_all">Collapse all</button>
+      <button id="showHiddenBtn" type="button" hidden></button>
+      <button id="resetViewBtn" type="button" data-i18n="view_reset">Reset view</button>
+      <span id="viewNote" class="view-note" role="status"></span>
     </div>
 
     <section class="card accent-home" id="homeCard">
@@ -731,6 +752,14 @@
         threat_fire_driver: 'Ισχυρότερη ομάδα θερμών σημείων {frp} MW FRP, {n} θερμά σημεία στις συντεταγμένες {lat}, {lon}',
         show_all: 'Δείξε όλα', show_less: 'Δείξε λιγότερα',
         panels_expand_all: 'Άνοιξε όλα', panels_collapse_all: 'Κλείσε όλα',
+        aria_view: 'Όψη αρχικής σελίδας', view_label: 'Όψη:', view_calm: 'Ήρεμη όψη',
+        view_full: 'Πλήρης όψη', view_custom: 'Προσαρμογή', view_reset: 'Επαναφορά όψης',
+        view_hide: 'Κρύψε', view_hide_aria: 'Κρύψε την ενότητα {title}',
+        view_show_hidden: 'Δείξε τις κρυμμένες ({n})',
+        view_note_calm: 'Η ήρεμη όψη δείχνει μόνο τα βασικά για το σπίτι και την περιοχή σου.',
+        view_note_full: 'Η πλήρης όψη δείχνει όλες τις ενότητες. Με το «Κρύψε» φτιάχνεις τη δική σου όψη.',
+        view_note_custom: 'Η δική σου όψη. Κρύψε όποια ενότητα δεν θέλεις, η επιλογή μένει σε αυτή τη συσκευή.',
+        view_note_hidden: 'Κρυμμένες ενότητες: {n}.',
         sum_history: 'Τελευταίο σκορ {score}/100, {delta} {vs}.',
         sum_history_empty: 'Το ιστορικό μαζεύεται ακόμη, περίπου μία μέτρηση κάθε ώρα.',
         sum_near: '{name}: γεγονότα σε ακτίνα {r} km: {n}.',
@@ -1069,6 +1098,14 @@
         threat_fire_driver: 'Top fire cluster {frp} MW FRP, {n} detections at {lat}, {lon}',
         show_all: 'Show all', show_less: 'Show less',
         panels_expand_all: 'Expand all', panels_collapse_all: 'Collapse all',
+        aria_view: 'Homepage view', view_label: 'View:', view_calm: 'Calm view',
+        view_full: 'Full view', view_custom: 'Custom', view_reset: 'Reset view',
+        view_hide: 'Hide', view_hide_aria: 'Hide the {title} section',
+        view_show_hidden: 'Show hidden ({n})',
+        view_note_calm: 'Calm view shows only the basics for your home and your area.',
+        view_note_full: 'Full view shows every section. Use Hide to make your own view.',
+        view_note_custom: 'Your own view. Hide any section you do not want; the choice stays on this device.',
+        view_note_hidden: 'Hidden sections: {n}.',
         sum_history: 'Latest score {score}/100, {delta} {vs}.',
         sum_history_empty: 'History is still collecting, about one measurement every hour.',
         sum_near: '{name}: events within {r} km: {n}.',
@@ -1493,6 +1530,109 @@
       if (raw && typeof raw === 'object' && !Array.isArray(raw)) panelState = raw;
     } catch (_) { panelState = {}; }
 
+    // Homepage view: calm (family basics), full (everything) or
+    // custom (visitor hides sections). Stored on this device only.
+    const CALM_PANELS = ['threatBanner', 'homeCard', 'dailyBriefCard', 'nearCard',
+      'mapCard', 'readinessCard', 'planCard', 'stockCard', 'phoneCard', 'guidesCard'];
+    let viewState = { mode: 'full', hidden: [] };
+    try {
+      const rawView = JSON.parse(localStorage.getItem('atlas_view_v1') || '{}');
+      if (rawView && typeof rawView === 'object' && !Array.isArray(rawView)) {
+        if (['calm', 'full', 'custom'].includes(rawView.mode)) viewState.mode = rawView.mode;
+        if (Array.isArray(rawView.hidden)) {
+          viewState.hidden = [...new Set(rawView.hidden.filter((x) => typeof x === 'string'))];
+        }
+      }
+    } catch (_) { viewState = { mode: 'full', hidden: [] }; }
+    function saveViewState() {
+      try { localStorage.setItem('atlas_view_v1', JSON.stringify(viewState)); } catch (_) {}
+    }
+    function panelVisibleInView(id) {
+      if (viewState.mode === 'calm') return CALM_PANELS.includes(id);
+      if (viewState.mode === 'custom') return !viewState.hidden.includes(id);
+      return true;
+    }
+    function hiddenPanelCount() {
+      return panelCards().filter((c) => !panelVisibleInView(c.id)).length;
+    }
+    function updateViewChrome() {
+      document.body.dataset.viewMode = viewState.mode;
+      const pressed = { viewCalmBtn: 'calm', viewFullBtn: 'full', viewCustomBtn: 'custom' };
+      Object.entries(pressed).forEach(([id, mode]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.setAttribute('aria-pressed', String(viewState.mode === mode));
+      });
+      const hidden = hiddenPanelCount();
+      const showBtn = document.getElementById('showHiddenBtn');
+      if (showBtn) {
+        showBtn.hidden = !(viewState.mode === 'custom' && hidden > 0);
+        showBtn.textContent = fill(t().view_show_hidden || 'Show hidden ({n})', { n: hidden });
+      }
+      const note = document.getElementById('viewNote');
+      if (note) {
+        const base = t()['view_note_' + viewState.mode] || '';
+        note.textContent = hidden > 0 && viewState.mode !== 'calm'
+          ? base + ' ' + fill(t().view_note_hidden || '', { n: hidden })
+          : base;
+      }
+      document.querySelectorAll('.panel-hide').forEach((btn) => {
+        btn.textContent = t().view_hide || 'Hide';
+        const card = btn.closest('#threatBanner, .card');
+        const title = card?.querySelector('.panel-title')?.textContent?.trim() || '';
+        btn.setAttribute('aria-label',
+          fill(t().view_hide_aria || 'Hide the {title} section', { title }));
+      });
+    }
+    function applyView() {
+      panelCards().forEach((card) => {
+        card.classList.toggle('panel-view-hidden', !panelVisibleInView(card.id));
+      });
+      document.querySelectorAll('main .grid-2').forEach((grid) => {
+        // Columns are either cards themselves or wrapper divs holding
+        // a stack of cards. Hide a column when all its cards are hidden,
+        // and let a lone visible column take the full width.
+        const columns = [...grid.children];
+        if (!columns.length) return;
+        let visibleColumns = 0;
+        columns.forEach((col) => {
+          const cards = col.classList.contains('card') ? [col]
+            : [...col.querySelectorAll('.card')];
+          const visible = cards.some((c) => !c.classList.contains('panel-view-hidden'));
+          col.classList.toggle('view-grid-empty', cards.length > 0 && !visible);
+          if (visible) visibleColumns += 1;
+        });
+        grid.classList.toggle('view-grid-empty', visibleColumns === 0);
+        grid.classList.toggle('view-grid-single', visibleColumns === 1 && columns.length > 1);
+      });
+      updateViewChrome();
+    }
+    function setViewMode(mode) {
+      if (!['calm', 'full', 'custom'].includes(mode)) return;
+      viewState.mode = mode;
+      saveViewState();
+      applyView();
+    }
+    function hidePanel(card) {
+      if (!card || viewState.mode === 'calm') return;
+      if (!viewState.hidden.includes(card.id)) viewState.hidden.push(card.id);
+      viewState.mode = 'custom';
+      saveViewState();
+      applyView();
+    }
+    function ensurePanelVisible(card) {
+      if (!card || panelVisibleInView(card.id)) return;
+      viewState.hidden = viewState.hidden.filter((id) => id !== card.id);
+      viewState.mode = 'custom';
+      saveViewState();
+      applyView();
+    }
+    function resetView() {
+      viewState = { mode: 'full', hidden: [] };
+      saveViewState();
+      panelCards().forEach((c) => setPanelOpen(c, !!PANEL_DEFAULT_OPEN[c.id]));
+      applyView();
+    }
+
     function panelIsOpen(id) {
       return typeof panelState[id] === 'boolean' ? panelState[id] : !!PANEL_DEFAULT_OPEN[id];
     }
@@ -1527,7 +1667,12 @@
       chevron.setAttribute('aria-hidden', 'true');
       chevron.textContent = '▾';
       btn.append(title, chevron);
-      h2.replaceChildren(btn);
+      const hideBtn = document.createElement('button');
+      hideBtn.type = 'button';
+      hideBtn.className = 'panel-hide';
+      hideBtn.textContent = 'Hide';
+      hideBtn.addEventListener('click', () => hidePanel(card));
+      h2.replaceChildren(btn, hideBtn);
       const summary = document.createElement('div');
       summary.className = 'panel-summary';
       const body = document.createElement('div');
@@ -1556,18 +1701,33 @@
         while (n) { const next = n.nextElementSibling; nodes.push(n); n = next; }
         makePanelToggle(card, h2, nodes, header);
       });
+      const visibleCards = () =>
+        panelCards().filter((c) => !c.classList.contains('panel-view-hidden'));
       const expand = document.getElementById('expandAllBtn');
       const collapse = document.getElementById('collapseAllBtn');
       if (expand) expand.addEventListener('click', () =>
-        panelCards().forEach((c) => setPanelOpen(c, true)));
+        visibleCards().forEach((c) => setPanelOpen(c, true)));
       if (collapse) collapse.addEventListener('click', () =>
-        panelCards().forEach((c) => setPanelOpen(c, false)));
+        visibleCards().forEach((c) => setPanelOpen(c, false)));
+      const viewBtns = { viewCalmBtn: 'calm', viewFullBtn: 'full', viewCustomBtn: 'custom' };
+      Object.entries(viewBtns).forEach(([id, mode]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => setViewMode(mode));
+      });
+      const showHidden = document.getElementById('showHiddenBtn');
+      if (showHidden) showHidden.addEventListener('click', () => {
+        viewState.hidden = [];
+        saveViewState();
+        applyView();
+      });
+      const resetBtn = document.getElementById('resetViewBtn');
+      if (resetBtn) resetBtn.addEventListener('click', resetView);
       const openFromHash = () => {
         const id = decodeURIComponent((location.hash || '').slice(1));
         if (!id) return;
         const target = document.getElementById(id);
         const card = target && (target.closest('#threatBanner, main .card[class*="accent-"]'));
-        if (card) setPanelOpen(card, true);
+        if (card) { ensurePanelVisible(card); setPanelOpen(card, true); }
       };
       window.addEventListener('hashchange', openFromHash);
       document.addEventListener('click', (ev) => {
@@ -1575,8 +1735,9 @@
         if (!a) return;
         const target = document.getElementById(a.getAttribute('href').slice(1));
         const card = target && target.closest('#threatBanner, main .card[class*="accent-"]');
-        if (card) setPanelOpen(card, true);
+        if (card) { ensurePanelVisible(card); setPanelOpen(card, true); }
       });
+      applyView();
       openFromHash();
     }
 
@@ -1732,6 +1893,7 @@
       langBtn.setAttribute('aria-label', t().lang_switch);
       document.getElementById('toggleWireBtn').textContent = showAllWire ? t().show_less : t().show_all;
       addPanelIcons();
+      updateViewChrome();
       renderFeed();
     }
 
@@ -1877,7 +2039,7 @@
         const level = threat.level_number || parseInt((threat.level || '').match(/[1-5]/)?.[0] || '0', 10);
         document.getElementById('threatText').textContent =
           `${threat.level || feedData.threat_level || '—'} · ${threat.score}/100`;
-        banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open');
+        banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open') + (banner.classList.contains('panel-view-hidden') ? ' panel-view-hidden' : '');
         setPlain('threatPlain', fill(t()['threat_plain_' + Math.min(5, Math.max(1, level || 1))],
           { score: threat.score }));
         setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
@@ -1948,7 +2110,7 @@
       details.hidden = true;
       const level = parseInt((feedData.threat_level || '').match(/[1-5]/)?.[0] || '0', 10);
       document.getElementById('threatText').textContent = feedData.threat_level || '—';
-      banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open');
+      banner.className = 'threat-banner' + (level >= 4 ? ' level-crit' : level >= 2 ? ' level-warn' : level === 1 ? ' level-ok' : '') + (banner.classList.contains('panel-closed') ? ' panel-closed' : ' panel-open') + (banner.classList.contains('panel-view-hidden') ? ' panel-view-hidden' : '');
       const drv = (feedData.doomsday || {}).drivers;
       setPlain('threatPlain', feedData.threat_level ? t().threat_plain_legacy : '');
       setExplain('threatExplain', ['threat_ex_score', 'threat_ex_levels',
