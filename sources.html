@@ -149,6 +149,7 @@ var SECTIONS=[
  {key:'air_quality',data:'air_quality',name:{en:'Air quality',el:'Ποιότητα αέρα'},use:{en:'Model values for preset cities. Your saved area is checked separately in your browser.',el:'Τιμές από μοντέλο για έτοιμες πόλεις. Η αποθηκευμένη περιοχή σου ελέγχεται ξεχωριστά στον browser σου.'},sources:[['Open-Meteo','https://open-meteo.com/']]},
  {key:'outbreaks',data:'outbreaks',name:{en:'Disease outbreaks',el:'Εξάρσεις ασθενειών'},use:{en:'Recent official outbreak notices. Information only, not a local warning.',el:'Πρόσφατες επίσημες ανακοινώσεις για εξάρσεις. Μόνο ενημέρωση, όχι τοπική προειδοποίηση.'},sources:[['WHO','https://www.who.int/emergencies/disease-outbreak-news']]},
  {key:'military',data:'military',name:{en:'Aircraft and Doomsday',el:'Αεροσκάφη και Doomsday'},use:{en:'Public aircraft signals, Doomsday page, map and 30% of the score.',el:'Δημόσια σήματα αεροσκαφών, σελίδα Doomsday, χάρτης και 30% του σκορ.'},sources:[['adsb.fi','https://opendata.adsb.fi/'],['adsb.lol','https://adsb.lol/']]},
+ {key:'shelf',data:'shelf',name:{en:'Shelf Watch',el:'Ράφια και εφοδιασμός'},use:{en:'Calm supply indicators: UK fuel, world food prices, wheat, corn, coffee, US drought and shipping headlines. Background only, not part of the score.',el:'Ήρεμοι δείκτες εφοδιασμού: καύσιμα ΗΒ, παγκόσμιες τιμές τροφίμων, σιτάρι, καλαμπόκι, καφές, ξηρασία ΗΠΑ και ναυτικές ειδήσεις. Μόνο παρασκήνιο, όχι μέρος του σκορ.'},sources:[['DESNZ','https://www.gov.uk/government/statistics/weekly-road-fuel-prices'],['FAO','https://www.fao.org/worldfoodsituation/foodpricesindex/en/'],['Yahoo Finance','https://finance.yahoo.com/'],['US Drought Monitor','https://droughtmonitor.unl.edu/']]},
  {key:'naval',data:'naval',name:{en:'Naval Watch',el:'Ναυτικές ειδοποιήσεις'},use:{en:'Shipping security and naval items from the last seven days.',el:'Ειδήσεις ασφάλειας ναυτιλίας και ναυτικές ειδήσεις των τελευταίων επτά ημερών.'},sources:[['gCaptain','https://gcaptain.com/'],['MARAD','https://www.maritime.dot.gov/msci']]}
 ];
 var COMPONENTS=['news','aircraft','alerts','hazards','systems'];
@@ -184,6 +185,7 @@ function dataCount(data){
  if(Array.isArray(data.clusters))return data.clusters.length;
  if(Array.isArray(data.cities))return data.cities.length;
  if(Array.isArray(data.items))return data.items.length;
+ if(Array.isArray(data.indicators))return data.indicators.length;
  return Object.keys(data).length?1:0;
 }
 function hasData(data){return dataCount(data)>0;}
@@ -217,7 +219,7 @@ function latestTime(section,feedData){
  if(Array.isArray(data))data.forEach(scan);
  else if(data&&typeof data==='object'){
    scan(data);
-   ['clusters','cities','items','alerts'].forEach(function(k){if(Array.isArray(data[k]))data[k].forEach(scan);});
+   ['clusters','cities','items','alerts','indicators'].forEach(function(k){if(Array.isArray(data[k]))data[k].forEach(scan);});
    if(data.flare)add(data.flare.max_at);
  }
  if(!times.length)return null;

@@ -348,6 +348,7 @@
     .accent-brief { --section: #fbbf24; }
     .accent-near { --section: #22d3ee; }
     .accent-markets { --section: #facc15; }
+    .accent-shelf { --section: #a3c14a; }
     .accent-countries { --section: #60a5fa; }
     .accent-news { --section: #cbd5e1; }
     .accent-alerts { --section: #f87171; }
@@ -534,6 +535,16 @@
       <div id="mktMeta" class="section-meta"></div>
     </section>
 
+
+    <section class="card accent-shelf" id="shelfCard">
+      <h2 data-i18n="shelf_title">Shelf Watch</h2>
+      <div class="card-note" data-i18n="shelf_note">A few calm supply indicators with source and date. This is background, not a warning. Nothing here means you need to buy anything today.</div>
+      <div id="shelfList"></div>
+      <div id="shelfExplain"></div>
+      <div class="card-note" id="shelfHome"></div>
+      <div id="shelfMeta" class="section-meta"></div>
+    </section>
+
     <section class="card accent-countries" id="countriesCard">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
       <div class="card-note" data-i18n="brief_note">
@@ -700,7 +711,7 @@
   </main>
 
   <footer>
-    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, public RSS.</span>
+    <span data-i18n="sources">Sources: Safecast, BfS ODL-Info, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, DESNZ, FAO, US Drought Monitor, public RSS.</span>
     <span>
       <a href="./index.html" data-i18n="back_home">← Επιστροφή στην αρχική</a>
       · <a href="./guides.html" data-i18n="guides_title">Preparedness Guides</a>
@@ -726,6 +737,34 @@
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές',
         mkt_note: 'Χρυσός, ασήμι, δείκτες μετοχών, πετρέλαιο, φυσικό αέριο, VIX και Bitcoin, και πιο κάτω ισοτιμίες νομισμάτων. Η μεταβολή και η ώρα φαίνονται όταν τις δίνει η πηγή. Οι τιμές μπορεί να έχουν καθυστέρηση.',
         fx_title: 'Ισοτιμίες νομισμάτων',
+        shelf_title: 'Ράφια και εφοδιασμός',
+        shelf_note: 'Λίγοι ήρεμοι δείκτες εφοδιασμού, με πηγή και ημερομηνία. Είναι εικόνα του παρασκηνίου, όχι προειδοποίηση. Τίποτα εδώ δεν σημαίνει ότι πρέπει να αγοράσεις κάτι σήμερα.',
+        shelf_unavailable: 'Δεν υπάρχουν στοιχεία εφοδιασμού αυτή τη στιγμή.',
+        shelf_home: 'Τι σημαίνει για το σπίτι: η περιστροφή του αποθέματος που ήδη έχεις και μια ενημερωμένη λίστα αγορών μετράνε περισσότερο από οποιονδήποτε μεμονωμένο αριθμό εδώ.',
+        shelf_stock_link: 'Απόθεμα σπιτιού', shelf_ready_link: 'Ετοιμότητα σπιτιού',
+        shelf_shipping: 'Ναυτιλία σε βασικές διαδρομές: {n} σχετικές ειδήσεις τις τελευταίες 7 ημέρες.',
+        shelf_shipping_none: 'Ναυτιλία σε βασικές διαδρομές: καμία σχετική είδηση τις τελευταίες 7 ημέρες.',
+        shelf_latest: 'Νεότερη',
+        shelf_basis_week: 'από την προηγούμενη εβδομάδα', shelf_basis_month: 'από τον προηγούμενο μήνα', shelf_basis_1d: 'από το προηγούμενο κλείσιμο',
+        shelf_points: 'μονάδες', shelf_cents: 'σεντς ΗΠΑ', shelf_asof: 'στοιχεία',
+        shelf_detail_fao: 'Δημητριακά {cereals} · έλαια {oils} · κρέας {meat} · γαλακτοκομικά {dairy} · ζάχαρη {sugar}',
+        shelf_label_uk_petrol: 'Βενζίνη ΗΒ', shelf_label_uk_diesel: 'Diesel ΗΒ',
+        shelf_label_fao_food: 'Τιμές τροφίμων FAO', shelf_label_wheat: 'Σιτάρι',
+        shelf_label_corn: 'Καλαμπόκι', shelf_label_coffee: 'Καφές',
+        shelf_label_us_drought: 'Ξηρασία ΗΠΑ', shelf_label_shipping: 'Ναυτιλία',
+        shelf_mean_uk_petrol: 'Μέση τιμή αντλίας στο Ηνωμένο Βασίλειο. Το πρατήριο της γειτονιάς σου θα διαφέρει.',
+        shelf_mean_uk_diesel: 'Μέση τιμή αντλίας στο Ηνωμένο Βασίλειο. Το πρατήριο της γειτονιάς σου θα διαφέρει.',
+        shelf_mean_fao_food: 'Οι παγκόσμιες τιμές τροφίμων σε έναν αριθμό. Το 100 ήταν ο μέσος όρος 2014-2016, άρα μια τιμή γύρω στο 132 είναι περίπου ένα τρίτο ψηλότερα.',
+        shelf_mean_wheat: 'Τιμή χονδρικής αγοράς. Φτάνει στο ψωμί και στις ζωοτροφές αργά, σε βάθος μηνών.',
+        shelf_mean_corn: 'Τιμή χονδρικής αγοράς. Φτάνει στις ζωοτροφές και στα τρόφιμα αργά, σε βάθος μηνών.',
+        shelf_mean_coffee: 'Τιμή χονδρικής για καφέ. Οι τιμές σε καφετέριες και σούπερ μάρκετ ακολουθούν αργά, αν ακολουθήσουν.',
+        shelf_mean_us_drought: 'Πόσο μέρος των ηπειρωτικών ΗΠΑ είναι σε σοβαρή ξηρασία ή χειρότερα. Μετράει για τις σοδειές μιας εποχής, όχι για αυτή την εβδομάδα.',
+        shelf_mean_shipping: 'Πρόσφατες ειδήσεις ασφάλειας ναυτιλίας σε βασικές διαδρομές. Μία είδηση δεν σημαίνει έλλειψη.',
+        shelf_ex_futures: 'Σιτάρι, καλαμπόκι και καφές εδώ είναι τιμές χονδρικής αγοράς για μελλοντική παράδοση, όχι τιμές ραφιού. Δείχνουν πίεση στο παρασκήνιο, όχι τι θα πληρώσεις αύριο.',
+        shelf_ex_fao: 'Ο δείκτης FAO μαζεύει παγκόσμιες τιμές τροφίμων μία φορά τον μήνα. Το 100 είναι ο μέσος όρος 2014-2016.',
+        shelf_ex_pump: 'Οι τιμές καυσίμων ΗΒ είναι εθνικοί μέσοι όροι μίας εβδομάδας. Η δική σου περιοχή μπορεί να είναι φθηνότερη ή ακριβότερη.',
+        shelf_ex_drought: 'Η ξηρασία αφορά μόνο τις ΗΠΑ. Επηρεάζει σοδειές σε βάθος μηνών, όχι τα ράφια αυτή την εβδομάδα.',
+        sum_shelf: 'Βενζίνη ΗΒ {petrol} · Diesel {diesel} · Τρόφιμα FAO {fao}',
         brief_title: 'Άρθρα ανά περιοχή (UK / US / EU / RU)',
         brief_note: 'Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Στο EU δεν μπαίνουν UK και RU.',
         brief_prefix: 'Άρθρα ανά περιοχή',
@@ -783,7 +822,7 @@
         oss_note: 'Ανοιχτός κώδικας. Ο κώδικας αυτής της σελίδας είναι ελεύθερο λογισμικό με την άδεια GNU AGPL v3. Όποιος θέλει μπορεί να τον διαβάσει, να ελέγξει πώς βγαίνουν οι αριθμοί, να τον χρησιμοποιήσει ξανά και να τον βελτιώσει, αρκεί οι βελτιώσεις να μένουν ανοιχτές με την ίδια άδεια. Η άδεια αφορά τον κώδικα. Τα δεδομένα ανήκουν στις αντίστοιχες πηγές τους και ισχύουν οι δικοί τους όροι.',
         oss_code: 'Δες τον κώδικα',
         oss_license: 'Άδεια',
-        sources: 'Πηγές: Safecast, BfS ODL-Info, ASNR Téléray, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, δημόσια RSS.',
+        sources: 'Πηγές: Safecast, BfS ODL-Info, ASNR Téléray, Cloudflare Radar, USGS, NASA FIRMS, OpenStreetMap Nominatim, NOAA SWPC, Open-Meteo, WHO, GDACS, CISA, NWS, adsb.fi, MARAD, CoinGecko, Yahoo/Stooq, DESNZ, FAO, US Drought Monitor, δημόσια RSS.',
         feed_updated: 'Ενημερώθηκε', feed_age_min: 'πριν {n} λεπτά', feed_age_h: 'πριν {n} ώρες',
         feed_stale: 'ΠΑΛΙΑ ΣΤΟΙΧΕΙΑ: μπορεί να μην είναι τα πιο πρόσφατα',
         feed_unavailable: 'Τα στοιχεία δεν είναι διαθέσιμα. Δεν δείχνουμε παλιές τιμές σαν να είναι τωρινές.',
@@ -1072,6 +1111,34 @@
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets Snapshot',
         mkt_note: 'Gold, silver, share indexes, oil, natural gas, VIX and Bitcoin, with exchange rates below. Change and time shown where the source provides them. Prices can be delayed.',
         fx_title: 'Exchange rates',
+        shelf_title: 'Shelf Watch',
+        shelf_note: 'A few calm supply indicators with source and date. This is background, not a warning. Nothing here means you need to buy anything today.',
+        shelf_unavailable: 'No supply indicators right now.',
+        shelf_home: 'What it means at home: rotating the stock you already have and keeping the shopping list current matters more than any single number here.',
+        shelf_stock_link: 'Home stock', shelf_ready_link: 'Home readiness',
+        shelf_shipping: 'Shipping on key routes: {n} related headlines in the last 7 days.',
+        shelf_shipping_none: 'Shipping on key routes: no related headlines in the last 7 days.',
+        shelf_latest: 'Latest',
+        shelf_basis_week: 'vs previous week', shelf_basis_month: 'vs previous month', shelf_basis_1d: 'vs previous close',
+        shelf_points: 'points', shelf_cents: 'US cents', shelf_asof: 'data',
+        shelf_detail_fao: 'Cereals {cereals} · oils {oils} · meat {meat} · dairy {dairy} · sugar {sugar}',
+        shelf_label_uk_petrol: 'UK petrol', shelf_label_uk_diesel: 'UK diesel',
+        shelf_label_fao_food: 'FAO food prices', shelf_label_wheat: 'Wheat',
+        shelf_label_corn: 'Corn', shelf_label_coffee: 'Coffee',
+        shelf_label_us_drought: 'US drought', shelf_label_shipping: 'Shipping',
+        shelf_mean_uk_petrol: 'UK national average pump price. Your local station will differ.',
+        shelf_mean_uk_diesel: 'UK national average pump price. Your local station will differ.',
+        shelf_mean_fao_food: 'World food prices in one number. 100 was the 2014-2016 average, so a value around 132 is about a third higher.',
+        shelf_mean_wheat: 'Wholesale market price. It reaches bread and animal feed slowly, over months.',
+        shelf_mean_corn: 'Wholesale market price. It reaches animal feed and food slowly, over months.',
+        shelf_mean_coffee: 'Wholesale coffee price. Cafe and supermarket prices follow slowly, if at all.',
+        shelf_mean_us_drought: 'Share of the continental US in severe drought or worse. It matters for crops over a season, not this week.',
+        shelf_mean_shipping: 'Recent shipping security headlines on key routes. One headline is not a shortage.',
+        shelf_ex_futures: 'Wheat, corn and coffee here are wholesale market prices for future delivery, not shelf prices. They show background pressure, not what you will pay tomorrow.',
+        shelf_ex_fao: 'The FAO index gathers world food prices once a month. 100 is the 2014-2016 average.',
+        shelf_ex_pump: 'UK fuel prices are national weekly averages. Your area can be cheaper or more expensive.',
+        shelf_ex_drought: 'The drought figure is US only. It affects crops over months, not shelves this week.',
+        sum_shelf: 'UK petrol {petrol} · Diesel {diesel} · FAO food {fao}',
         brief_title: 'Country Brief (UK / US / EU / RU)',
         brief_note: 'RSS articles by region, with the newest headlines. EU excludes UK/RU.',
         brief_prefix: 'Articles by region',
@@ -1417,7 +1484,7 @@
     const EMPTY_FEED = {
       updated_at: '', threat_level: '', threat: null, history: [], markets: [], briefs: [], wire: [],
       systems: [], radiation: [], military: [], naval: [], gov_alerts: [],
-      hazards: [], fires: null, space_weather: null, air_quality: null, outbreaks: null, doomsday: {}, section_status: {}
+      hazards: [], fires: null, shelf: null, space_weather: null, air_quality: null, outbreaks: null, doomsday: {}, section_status: {}
     };
 
     let lang = localStorage.getItem('mw_lang') ||
@@ -1501,7 +1568,7 @@
 
     const PANEL_ICONS = {
       threat_label: '◉', home_title: '⌂', hist_title: '⌁', daily_title: '☀', near_title: '⌖',
-      mkt_title: '↗', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
+      mkt_title: '↗', shelf_title: '🛒', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
       haz_title: '∿', fire_title: '♨', sys_title: '⚙', rad_title: '☢',
       sw_title: '☀', aq_title: '≋', ob_title: '✚', mil_title: '✈',
       naval_title: '⚓', map_title: '🗺', guides_title: '🧭', ready_title: '🏠', plan_title: '📋', stock_title: '📦', phone_title: '📱', sources_title: '🛰',
@@ -1773,6 +1840,16 @@
           return fill(t().sum_markets, {
             gold: find('GOLD'), oil: find('OIL · BRENT'), btc: find('BITCOIN'),
           });
+        }
+        case 'shelfCard': {
+          const inds = (fd.shelf && Array.isArray(fd.shelf.indicators)) ? fd.shelf.indicators : [];
+          const find = (id) => {
+            const r = inds.find((x) => x.id === id);
+            return r && typeof r.value === 'number' ? shelfValueText(r) : '—';
+          };
+          return inds.length ? fill(t().sum_shelf, {
+            petrol: find('uk_petrol'), diesel: find('uk_diesel'), fao: find('fao_food'),
+          }) : t().shelf_unavailable;
         }
         case 'countriesCard': {
           const count = (code) => (fd.briefs || []).find((b) => b.code === code)?.count ?? '—';
@@ -3118,6 +3195,75 @@
       renderPanelSummaries();
     }
 
+
+    function shelfValueText(r) {
+      const v = typeof r.value === 'number' ? r.value : null;
+      if (v === null) return '—';
+      const num = (x) => lang === 'el'
+        ? String(x).replace('.', ',') : String(x);
+      if (r.id === 'uk_petrol' || r.id === 'uk_diesel') return `${num(v)}p`;
+      if (r.id === 'fao_food') return num(v);
+      if (r.id === 'us_drought') return `${num(v)}%`;
+      return `${num(v)} ${t().shelf_cents || 'US cents'}`;
+    }
+
+    function renderShelf() {
+      const shelf = feedData.shelf;
+      const inds = shelf && Array.isArray(shelf.indicators) ? shelf.indicators : [];
+      const rows = inds.map((r) => {
+        const label = t()['shelf_label_' + r.id] || r.id;
+        const mean = t()['shelf_mean_' + r.id] || '';
+        const basisKey = 'shelf_basis_' + (r.change_basis || '');
+        let chg = '';
+        if (typeof r.change === 'number') {
+          const sign = r.change > 0 ? '+' : '';
+          const unit = r.change_unit === 'points' ? ' ' + t().shelf_points
+            : (r.change_unit || '');
+          const basis = t()[basisKey] ? ` ${t()[basisKey]}` : '';
+          chg = ` · ${sign}${lang === 'el' ? String(r.change).replace('.', ',') : r.change}${unit}${basis}`;
+        }
+        const asOf = r.as_of ? ` · ${t().shelf_asof} ${esc(String(r.as_of).slice(0, 10))}` : '';
+        const src = r.source
+          ? ` · <a href="${safeUrl(r.source_url)}" target="_blank" rel="noopener noreferrer">${esc(r.source)}</a>` : '';
+        let detail = '';
+        if (r.id === 'fao_food' && r.detail) {
+          detail = `<div class="meta">${esc(fill(t().shelf_detail_fao, {
+            cereals: r.detail.cereals ?? '—', oils: r.detail.oils ?? '—',
+            meat: r.detail.meat ?? '—', dairy: r.detail.dairy ?? '—',
+            sugar: r.detail.sugar ?? '—',
+          }))}</div>`;
+        }
+        return `<div class="row"><span><strong>${esc(label)}: ${esc(shelfValueText(r))}</strong>${esc(chg)}` +
+          `<div class="meta">${esc(mean)}${asOf}${src}</div>${detail}</span></div>`;
+      });
+      const ship = shelf && shelf.shipping;
+      if (ship && typeof ship.count_7d === 'number') {
+        const head = ship.count_7d
+          ? fill(t().shelf_shipping, { n: ship.count_7d })
+          : t().shelf_shipping_none;
+        const latest = ship.latest_title
+          ? `<div class="meta">${esc(t().shelf_latest)}: ` +
+            (ship.latest_url
+              ? `<a href="${safeUrl(ship.latest_url)}" target="_blank" rel="noopener noreferrer">${esc(ship.latest_title)}</a>`
+              : esc(ship.latest_title)) +
+            (ship.latest_at ? ` · ${esc(String(ship.latest_at).slice(0, 10))}` : '') +
+            `</div>` : '';
+        rows.push(`<div class="row"><span><strong>${esc(t().shelf_label_shipping)}</strong>: ${esc(head)}` +
+          `<div class="meta">${esc(t().shelf_mean_shipping)}</div>${latest}</span></div>`);
+      }
+      renderList('shelfList', rows, (x) => x, t().shelf_unavailable);
+      setExplain('shelfExplain',
+        ['shelf_ex_futures', 'shelf_ex_fao', 'shelf_ex_pump', 'shelf_ex_drought']);
+      const home = document.getElementById('shelfHome');
+      if (home) {
+        home.innerHTML = `${esc(t().shelf_home)} ` +
+          `<a href="./inventory.html">${esc(t().shelf_stock_link)} →</a> · ` +
+          `<a href="./readiness.html">${esc(t().shelf_ready_link)} →</a>`;
+      }
+      sectionMeta('shelfMeta', 'shelf',
+        'DESNZ · FAO · Yahoo Finance · US Drought Monitor · gCaptain');
+    }
+
     function renderFeed() {
       renderThreat();
       renderHistory();
@@ -3127,6 +3273,7 @@
       renderAirQuality();
       renderHomeSummary();
       renderOutbreaks();
+      renderShelf();
       renderPlainPanels();
 
       const fd = feedDate();

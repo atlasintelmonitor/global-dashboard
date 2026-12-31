@@ -814,6 +814,153 @@ def load_markets():
 
     return markets
 
+
+def load_shelf(naval=None):
+    """Shelf Watch: few sourced supply indicators, calm and dated.
+
+    Each source is independent; a failure drops only that indicator.
+    Returns None only if nothing loaded, so main() can keep the
+    previous shelf flagged stale instead of inventing values.
+    """
+    indicators = []
+
+    def add(id_, value, unit, change, change_unit, basis, as_of,
+            source, source_url, detail=None):
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            return
+        if not math.isfinite(value):
+            return
+        row = {"id": id_, "value": round(value, 2), "unit": unit,
+               "as_of": as_of, "source": source, "source_url": source_url}
+        try:
+            change = float(change)
+            if math.isfinite(change):
+                row["change"] = round(change, 2)
+                row["change_unit"] = change_unit
+                row["change_basis"] = basis
+        except (TypeError, ValueError):
+            pass
+        if detail:
+            row["detail"] = detail
+        indicators.append(row)
+
+    # UK pump prices, weekly. Attachment link rotates, scrape the page.
+    try:
+        page = fetch_text(
+            "https://www.gov.uk/government/statistics/weekly-road-fuel-prices",
+            timeout=15)
+        m = re.search(r'href="(https://assets\.publishing\.service\.gov\.uk/'
+                      r'media/[^"]*CSV__2018[^"]*\.csv)"', page)
+        if m:
+            rows = [r for r in csv.reader(io.StringIO(fetch_text(m.group(1), timeout=15)))
+                    if len(r) >= 3 and re.match(r"\d{2}/\d{2}/\d{4}", r[0].strip())]
+            if len(rows) >= 2:
+                last, prev = rows[-1], rows[-2]
+                d = datetime.strptime(last[0].strip(), "%d/%m/%Y").date().isoformat()
+                url = "https://www.gov.uk/government/statistics/weekly-road-fuel-prices"
+                add("uk_petrol", last[1], "p/litre",
+                    float(last[1]) - float(prev[1]), "p", "week", d,
+                    "DESNZ weekly road fuel prices", url)
+                add("uk_diesel", last[2], "p/litre",
+                    float(last[2]) - float(prev[2]), "p", "week", d,
+                    "DESNZ weekly road fuel prices", url)
+    except Exception:
+        pass
+
+    # FAO Food Price Index, monthly.
+    try:
+        text = fetch_text(
+            "https://www.fao.org/media/docs/worldfoodsituationlibraries/"
+            "wfs-library/food_price_indices_data.csv?download=true", timeout=15)
+        rows = []
+        for r in csv.reader(io.StringIO(text)):
+            if len(r) >= 7 and re.match(r"\d{4}-\d{2}$", (r[0] or "").strip()):
+                try:
+                    rows.append((r[0].strip(), [float(x) for x in r[1:7]]))
+                except ValueError:
+                    continue
+        if len(rows) >= 2:
+            (month, vals), (_, prev) = rows[-1], rows[-2]
+            add("fao_food", vals[0], "index",
+                (vals[0] - prev[0]) / prev[0] * 100, "%", "month", month,
+                "FAO Food Price Index",
+                "https://www.fao.org/worldfoodsituation/foodpricesindex/en/",
+                detail={"meat": vals[1], "dairy": vals[2], "cereals": vals[3],
+                        "oils": vals[4], "sugar": vals[5],
+                        "base": "2014-2016=100"})
+    except Exception:
+        pass
+
+    # Food futures, same Yahoo pattern as load_markets.
+    for id_, sym in (("wheat", "ZW=F"), ("corn", "ZC=F"), ("coffee", "KC=F")):
+        try:
+            url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+                   f"{urllib.parse.quote(sym, safe='')}?interval=1d&range=1d")
+            meta = fetch_json(url, timeout=8)["chart"]["result"][0]["meta"]
+            price = float(meta["regularMarketPrice"])
+            prev = meta.get("chartPreviousClose") or meta.get("previousClose")
+            change = (price - float(prev)) / float(prev) * 100 if prev else None
+            ts = meta.get("regularMarketTime")
+            as_of = (datetime.fromtimestamp(ts, timezone.utc)
+                     .isoformat().replace("+00:00", "Z")) if ts else None
+            add(id_, price, "US cents", change, "%", "1d", as_of,
+                "Yahoo Finance", "https://finance.yahoo.com/")
+        except Exception:
+            continue
+
+    # US drought, weekly. D2 or worse, percent of CONUS area.
+    try:
+        end = datetime.now(timezone.utc).date()
+        start = end - timedelta(days=35)
+        url = ("https://usdmdataservices.unl.edu/api/USStatistics/"
+               "GetDroughtSeverityStatisticsByAreaPercent?aoi=us"
+               f"&startdate={start:%m/%d/%Y}&enddate={end:%m/%d/%Y}"
+               "&statisticsType=1")
+        data = fetch_json(url, timeout=15,
+                          extra_headers={"Accept": "application/json"})
+        rows = [r for r in data if r.get("areaOfInterest") == "CONUS"]
+        rows.sort(key=lambda r: r.get("mapDate") or "", reverse=True)
+        if len(rows) >= 2:
+            add("us_drought", rows[0]["d2"], "% of CONUS",
+                float(rows[0]["d2"]) - float(rows[1]["d2"]), "points", "week",
+                str(rows[0]["mapDate"])[:10],
+                "US Drought Monitor", "https://droughtmonitor.unl.edu/")
+    except Exception:
+        pass
+
+    # Shipping pressure from the existing naval snapshot, no new fetch.
+    shipping = None
+    try:
+        keys = ("hormuz", "red sea", "suez", "bab el", "tanker")
+        cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+        hits = []
+        for n in (naval or []):
+            if not any(k in str(n.get("title") or "").lower() for k in keys):
+                continue
+            iso, _ = parse_datetime(str(n.get("published_at") or ""))
+            if iso:
+                try:
+                    when = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+                except ValueError:
+                    when = None
+                if when and when < cutoff:
+                    continue
+            hits.append(n)
+        hits.sort(key=lambda n: str(n.get("published_at") or ""), reverse=True)
+        shipping = {"count_7d": len(hits),
+                    "latest_title": (hits[0].get("title") if hits else None),
+                    "latest_url": (hits[0].get("url") if hits else None),
+                    "latest_at": (hits[0].get("published_at") if hits else None)}
+    except Exception:
+        shipping = None
+
+    if not indicators and not shipping:
+        return None
+    return {"generated_at": iso_now(), "indicators": indicators,
+            "shipping": shipping}
+
 def load_hazards():
     hazards = []
     try:
@@ -2896,6 +3043,15 @@ def main():
     wire, wire_status = choose(wire_raw, "wire")
     countries, _ = choose(countries_raw, "countries")
     markets, markets_status = choose(load_markets(), "markets")
+    shelf_raw = load_shelf(naval)
+    if shelf_raw is not None:
+        shelf = shelf_raw
+        shelf_status = {"as_of": generated_at, "stale": False}
+    elif previous.get("shelf"):
+        shelf = previous["shelf"]
+        shelf_status = {"as_of": prev_at, "stale": True}
+    else:
+        shelf, shelf_status = None, {"as_of": prev_at, "stale": True}
     hazards_raw = load_hazards()
     if hazards_raw is not None:
         hazards, hazards_status = hazards_raw, {"as_of": generated_at, "stale": False}
@@ -3013,6 +3169,7 @@ def main():
         "history": history,
         "rss_items": rss_items,
         "markets": markets,
+        "shelf": shelf,
         "briefs": build_briefs(wire),
         "wire": wire,
         "countries": countries,
@@ -3030,6 +3187,7 @@ def main():
         "section_status": {
             "wire": wire_status,
             "markets": markets_status,
+            "shelf": shelf_status,
             "systems": systems_status,
             "radiation": radiation_status,
             "military": mil_status,
