@@ -187,7 +187,7 @@
   <header>
     <div class="topbar">
       <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" data-i18n-aria="aria_nav">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
         <a href="./live.html" data-i18n="nav_live">CCTV</a>
@@ -209,7 +209,7 @@
   </header>
 
   <main>
-    <section class="disclosure" aria-label="Affiliate disclosure">
+    <section class="disclosure" aria-label="Affiliate disclosure" data-i18n-aria="aria_disclosure">
       <div class="lang-en" lang="en">
         <p><strong>About the links on this page.</strong> Product links here are affiliate links to Amazon and AliExpress. If you buy something through one of them, I may earn a small commission, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
         <p>There is no obligation to use these links. Everything on this site, the dashboard, the guides and this list, is free for everyone either way. Buy the same things wherever suits you best, or not at all. Prices and availability change often, so always check the store page before ordering.</p>
@@ -338,7 +338,7 @@
 
     const I18N = {
       el: {
-        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
+        nav_dash: 'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_disclosure: 'Σημείωση για συνδέσμους συνεργατών', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: 'Οδηγός εξοπλισμού προετοιμασίας',
@@ -358,7 +358,7 @@
         disclaimer: 'Γενικές προτάσεις προετοιμασίας, όχι ιατρικές συμβουλές ή συμβουλές ασφάλειας και έκτακτης ανάγκης. Ακολούθησε πάντα τις οδηγίες των τοπικών αρχών.'
       },
       en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
+        nav_dash: 'DASHBOARD', aria_nav: 'Main navigation', aria_disclosure: 'Affiliate disclosure', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', refresh: 'REFRESH',
         title: 'Preparedness Gear Guide',
@@ -388,7 +388,7 @@
             { name: 'Φίλτρο σε μορφή καλαμακιού', desc: 'Μικρό και ελαφρύ, για τσάντα και αυτοκίνητο.', look: 'Φιλτράρει σωματίδια έως 0,1 μικρόμετρα (micron).' },
             { name: 'Δοχεία νερού που στοιβάζονται', desc: 'Κρατούν απόθεμα για 2 εβδομάδες και χωρούν σε ντουλάπα.', look: 'Πλαστικό κατάλληλο για τρόφιμα, χωρίς BPA, με βρυσάκι.' },
             { name: 'Ταμπλέτες καθαρισμού νερού', desc: 'Εφεδρική λύση αν χαλάσει ή βουλώσει το φίλτρο.', look: 'Ημερομηνία λήξης, και να τα αντικαθιστάς τακτικά.' },
-            { name: 'Σάκος αποθήκευσης νερού για μπανιέρα', desc: 'Χωράει περίπου 350 λίτρα, αν περιμένεις διακοπή νερού.', look: 'Υλικό κατάλληλο για πόσιμο νερό, με αντλία.' }
+            { name: 'Σάκος αποθήκευσης νερού για μπανιέρα', desc: 'Χωράει περίπου 380 λίτρα (περίπου 100 γαλόνια), αν περιμένεις διακοπή νερού.', look: 'Υλικό κατάλληλο για πόσιμο νερό, με αντλία.' }
           ]
         },
         {
@@ -447,7 +447,7 @@
             { name: 'Κιτ για άναμμα φωτιάς', desc: 'Για θέρμανση και βράσιμο νερού.', look: 'Ράβδος σπινθήρων (ferro rod) και αδιάβροχα σπίρτα.' },
             { name: 'Πολυεργαλείο', desc: 'Για επισκευές και καθημερινές ανάγκες.', look: 'Λεπίδες που κλειδώνουν και γερή πένσα.' },
             { name: 'Χάρτινος οδικός χάρτης (άτλαντας)', desc: 'Όταν το GPS δεν δουλεύει και το κινητό δεν έχει σήμα ή δεδομένα.', look: 'Πρόσφατη έκδοση, με σημειωμένες τις διαδρομές σου.' },
-            { name: 'Πτυσσόμενο ηλεκτρικό πατίνι', desc: 'Εναλλακτική μετακίνηση χωρίς καύσιμα.', look: 'Αυτονομία πάνω από 25 χλμ. και ελαστικά με σαμπρέλα.', warn: '⚠ Φόρα πάντα κράνος και τήρησε τον τοπικό Κώδικα Οδικής Κυκλοφορίας.' }
+            { name: 'Πτυσσόμενο ηλεκτρικό πατίνι', desc: 'Εναλλακτική μετακίνηση χωρίς καύσιμα.', look: 'Αυτονομία πάνω από 40 km (πάνω από 25 μίλια) και ελαστικά με σαμπρέλα.', warn: '⚠ Φόρα πάντα κράνος και τήρησε τον τοπικό Κώδικα Οδικής Κυκλοφορίας.' }
           ]
         }
       ],
@@ -459,7 +459,7 @@
             { name: 'Personal straw filter', desc: 'Small backup for every bag and car.', look: '0.1 micron rating.' },
             { name: 'Stackable water containers', desc: 'Store a 2-week supply in a closet.', look: 'Food-grade, BPA-free plastic with spigot.' },
             { name: 'Water purification tablets', desc: 'Lightweight backup if a filter fails.', look: 'Expiration date; rotate on schedule.' },
-            { name: 'Bathtub water storage bladder', desc: 'Holds ~100 gallons before an incoming outage.', look: 'Food-grade liner with pump.' }
+            { name: 'Bathtub water storage bladder', desc: 'Holds about 100 gallons (about 380 litres) before an incoming outage.', look: 'Food-grade liner with pump.' }
           ]
         },
         {
@@ -518,7 +518,7 @@
             { name: 'Fire starter kit', desc: 'Warmth and boiling water.', look: 'Ferro rod plus waterproof matches.' },
             { name: 'Multi-tool', desc: 'Repairs and everyday utility.', look: 'Locking blades and real pliers.' },
             { name: 'Paper road atlas', desc: 'When GPS and cell data fail.', look: 'Current edition with marked routes.' },
-            { name: 'Folding electric scooter', desc: 'Fuel-free backup transport.', look: '25+ mile range and air-filled tires.', warn: '⚠ Wear a helmet and follow local road laws.' }
+            { name: 'Folding electric scooter', desc: 'Fuel-free backup transport.', look: 'Over 25 miles (over 40 km) range and air-filled tires.', warn: '⚠ Wear a helmet and follow local road laws.' }
           ]
         }
       ]
@@ -536,6 +536,10 @@
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (I18N[lang][k]) el.setAttribute('aria-label', I18N[lang][k]);
       });
       render();
     }

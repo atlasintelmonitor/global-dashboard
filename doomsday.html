@@ -271,7 +271,7 @@
   <header>
     <div class="topbar">
       <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" data-i18n-aria="aria_nav">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
         <a href="./live.html" data-i18n="nav_live">CCTV</a>
@@ -355,7 +355,7 @@
     <section class="card">
       <h2 data-i18n="airborne_title">Αεροσκάφη που φαίνονται τώρα</h2>
       <div class="toolbar">
-        <input id="searchInput" type="search" aria-label="Search aircraft" placeholder="Ψάξε με όνομα πτήσης, κωδικό ή τύπο..." />
+        <input id="searchInput" type="search" aria-label="Search aircraft" data-i18n-aria="aria_search" placeholder="Ψάξε με όνομα πτήσης, κωδικό ή τύπο..." />
         <select id="catFilter">
           <option value="ALL" data-i18n="filter_all">Όλες οι κατηγορίες</option>
           <option value="Military" data-i18n="cat_military">Military</option>
@@ -397,7 +397,7 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
+        nav_dash: 'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_search: 'Αναζήτηση αεροσκάφους', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', nav_ready: 'ΕΤΟΙΜΟΤΗΤΑ', nav_plan: 'ΠΛΑΝΟ',
         back_footer: '← Επιστροφή στην αρχική',
@@ -456,7 +456,7 @@
         ]
       },
       en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
+        nav_dash: 'DASHBOARD', aria_nav: 'Main navigation', aria_search: 'Search aircraft', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', nav_ready: 'READY', nav_plan: 'PLAN',
         back_footer: '← Back to dashboard',
@@ -534,11 +534,14 @@
         const k = el.getAttribute('data-i18n');
         if (t()[k]) el.textContent = t()[k];
       });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (t()[k]) el.setAttribute('aria-label', t()[k]);
+      });
       const langBtn = document.getElementById('langBtn');
       langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
       document.getElementById('searchInput').placeholder = t().search_ph;
       document.title = lang === 'el' ? 'Atlas Intel Monitor · Στρατιωτικά αεροσκάφη' : 'Atlas Intel Monitor · Doomsday';
-      document.getElementById('searchInput').setAttribute('aria-label', lang === 'el' ? 'Αναζήτηση αεροσκάφους' : 'Search aircraft');
 
       const d = data || {};
       const lvl = d.emergency_level || 0;

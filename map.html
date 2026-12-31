@@ -50,7 +50,7 @@
 <body>
 <header><div class="topbar">
   <a class="brand" href="./index.html"><img class="brand-logo" src="./logo.svg" alt="" aria-hidden="true" width="28" height="28" />ATLAS INTEL MONITOR</a>
-  <nav aria-label="Main navigation">
+  <nav aria-label="Main navigation" data-i18n-aria="aria_nav">
     <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
     <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
     <a href="./live.html" data-i18n="nav_live">CCTV</a>
@@ -72,13 +72,13 @@
   <h1 id="pageTitle">🗺 Χάρτης Atlas</h1>
   <p class="note" id="pageNote"></p>
   <div class="layout">
-    <section class="card" aria-label="Map layers">
+    <section class="card" aria-label="Map layers" data-i18n-aria="aria_layers">
       <h2 id="layersTitle"></h2>
       <div class="layers" id="layerList"></div>
       <div class="meta" id="updated"></div>
       <div class="legend" id="legend"></div>
     </section>
-    <div id="map" role="application" aria-label="Atlas map"></div>
+    <div id="map" role="application" aria-label="Atlas map" data-i18n-aria="aria_map"></div>
   </div>
   <p class="note" id="privacy" style="margin-top:14px"></p>
 </main>
@@ -95,7 +95,7 @@
 <script>
 const I18N = {
   el: {
-    nav_dash:'ΠΙΝΑΚΑΣ',nav_countries:'ΧΩΡΕΣ',nav_live:'ΚΑΜΕΡΕΣ',nav_map:'ΧΑΡΤΗΣ',
+    nav_dash:'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_layers: 'Επίπεδα χάρτη', aria_map: 'Χάρτης Atlas',nav_countries:'ΧΩΡΕΣ',nav_live:'ΚΑΜΕΡΕΣ',nav_map:'ΧΑΡΤΗΣ',
     nav_comms:'ΕΠΙΚΟΙΝΩΝΙΕΣ',nav_gear:'ΕΞΟΠΛΙΣΜΟΣ',nav_travel:'ΤΑΞΙΔΙΑ',
     nav_area:'Η ΠΕΡΙΟΧΗ ΜΟΥ',nav_guides:'ΟΔΗΓΟΙ', nav_ready: 'ΕΤΟΙΜΟΤΗΤΑ', nav_plan: 'ΠΛΑΝΟ',
     title:'🗺 Χάρτης Atlas',
@@ -118,7 +118,7 @@ const I18N = {
     alert_plain:'Επίσημη ειδοποίηση για φυσικό κίνδυνο σε αυτή την περιοχή.',
     plane_plain:'Αεροσκάφος που φαίνεται τώρα στα δημόσια δεδομένα. Η θέση αλλάζει γρήγορα.',
     callsign:'Όνομα πτήσης',type:'Τύπος',alt:'Ύψος',speed:'Ταχύτητα',ground:'στο έδαφος',
-    rad_plain:'Συνηθισμένο υπόβαθρο είναι περίπου 50 έως 150 nSv/h. Αυτό δεν λέει αν μια περιοχή είναι ασφαλής.',
+    rad_plain:'Συνηθισμένες τιμές είναι περίπου 50 έως 150 nSv/h. Αυτό δεν λέει αν μια περιοχή είναι ασφαλής.',
     samples:'μετρήσεις ή σταθμοί',
     air_plain:'Τιμές από μοντέλο για την περιοχή, όχι μέτρηση σε έναν δρόμο. Κάτω από 50 είναι καλός αέρας, 51 έως 100 μέτριος.',
     cam_plain:'Ζωντανή κάμερα περίπου σε αυτή την πόλη.',watch:'Δες την κάμερα',
@@ -127,7 +127,7 @@ const I18N = {
     no_aircraft:'Τα αεροσκάφη θα φανούν εδώ μετά την επόμενη ενημέρωση των στοιχείων, όταν θα έχουν και θέση στον χάρτη.'
   },
   en: {
-    nav_dash:'DASHBOARD',nav_countries:'COUNTRIES',nav_live:'CCTV',nav_map:'MAP',
+    nav_dash:'DASHBOARD', aria_nav: 'Main navigation', aria_layers: 'Map layers', aria_map: 'Atlas map',nav_countries:'COUNTRIES',nav_live:'CCTV',nav_map:'MAP',
     nav_comms:'COMMS',nav_gear:'GEAR',nav_travel:'TRAVEL',
     nav_area:'MY AREA',nav_guides:'GUIDES', nav_ready: 'READY', nav_plan: 'PLAN',
     title:'🗺 Atlas Map',
@@ -150,7 +150,7 @@ const I18N = {
     alert_plain:'Official alert for a natural hazard in this area.',
     plane_plain:'Aircraft visible now in public data. Its position changes fast.',
     callsign:'Flight name',type:'Type',alt:'Altitude',speed:'Speed',ground:'on the ground',
-    rad_plain:'A usual background is about 50 to 150 nSv/h. This does not say whether an area is safe.',
+    rad_plain:'Usual values are about 50 to 150 nSv/h. This does not say whether an area is safe.',
     samples:'readings or stations',
     air_plain:'Model values for the area, not a measurement on one street. Below 50 is good air, 51 to 100 is moderate.',
     cam_plain:'Live camera roughly in this city.',watch:'Watch the camera',
@@ -460,6 +460,10 @@ function render() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const k = el.getAttribute('data-i18n');
     if (t()[k]) el.textContent = t()[k];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const k = el.getAttribute('data-i18n-aria');
+    if (t()[k]) el.setAttribute('aria-label', t()[k]);
   });
   document.getElementById('pageTitle').textContent = t().title;
   document.getElementById('pageNote').textContent = t().note;

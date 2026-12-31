@@ -185,7 +185,7 @@
   <header>
     <div class="topbar">
       <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
-      <nav aria-label="Main navigation">
+      <nav aria-label="Main navigation" data-i18n-aria="aria_nav">
         <a href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a class="active" href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
         <a href="./live.html" data-i18n="nav_live">CCTV</a>
@@ -212,7 +212,7 @@
       <div class="meta" id="updatedMeta">feed.json</div>
       <div class="filters">
         <input id="searchInput" type="text" placeholder="Search country..." />
-        <select id="regionSelect" aria-label="Region">
+        <select id="regionSelect" aria-label="Region" data-i18n-aria="aria_region">
           <option value="ALL" data-i18n="region_all">All Regions</option>
           <option value="Europe" data-i18n="region_europe">Europe</option>
           <option value="Americas" data-i18n="region_americas">Americas</option>
@@ -241,7 +241,7 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'ΠΙΝΑΚΑΣ', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
+        nav_dash: 'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_region: 'Περιοχή', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ', nav_ready: 'ΕΤΟΙΜΟΤΗΤΑ', nav_plan: 'ΠΛΑΝΟ', refresh: 'ΑΝΑΝΕΩΣΗ',
         title: 'Χώρες και ειδήσεις ανά περιοχή',
@@ -262,7 +262,7 @@
         region_middle_east: 'Μέση Ανατολή', region_asia_pacific: 'Ασία και Ειρηνικός', region_africa: 'Αφρική'
       },
       en: {
-        nav_dash: 'DASHBOARD', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
+        nav_dash: 'DASHBOARD', aria_nav: 'Main navigation', aria_region: 'Region', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA', nav_ready: 'READY', nav_plan: 'PLAN', refresh: 'REFRESH',
         title: 'Countries & Regional News',
@@ -312,9 +312,12 @@
         const k = el.getAttribute('data-i18n');
         if (I18N[lang][k]) el.textContent = I18N[lang][k];
       });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const k = el.getAttribute('data-i18n-aria');
+        if (I18N[lang][k]) el.setAttribute('aria-label', I18N[lang][k]);
+      });
       document.getElementById('searchInput').placeholder = I18N[lang].search_ph;
       document.title = lang === 'el' ? 'Atlas Intel Monitor · Χώρες' : 'Atlas Intel Monitor · Countries';
-      document.getElementById('regionSelect').setAttribute('aria-label', lang === 'el' ? 'Περιοχή' : 'Region');
       render();
     }
 

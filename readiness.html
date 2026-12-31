@@ -180,6 +180,7 @@ const ITEMS = [
 ];
 const I18N = {
 el:{
+  ariaNav:'Κύρια πλοήγηση', ariaScore:'Σκορ ετοιμότητας', ariaProgress:'Πρόοδος πλάνου τεσσάρων εβδομάδων',
   title:'🏠 Πόσο έτοιμο είναι το σπίτι σου;',
   intro:'Η προετοιμασία δεν είναι σπριντ, είναι μαραθώνιος. Δεν υπάρχει βιασύνη να τα αγοράσεις όλα σε μία μέρα. Ξεκινάς με τα βασικά, νερό και φαγητό, και προχωράς σιγά σιγά στα υπόλοιπα, όπως η θέρμανση, το φως και η επικοινωνία. Κάθε μικρό βήμα κάνει το σπίτι σου πιο έτοιμο από χθες. Το Atlas δεν είναι εδώ για να σε φοβίσει. Είναι εδώ για να σε βοηθήσει να προετοιμαστείς και να ξέρεις τι συμβαίνει στον κόσμο.',
   privacy:'Όλα όσα γράφεις εδώ μένουν μόνο σε αυτή τη συσκευή. Χωρίς λογαριασμό, χωρίς email, τίποτα δεν φεύγει από το κινητό ή τον υπολογιστή σου.',
@@ -240,6 +241,7 @@ el:{
   ossCode:'Δες τον κώδικα', ossLicense:'Άδεια'
 },
 en:{
+  ariaNav:'Main navigation', ariaScore:'Readiness score', ariaProgress:'Four-week plan progress',
   title:'🏠 How ready is your home?',
   intro:'Getting ready is not a sprint, it is a marathon. There is no rush to buy everything in one day. Start with the basics, water and food, then move slowly to the rest, like heating, light and communication. Every small step makes your home readier than yesterday. Atlas is not here to scare you. It is here to help you prepare and to know what is happening in the world.',
   privacy:'Everything you type here stays only on this device. No account, no email, nothing leaves your phone or computer.',
@@ -418,6 +420,7 @@ let plan=load('atlas_four_weeks_v1',{});
 let lastResult=null,lastMissingText=[];
 
 function renderNav(){
+  $('mainNav').setAttribute('aria-label',t().ariaNav);
   $('mainNav').innerHTML=NAV.map(n=>{
     const active=n[0]==='./readiness.html'?' class="active"':'';
     return '<a'+active+' href="'+n[0]+'">'+esc(lang==='el'?n[1]:n[2])+'</a>';
@@ -425,6 +428,8 @@ function renderNav(){
 }
 function renderStatic(){
   document.documentElement.lang=lang;
+  $('scoreBarWrap').setAttribute('aria-label',t().ariaScore);
+  $('progressBarWrap').setAttribute('aria-label',t().ariaProgress);
   $('pageTitle').textContent=t().title;
   $('intro').textContent=t().intro;
   $('privacy').textContent=t().privacy;

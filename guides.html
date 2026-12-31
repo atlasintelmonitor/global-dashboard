@@ -49,7 +49,7 @@ html[data-lang="el"] .lang-en{display:none}
 <body>
 <header><div class="topbar">
 <a class="brand" href="./index.html">ATLAS INTEL MONITOR</a>
-<nav aria-label="Main navigation">
+<nav id="mainNav" aria-label="Main navigation">
 <a href="./index.html"><span class="lang-en" lang="en">DASHBOARD</span><span class="lang-el" lang="el">ΠΙΝΑΚΑΣ</span></a>
 <a href="./countries.html"><span class="lang-en" lang="en">COUNTRIES</span><span class="lang-el" lang="el">ΧΩΡΕΣ</span></a>
 <a href="./live.html"><span class="lang-en" lang="en">CCTV</span><span class="lang-el" lang="el">ΚΑΜΕΡΕΣ</span></a>
@@ -405,6 +405,7 @@ html[data-lang="el"] .lang-en{display:none}
     var btn = document.getElementById('langBtn');
     btn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
     btn.setAttribute('aria-label', lang === 'el' ? 'Switch to English' : 'Αλλαγή στα Ελληνικά');
+    document.getElementById('mainNav').setAttribute('aria-label', lang === 'el' ? 'Κύρια πλοήγηση' : 'Main navigation');
   }
   document.getElementById('langBtn').addEventListener('click', function () {
     lang = lang === 'el' ? 'en' : 'el';
