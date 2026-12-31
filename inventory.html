@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f14">
+<title>Home Stock · Atlas Intel Monitor</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#fbbf24;--section:#fbbf24;--warn:#f59e0b;--ok:#22c55e;--crit:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.96);border-bottom:1px solid var(--border)}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:28px;height:28px;border-radius:6px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:3;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+nav a.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:.86rem;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+button.primary{border-color:var(--accent);color:var(--accent);font-weight:700}
+button.danger:hover{border-color:var(--crit);color:var(--crit)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 36px}
+h1{font-size:1.35rem;margin:4px 0 8px;color:var(--accent)}
+h2{font-size:1.05rem;margin:0 0 8px}
+h3{font-size:.95rem;margin:0 0 6px}
+.note{color:var(--muted);max-width:920px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--section) 7%,var(--panel)),var(--panel) 96px);border:1px solid var(--border);border-top:3px solid var(--section);border-radius:10px;padding:16px;margin:16px 0}
+.card>h2{color:var(--section)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}
+.stat b{display:block;font-size:1.3rem;overflow-wrap:anywhere}
+.stat span{color:var(--muted);font-size:.82rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;min-width:0}
+.field small{color:var(--muted)}
+.field.full{grid-column:1/-1}
+input,select,textarea{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font-family:inherit;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:72px;resize:vertical}
+label.check{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;min-height:52px;font-size:.88rem}
+label.check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.barcode-box{border:1px solid var(--border);border-radius:8px;padding:12px;margin:12px 0;background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.barcode-box h3{color:var(--accent)}
+.barcode-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.barcode-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#scanVideo{display:block;width:100%;max-height:340px;object-fit:cover;background:#000;border:1px solid var(--border);border-radius:8px;margin:10px 0}
+.barcode-status{min-height:1.5em;color:var(--accent);margin:8px 0 0}
+@media(max-width:520px){.barcode-row{grid-template-columns:1fr}}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.group{margin:18px 0 8px;color:var(--accent);font-size:.95rem;letter-spacing:.03em}
+.item{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:10px}
+.item h3{overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.badge{border:1px solid var(--border);border-radius:99px;padding:2px 9px;font-size:.76rem;color:var(--muted)}
+.badge.expired{border-color:var(--crit);color:var(--crit)}
+.badge.soon{border-color:var(--warn);color:var(--warn)}
+.badge.ok{border-color:var(--ok);color:var(--ok)}
+.badge.low{border-color:var(--accent);color:var(--accent)}
+.item-actions{display:flex;flex-direction:column;gap:6px}
+.item-actions button{min-height:44px;padding:6px 10px}
+.empty{border:1px dashed var(--border);border-radius:8px;padding:18px;color:var(--muted);text-align:center}
+ul.plain{margin:8px 0;padding-left:20px}
+ul.plain li{margin:6px 0;overflow-wrap:anywhere}
+.status{min-height:1.5em;color:var(--accent);margin-top:10px}
+.privacy{border:1px solid var(--accent);border-radius:8px;padding:12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+footer{max-width:1100px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr}}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.card{padding:13px}h1{font-size:1.18rem}.item{grid-template-columns:1fr}.item-actions{flex-direction:row;flex-wrap:wrap}}
+@page{size:A4;margin:14mm}
+@media print{
+  header,footer,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+  main{max-width:none;padding:0}
+  h1,.card>h2,.group{color:#000}
+  .card,.stat,.item,.empty,.privacy{background:#fff;border:1px solid #999;border-top:1px solid #999;break-inside:avoid}
+  .note,.meta,.stat span{color:#333}
+  .badge{color:#000;border-color:#999}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+<a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
+<button id="langBtn" type="button" aria-label="Language / Γλώσσα">ΕΛ / EN</button>
+<nav id="mainNav" aria-label="Main navigation"></nav>
+</div></header>
+
+<main>
+<h1 id="pageTitle"></h1>
+<p class="note" id="intro"></p>
+<div class="privacy" id="privacy"></div>
+
+<section class="card" aria-labelledby="summaryTitle">
+<h2 id="summaryTitle"></h2>
+<div class="stats" id="stats"></div>
+<p class="note" id="summaryNote"></p>
+</section>
+
+<div class="grid">
+<section class="card noprint" aria-labelledby="formTitle">
+<h2 id="formTitle"></h2>
+<p class="note" id="quickNote"></p>
+<div class="presets" id="presets"></div>
+<div class="barcode-box">
+<h3 id="barcodeTitle"></h3>
+<p class="note" id="barcodeNote"></p>
+<div class="barcode-actions">
+<button type="button" class="primary" id="scanBtn"></button>
+<button type="button" id="stopScanBtn" hidden></button>
+</div>
+<video id="scanVideo" hidden muted playsinline aria-label="Barcode camera"></video>
+<div class="barcode-row">
+<label class="field"><span data-t="barcodeManual"></span><input id="manualBarcode" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="3017620422003"></label>
+<button type="button" id="lookupBarcodeBtn"></button>
+</div>
+<p class="barcode-status" id="barcodeStatus" role="status" aria-live="polite"></p>
+</div>
+<form id="itemForm">
+<div class="fields">
+<label class="field full"><span data-t="name"></span><input id="fName" required maxlength="120" autocomplete="off"></label>
+<label class="field full"><span data-t="barcode"></span><input id="fBarcode" inputmode="numeric" autocomplete="off" maxlength="14" pattern="[0-9]{8,14}"><small data-t="barcodeHelp"></small></label>
+<label class="field"><span data-t="category"></span><select id="fCategory"></select></label>
+<label class="field"><span data-t="location"></span><select id="fLocation"></select></label>
+<label class="field" id="customLocationWrap" hidden><span data-t="customLocation"></span><input id="fCustomLocation" maxlength="60" autocomplete="off"></label>
+<label class="field"><span data-t="quantity"></span><input id="fQty" type="number" min="0" max="1000000" step="any" required value="1"></label>
+<label class="field"><span data-t="unit"></span><select id="fUnit"></select></label>
+<label class="field" id="customUnitWrap" hidden><span data-t="customUnit"></span><input id="fCustomUnit" maxlength="30" autocomplete="off"></label>
+<label class="field"><span data-t="expiry"></span><input id="fExpiry" type="date"><small data-t="expiryHelp"></small></label>
+<label class="field"><span data-t="target"></span><input id="fTarget" type="number" min="0" max="1000000" step="any"><small data-t="targetHelp"></small></label>
+<label class="field full"><span data-t="notes"></span><textarea id="fNotes" maxlength="300"></textarea></label>
+<label class="check field full"><input id="fLow" type="checkbox"><span data-t="low"></span></label>
+</div>
+<div class="actions">
+<button class="primary" type="submit" id="saveBtn"></button>
+<button type="button" id="cancelEditBtn" hidden></button>
+</div>
+</form>
+</section>
+
+<section class="card" aria-labelledby="useFirstTitle">
+<h2 id="useFirstTitle"></h2>
+<div id="useFirst"></div>
+<h2 id="shoppingTitle" style="margin-top:20px"></h2>
+<div id="shopping"></div>
+<div class="actions noprint">
+<button type="button" id="copyShoppingBtn"></button>
+<button type="button" id="printBtn"></button>
+</div>
+</section>
+</div>
+
+<section class="card" aria-labelledby="listTitle">
+<h2 id="listTitle"></h2>
+<div class="toolbar noprint">
+<label class="field"><span data-t="search"></span><input id="search" type="search" maxlength="120"></label>
+<label class="field"><span data-t="filterCategory"></span><select id="filterCategory"></select></label>
+<label class="field"><span data-t="sort"></span><select id="sortBy"></select></label>
+</div>
+<div id="list"></div>
+</section>
+
+<section class="card noprint" aria-labelledby="dataTitle">
+<h2 id="dataTitle"></h2>
+<p class="note" id="dataNote"></p>
+<div class="actions">
+<button type="button" id="exportJsonBtn"></button>
+<button type="button" id="exportCsvBtn"></button>
+<label class="field" style="min-width:min(320px,100%)"><span data-t="importFile"></span><input id="importFile" type="file" accept=".json,.csv,application/json,text/csv"></label>
+<button type="button" class="danger" id="deleteAllBtn"></button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="note" id="links"></p>
+</section>
+</main>
+
+<footer>
+<div id="footerText"></div>
+<div><a href="./readiness.html" data-t="readinessLink"></a> · <a href="./plan.html" data-t="planLink"></a> · <a href="./gear.html" data-t="gearLink"></a> · <a href="./guides.html" data-t="guidesLink"></a></div>
+</footer>
+
+<script>
+'use strict';
+var STORAGE_KEY='atlas_inventory_v1';
+var MAX_ITEMS=500;
+var MAX_IMPORT_BYTES=1024*1024;
+var CATEGORIES=['water','food','medicine','hygiene','batteries','fuel','pets','other'];
+var LOCATIONS=['kitchen','storage','car','bag','other'];
+var UNITS=['litres','ml','bottles','cans','packs','kg','g','pieces','boxes','other'];
+var NAV=[['index.html','DASHBOARD','ΠΙΝΑΚΑΣ'],['countries.html','COUNTRIES','ΧΩΡΕΣ'],['live.html','CAMERAS','ΚΑΜΕΡΕΣ'],['map.html','MAP','ΧΑΡΤΗΣ'],['comms.html','COMMS','ΕΠΙΚΟΙΝΩΝΙΕΣ'],['gear.html','GEAR','ΕΞΟΠΛΙΣΜΟΣ'],['travel.html','TRAVEL','ΤΑΞΙΔΙΑ'],['area.html','MY AREA','Η ΠΕΡΙΟΧΗ ΜΟΥ'],['doomsday.html','DOOMSDAY','DOOMSDAY'],['guides.html','GUIDES','ΟΔΗΓΟΙ'],['readiness.html','READY','ΕΤΟΙΜΟΤΗΤΑ'],['plan.html','PLAN','ΠΛΑΝΟ'],['inventory.html','STOCK','ΑΠΟΘΕΜΑ'],['index.html#rss','RSS','RSS']];
+var T={
+en:{title:'📦 Home Stock',intro:'Know what you have, where it is, and what to use first. Add water, food, medicines and the rest of your home stock, with expiry dates when they matter.',privacy:'Private by design: this list stays only in this browser on this device. Atlas does not send it anywhere. Export a copy if you want a backup, and delete it here whenever you like.',summary:'At a glance',items:'items saved',expired:'expired',soon30:'expire within 30 days',soon90:'expire within 90 days',water:'litres of water counted',food:'food entries',foodQty:'food quantity total',lowCount:'marked low or below target',summaryNote:'Water is counted only when the unit is litres or ml. Bottles are listed, but Atlas does not guess how big they are. Food quantity adds the numbers you entered, even if units differ, so use it as a rough guide.',add:'Add an item',edit:'Edit item',quick:'Quick start, then change anything before saving:',save:'Save item',saveEdit:'Save changes',cancel:'Cancel editing',name:'Name',category:'Category',location:'Where is it?',customLocation:'Your place',quantity:'Quantity',unit:'Unit',customUnit:'Your unit',expiry:'Expiry date (optional)',expiryHelp:'Leave empty if it does not expire or you do not know.',target:'Target quantity (optional)',targetHelp:'If you fall below this, it joins the shopping list.',notes:'Notes (optional)',low:'Low stock, add to shopping list',useFirst:'Use first',useFirstEmpty:'Nothing is close to expiry. When items expire within 90 days, the soonest will appear here.',shopping:'Shopping list',shoppingEmpty:'Nothing to buy right now. Mark an item low, set a target, or wait for an expiry warning.',copyShopping:'Copy shopping list',print:'Print stock list',list:'Your stock',search:'Search',filterCategory:'Category',sort:'Sort by',all:'All categories',sortExpiry:'Expiry, soonest first',sortName:'Name',sortCategory:'Category',sortLocation:'Place',empty:'No items yet. Add your first water, food or medicine above. Nothing is saved until you press Save.',noMatch:'Nothing matches this search or filter.',data:'Your data',dataNote:'Export JSON for a full backup you can import again. CSV opens in a spreadsheet. Import accepts Atlas JSON or CSV with the same columns, up to 500 items. Import replaces the current list only after the file checks out.',exportJson:'Export JSON',exportCsv:'Export CSV',importFile:'Import JSON or CSV',deleteAll:'Delete everything',readinessLink:'Home readiness',planLink:'Household plan',gearLink:'Gear',guidesLink:'Guides',links:'Stock works beside the readiness check and household plan. It does not change your readiness score.',footer:'Atlas is an informal information tool, not an official warning service. In an emergency call 112 where it works, or your local emergency number.',editBtn:'Edit',deleteBtn:'Delete',markLow:'Mark low',unmarkLow:'Not low',expiredBadge:'Expired',today:'Expires today',tomorrow:'Expires tomorrow',inDays:'Expires in {n} days',noExpiry:'No expiry date',lowBadge:'Low stock',belowTarget:'Below target',targetText:'target {n}',locationText:'Place: {x}',notesText:'Notes: {x}',confirmDelete:'Delete this item?',confirmAll:'Delete the whole stock list from this device?',saved:'Saved on this device.',deleted:'Item deleted.',allDeleted:'Stock list deleted from this device.',copied:'Shopping list copied.',copyFailed:'Copy did not work here. Select the list and copy it by hand.',exported:'Export downloaded.',imported:'Imported {n} items.',importBad:'That file could not be imported. Nothing was changed.',importBig:'That file is too large. Nothing was changed.',full:'The list is full at 500 items.',needName:'Give the item a name first.',presetWater:'Water',presetFood:'Tinned food',presetMedicine:'Medicine',buy:'Buy',replaceExpired:'Replace expired',barcodeTitle:'Scan a barcode',barcodeNote:'The camera opens only when you press Scan and the picture stays on this device. Only the product code is sent to Open Food Facts to look up the name. If your browser needs the backup scanner, its code loads from a CDN only then. You can also type the code yourself.',scan:'Scan barcode',stopScan:'Stop camera',barcodeManual:'Or type the barcode',lookupBarcode:'Look up code',barcode:'Barcode (optional)',barcodeHelp:'8 to 14 digits. It helps Atlas recognise the same product next time.',barcodeInvalid:'That code does not look right. Use 8 to 14 digits.',barcodeLooking:'Looking up {code} in Open Food Facts...',barcodeFound:'Found: {name}. Check the details, add quantity and expiry, then save.',barcodeNotFound:'Open Food Facts does not know code {code} yet. Type the name yourself and save it; Atlas will remember the code.',barcodeLookupFailed:'The lookup did not work now. Type the name yourself, or try again when you have a connection.',barcodeCameraStarting:'Opening the camera... Point it at the barcode.',barcodeCameraFailed:'The camera could not open here. Check permission, or type the code yourself.',barcodeUnsupported:'This browser cannot scan with the camera here. Type the code yourself instead.',barcodeDuplicate:'You already have {name} with this barcode. Add {n} to its quantity?',barcodeIncremented:'Added {n} to {name}.',barcodeText:'Barcode: {x}',categories:{water:'Water',food:'Food',medicine:'Medicine',hygiene:'Hygiene',batteries:'Batteries',fuel:'Fuel',pets:'Pets',other:'Other'},locations:{kitchen:'Kitchen',storage:'Storage',car:'Car',bag:'Emergency bag',other:'Somewhere else'},units:{litres:'litres',ml:'ml',bottles:'bottles',cans:'cans',packs:'packs',kg:'kg',g:'g',pieces:'pieces',boxes:'boxes',other:'other'}},
+el:{title:'📦 Απόθεμα σπιτιού',intro:'Να ξέρεις τι έχεις, πού είναι και τι να χρησιμοποιήσεις πρώτο. Βάλε νερό, φαγητό, φάρμακα και τα υπόλοιπα του σπιτιού, με ημερομηνίες λήξης όπου έχει σημασία.',privacy:'Ιδιωτικό από την αρχή: η λίστα μένει μόνο σε αυτόν τον browser, σε αυτή τη συσκευή. Το Atlas δεν τη στέλνει πουθενά. Κατέβασε αντίγραφο αν θέλεις, και διέγραψέ την όποτε θέλεις.',summary:'Με μια ματιά',items:'πράγματα στη λίστα',expired:'έχουν λήξει',soon30:'λήγουν μέσα σε 30 ημέρες',soon90:'λήγουν μέσα σε 90 ημέρες',water:'λίτρα νερού μετρημένα',food:'είδη φαγητού',foodQty:'σύνολο ποσότητας φαγητού',lowCount:'λίγα ή κάτω από τον στόχο',summaryNote:'Το νερό μετριέται μόνο όταν η μονάδα είναι λίτρα ή ml. Τα μπουκάλια φαίνονται στη λίστα, αλλά το Atlas δεν μαντεύει πόσο μεγάλα είναι. Η ποσότητα φαγητού προσθέτει τους αριθμούς που έβαλες, ακόμη κι αν οι μονάδες διαφέρουν, οπότε είναι ένας πρόχειρος οδηγός.',add:'Πρόσθεσε κάτι',edit:'Άλλαξε το είδος',quick:'Γρήγορη αρχή, άλλαξε ό,τι θέλεις πριν αποθηκεύσεις:',save:'Αποθήκευση',saveEdit:'Αποθήκευση αλλαγών',cancel:'Άκυρο',name:'Όνομα',category:'Κατηγορία',location:'Πού είναι;',customLocation:'Το δικό σου μέρος',quantity:'Ποσότητα',unit:'Μονάδα',customUnit:'Η δική σου μονάδα',expiry:'Ημερομηνία λήξης (προαιρετικά)',expiryHelp:'Άφησέ το κενό αν δεν λήγει ή δεν ξέρεις.',target:'Στόχος ποσότητας (προαιρετικά)',targetHelp:'Αν πέσεις κάτω από αυτό, μπαίνει στη λίστα αγορών.',notes:'Σημειώσεις (προαιρετικά)',low:'Λίγο απόθεμα, βάλε το στις αγορές',useFirst:'Χρησιμοποίησε πρώτα',useFirstEmpty:'Τίποτα δεν λήγει σύντομα. Όταν κάτι λήγει μέσα σε 90 ημέρες, θα φαίνεται εδώ πρώτο.',shopping:'Λίστα αγορών',shoppingEmpty:'Τίποτα για αγορά τώρα. Σημείωσε κάτι ως λίγο, βάλε στόχο, ή περίμενε ειδοποίηση λήξης.',copyShopping:'Αντιγραφή λίστας αγορών',print:'Εκτύπωση αποθέματος',list:'Το απόθεμά σου',search:'Αναζήτηση',filterCategory:'Κατηγορία',sort:'Ταξινόμηση',all:'Όλες οι κατηγορίες',sortExpiry:'Λήξη, πρώτα τα σύντομα',sortName:'Όνομα',sortCategory:'Κατηγορία',sortLocation:'Μέρος',empty:'Δεν έχεις βάλει τίποτα ακόμη. Πρόσθεσε το πρώτο νερό, φαγητό ή φάρμακο από πάνω. Τίποτα δεν αποθηκεύεται αν δεν πατήσεις Αποθήκευση.',noMatch:'Τίποτα δεν ταιριάζει με αυτή την αναζήτηση ή κατηγορία.',data:'Τα στοιχεία σου',dataNote:'Το JSON είναι πλήρες αντίγραφο που μπορείς να ξαναβάλεις. Το CSV ανοίγει σε υπολογιστικό φύλλο. Η εισαγωγή δέχεται JSON ή CSV του Atlas με τις ίδιες στήλες, έως 500 είδη. Η τωρινή λίστα αλλάζει μόνο αφού ελεγχθεί το αρχείο.',exportJson:'Κατέβασε JSON',exportCsv:'Κατέβασε CSV',importFile:'Βάλε JSON ή CSV',deleteAll:'Διαγραφή όλων',readinessLink:'Ετοιμότητα σπιτιού',planLink:'Πλάνο σπιτιού',gearLink:'Εξοπλισμός',guidesLink:'Οδηγοί',links:'Το απόθεμα δουλεύει δίπλα στον έλεγχο ετοιμότητας και το πλάνο σπιτιού. Δεν αλλάζει το σκορ ετοιμότητας.',footer:'Το Atlas είναι ανεπίσημο εργαλείο ενημέρωσης, όχι επίσημη υπηρεσία προειδοποίησης. Σε έκτακτη ανάγκη κάλεσε 112 όπου λειτουργεί, ή τον τοπικό αριθμό έκτακτης ανάγκης.',editBtn:'Αλλαγή',deleteBtn:'Διαγραφή',markLow:'Σημείωσε λίγο',unmarkLow:'Δεν είναι λίγο',expiredBadge:'Έχει λήξει',today:'Λήγει σήμερα',tomorrow:'Λήγει αύριο',inDays:'Λήγει σε {n} ημέρες',noExpiry:'Χωρίς ημερομηνία λήξης',lowBadge:'Λίγο απόθεμα',belowTarget:'Κάτω από τον στόχο',targetText:'στόχος {n}',locationText:'Μέρος: {x}',notesText:'Σημειώσεις: {x}',confirmDelete:'Να διαγραφεί αυτό το είδος;',confirmAll:'Να διαγραφεί όλη η λίστα αποθέματος από αυτή τη συσκευή;',saved:'Αποθηκεύτηκε σε αυτή τη συσκευή.',deleted:'Το είδος διαγράφηκε.',allDeleted:'Η λίστα αποθέματος διαγράφηκε από αυτή τη συσκευή.',copied:'Η λίστα αγορών αντιγράφηκε.',copyFailed:'Η αντιγραφή δεν δούλεψε εδώ. Επίλεξε τη λίστα και αντέγραψέ την με το χέρι.',exported:'Το αρχείο κατέβηκε.',imported:'Μπήκαν {n} είδη.',importBad:'Αυτό το αρχείο δεν μπόρεσε να μπει. Τίποτα δεν άλλαξε.',importBig:'Αυτό το αρχείο είναι πολύ μεγάλο. Τίποτα δεν άλλαξε.',full:'Η λίστα γέμισε στα 500 είδη.',needName:'Δώσε πρώτα όνομα στο είδος.',presetWater:'Νερό',presetFood:'Κονσέρβες',presetMedicine:'Φάρμακο',buy:'Αγόρασε',replaceExpired:'Αντικατάστησε το ληγμένο',barcodeTitle:'Σκάναρε barcode',barcodeNote:'Η κάμερα ανοίγει μόνο όταν πατήσεις Σκανάρισμα και η εικόνα μένει σε αυτή τη συσκευή. Μόνο ο κωδικός προϊόντος στέλνεται στο Open Food Facts για να βρεθεί το όνομα. Αν ο browser χρειαστεί τον εφεδρικό σαρωτή, ο κώδικάς του φορτώνει από CDN μόνο τότε. Μπορείς επίσης να γράψεις τον κωδικό μόνος σου.',scan:'Σκανάρισμα barcode',stopScan:'Κλείσιμο κάμερας',barcodeManual:'Ή γράψε το barcode',lookupBarcode:'Αναζήτηση κωδικού',barcode:'Barcode (προαιρετικά)',barcodeHelp:'8 έως 14 ψηφία. Βοηθάει το Atlas να αναγνωρίζει το ίδιο προϊόν την επόμενη φορά.',barcodeInvalid:'Αυτός ο κωδικός δεν φαίνεται σωστός. Βάλε 8 έως 14 ψηφία.',barcodeLooking:'Αναζήτηση του {code} στο Open Food Facts...',barcodeFound:'Βρέθηκε: {name}. Έλεγξε τα στοιχεία, βάλε ποσότητα και λήξη, και αποθήκευσε.',barcodeNotFound:'Το Open Food Facts δεν ξέρει ακόμη τον κωδικό {code}. Γράψε το όνομα μόνος σου και αποθήκευσέ το. Το Atlas θα θυμάται τον κωδικό.',barcodeLookupFailed:'Η αναζήτηση δεν δούλεψε τώρα. Γράψε το όνομα μόνος σου ή δοκίμασε ξανά όταν έχεις σύνδεση.',barcodeCameraStarting:'Ανοίγει η κάμερα... Στόχευσε το barcode.',barcodeCameraFailed:'Η κάμερα δεν μπόρεσε να ανοίξει εδώ. Έλεγξε την άδεια ή γράψε τον κωδικό μόνος σου.',barcodeUnsupported:'Αυτός ο browser δεν μπορεί να σκανάρει με κάμερα εδώ. Γράψε τον κωδικό μόνος σου.',barcodeDuplicate:'Έχεις ήδη {name} με αυτό το barcode. Να προσθέσω {n} στην ποσότητά του;',barcodeIncremented:'Προστέθηκαν {n} στο {name}.',barcodeText:'Barcode: {x}',categories:{water:'Νερό',food:'Φαγητό',medicine:'Φάρμακα',hygiene:'Υγιεινή',batteries:'Μπαταρίες',fuel:'Καύσιμα',pets:'Κατοικίδια',other:'Άλλο'},locations:{kitchen:'Κουζίνα',storage:'Αποθήκη',car:'Αυτοκίνητο',bag:'Τσάντα έκτακτης ανάγκης',other:'Κάπου αλλού'},units:{litres:'λίτρα',ml:'ml',bottles:'μπουκάλια',cans:'κονσέρβες',packs:'πακέτα',kg:'κιλά',g:'γραμμάρια',pieces:'κομμάτια',boxes:'κουτιά',other:'άλλο'}}
+};
+function detectLang(){try{var s=localStorage.getItem('mw_lang');if(s==='el'||s==='en')return s;}catch(e){}return (navigator.language||'').toLowerCase().indexOf('el')===0?'el':'en';}
+var lang=detectLang();
+var items=loadItems();
+var editingId=null;
+function t(){return T[lang];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cleanText(v,max){return String(v==null?'':v).trim().slice(0,max);}
+function cleanNumber(v){var n=Number(v);if(!isFinite(n)||n<0||n>1000000)return null;return Math.round(n*1000)/1000;}
+function validDate(v){if(!v)return '';v=String(v).slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return null;var p=v.split('-').map(Number);var d=new Date(Date.UTC(p[0],p[1]-1,p[2]));if(d.getUTCFullYear()!==p[0]||d.getUTCMonth()!==p[1]-1||d.getUTCDate()!==p[2])return null;return v;}
+function makeId(){return 'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,9);}
+function cleanBarcode(v){
+  var code=String(v==null?'':v).replace(/[\s-]/g,'');
+  if(!code)return '';
+  return /^\d{8,14}$/.test(code)?code:null;
+}
+function guessCategory(product){
+  var text=((product&&product.categories)||'')+' '+(((product&&product.categories_tags)||[]).join(' '));
+  text=text.toLowerCase();
+  if(/pet-food|dog-food|cat-food|pet food|dog food|cat food/.test(text))return 'pets';
+  if(/mineral-waters|spring-waters|drinking-water|waters|water/.test(text))return 'water';
+  if(/medicines|medicine|pharmacy|vitamins|dietary-supplements|supplements/.test(text))return 'medicine';
+  if(/hygiene|soaps|soap|shampoos|shampoo|toothpastes|toothpaste|cleaning|detergents|household/.test(text))return 'hygiene';
+  if(/batteries|battery/.test(text))return 'batteries';
+  if(/fuels|fuel|petrol|diesel/.test(text))return 'fuel';
+  if(/foods|food|beverages|snacks|spreads|confectionery|desserts|cereals|pastas|rice|canned|tinned|dairy|meats|fish|vegetables|fruits/.test(text))return 'food';
+  return 'other';
+}
+function productDisplayName(product){
+  var name=cleanText(product&&product.product_name,120);
+  var brands=cleanText(product&&product.brands,80).split(',').map(function(x){return x.trim();}).filter(Boolean);
+  var brand=brands.length?brands[brands.length-1]:'';
+  if(name&&brand&&name.toLowerCase().indexOf(brand.toLowerCase())<0)name=brand+' '+name;
+  return cleanText(name,120);
+}
+function validateItem(raw){
+  if(!raw||typeof raw!=='object')return null;
+  var name=cleanText(raw.name,120);if(!name)return null;
+  var category=CATEGORIES.indexOf(raw.category)>=0?raw.category:'other';
+  var location=LOCATIONS.indexOf(raw.location)>=0?raw.location:'other';
+  var unit=UNITS.indexOf(raw.unit)>=0?raw.unit:'other';
+  var qty=cleanNumber(raw.quantity);if(qty===null)return null;
+  var target=(raw.target===''||raw.target==null)?null:cleanNumber(raw.target);
+  var expiry=validDate(raw.expiry||'');if(expiry===null)return null;
+  var barcode=cleanBarcode(raw.barcode||'');if(barcode===null)return null;
+  return {id:cleanText(raw.id,60)||makeId(),name:name,barcode:barcode,category:category,location:location,customLocation:cleanText(raw.customLocation,60),quantity:qty,unit:unit,customUnit:cleanText(raw.customUnit,30),expiry:expiry,target:target,notes:cleanText(raw.notes,300),low:raw.low===true||raw.low==='true'||raw.low===1||raw.low==='1'};
+}
+function loadItems(){
+  try{var raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(raw))return[];var out=[];var seen={};
+    for(var i=0;i<raw.length&&out.length<MAX_ITEMS;i++){var it=validateItem(raw[i]);if(it&&!seen[it.id]){seen[it.id]=1;out.push(it);}}
+    return out;
+  }catch(e){return[];}
+}
+function saveItems(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(items));}catch(e){}}
+function dateOnlyUTC(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate());}
+function daysUntil(expiry,now){
+  if(!expiry)return null;var p=expiry.split('-').map(Number);
+  var target=Date.UTC(p[0],p[1]-1,p[2]);
+  return Math.round((target-dateOnlyUTC(now||new Date()))/86400000);
+}
+function expiryState(item,now){
+  var d=daysUntil(item.expiry,now);
+  if(d===null)return{days:null,kind:'none'};
+  if(d<0)return{days:d,kind:'expired'};
+  if(d<=30)return{days:d,kind:'soon30'};
+  if(d<=90)return{days:d,kind:'soon90'};
+  return{days:d,kind:'ok'};
+}
+function isBelowTarget(item){return item.target!==null&&item.quantity<item.target;}
+function needsShopping(item,now){return item.low||isBelowTarget(item)||expiryState(item,now).kind==='expired';}
+function waterLitres(list){
+  var total=0;list.forEach(function(it){if(it.category!=='water')return;if(it.unit==='litres')total+=it.quantity;else if(it.unit==='ml')total+=it.quantity/1000;});
+  return Math.round(total*100)/100;
+}
+function fmt(n){return Number(n).toLocaleString(lang==='el'?'el-GR':'en-GB',{maximumFractionDigits:2});}
+function unitLabel(it){return it.unit==='other'&&it.customUnit?it.customUnit:t().units[it.unit];}
+function locationLabel(it){return it.location==='other'&&it.customLocation?it.customLocation:t().locations[it.location];}
+function expiryLabel(it){
+  var s=expiryState(it);
+  if(s.kind==='none')return t().noExpiry;
+  if(s.kind==='expired')return t().expiredBadge+' · '+it.expiry;
+  if(s.days===0)return t().today+' · '+it.expiry;
+  if(s.days===1)return t().tomorrow+' · '+it.expiry;
+  return t().inDays.replace('{n}',s.days)+' · '+it.expiry;
+}
+function setStatus(msg){document.getElementById('status').textContent=msg||'';}
+function fillSelect(id,values,labels,includeAll){
+  var el=document.getElementById(id);var old=el.value;el.innerHTML='';
+  if(includeAll){var o=document.createElement('option');o.value='all';o.textContent=t().all;el.appendChild(o);}
+  values.forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=labels[v];el.appendChild(op);});
+  if(old&&Array.prototype.some.call(el.options,function(o){return o.value===old;}))el.value=old;
+}
+function renderStatic(){
+  document.documentElement.lang=lang;
+  document.title=(lang==='el'?'Απόθεμα σπιτιού':'Home Stock')+' · Atlas Intel Monitor';
+  document.getElementById('pageTitle').textContent=t().title;
+  document.getElementById('intro').textContent=t().intro;
+  document.getElementById('privacy').textContent=t().privacy;
+  document.getElementById('summaryTitle').textContent=t().summary;
+  document.getElementById('summaryNote').textContent=t().summaryNote;
+  document.getElementById('formTitle').textContent=editingId?t().edit:t().add;
+  document.getElementById('barcodeTitle').textContent=t().barcodeTitle;
+  document.getElementById('barcodeNote').textContent=t().barcodeNote;
+  document.getElementById('scanBtn').textContent='📷 '+t().scan;
+  document.getElementById('stopScanBtn').textContent=t().stopScan;
+  document.getElementById('lookupBarcodeBtn').textContent=t().lookupBarcode;
+  document.getElementById('scanVideo').setAttribute('aria-label',lang==='el'?'Κάμερα για barcode':'Barcode camera');
+  document.getElementById('quickNote').textContent=t().quick;
+  document.getElementById('saveBtn').textContent=editingId?t().saveEdit:t().save;
+  document.getElementById('cancelEditBtn').textContent=t().cancel;
+  document.getElementById('cancelEditBtn').hidden=!editingId;
+  document.getElementById('useFirstTitle').textContent=t().useFirst;
+  document.getElementById('shoppingTitle').textContent=t().shopping;
+  document.getElementById('copyShoppingBtn').textContent=t().copyShopping;
+  document.getElementById('printBtn').textContent=t().print;
+  document.getElementById('listTitle').textContent=t().list;
+  document.getElementById('dataTitle').textContent=t().data;
+  document.getElementById('dataNote').textContent=t().dataNote;
+  document.getElementById('exportJsonBtn').textContent=t().exportJson;
+  document.getElementById('exportCsvBtn').textContent=t().exportCsv;
+  document.getElementById('deleteAllBtn').textContent=t().deleteAll;
+  document.getElementById('links').textContent=t().links;
+  document.getElementById('footerText').textContent=t().footer;
+  document.querySelectorAll('[data-t]').forEach(function(el){var k=el.getAttribute('data-t');if(t()[k])el.textContent=t()[k];});
+  var nav=document.getElementById('mainNav');nav.setAttribute('aria-label',lang==='el'?'Κύρια πλοήγηση':'Main navigation');nav.innerHTML='';
+  NAV.forEach(function(n){var a=document.createElement('a');a.href='./'+n[0];a.textContent=lang==='el'?n[2]:n[1];if(n[0]==='inventory.html'){a.className='active';a.setAttribute('aria-current','page');}nav.appendChild(a);});
+  fillSelect('fCategory',CATEGORIES,t().categories,false);
+  fillSelect('fLocation',LOCATIONS,t().locations,false);
+  fillSelect('fUnit',UNITS,t().units,false);
+  fillSelect('filterCategory',CATEGORIES,t().categories,true);
+  var sort=document.getElementById('sortBy');var oldSort=sort.value||'expiry';sort.innerHTML='';
+  [['expiry',t().sortExpiry],['name',t().sortName],['category',t().sortCategory],['location',t().sortLocation]].forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[1];sort.appendChild(o);});
+  sort.value=oldSort;
+  var presets=document.getElementById('presets');presets.innerHTML='';
+  [[t().presetWater,'water',6,'litres'],[t().presetFood,'food',6,'cans'],[t().presetMedicine,'medicine',1,'boxes']].forEach(function(p){
+    var b=document.createElement('button');b.type='button';b.textContent='+ '+p[0];
+    b.addEventListener('click',function(){cancelEdit();document.getElementById('fName').value=p[0];document.getElementById('fCategory').value=p[1];document.getElementById('fQty').value=p[2];document.getElementById('fUnit').value=p[3];syncCustom();document.getElementById('fName').focus();});
+    presets.appendChild(b);
+  });
+  syncCustom();
+}
+function renderSummary(){
+  var expired=0,soon30=0,soon90=0,foodEntries=0,foodQty=0,low=0;
+  items.forEach(function(it){var s=expiryState(it);if(s.kind==='expired')expired++;else if(s.kind==='soon30'){soon30++;soon90++;}else if(s.kind==='soon90')soon90++;
+    if(it.category==='food'){foodEntries++;foodQty+=it.quantity;}
+    if(it.low||isBelowTarget(it))low++;});
+  var stats=[[items.length,t().items],[expired,t().expired],[soon30,t().soon30],[soon90,t().soon90],[fmt(waterLitres(items)),t().water],[foodEntries,t().food],[fmt(foodQty),t().foodQty],[low,t().lowCount]];
+  document.getElementById('stats').innerHTML=stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';}).join('');
+}
+function sorted(list){
+  var mode=document.getElementById('sortBy').value||'expiry';
+  return list.slice().sort(function(a,b){
+    if(mode==='name')return a.name.localeCompare(b.name,lang);
+    if(mode==='category')return t().categories[a.category].localeCompare(t().categories[b.category],lang)||a.name.localeCompare(b.name,lang);
+    if(mode==='location')return locationLabel(a).localeCompare(locationLabel(b),lang)||a.name.localeCompare(b.name,lang);
+    var da=daysUntil(a.expiry),db=daysUntil(b.expiry);
+    if(da===null&&db===null)return a.name.localeCompare(b.name,lang);
+    if(da===null)return 1;if(db===null)return -1;
+    return da-db||a.name.localeCompare(b.name,lang);
+  });
+}
+function itemHtml(it){
+  var s=expiryState(it);
+  var badgeClass=s.kind==='expired'?'expired':(s.kind==='soon30'||s.kind==='soon90')?'soon':(s.kind==='ok'?'ok':'');
+  var badges='<span class="badge '+badgeClass+'">'+esc(expiryLabel(it))+'</span>';
+  if(it.low)badges+='<span class="badge low">'+esc(t().lowBadge)+'</span>';
+  if(isBelowTarget(it))badges+='<span class="badge low">'+esc(t().belowTarget)+'</span>';
+  var meta=fmt(it.quantity)+' '+unitLabel(it);
+  if(it.target!==null)meta+=' · '+t().targetText.replace('{n}',fmt(it.target));
+  meta+=' · '+t().locationText.replace('{x}',locationLabel(it));
+  if(it.barcode)meta+='<br>'+esc(t().barcodeText.replace('{x}',it.barcode));
+  if(it.notes)meta+='<br>'+esc(t().notesText.replace('{x}',it.notes));
+  return '<article class="item"><div><h3>'+esc(it.name)+'</h3><div class="meta">'+esc(meta)+'</div><div class="badges">'+badges+'</div></div>'+
+  '<div class="item-actions noprint"><button type="button" data-edit="'+esc(it.id)+'">'+esc(t().editBtn)+'</button>'+
+  '<button type="button" data-low="'+esc(it.id)+'">'+esc(it.low?t().unmarkLow:t().markLow)+'</button>'+
+  '<button type="button" class="danger" data-delete="'+esc(it.id)+'">'+esc(t().deleteBtn)+'</button></div></article>';
+}
+function renderList(){
+  var q=document.getElementById('search').value.trim().toLowerCase();
+  var cat=document.getElementById('filterCategory').value||'all';
+  var list=items.filter(function(it){
+    if(cat!=='all'&&it.category!==cat)return false;
+    if(!q)return true;
+    return (it.name+' '+(it.barcode||'')+' '+t().categories[it.category]+' '+locationLabel(it)+' '+it.notes).toLowerCase().indexOf(q)>=0;
+  });
+  list=sorted(list);
+  var box=document.getElementById('list');
+  if(!items.length){box.innerHTML='<div class="empty">'+esc(t().empty)+'</div>';return;}
+  if(!list.length){box.innerHTML='<div class="empty">'+esc(t().noMatch)+'</div>';return;}
+  var html='';var lastCat=null;
+  list.forEach(function(it){
+    if(it.category!==lastCat){lastCat=it.category;html+='<h3 class="group">'+esc(t().categories[it.category])+'</h3>';}
+    html+=itemHtml(it);
+  });
+  box.innerHTML=html;
+  box.querySelectorAll('[data-edit]').forEach(function(b){b.addEventListener('click',function(){startEdit(b.getAttribute('data-edit'));});});
+  box.querySelectorAll('[data-delete]').forEach(function(b){b.addEventListener('click',function(){deleteItem(b.getAttribute('data-delete'));});});
+  box.querySelectorAll('[data-low]').forEach(function(b){b.addEventListener('click',function(){toggleLow(b.getAttribute('data-low'));});});
+}
+function shoppingItems(){return sorted(items.filter(function(it){return needsShopping(it);}));}
+function shoppingLines(){
+  return shoppingItems().map(function(it){
+    var s=expiryState(it);
+    var need=isBelowTarget(it)?Math.round((it.target-it.quantity)*1000)/1000:null;
+    var prefix=s.kind==='expired'?t().replaceExpired:t().buy;
+    return prefix+': '+it.name+(need!==null?' ('+fmt(need)+' '+unitLabel(it)+')':'')+' · '+locationLabel(it);
+  });
+}
+function renderSide(){
+  var soon=sorted(items.filter(function(it){var s=expiryState(it);return s.kind==='soon30'||s.kind==='soon90';})).slice(0,8);
+  document.getElementById('useFirst').innerHTML=soon.length?'<ul class="plain">'+soon.map(function(it){return '<li><strong>'+esc(it.name)+'</strong> · '+esc(fmt(it.quantity)+' '+unitLabel(it))+' · '+esc(expiryLabel(it))+' · '+esc(locationLabel(it))+'</li>';}).join('')+'</ul>':'<p class="note">'+esc(t().useFirstEmpty)+'</p>';
+  var lines=shoppingLines();
+  document.getElementById('shopping').innerHTML=lines.length?'<ul class="plain">'+lines.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>':'<p class="note">'+esc(t().shoppingEmpty)+'</p>';
+}
+function renderAll(){renderStatic();renderSummary();renderSide();renderList();}
+function syncCustom(){
+  document.getElementById('customLocationWrap').hidden=document.getElementById('fLocation').value!=='other';
+  document.getElementById('customUnitWrap').hidden=document.getElementById('fUnit').value!=='other';
+}
+function resetForm(){
+  document.getElementById('itemForm').reset();
+  document.getElementById('fQty').value=1;
+  document.getElementById('manualBarcode').value='';
+  syncCustom();
+}
+function cancelEdit(){editingId=null;resetForm();renderStatic();}
+function startEdit(id){
+  var it=items.find(function(x){return x.id===id;});if(!it)return;
+  editingId=id;renderStatic();
+  document.getElementById('fName').value=it.name;
+  document.getElementById('fBarcode').value=it.barcode||'';
+  document.getElementById('manualBarcode').value=it.barcode||'';
+  document.getElementById('fCategory').value=it.category;
+  document.getElementById('fLocation').value=it.location;
+  document.getElementById('fCustomLocation').value=it.customLocation;
+  document.getElementById('fQty').value=it.quantity;
+  document.getElementById('fUnit').value=it.unit;
+  document.getElementById('fCustomUnit').value=it.customUnit;
+  document.getElementById('fExpiry').value=it.expiry;
+  document.getElementById('fTarget').value=it.target===null?'':it.target;
+  document.getElementById('fNotes').value=it.notes;
+  document.getElementById('fLow').checked=it.low;
+  document.getElementById('cancelEditBtn').hidden=false;
+  syncCustom();
+  document.getElementById('fName').focus();
+  window.scrollTo({top:document.getElementById('formTitle').offsetTop-80,behavior:'smooth'});
+}
+function deleteItem(id){
+  if(!confirm(t().confirmDelete))return;
+  items=items.filter(function(x){return x.id!==id;});
+  if(editingId===id)editingId=null;
+  saveItems();renderAll();setStatus(t().deleted);
+}
+function toggleLow(id){
+  var it=items.find(function(x){return x.id===id;});if(!it)return;
+  it.low=!it.low;saveItems();renderAll();setStatus(t().saved);
+}
+function download(name,content,type){
+  var blob=new Blob([content],{type:type});var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+function csvEscape(v){var s=String(v==null?'':v);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function toCsv(list){
+  var cols=['id','name','barcode','category','quantity','unit','customUnit','expiry','location','customLocation','target','low','notes'];
+  var lines=[cols.join(',')];
+  list.forEach(function(it){lines.push(cols.map(function(c){return csvEscape(it[c]);}).join(','));});
+  return '\ufeff'+lines.join('\r\n');
+}
+function parseCsv(text){
+  var rows=[];var row=[];var cell='';var quoted=false;
+  text=text.replace(/^\ufeff/,'');
+  for(var i=0;i<text.length;i++){
+    var ch=text[i],next=text[i+1];
+    if(quoted){
+      if(ch==='"'&&next==='"'){cell+='"';i++;}
+      else if(ch==='"')quoted=false;
+      else cell+=ch;
+    }else if(ch==='"')quoted=true;
+    else if(ch===','){row.push(cell);cell='';}
+    else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
+    else if(ch!=='\r')cell+=ch;
+  }
+  if(cell!==''||row.length){row.push(cell);rows.push(row);}
+  if(rows.length<1)throw new Error('empty');
+  var head=rows[0].map(function(x){return x.trim();});
+  if(head.indexOf('name')<0||head.indexOf('category')<0||head.indexOf('quantity')<0)throw new Error('columns');
+  return rows.slice(1).filter(function(r){return r.some(function(x){return x.trim()!=='';});}).map(function(r){
+    var o={};head.forEach(function(h,i){o[h]=r[i]==null?'':r[i];});return o;
+  });
+}
+function importData(text,name){
+  var raw;
+  if(/\.csv$/i.test(name)||text.trim().charAt(0)!=='['&&text.trim().charAt(0)!=='{')raw=parseCsv(text);
+  else{var parsed=JSON.parse(text);raw=Array.isArray(parsed)?parsed:parsed.items;}
+  if(!Array.isArray(raw)||raw.length>MAX_ITEMS)throw new Error('shape');
+  var out=[];var seen={};
+  raw.forEach(function(r){var it=validateItem(r);if(!it)throw new Error('item');if(seen[it.id])it.id=makeId();seen[it.id]=1;out.push(it);});
+  items=out;editingId=null;saveItems();renderAll();setStatus(t().imported.replace('{n}',out.length));
+}
+
+document.getElementById('langBtn').addEventListener('click',function(){
+  lang=lang==='el'?'en':'el';
+  try{localStorage.setItem('mw_lang',lang);}catch(e){}
+  renderAll();
+});
+document.getElementById('fLocation').addEventListener('change',syncCustom);
+document.getElementById('fUnit').addEventListener('change',syncCustom);
+document.getElementById('cancelEditBtn').addEventListener('click',cancelEdit);
+document.getElementById('itemForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var raw={id:editingId||makeId(),name:document.getElementById('fName').value,barcode:document.getElementById('fBarcode').value,category:document.getElementById('fCategory').value,location:document.getElementById('fLocation').value,customLocation:document.getElementById('fCustomLocation').value,quantity:document.getElementById('fQty').value,unit:document.getElementById('fUnit').value,customUnit:document.getElementById('fCustomUnit').value,expiry:document.getElementById('fExpiry').value,target:document.getElementById('fTarget').value,notes:document.getElementById('fNotes').value,low:document.getElementById('fLow').checked};
+  var it=validateItem(raw);
+  if(!it){setStatus(t().needName);return;}
+  if(editingId){
+    var idx=items.findIndex(function(x){return x.id===editingId;});
+    if(idx>=0)items[idx]=it;
+  }else{
+    if(items.length>=MAX_ITEMS){setStatus(t().full);return;}
+    items.push(it);
+  }
+  editingId=null;saveItems();resetForm();renderAll();setStatus(t().saved);
+});
+['search','filterCategory','sortBy'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',renderList);
+  document.getElementById(id).addEventListener('change',renderList);
+});
+document.getElementById('copyShoppingBtn').addEventListener('click',function(){
+  var text=t().shopping+'\n'+shoppingLines().map(function(x){return '- '+x;}).join('\n');
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');setStatus(t().copied);}catch(e){setStatus(t().copyFailed);}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){setStatus(t().copied);},fallback);
+  else fallback();
+});
+document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+document.getElementById('exportJsonBtn').addEventListener('click',function(){
+  download('atlas-home-stock.json',JSON.stringify({app:'Atlas Intel Monitor',kind:'home-stock',version:1,exportedAt:new Date().toISOString(),items:items},null,2),'application/json');
+  setStatus(t().exported);
+});
+document.getElementById('exportCsvBtn').addEventListener('click',function(){
+  download('atlas-home-stock.csv',toCsv(items),'text/csv;charset=utf-8');
+  setStatus(t().exported);
+});
+document.getElementById('importFile').addEventListener('change',function(ev){
+  var file=ev.target.files&&ev.target.files[0];if(!file)return;
+  if(file.size>MAX_IMPORT_BYTES){setStatus(t().importBig);ev.target.value='';return;}
+  file.text().then(function(text){
+    try{importData(text,file.name);}catch(e){setStatus(t().importBad);}
+    ev.target.value='';
+  },function(){setStatus(t().importBad);ev.target.value='';});
+});
+document.getElementById('deleteAllBtn').addEventListener('click',function(){
+  if(!confirm(t().confirmAll))return;
+  items=[];editingId=null;saveItems();resetForm();renderAll();setStatus(t().allDeleted);
+});
+var scanStream=null;
+var scanTimer=null;
+var scanControls=null;
+var scanReader=null;
+var scanning=false;
+var barcodeBusy=false;
+function setBarcodeStatus(msg){document.getElementById('barcodeStatus').textContent=msg||'';}
+function stopScanner(){
+  scanning=false;
+  if(scanTimer){clearInterval(scanTimer);scanTimer=null;}
+  if(scanControls){try{scanControls.stop();}catch(e){}scanControls=null;}
+  if(scanReader&&scanReader.reset){try{scanReader.reset();}catch(e){}}
+  scanReader=null;
+  if(scanStream){scanStream.getTracks().forEach(function(track){track.stop();});scanStream=null;}
+  var video=document.getElementById('scanVideo');
+  video.pause();video.srcObject=null;video.hidden=true;
+  document.getElementById('stopScanBtn').hidden=true;
+  document.getElementById('scanBtn').disabled=false;
+}
+function fillFromProduct(code,product){
+  var name=productDisplayName(product);
+  if(name)document.getElementById('fName').value=name;
+  document.getElementById('fBarcode').value=code;
+  document.getElementById('manualBarcode').value=code;
+  document.getElementById('fCategory').value=guessCategory(product);
+  var pack=cleanText(product&&product.quantity,60);
+  var notes=document.getElementById('fNotes');
+  if(pack&&notes.value.indexOf(pack)<0)notes.value=cleanText((notes.value?notes.value+' · ':'')+pack,300);
+  syncCustom();
+  return name;
+}
+function lookupBarcode(code){
+  setBarcodeStatus(t().barcodeLooking.replace('{code}',code));
+  var controller=('AbortController' in window)?new AbortController():null;
+  var timer=controller?setTimeout(function(){controller.abort();},10000):null;
+  var url='https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,categories,categories_tags,quantity';
+  return fetch(url,{headers:{'Accept':'application/json'},signal:controller?controller.signal:undefined}).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(res.status===404)return null;
+    if(!res.ok)throw new Error('lookup '+res.status);
+    return res.json();
+  }).then(function(data){
+    if(!data||data.status!==1||!data.product){
+      document.getElementById('fBarcode').value=code;
+      document.getElementById('manualBarcode').value=code;
+      setBarcodeStatus(t().barcodeNotFound.replace('{code}',code));
+      document.getElementById('fName').focus();
+      return;
+    }
+    var name=fillFromProduct(code,data.product);
+    setBarcodeStatus(t().barcodeFound.replace('{name}',name||code));
+    document.getElementById('fQty').focus();
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    document.getElementById('fBarcode').value=code;
+    document.getElementById('manualBarcode').value=code;
+    setBarcodeStatus(t().barcodeLookupFailed);
+  });
+}
+function acceptBarcode(rawCode){
+  if(barcodeBusy)return;
+  var code=cleanBarcode(rawCode);
+  if(!code){setBarcodeStatus(t().barcodeInvalid);return;}
+  barcodeBusy=true;
+  stopScanner();
+  document.getElementById('manualBarcode').value=code;
+  document.getElementById('fBarcode').value=code;
+  var existing=items.find(function(it){return it.barcode===code&&it.id!==editingId;});
+  if(existing){
+    var add=cleanNumber(document.getElementById('fQty').value);
+    if(!add||add<=0)add=1;
+    if(confirm(t().barcodeDuplicate.replace('{name}',existing.name).replace('{n}',fmt(add)))){
+      existing.quantity=Math.round((existing.quantity+add)*1000)/1000;
+      existing.low=false;
+      editingId=null;
+      saveItems();resetForm();renderAll();barcodeBusy=false;
+      setBarcodeStatus(t().barcodeIncremented.replace('{name}',existing.name).replace('{n}',fmt(add)));
+      setStatus(t().saved);
+      return;
+    }
+  }
+  lookupBarcode(code).then(function(){barcodeBusy=false;},function(){barcodeBusy=false;});
+}
+function startNativeScanner(video){
+  var formats=['ean_13','ean_8','upc_a','upc_e','code_128','itf'];
+  var detector;
+  try{detector=new BarcodeDetector({formats:formats});}
+  catch(e){detector=new BarcodeDetector();}
+  return navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(stream){
+    scanStream=stream;video.srcObject=stream;video.hidden=false;
+    return video.play();
+  }).then(function(){
+    scanTimer=setInterval(function(){
+      if(!scanning)return;
+      detector.detect(video).then(function(codes){
+        if(codes&&codes.length&&codes[0].rawValue)acceptBarcode(codes[0].rawValue);
+      }).catch(function(){});
+    },250);
+  });
+}
+function startZxingScanner(video){
+  return import('https://cdn.jsdelivr.net/npm/@zxing/browser@0.2.1/+esm').then(function(mod){
+    if(!scanning)throw new Error('stopped');
+    scanReader=new mod.BrowserMultiFormatReader();
+    video.hidden=false;
+    return scanReader.decodeFromVideoDevice(undefined,video,function(result){
+      if(result&&result.getText())acceptBarcode(result.getText());
+    });
+  }).then(function(controls){
+    scanControls=controls;
+    if(!scanning)stopScanner();
+  });
+}
+function startScanner(){
+  if(scanning)return;
+  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    setBarcodeStatus(t().barcodeUnsupported);return;
+  }
+  scanning=true;
+  var video=document.getElementById('scanVideo');
+  document.getElementById('scanBtn').disabled=true;
+  document.getElementById('stopScanBtn').hidden=false;
+  setBarcodeStatus(t().barcodeCameraStarting);
+  var promise=Promise.resolve().then(function(){
+    return ('BarcodeDetector' in window)?startNativeScanner(video):startZxingScanner(video);
+  });
+  promise.catch(function(){
+    var wasScanning=scanning;
+    stopScanner();
+    if(wasScanning)setBarcodeStatus(t().barcodeCameraFailed);
+  });
+}
+document.getElementById('scanBtn').addEventListener('click',startScanner);
+document.getElementById('stopScanBtn').addEventListener('click',function(){stopScanner();setBarcodeStatus('');});
+document.getElementById('lookupBarcodeBtn').addEventListener('click',function(){acceptBarcode(document.getElementById('manualBarcode').value);});
+document.getElementById('manualBarcode').addEventListener('keydown',function(ev){
+  if(ev.key==='Enter'){ev.preventDefault();acceptBarcode(ev.target.value);}
+});
+window.addEventListener('pagehide',stopScanner);
+
+renderAll();
+</script>
+</body>
+</html>
