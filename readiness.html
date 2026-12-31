@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0f14" />
+<title>Home Readiness · Atlas Intel Monitor</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg" />
+<link rel="manifest" href="./manifest.json" />
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#38bdf8;--warn:#f59e0b;--ok:#22c55e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.95);border-bottom:1px solid var(--border)}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.brand-logo{width:28px;height:28px;border-radius:6px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:3;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+nav a.active,nav a:hover{color:var(--text);border-color:var(--accent);text-decoration:none}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:.82rem;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 36px}
+h1{font-size:1.35rem;margin:4px 0 8px}
+h2{font-size:1.05rem;margin:0 0 8px}
+h3{font-size:.95rem;margin:0 0 6px}
+.note{color:var(--muted);max-width:920px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem}
+label.field small{color:var(--muted)}
+input[type=number],select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font-family:inherit;font-size:16px;min-height:44px;width:100%}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+label.check{display:flex;gap:10px;align-items:center;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer;min-height:52px;font-size:.88rem}
+label.check input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.score{font-size:2.4rem;font-weight:700;line-height:1.1}
+.level{font-size:1.05rem;color:var(--accent);font-weight:700}
+.bar{height:14px;background:var(--panel2);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin:10px 0}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .25s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:10px}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--muted);font-size:.82rem}
+ol.missing{margin:8px 0;padding-left:22px}
+ol.missing li{margin:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.week{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin:14px 0}
+.week .goal{color:var(--muted);margin:0 0 10px}
+.step{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:11px;margin:8px 0;cursor:pointer}
+.step input{width:23px;height:23px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.step.done .step-text{color:var(--muted);text-decoration:line-through}
+.test{border-color:var(--warn)}
+.badge{border:2px solid var(--ok);border-radius:12px;padding:18px;text-align:center;margin:16px 0;background:var(--panel2)}
+.badge .big{font-size:1.5rem;font-weight:700}
+footer{max-width:1100px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.checks{grid-template-columns:1fr}}
+@media(max-width:520px){.fields,.stats{grid-template-columns:1fr}h1{font-size:1.18rem}.card,.week{padding:13px}}
+@media print{
+  header,.actions,footer .noprint{display:none}
+  body{background:#fff;color:#000}
+  .card,.week,.stat,label.check,.step,.badge{background:#fff;border-color:#999;break-inside:avoid}
+  .note,.week .goal,.stat span,footer,label.field small{color:#333}
+  a{color:#000}.level{color:#000}
+  input[type=number],select{background:#fff;color:#000;border-color:#999}
+}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <a class="brand" href="./index.html"><img class="brand-logo" src="./logo.svg" alt="" aria-hidden="true" width="28" height="28" />ATLAS INTEL MONITOR</a>
+  <nav aria-label="Main navigation" id="mainNav"></nav>
+  <span>
+    <button id="langBtn" type="button">EN / ΕΛ</button>
+    <button id="printBtn" type="button"></button>
+  </span>
+</div></header>
+
+<main>
+  <h1 id="pageTitle"></h1>
+  <p class="note" id="intro"></p>
+  <p class="note" id="privacy"></p>
+
+  <section class="card" aria-labelledby="checkTitle">
+    <h2 id="checkTitle"></h2>
+    <p class="note" id="checkNote"></p>
+    <div class="grid">
+      <div>
+        <div class="fields">
+          <label class="field"><span id="lblPeople"></span>
+            <input id="people" type="number" min="1" max="30" step="1" inputmode="numeric" />
+          </label>
+          <label class="field"><span id="lblWater"></span>
+            <input id="water" type="number" min="0" max="10000" step="1" inputmode="decimal" />
+            <small id="waterHelp"></small>
+          </label>
+          <label class="field"><span id="lblFood"></span>
+            <input id="food" type="number" min="0" max="365" step="0.5" inputmode="decimal" />
+            <small id="foodHelp"></small>
+          </label>
+          <label class="field"><span id="lblPet"></span>
+            <select id="pet">
+              <option value="na"></option>
+              <option value="yes"></option>
+              <option value="no"></option>
+            </select>
+          </label>
+        </div>
+        <div class="checks" id="checkList"></div>
+      </div>
+      <div aria-live="polite">
+        <div class="score" id="score"></div>
+        <div class="level" id="level"></div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="scoreBarWrap"><div id="scoreBar"></div></div>
+        <p class="note" id="scoreExplain"></p>
+        <div class="stats">
+          <div class="stat"><b id="waterDays"></b><span id="waterDaysLbl"></span></div>
+          <div class="stat"><b id="foodDays"></b><span id="foodDaysLbl"></span></div>
+        </div>
+        <h3 id="missingTitle"></h3>
+        <ol class="missing" id="missing"></ol>
+        <p class="note" id="gearNote"></p>
+        <div class="actions">
+          <button id="copyBtn" type="button"></button>
+          <button id="printBtn2" type="button"></button>
+          <button id="resetCheckBtn" type="button"></button>
+        </div>
+        <p class="note" id="copyMsg" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="planTitle">
+    <h2 id="planTitle" style="margin-top:26px"></h2>
+    <p class="note" id="planNote"></p>
+    <div class="card">
+      <div class="level" id="progressText"></div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progressBarWrap"><div id="progressBar"></div></div>
+      <div class="actions">
+        <button id="resetPlanBtn" type="button"></button>
+      </div>
+    </div>
+    <div id="weeks"></div>
+    <div class="badge" id="badge" hidden>
+      <div class="big" id="badgeTitle"></div>
+      <p id="badgeText"></p>
+      <div class="actions" style="justify-content:center">
+        <button id="badgeBtn" type="button"></button>
+        <button id="badgeCopyBtn" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  <p class="note" id="linksNote"></p>
+</main>
+
+<footer>
+  <span id="oss"></span>
+  <span><a href="https://github.com/atlasintelmonitor/global-dashboard" target="_blank" rel="noopener" id="ossCode"></a> ·
+  <a href="https://github.com/atlasintelmonitor/global-dashboard/blob/main/LICENSE" target="_blank" rel="noopener" id="ossLicense"></a></span>
+</footer>
+
+<script>
+const NAV = [
+  ['./index.html','ΠΙΝΑΚΑΣ','DASHBOARD'],['./countries.html','ΧΩΡΕΣ','COUNTRIES'],
+  ['./live.html','ΚΑΜΕΡΕΣ','CCTV'],['./map.html','ΧΑΡΤΗΣ','MAP'],
+  ['./doomsday.html','DOOMSDAY','DOOMSDAY'],['./comms.html','ΕΠΙΚΟΙΝΩΝΙΕΣ','COMMS'],
+  ['./gear.html','ΕΞΟΠΛΙΣΜΟΣ','GEAR'],['./travel.html','ΤΑΞΙΔΙΑ','TRAVEL'],
+  ['./area.html','Η ΠΕΡΙΟΧΗ ΜΟΥ','MY AREA'],['./guides.html','ΟΔΗΓΟΙ','GUIDES'],
+  ['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./rss.xml','RSS','RSS']
+];
+const ITEMS = [
+  {id:'meds', points:8}, {id:'torch', points:8}, {id:'meeting', points:7},
+  {id:'docs', points:7}, {id:'power', points:7}, {id:'heating', points:7},
+  {id:'cash', points:5}
+];
+const I18N = {
+el:{
+  title:'🏠 Πόσο έτοιμο είναι το σπίτι σου;',
+  intro:'Η προετοιμασία δεν είναι σπριντ, είναι μαραθώνιος. Δεν υπάρχει βιασύνη να τα αγοράσεις όλα σε μία μέρα. Ξεκινάς με τα βασικά, νερό και φαγητό, και προχωράς σιγά σιγά στα υπόλοιπα, όπως η θέρμανση, το φως και η επικοινωνία. Κάθε μικρό βήμα κάνει το σπίτι σου πιο έτοιμο από χθες. Το Atlas δεν είναι εδώ για να σε φοβίσει. Είναι εδώ για να σε βοηθήσει να προετοιμαστείς και να ξέρεις τι συμβαίνει στον κόσμο.',
+  privacy:'Όλα όσα γράφεις εδώ μένουν μόνο σε αυτή τη συσκευή. Χωρίς λογαριασμό, χωρίς email, τίποτα δεν φεύγει από το κινητό ή τον υπολογιστή σου.',
+  print:'Εκτύπωση',
+  checkTitle:'Γρήγορος έλεγχος σπιτιού',
+  checkNote:'Βάλε ό,τι έχεις ήδη. Ο στόχος είναι απλός: να αντέχει το σπίτι τρεις μέρες χωρίς νερό, ρεύμα ή ψώνια. Δεν είναι διαγώνισμα και δεν υπάρχει κακός βαθμός. Είναι ένας τρόπος να δεις τι αξίζει να γίνει πρώτο.',
+  people:'Πόσα άτομα μένουν στο σπίτι;',
+  water:'Πόσα λίτρα πόσιμο νερό έχεις αποθηκευμένα;',
+  waterHelp:'Μετράμε περίπου 3 λίτρα τη μέρα για κάθε άτομο, για πόση και μαγείρεμα. Για πλύσιμο και υγιεινή χρειάζεται κι άλλο νερό, το εξηγεί η δεύτερη εβδομάδα παρακάτω.',
+  food:'Για πόσες μέρες φτάνει το φαγητό που κρατάει;',
+  foodHelp:'Κονσέρβες, ρύζι, ζυμαρικά και άλλα τρόφιμα που δεν θέλουν ψυγείο. Μέτρα μόνο φαγητό που τρώτε πραγματικά.',
+  pet:'Κατοικίδιο: έχεις φαγητό, νερό και φάρμακα για τρεις μέρες;',
+  petNa:'Δεν έχω κατοικίδιο', petYes:'Ναι, τα έχω', petNo:'Όχι ακόμα',
+  items:{
+    meds:'Φάρμακά μας για τουλάχιστον μία εβδομάδα',
+    torch:'Φακός και μπαταρίες που δουλεύουν',
+    meeting:'Σημείο συνάντησης που ξέρουν όλοι στο σπίτι',
+    docs:'Αντίγραφα βασικών εγγράφων σε ένα σημείο',
+    power:'Power bank φορτισμένο, με καλώδια',
+    heating:'Άλλος τρόπος να ζεσταθούμε χωρίς ρεύμα, με ασφάλεια',
+    cash:'Λίγα μετρητά σε μικρά χαρτονομίσματα'
+  },
+  missingItems:{
+    meds:'Φάρμακα για τουλάχιστον μία εβδομάδα. Ρώτα τον γιατρό ή το φαρμακείο πώς να έχεις ένα μικρό απόθεμα με ασφάλεια.',
+    torch:'Ένας φακός για κάθε άτομο και μπαταρίες. Δοκίμασέ τους σήμερα.',
+    meeting:'Διάλεξε ένα σημείο συνάντησης έξω από το σπίτι και ένα δεύτερο πιο μακριά. Πες τα σε όλους στο σπίτι.',
+    docs:'Φωτογράφισε ταυτότητες, ασφάλειες και συνταγές στο κινητό και βάλε αντίγραφα σε ένα σημείο.',
+    power:'Φόρτισε ένα power bank και κράτα τα καλώδια μαζί του.',
+    heating:'Κουβέρτες και ζεστά ρούχα σε στρώσεις, και ένα δωμάτιο για όλους. Ποτέ γεννήτρια ή ψησταριά μέσα στο σπίτι.',
+    cash:'Λίγα μετρητά σε μικρά χαρτονομίσματα, γιατί οι κάρτες μπορεί να μη δουλεύουν.',
+    pet:'Φαγητό, νερό και φάρμακα κατοικιδίου για τρεις μέρες, μαζί με το τηλέφωνο του κτηνιάτρου.'
+  },
+  scoreExplain:'Το σκορ είναι από 0 έως 100. Το νερό μετράει 25, το φαγητό 20 και τα υπόλοιπα μαζί 55. Πιο ψηλό σκορ σημαίνει απλώς ότι το σπίτι αντέχει περισσότερες μέρες μόνο του. Δεν λέει ότι μια περιοχή είναι ασφαλής ή επικίνδυνη.',
+  levels:['Τώρα ξεκινάς. Τα βασικά πρώτα.','Τα βασικά παίρνουν μορφή.','Αρκετά έτοιμο σπίτι για τρεις μέρες.','Πολύ έτοιμο σπίτι για τρεις μέρες. Κράτα το έτσι με μικρούς ελέγχους.'],
+  waterDays:'μέρες νερό για πόση και μαγείρεμα',
+  foodDays:'μέρες φαγητό που κρατάει',
+  missingTitle:'Τι λείπει, με σειρά σημασίας',
+  missingNone:'Τίποτα βασικό δεν λείπει για τον στόχο των τριών ημερών. Ξαναδές το σε έξι μήνες.',
+  waterMissing:(l)=>'Νερό: σου λείπουν περίπου '+l+' λίτρα για τρεις μέρες πόσης και μαγειρέματος.',
+  foodMissing:(d)=>'Φαγητό: σου λείπει περίπου '+d+' μέρα ή μέρες φαγητού που κρατάει.',
+  gearNote:'Πρώτα η εκδοχή χωρίς κόστος. Αν κάτι θέλει αγορά, δες το Gear. Τα links εκεί μπορεί να είναι affiliate, χωρίς καμία υποχρέωση να τα χρησιμοποιήσεις.',
+  copy:'Αντιγραφή λίστας', copied:'Η λίστα αντιγράφηκε.', copyFail:'Η αντιγραφή δεν δούλεψε εδώ. Μπορείς να τυπώσεις τη σελίδα.',
+  resetCheck:'Καθαρισμός ελέγχου', resetPlan:'Καθαρισμός προόδου',
+  confirmReset:'Να καθαριστούν αυτά τα στοιχεία από τη συσκευή;',
+  planTitle:'Τέσσερις εβδομάδες, ένα πιο έτοιμο σπίτι',
+  planNote:'Τέσσερις εβδομαδιαίες αποστολές, η καθεμία με πέντε μικρά βήματα και μία δοκιμή στο τέλος. Προχώρα με τον δικό σου ρυθμό. Δεν χρειάζεται να τελειώσεις σε τέσσερις εβδομάδες ακριβώς. Τσέκαρε κάθε βήμα όταν γίνει και η πρόοδος μένει στη συσκευή σου.',
+  progress:(done,total,pct)=>'Πρόοδος: '+done+' από '+total+' βήματα ('+pct+'%)',
+  testLabel:'Δοκιμή εβδομάδας: ',
+  badgeTitle:'🏅 Το σπίτι σου είναι πιο έτοιμο',
+  badgeText:'Τελείωσες και τις τέσσερις εβδομάδες. Η προετοιμασία δεν είναι φόβος, είναι ηρεμία. Ξαναδές το πλάνο σε έξι μήνες.',
+  badgeBtn:'Κατέβασε το σήμα', badgeCopy:'Αντιγραφή μηνύματος',
+  badgeMsg:'Τελείωσα το πλάνο «Τέσσερις εβδομάδες, ένα πιο έτοιμο σπίτι» στο Atlas. Η προετοιμασία δεν είναι φόβος, είναι ηρεμία.',
+  linksNote:'Χρήσιμα μετά: οι <a href="./guides.html">οδηγοί προετοιμασίας</a> για σεισμό, πυρκαγιά, πλημμύρα και διακοπή ρεύματος, και το <a href="./gear.html">Gear</a> μόνο όπου βοηθάει πραγματικά, χωρίς καμία υποχρέωση να χρησιμοποιήσεις τα links.',
+  copyHead:'Έλεγχος ετοιμότητας σπιτιού, Atlas',
+  copyScore:(s,l)=>'Σκορ: '+s+'/100. '+l,
+  copyDays:(w,f)=>'Νερό: '+w+' μέρες. Φαγητό: '+f+' μέρες.',
+  oss:'Ανοιχτός κώδικας (GNU AGPL v3). Όποιος θέλει μπορεί να διαβάσει, να ελέγξει και να χρησιμοποιήσει ξανά τον κώδικα, αρκεί οι βελτιώσεις να μένουν ανοιχτές.',
+  ossCode:'Δες τον κώδικα', ossLicense:'Άδεια'
+},
+en:{
+  title:'🏠 How ready is your home?',
+  intro:'Getting ready is not a sprint, it is a marathon. There is no rush to buy everything in one day. Start with the basics, water and food, then move slowly to the rest, like heating, light and communication. Every small step makes your home readier than yesterday. Atlas is not here to scare you. It is here to help you prepare and to know what is happening in the world.',
+  privacy:'Everything you type here stays only on this device. No account, no email, nothing leaves your phone or computer.',
+  print:'Print',
+  checkTitle:'Quick home check',
+  checkNote:'Put in what you already have. The goal is simple: your home can manage three days without water, power or shopping. This is not a test and there is no bad grade. It is a way to see what is worth doing first.',
+  people:'How many people live at home?',
+  water:'How many litres of drinking water have you stored?',
+  waterHelp:'We count about 3 litres a day for each person, for drinking and cooking. Washing and hygiene need more water, week two below explains it.',
+  food:'How many days does your long-life food last?',
+  foodHelp:'Tins, rice, pasta and other food that needs no fridge. Count only food you really eat.',
+  pet:'Pet: do you have food, water and medicine for three days?',
+  petNa:'I have no pet', petYes:'Yes, I have them', petNo:'Not yet',
+  items:{
+    meds:'Our medicines for at least one week',
+    torch:'A torch and batteries that work',
+    meeting:'A meeting point everyone at home knows',
+    docs:'Copies of key documents in one place',
+    power:'A charged power bank, with cables',
+    heating:'Another safe way to stay warm without power',
+    cash:'Some cash in small notes'
+  },
+  missingItems:{
+    meds:'Medicines for at least one week. Ask your doctor or pharmacy how to keep a small supply safely.',
+    torch:'One torch for each person, plus batteries. Test them today.',
+    meeting:'Choose a meeting point outside the home and a second one further away. Tell everyone at home.',
+    docs:'Photograph IDs, insurance and prescriptions on your phone and keep copies in one place.',
+    power:'Charge a power bank and keep the cables with it.',
+    heating:'Blankets and warm clothes in layers, and one room for everyone. Never use a generator or barbecue indoors.',
+    cash:'Some cash in small notes, because cards may not work.',
+    pet:'Pet food, water and medicine for three days, with the vet phone number.'
+  },
+  scoreExplain:'The score is from 0 to 100. Water counts 25, food 20 and the rest together 55. A higher score simply means the home can manage more days on its own. It does not say an area is safe or dangerous.',
+  levels:['You are just starting. Basics first.','The basics are taking shape.','A fairly ready home for three days.','A very ready home for three days. Keep it that way with small checks.'],
+  waterDays:'days of water for drinking and cooking',
+  foodDays:'days of long-life food',
+  missingTitle:'What is missing, in order of importance',
+  missingNone:'Nothing basic is missing for the three-day goal. Look at it again in six months.',
+  waterMissing:(l)=>'Water: you need about '+l+' more litres for three days of drinking and cooking.',
+  foodMissing:(d)=>'Food: you need about '+d+' more day or days of long-life food.',
+  gearNote:'The no-cost version first. If something needs buying, see Gear. Links there may be affiliate links, with no obligation to use them.',
+  copy:'Copy the list', copied:'The list was copied.', copyFail:'Copy did not work here. You can print the page instead.',
+  resetCheck:'Clear the check', resetPlan:'Clear progress',
+  confirmReset:'Clear these details from this device?',
+  planTitle:'Four weeks, a readier home',
+  planNote:'Four weekly missions, each with five small steps and a test at the end. Go at your own pace. You do not have to finish in exactly four weeks. Tick each step when it is done and your progress stays on your device.',
+  progress:(done,total,pct)=>'Progress: '+done+' of '+total+' steps ('+pct+'%)',
+  testLabel:'Week test: ',
+  badgeTitle:'🏅 Your home is readier',
+  badgeText:'You finished all four weeks. Getting ready is not fear, it is calm. Look at the plan again in six months.',
+  badgeBtn:'Download the badge', badgeCopy:'Copy the message',
+  badgeMsg:'I finished the Atlas plan "Four weeks, a readier home". Getting ready is not fear, it is calm.',
+  linksNote:'Useful next: the <a href="./guides.html">preparedness guides</a> for earthquakes, fire, floods and power cuts, and <a href="./gear.html">Gear</a> only where it really helps, with no obligation to use the links.',
+  copyHead:'Home readiness check, Atlas',
+  copyScore:(s,l)=>'Score: '+s+'/100. '+l,
+  copyDays:(w,f)=>'Water: '+w+' days. Food: '+f+' days.',
+  oss:'Open source (GNU AGPL v3). Anyone can read, check and reuse the code, as long as improvements stay open.',
+  ossCode:'Source code', ossLicense:'License'
+}};
+
+const WEEKS = {
+el:[
+ {title:'Εβδομάδα 1: Γνώρισε το σπίτι σου',
+  goal:'Στόχος: να ξέρεις τι έχεις ήδη και πού είναι τα αδύναμα σημεία, πριν αγοράσεις οτιδήποτε.',
+  steps:[
+   'Κάνε μια γρήγορη απογραφή: νερό, φαγητό, φάρμακα, μπαταρίες, φακοί. Σημείωσε τι λείπει.',
+   'Βάλε τα σημαντικά έγγραφα σε ένα σημείο και φωτογράφισέ τα στο κινητό: ταυτότητες, ασφάλειες, συνταγές.',
+   'Γράψε σε χαρτί τα τηλέφωνα που θα χρειαστείς αν μείνεις χωρίς κινητό: οικογένεια, γιατρός, κτηνίατρος αν έχεις κατοικίδιο, εταιρεία ρεύματος και νερού, γείτονας.',
+   'Διάλεξε ένα σημείο συνάντησης έξω από το σπίτι και ένα δεύτερο πιο μακριά, αν δεν μπορείτε να γυρίσετε.',
+   'Ετοίμασε μία τσάντα έτοιμη για φυγή με τα βασικά για μία νύχτα και βάλ\' την κοντά στην έξοδο.'],
+  test:'βρες τον φακό, τα έγγραφα και την τσάντα στο σκοτάδι, σε λιγότερο από πέντε λεπτά.'},
+ {title:'Εβδομάδα 2: Νερό και φαγητό χωρίς άγχος',
+  goal:'Στόχος: τρεις μέρες νερό και φαγητό που το σπίτι τρώει πραγματικά, χωρίς πανικό και χωρίς σπατάλη.',
+  steps:[
+   'Υπολόγισε το νερό ρεαλιστικά: περίπου 5 λίτρα τη μέρα για κάθε άτομο. Περίπου 2,5 λίτρα για πόση, 1 λίτρο για φαγητό και μαγείρεμα, και 1,5 λίτρο για βασική υγιεινή, δηλαδή χέρια, δόντια, πρόσωπο και πιάτα. Για δύο άτομα και τρεις μέρες, περίπου 30 λίτρα. Το καζανάκι θέλει ξεχωριστό νερό που δεν πίνεται, για παράδειγμα από μπανιέρα ή βρόχινο νερό. Πρόσεξε όμως: σε μεγάλη διακοπή ρεύματος οι αντλίες που σπρώχνουν τα ακάθαρτα νερά μπορεί να σταματήσουν, και τότε το τράβηγμα καζανακίου μπορεί να γυρίσει ακάθαρτα πίσω στο σπίτι. Αν οι αρχές πουν να μην τραβάτε καζανάκι, σταμάτα και χρησιμοποίησε σακούλες, όπως στην τέταρτη εβδομάδα. Για κατοικίδιο πρόσθεσε περίπου μισό έως ένα λίτρο τη μέρα, ανάλογα με το μέγεθός του.',
+   'Αποθήκευσε το νερό σε καθαρά δοχεία, μακριά από ήλιο και χημικά, και σημείωσε την ημερομηνία. Κράτα και ταμπλέτες καθαρισμού νερού για όταν το νερό της βρύσης δεν είναι σίγουρο, ακολουθώντας πάντα τις οδηγίες και την ημερομηνία λήξης στη συσκευασία. Οι ταμπλέτες σκοτώνουν μικρόβια, δεν καθαρίζουν χημικά ή καύσιμα από το νερό. Σε βάθος χρόνου, καλή ιδέα είναι και ένα φίλτρο νερού βαρύτητας: πρώτα βράζεις το νερό ή χρησιμοποιείς ταμπλέτες για τα μικρόβια, και μετά το περνάς από το φίλτρο για καλύτερη γεύση.',
+   'Διάλεξε φαγητά που τρώτε ήδη και κρατάνε: κονσέρβες, ρύζι, ζυμαρικά, μπάρες, ξηροί καρποί. Τίποτα εξωτικό που θα μείνει στο ράφι.',
+   'Βάλε κανόνα ανανέωσης: ό,τι μπαίνει μπροστά τρώγεται πρώτο, ό,τι αγοράζεις μπαίνει πίσω.',
+   'Σκέψου τα ειδικά: μωρό, κατοικίδιο, φάρμακα, αλλεργίες, φαγητό που δεν θέλει μαγείρεμα. Για να γλιτώνεις νερό από το πλύσιμο, κράτα πιάτα και ποτήρια μιας χρήσης και αλουμινόχαρτο: τυλίγεις το πιάτο με αλουμινόχαρτο, τρως πάνω του, πετάς το αλουμινόχαρτο και το ίδιο πιάτο ξαναχρησιμοποιείται πολλές φορές χωρίς πλύσιμο.'],
+  test:'φτιάξε ένα γεύμα μόνο από τα αποθέματα, χωρίς ρεύμα, και δες τι λείπει.'},
+ {title:'Εβδομάδα 3: Όταν κόβεται το ρεύμα',
+  goal:'Στόχος: φως, ζέστη, μαγείρεμα και επικοινωνία για ένα βράδυ χωρίς ρεύμα, με ασφάλεια.',
+  steps:[
+   'Φως: ένας φακός για κάθε άτομο, μπαταρίες, και κεριά μόνο με προσοχή και ποτέ χωρίς επίβλεψη.',
+   'Ζέστη: κουβέρτες, ζεστά ρούχα σε στρώσεις, ένα δωμάτιο για όλους. Ποτέ γεννήτρια ή ψησταριά μέσα στο σπίτι.',
+   'Μαγείρεμα: τρόπος να ζεστάνεις νερό και φαγητό χωρίς ρεύμα, πάντα σε ανοιχτό χώρο και μακριά από εύφλεκτα.',
+   'Κινητά: power bank φορτισμένο, καλώδια, και ραδιόφωνο με μπαταρίες για ειδήσεις όταν πέσει το δίκτυο.',
+   'Ψυγείο: κράτα το κλειστό. Το φαγητό κρατάει περίπου 4 ώρες στο ψυγείο και 24 έως 48 ώρες στην κατάψυξη αν δεν ανοίγει. Γέμισε τα κενά της κατάψυξης με καθαρά δοχεία νερού που έχεις παγώσει από πριν, αφήνοντας λίγο χώρο γιατί το νερό φουσκώνει όταν παγώνει. Ο πάγος κρατάει την κατάψυξη κρύα περισσότερη ώρα, και όταν λιώσει έχεις και νερό για πόση.'],
+  test:'ένα βράδυ χωρίς φώτα και οθόνες για δύο ώρες, σαν παιχνίδι με την οικογένεια. Σημείωσε τι έλειψε.'},
+ {title:'Εβδομάδα 4: Υγεία, επικοινωνία και πλάνο',
+  goal:'Στόχος: να κλείσουν οι τρύπες και να μείνει ένα απλό πλάνο που ξέρουν όλοι στο σπίτι.',
+  steps:[
+   'Φαρμακείο: βασικά για πληγές, παυσίπονα, θερμόμετρο, και τα φάρμακά σας για τουλάχιστον μία εβδομάδα. Για πρώτες βοήθειες, δες τη δωρεάν εφαρμογή του Βρετανικού Ερυθρού Σταυρού, που δουλεύει και χωρίς ίντερνετ: <a href="https://www.redcross.org.uk/get-help/prepare-for-emergencies/free-emergency-apps" target="_blank" rel="noopener">redcross.org.uk</a>.',
+   'Υγιεινή χωρίς νερό: μωρομάντηλα, σακούλες, σαπούνι, οδοντόβουρτσες, είδη περιόδου, πάνες αν χρειάζονται. Κράτα και γερές σακούλες για έκτακτη τουαλέτα: σε μεγάλη διακοπή ρεύματος οι αντλίες των ακάθαρτων μπορεί να μη δουλεύουν και το καζανάκι να γυρίσει ακάθαρτα πίσω, οπότε βάζεις σακούλα στη λεκάνη, την κλείνεις καλά μετά και την πετάς στα οικιακά σκουπίδια, ιδανικά σε εξωτερικό κάδο.',
+   'Μετρητά σε μικρά χαρτονομίσματα, γιατί οι κάρτες μπορεί να μη δουλεύουν.',
+   'Μίλα με έναν γείτονα: ποιος μπορεί να χρειαστεί βοήθεια, ποιος έχει εργαλεία, ποιος κρατάει κλειδί. Σε βάθος χρόνου, για επικοινωνία χωρίς ίντερνετ και χωρίς δίκτυο κινητής, υπάρχει το MeshCore: μικρές συσκευές ραδιοφώνου που στέλνουν γραπτά μηνύματα η μία στην άλλη, με δωρεάν εφαρμογή στο κινητό. Χρειάζεται συσκευή και άλλους χρήστες ή αναμεταδότες στην περιοχή για να φτάσει το μήνυμα μακριά. Επίσημη σελίδα: <a href="https://meshcore.io" target="_blank" rel="noopener">meshcore.io</a>.',
+   'Γράψε το πλάνο σε μία σελίδα, κόλλα το μέσα σε ντουλάπι και βάλε υπενθύμιση να το ξαναδείς σε έξι μήνες.'],
+  test:'εξήγησε το πλάνο σε κάποιον στο σπίτι σε πέντε λεπτά. Αν κάτι δεν βγάζει νόημα, απλοποίησέ το.'}
+],
+en:[
+ {title:'Week 1: Know your home',
+  goal:'Goal: know what you already have and where the weak spots are, before you buy anything.',
+  steps:[
+   'Do a quick stocktake: water, food, medicines, batteries, torches. Write down what is missing.',
+   'Keep important documents in one place and photograph them on your phone: IDs, insurance, prescriptions.',
+   'Write on paper the phone numbers you would need without a mobile: family, doctor, vet if you have a pet, power and water company, a neighbour.',
+   'Choose a meeting point outside the home and a second one further away, in case you cannot get back.',
+   'Prepare one grab bag with the basics for one night and keep it near the door.'],
+  test:'find the torch, the documents and the bag in the dark, in under five minutes.'},
+ {title:'Week 2: Water and food without stress',
+  goal:'Goal: three days of water and food your home really eats, with no panic and no waste.',
+  steps:[
+   'Work out water realistically: about 5 litres a day for each person. About 2.5 litres for drinking, 1 litre for food and cooking, and 1.5 litres for basic hygiene, meaning hands, teeth, face and dishes. For two people and three days, about 30 litres. Flushing needs separate water that is not for drinking, for example from a bath or rainwater. Take care though: in a long power cut the pumps that push sewage away can stop, and flushing can then bring sewage back into the home. If officials say do not flush, stop and use bags, as in week four. For a pet add about half a litre to one litre a day, depending on its size.',
+   'Store water in clean containers, away from sun and chemicals, and write the date on them. Keep water purification tablets for when tap water is not certain, always following the instructions and expiry date on the packet. The tablets kill germs, they do not remove chemicals or fuel from water. Over time, a gravity water filter is also a good idea: first boil the water or use tablets for the germs, then pass it through the filter for a better taste.',
+   'Choose food you already eat and that keeps: tins, rice, pasta, bars, nuts. Nothing exotic that will sit on the shelf.',
+   'Use a rotation rule: what is at the front gets eaten first, what you buy goes at the back.',
+   'Think about special needs: baby, pet, medicines, allergies, food that needs no cooking. To save washing water, keep disposable plates and cups and aluminium foil: wrap the plate in foil, eat on it, throw the foil away and the same plate can be used many times without washing.'],
+  test:'make one meal only from your stored food, with no power, and see what is missing.'},
+ {title:'Week 3: When the power goes out',
+  goal:'Goal: light, warmth, cooking and communication for one evening without power, safely.',
+  steps:[
+   'Light: one torch for each person, batteries, and candles only with care and never left alone.',
+   'Warmth: blankets, warm clothes in layers, one room for everyone. Never use a generator or barbecue indoors.',
+   'Cooking: a way to heat water and food without power, always outdoors and away from anything that burns easily.',
+   'Phones: a charged power bank, cables, and a battery radio for news when the network goes down.',
+   'Fridge: keep it closed. Food keeps about 4 hours in the fridge and 24 to 48 hours in the freezer if it stays shut. Fill gaps in the freezer with clean containers of water frozen in advance, leaving a little space because water expands as it freezes. The ice keeps the freezer cold for longer, and when it melts you also have drinking water.'],
+  test:'one evening with no lights or screens for two hours, as a family game. Write down what was missing.'},
+ {title:'Week 4: Health, communication and a plan',
+  goal:'Goal: close the gaps and leave a simple plan everyone at home knows.',
+  steps:[
+   'First aid kit: basics for wounds, painkillers, a thermometer, and your medicines for at least one week. For first aid, see the free British Red Cross app, which also works without internet: <a href="https://www.redcross.org.uk/get-help/prepare-for-emergencies/free-emergency-apps" target="_blank" rel="noopener">redcross.org.uk</a>.',
+   'Hygiene without water: wet wipes, bags, soap, toothbrushes, period products, nappies if needed. Keep strong bags for an emergency toilet too: in a long power cut the sewage pumps may not work and flushing can bring sewage back, so put a bag in the bowl, seal it well afterwards and put it in household rubbish, ideally in an outside bin.',
+   'Cash in small notes, because cards may not work.',
+   'Talk to a neighbour: who may need help, who has tools, who holds a spare key. Over time, for communication with no internet and no mobile network, there is MeshCore: small radio devices that send text messages to each other, with a free phone app. It needs a device and other users or repeaters in the area for a message to travel far. Official site: <a href="https://meshcore.io" target="_blank" rel="noopener">meshcore.io</a>.',
+   'Write the plan on one page, stick it inside a cupboard and set a reminder to look at it again in six months.'],
+  test:'explain the plan to someone at home in five minutes. If something makes no sense, simplify it.'}
+]};
+
+/*CALC_START*/
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function computeReadiness(s){
+  const people=clamp(Math.round(+s.people)||1,1,30);
+  const waterLitres=clamp(+s.water||0,0,10000);
+  const foodDays=clamp(+s.food||0,0,365);
+  const waterDays=waterLitres/(people*3);
+  let score=25*clamp(waterDays/3,0,1)+20*clamp(foodDays/3,0,1);
+  const missing=[];
+  if(waterDays<3)missing.push({id:'water',litres:Math.ceil(people*3*3-waterLitres)});
+  if(foodDays<3)missing.push({id:'food',days:Math.round((3-foodDays)*10)/10});
+  for(const item of ITEMS){
+    if(s.items&&s.items[item.id])score+=item.points;
+    else missing.push({id:item.id});
+  }
+  if(s.pet==='yes'||s.pet==='na'||!s.pet)score+=6;
+  else missing.push({id:'pet'});
+  score=Math.round(clamp(score,0,100));
+  const level=score<35?0:score<65?1:score<85?2:3;
+  return {people,waterLitres,foodDays,waterDays,score,level,missing};
+}
+function progressOf(done){
+  const total=24;
+  const count=Object.keys(done||{}).filter(k=>done[k]).length;
+  return {done:count,total,pct:Math.round(count/total*100),complete:count>=total};
+}
+/*CALC_END*/
+
+let lang=localStorage.getItem('mw_lang')==='en'?'en':'el';
+const t=()=>I18N[lang];
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback;}catch(_){return fallback;}}
+function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));}catch(_){}}
+
+let check=load('atlas_readiness_v1',{people:2,water:'',food:'',pet:'na',items:{}});
+let plan=load('atlas_four_weeks_v1',{});
+let lastResult=null,lastMissingText=[];
+
+function renderNav(){
+  $('mainNav').innerHTML=NAV.map(n=>{
+    const active=n[0]==='./readiness.html'?' class="active"':'';
+    return '<a'+active+' href="'+n[0]+'">'+esc(lang==='el'?n[1]:n[2])+'</a>';
+  }).join('');
+}
+function renderStatic(){
+  document.documentElement.lang=lang;
+  $('pageTitle').textContent=t().title;
+  $('intro').textContent=t().intro;
+  $('privacy').textContent=t().privacy;
+  $('printBtn').textContent=t().print;
+  $('printBtn2').textContent=t().print;
+  $('checkTitle').textContent=t().checkTitle;
+  $('checkNote').textContent=t().checkNote;
+  $('lblPeople').textContent=t().people;
+  $('lblWater').textContent=t().water;
+  $('waterHelp').textContent=t().waterHelp;
+  $('lblFood').textContent=t().food;
+  $('foodHelp').textContent=t().foodHelp;
+  $('lblPet').textContent=t().pet;
+  const pet=$('pet');
+  pet.options[0].textContent=t().petNa;
+  pet.options[1].textContent=t().petYes;
+  pet.options[2].textContent=t().petNo;
+  $('checkList').innerHTML=ITEMS.map(item=>
+    '<label class="check"><input type="checkbox" data-item="'+item.id+'"'+
+    (check.items&&check.items[item.id]?' checked':'')+'><span>'+esc(t().items[item.id])+'</span></label>'
+  ).join('');
+  document.querySelectorAll('[data-item]').forEach(box=>{
+    box.addEventListener('change',()=>{
+      check.items=check.items||{};
+      check.items[box.dataset.item]=box.checked;
+      save('atlas_readiness_v1',check);renderResult();
+    });
+  });
+  $('scoreExplain').textContent=t().scoreExplain;
+  $('waterDaysLbl').textContent=t().waterDays;
+  $('foodDaysLbl').textContent=t().foodDays;
+  $('missingTitle').textContent=t().missingTitle;
+  $('gearNote').textContent=t().gearNote;
+  $('copyBtn').textContent=t().copy;
+  $('resetCheckBtn').textContent=t().resetCheck;
+  $('planTitle').textContent=t().planTitle;
+  $('planNote').textContent=t().planNote;
+  $('resetPlanBtn').textContent=t().resetPlan;
+  $('badgeTitle').textContent=t().badgeTitle;
+  $('badgeText').textContent=t().badgeText;
+  $('badgeBtn').textContent=t().badgeBtn;
+  $('badgeCopyBtn').textContent=t().badgeCopy;
+  $('linksNote').innerHTML=t().linksNote;
+  $('oss').textContent=t().oss;
+  $('ossCode').textContent=t().ossCode;
+  $('ossLicense').textContent=t().ossLicense;
+  renderNav();
+}
+function fmt(n){return (Math.round(n*10)/10).toString().replace('.',lang==='el'?',':'.');}
+function renderResult(){
+  check.people=$('people').value;check.water=$('water').value;
+  check.food=$('food').value;check.pet=$('pet').value;
+  save('atlas_readiness_v1',check);
+  const r=computeReadiness(check);lastResult=r;
+  $('score').textContent=r.score+'/100';
+  $('level').textContent=t().levels[r.level];
+  $('scoreBar').style.width=r.score+'%';
+  $('scoreBarWrap').setAttribute('aria-valuenow',r.score);
+  $('waterDays').textContent=fmt(r.waterDays);
+  $('foodDays').textContent=fmt(r.foodDays);
+  lastMissingText=r.missing.map(m=>{
+    if(m.id==='water')return t().waterMissing(m.litres);
+    if(m.id==='food')return t().foodMissing(fmt(m.days));
+    return t().missingItems[m.id];
+  });
+  $('missing').innerHTML=lastMissingText.length
+    ? lastMissingText.map(x=>'<li>'+esc(x)+'</li>').join('')
+    : '<li>'+esc(t().missingNone)+'</li>';
+}
+function renderWeeks(){
+  $('weeks').innerHTML=WEEKS[lang].map((week,wi)=>{
+    const steps=week.steps.map((step,si)=>{
+      const id='w'+(wi+1)+'s'+(si+1);
+      return '<label class="step'+(plan[id]?' done':'')+'"><input type="checkbox" data-step="'+id+'"'+
+        (plan[id]?' checked':'')+'><span class="step-text">'+step+'</span></label>';
+    }).join('');
+    const testId='w'+(wi+1)+'t';
+    return '<section class="week"><h3>'+esc(week.title)+'</h3><p class="goal">'+esc(week.goal)+'</p>'+steps+
+      '<label class="step test'+(plan[testId]?' done':'')+'"><input type="checkbox" data-step="'+testId+'"'+
+      (plan[testId]?' checked':'')+'><span class="step-text"><strong>'+esc(t().testLabel)+'</strong>'+esc(week.test)+'</span></label></section>';
+  }).join('');
+  document.querySelectorAll('[data-step]').forEach(box=>{
+    box.addEventListener('change',()=>{
+      plan[box.dataset.step]=box.checked;
+      save('atlas_four_weeks_v1',plan);
+      box.closest('.step').classList.toggle('done',box.checked);
+      renderProgress();
+    });
+  });
+  renderProgress();
+}
+function renderProgress(){
+  const p=progressOf(plan);
+  $('progressText').textContent=t().progress(p.done,p.total,p.pct);
+  $('progressBar').style.width=p.pct+'%';
+  $('progressBarWrap').setAttribute('aria-valuenow',p.pct);
+  $('badge').hidden=!p.complete;
+}
+async function copyText(text,msgEl){
+  try{await navigator.clipboard.writeText(text);msgEl.textContent=t().copied;}
+  catch(_){
+    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand('copy');msgEl.textContent=t().copied;}
+    catch(e){msgEl.textContent=t().copyFail;}
+    ta.remove();
+  }
+}
+function initInputs(){
+  $('people').value=check.people??2;
+  $('water').value=check.water??'';
+  $('food').value=check.food??'';
+  $('pet').value=check.pet||'na';
+}
+['people','water','food','pet'].forEach(id=>{
+  $(id).addEventListener('input',renderResult);
+  $(id).addEventListener('change',renderResult);
+});
+$('langBtn').addEventListener('click',()=>{
+  lang=lang==='el'?'en':'el';
+  try{localStorage.setItem('mw_lang',lang);}catch(_){}
+  renderStatic();renderResult();renderWeeks();
+});
+$('printBtn').addEventListener('click',()=>window.print());
+$('printBtn2').addEventListener('click',()=>window.print());
+$('copyBtn').addEventListener('click',()=>{
+  const r=lastResult||computeReadiness(check);
+  const lines=[t().copyHead,t().copyScore(r.score,t().levels[r.level]),
+    t().copyDays(fmt(r.waterDays),fmt(r.foodDays)),'',t().missingTitle+':'];
+  if(lastMissingText.length)lastMissingText.forEach((x,i)=>lines.push((i+1)+'. '+x));
+  else lines.push(t().missingNone);
+  copyText(lines.join('\n'),$('copyMsg'));
+});
+$('resetCheckBtn').addEventListener('click',()=>{
+  if(!confirm(t().confirmReset))return;
+  check={people:2,water:'',food:'',pet:'na',items:{}};
+  save('atlas_readiness_v1',check);initInputs();renderStatic();renderResult();
+});
+$('resetPlanBtn').addEventListener('click',()=>{
+  if(!confirm(t().confirmReset))return;
+  plan={};save('atlas_four_weeks_v1',plan);renderWeeks();
+});
+$('badgeCopyBtn').addEventListener('click',()=>copyText(t().badgeMsg,$('copyMsg')));
+$('badgeBtn').addEventListener('click',()=>{
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520">'+
+    '<rect width="900" height="520" rx="36" fill="#0b0f14"/>'+
+    '<circle cx="450" cy="150" r="72" fill="none" stroke="#38bdf8" stroke-width="8"/>'+
+    '<text x="450" y="172" font-size="72" text-anchor="middle" fill="#f59e0b" font-family="sans-serif" font-weight="bold">A</text>'+
+    '<text x="450" y="300" font-size="40" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-weight="bold">ATLAS</text>'+
+    '<text x="450" y="360" font-size="30" text-anchor="middle" fill="#94a3b8" font-family="sans-serif">'+esc(t().badgeTitle.replace('🏅 ',''))+'</text>'+
+    '<text x="450" y="425" font-size="24" text-anchor="middle" fill="#94a3b8" font-family="sans-serif">'+esc(lang==='el'?'Η προετοιμασία δεν είναι φόβος, είναι ηρεμία.':'Getting ready is not fear, it is calm.')+'</text></svg>';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
+  a.download='atlas-readiness-badge.svg';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+});
+initInputs();renderStatic();renderResult();renderWeeks();
+</script>
+</body>
+</html>
