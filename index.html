@@ -67,6 +67,17 @@
       white-space: nowrap;
     }
     .brand:hover { text-decoration: none; color: var(--accent); }
+    .brand { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-logo { width: 28px; height: 28px; border-radius: 6px; flex: none; }
+    .panel-icon { margin-right: 7px; color: var(--warn); font-size: 0.95em; }
+    .mkt-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+    .fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .mkt-subhead { margin: 14px 0 8px; font-size: 0.8rem; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--accent); }
+    @media (max-width: 1024px) { .mkt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 768px) {
+      .mkt-grid, .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     nav {
       display: flex;
       gap: 6px;
@@ -278,11 +289,12 @@
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
 <body>
   <header>
     <div class="topbar">
-      <h1 style="margin:0;font-size:1rem;"><a class="brand" href="./index.html">ATLAS INTEL MONITOR</a></h1>
+      <h1 style="margin:0;font-size:1rem;"><a class="brand" href="./index.html"><img class="brand-logo" src="./logo.svg" alt="" aria-hidden="true" width="28" height="28" />ATLAS INTEL MONITOR</a></h1>
       <nav aria-label="Main navigation">
         <a class="active" href="./index.html" data-i18n="nav_dash">DASHBOARD</a>
         <a href="./countries.html" data-i18n="nav_countries">COUNTRIES</a>
@@ -377,7 +389,9 @@
       <h2 data-i18n="mkt_title">Markets Snapshot</h2>
       <div class="card-note" data-i18n="mkt_note">Gold, S&amp;P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.</div>
       <div id="mktPlain" class="card-note"></div>
-      <div id="mktGrid" class="grid-4"></div>
+      <div id="mktGrid" class="mkt-grid"></div>
+      <h3 class="mkt-subhead" data-i18n="fx_title">Exchange rates</h3>
+      <div id="fxGrid" class="fx-grid"></div>
       <div id="mktExplain"></div>
       <div id="mktMeta" class="section-meta"></div>
     </section>
@@ -532,7 +546,8 @@
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ',
         refresh: 'ΑΝΑΝΕΩΣΗ', loading: 'ΦΟΡΤΩΣΗ...',
         threat_label: 'ΕΠΙΠΕΔΟ ΠΑΓΚΟΣΜΙΑΣ ΑΠΕΙΛΗΣ', mkt_title: 'Αγορές',
-        mkt_note: 'Χρυσός, S&P 500, πετρέλαιο Brent και Bitcoin. Η μεταβολή και η ώρα φαίνονται όταν τις δίνει η πηγή.',
+        mkt_note: 'Χρυσός, ασήμι, δείκτες μετοχών, πετρέλαιο, φυσικό αέριο, VIX και Bitcoin, και πιο κάτω ισοτιμίες νομισμάτων. Η μεταβολή και η ώρα φαίνονται όταν τις δίνει η πηγή. Οι τιμές μπορεί να έχουν καθυστέρηση.',
+        fx_title: 'Ισοτιμίες νομισμάτων',
         brief_title: 'Άρθρα ανά περιοχή (UK / US / EU / RU)',
         brief_note: 'Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Στο EU δεν μπαίνουν UK και RU.',
         brief_prefix: 'Άρθρα ανά περιοχή',
@@ -727,6 +742,10 @@
         mkt_ex_sp: "S&P 500: δείκτης μετοχών 500 μεγάλων εταιρειών στις ΗΠΑ. Ο αριθμός είναι μονάδες του δείκτη, όχι δολάρια. Η ποσοστιαία μεταβολή δείχνει πόσο κινήθηκε.",
         mkt_ex_gold_oil: "Χρυσός και Brent: τιμές αγοράς, συνήθως δολάρια ανά ουγγιά για τον χρυσό και ανά βαρέλι για το πετρέλαιο Brent. Μπορούν να αλλάξουν λόγω ζήτησης, δολαρίου, προσφοράς και ειδήσεων.",
         mkt_ex_btc: "Bitcoin: τιμή ενός κρυπτονομίσματος σε δολάρια. Κινείται συχνά πολύ περισσότερο από μετοχές, χρυσό ή πετρέλαιο μέσα σε μία μέρα.",
+        mkt_ex_indexes: "Nasdaq 100: 100 μεγάλες εταιρείες τεχνολογίας και άλλων κλάδων στις ΗΠΑ. FTSE 100: 100 μεγάλες εταιρείες στο χρηματιστήριο του Λονδίνου. Και οι δύο είναι μονάδες δείκτη, όχι χρήματα.",
+        mkt_ex_energy: "Ασήμι: δολάρια ανά ουγγιά. Πετρέλαιο WTI και Brent: δολάρια ανά βαρέλι, από δύο διαφορετικές αγορές, γι' αυτό οι τιμές διαφέρουν λίγο. Φυσικό αέριο: δολάρια ανά μονάδα ενέργειας στην αγορά των ΗΠΑ.",
+        mkt_ex_vix: "VIX: δείκτης φόβου των αγορών στις ΗΠΑ. Κάτω από περίπου 20 συνήθως σημαίνει ηρεμία, πάνω από 30 έντονη ανησυχία. Δεν είναι τιμή που αγοράζεις.",
+        mkt_ex_fx: "Ισοτιμίες: £1 = $1.27 σημαίνει ότι μία λίρα αξίζει περίπου 1.27 δολάρια. Το ίδιο ισχύει για ευρώ και γιεν. Είναι τιμές αγοράς για ενημέρωση, όχι η τιμή που θα πάρεις σε τράπεζα ή ανταλλακτήριο.",
         mkt_ex_advice: "Οι αγορές αντιδρούν γρήγορα και μερικές φορές υπερβολικά. Αυτό το πλαίσιο στη σελίδα βοηθά να καταλάβεις τις ειδήσεις. Δεν προβλέπει τιμές και δεν είναι οικονομική συμβουλή.",
         brief_plain: "Με απλά λόγια: βρέθηκαν {n} άρθρα για αυτές τις περιοχές στα τελευταία στοιχεία. Περισσότερα άρθρα σημαίνουν περισσότερη κάλυψη από τα μέσα, όχι απαραίτητα μεγαλύτερο κίνδυνο.",
         brief_ex_count: "Ο αριθμός είναι άρθρα RSS που αφορούν την περιοχή, όχι γεγονότα, θύματα ή επίπεδο κινδύνου. Μία μεγάλη είδηση μπορεί να καλυφθεί από πολλές πηγές.",
@@ -792,9 +811,11 @@
         sys_plain_bad_one: "Με απλά λόγια: 1 από {total} υπηρεσίες που παρακολουθούμε αναφέρει πρόβλημα. Αυτό μπορεί να σημαίνει αργή ή μερική λειτουργία, όχι απαραίτητα πλήρη διακοπή παντού.",
         ob_plain_one: "Με απλά λόγια: ο WHO έχει 1 πρόσφατη ανακοίνωση για έξαρση ασθενειών στη λίστα. Οι περισσότερες αφορούν συγκεκριμένες χώρες και τις παρακολουθούν οι τοπικές αρχές υγείας.",
         naval_plain_one: "Με απλά λόγια: υπάρχει 1 ναυτική ειδοποίηση ή σχετική είδηση στα τελευταία στοιχεία. Δεν είναι χάρτης πλοίων.",
-        mkt_label_gold: "Χρυσός",
-        mkt_label_oil: "Πετρέλαιο Brent",
-        mkt_label_bitcoin: "Bitcoin",
+        mkt_label_gold: "Χρυσός", mkt_label_silver: "Ασήμι",
+        mkt_label_oil: "Πετρέλαιο Brent", mkt_label_wti: "Πετρέλαιο WTI",
+        mkt_label_gas: "Φυσικό αέριο", mkt_label_bitcoin: "Bitcoin",
+        mkt_label_gbpusd: "Λίρα σε δολάριο", mkt_label_eurusd: "Ευρώ σε δολάριο",
+        mkt_label_eurgbp: "Ευρώ σε λίρα", mkt_label_gbpjpy: "Λίρα σε γιεν",
         daily_outbreak: 'Υγεία: {title} ({source}). Επίσημη ανακοίνωση. Ακολούθησε τις οδηγίες των τοπικών αρχών υγείας.',
         daily_air: 'Ποιότητα αέρα: {city} US AQI {aqi} ({cat}), εκτίμηση από μοντέλο. Οι ευαίσθητες ομάδες ας περιορίσουν την έντονη ή πολύωρη άσκηση έξω.',
         lang_switch: 'Switch to English'
@@ -805,7 +826,8 @@
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         refresh: 'REFRESH', loading: 'LOADING...',
         threat_label: 'WORLD THREAT LEVEL', mkt_title: 'Markets Snapshot',
-        mkt_note: 'Gold, S&P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.',
+        mkt_note: 'Gold, silver, share indexes, oil, natural gas, VIX and Bitcoin, with exchange rates below. Change and time shown where the source provides them. Prices can be delayed.',
+        fx_title: 'Exchange rates',
         brief_title: 'Country Brief (UK / US / EU / RU)',
         brief_note: 'RSS articles by region, with the newest headlines. EU excludes UK/RU.',
         brief_prefix: 'Articles by region',
@@ -1000,6 +1022,10 @@
         mkt_ex_sp: "S&P 500: an index of shares in 500 large US companies. The number is index points, not dollars. The percentage change shows how much it moved.",
         mkt_ex_gold_oil: "Gold and Brent: market prices, usually dollars per ounce for gold and per barrel for Brent oil. They can move with demand, the dollar, supply and news.",
         mkt_ex_btc: "Bitcoin: the price of one cryptocurrency in dollars. It often moves far more than shares, gold or oil in a single day.",
+        mkt_ex_indexes: "Nasdaq 100: 100 large technology and other companies in the US. FTSE 100: 100 large companies on the London stock exchange. Both are index points, not money.",
+        mkt_ex_energy: "Silver: dollars per ounce. WTI and Brent oil: dollars per barrel from two different markets, which is why the prices differ a little. Natural gas: dollars per unit of energy in the US market.",
+        mkt_ex_vix: "VIX: a US market fear index. Below about 20 usually means calm, above 30 means strong worry. It is not a price you buy.",
+        mkt_ex_fx: "Exchange rates: £1 = $1.27 means one pound is worth about 1.27 dollars. The same idea applies to euros and yen. These are market rates for information, not the rate a bank or exchange shop will give you.",
         mkt_ex_advice: "Markets react quickly and sometimes too much. This panel gives context for the news. It does not predict prices and is not financial advice.",
         brief_plain: "In plain words: {n} articles were found across these regions in the current snapshot. More articles mean more coverage, not necessarily more danger.",
         brief_ex_count: "The number is RSS articles matching the region, not events, casualties or a risk level. One major story can be written up by many sources.",
@@ -1065,9 +1091,11 @@
         sys_plain_bad_one: "In plain words: 1 of {total} monitored services reports a problem. That can mean slow or partial operation, not necessarily a total outage everywhere.",
         ob_plain_one: "In plain words: WHO has 1 recent outbreak notice in the list. Most concern specific countries and are monitored locally.",
         naval_plain_one: "In plain words: there is 1 naval alert or related news item in the snapshot. This is not a ship map.",
-        mkt_label_gold: "Gold",
-        mkt_label_oil: "Brent oil",
-        mkt_label_bitcoin: "Bitcoin",
+        mkt_label_gold: "Gold", mkt_label_silver: "Silver",
+        mkt_label_oil: "Brent oil", mkt_label_wti: "WTI oil",
+        mkt_label_gas: "Natural gas", mkt_label_bitcoin: "Bitcoin",
+        mkt_label_gbpusd: "Pound to dollar", mkt_label_eurusd: "Euro to dollar",
+        mkt_label_eurgbp: "Euro to pound", mkt_label_gbpjpy: "Pound to yen",
         daily_outbreak: 'Health: {title} ({source}). Official notice; follow your local health authority guidance.',
         daily_air: 'Air quality: {city} US AQI {aqi} ({cat}), a modelled estimate; sensitive groups should limit prolonged outdoor exertion.',
         lang_switch: 'Αλλαγή στα Ελληνικά'
@@ -1149,6 +1177,37 @@
       el.innerHTML = parts.join(' · ');
     }
 
+    const MARKET_LABEL_KEYS = {
+      GOLD: 'mkt_label_gold', SILVER: 'mkt_label_silver',
+      'OIL · BRENT': 'mkt_label_oil', 'OIL · WTI': 'mkt_label_wti',
+      'NATURAL GAS': 'mkt_label_gas', BITCOIN: 'mkt_label_bitcoin',
+      'GBP/USD': 'mkt_label_gbpusd', 'EUR/USD': 'mkt_label_eurusd',
+      'EUR/GBP': 'mkt_label_eurgbp', 'GBP/JPY': 'mkt_label_gbpjpy',
+    };
+    function marketLabel(label) {
+      const key = MARKET_LABEL_KEYS[label];
+      return (key && t()[key]) || label || '';
+    }
+
+    const PANEL_ICONS = {
+      threat_label: '◉', hist_title: '⌁', daily_title: '☀', near_title: '⌖',
+      mkt_title: '↗', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
+      haz_title: '∿', fire_title: '♨', sys_title: '⚙', rad_title: '☢',
+      sw_title: '☀', aq_title: '≋', ob_title: '✚', mil_title: '✈',
+      naval_title: '⚓', guides_title: '🧭',
+    };
+    function addPanelIcons() {
+      document.querySelectorAll('h2[data-i18n]').forEach((el) => {
+        const icon = PANEL_ICONS[el.getAttribute('data-i18n')];
+        if (!icon || el.querySelector('.panel-icon')) return;
+        const span = document.createElement('span');
+        span.className = 'panel-icon';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = icon;
+        el.prepend(span);
+      });
+    }
+
     function applyLang() {
       document.documentElement.lang = lang;
       localStorage.setItem('mw_lang', lang);
@@ -1160,6 +1219,7 @@
       langBtn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
       langBtn.setAttribute('aria-label', t().lang_switch);
       document.getElementById('toggleWireBtn').textContent = showAllWire ? t().show_less : t().show_all;
+      addPanelIcons();
       renderFeed();
     }
 
@@ -1225,10 +1285,10 @@
       const moved = markets.filter((m) => typeof m.change_pct === 'number')
         .sort((a, b) => Math.abs(b.change_pct) - Math.abs(a.change_pct))[0];
       setPlain('mktPlain', moved ? fill(t().mkt_plain_move, {
-        label: ({ GOLD: t().mkt_label_gold, 'OIL · BRENT': t().mkt_label_oil, BITCOIN: t().mkt_label_bitcoin }[moved.label] || moved.label || ''), pct: Math.abs(moved.change_pct),
+        label: marketLabel(moved.label), pct: Math.abs(moved.change_pct),
         dir: moved.change_pct >= 0 ? t().mkt_up : t().mkt_down,
       }) : t().mkt_plain_none);
-      setExplain('mktExplain', ['mkt_ex_sp', 'mkt_ex_gold_oil', 'mkt_ex_btc', 'mkt_ex_advice']);
+      setExplain('mktExplain', ['mkt_ex_sp', 'mkt_ex_indexes', 'mkt_ex_gold_oil', 'mkt_ex_energy', 'mkt_ex_vix', 'mkt_ex_fx', 'mkt_ex_btc', 'mkt_ex_advice']);
 
       const briefs = Array.isArray(feedData.briefs) ? feedData.briefs : [];
       const briefTotal = briefs.reduce((sum, b) => sum + (Number(b.count) || 0), 0);
@@ -2206,16 +2266,19 @@
         metaEl.textContent = feedData.updated_at || '';
       }
 
-      renderList('mktGrid', feedData.markets, (m) => {
+      const marketCard = (m) => {
         const chg = typeof m.change_pct === 'number'
           ? `<div class="meta ${m.change_pct >= 0 ? 'change-up' : 'change-down'}">${m.change_pct >= 0 ? '▲' : '▼'} ${Math.abs(m.change_pct)}%${m.change_basis ? ` (${esc(m.change_basis)})` : ''}</div>` : '';
         const src = [m.source, fmtDate(m)].filter(Boolean).join(' · ');
         return `<div class="card" style="padding:10px;">
-          <div class="kpi-label">${esc(m.label)}</div>
+          <div class="kpi-label">${esc(marketLabel(m.label))}</div>
           <div class="kpi-val">${esc(m.value)}</div>${chg}
           ${src ? `<div class="meta">${esc(src)}</div>` : ''}
         </div>`;
-      });
+      };
+      const allMarkets = Array.isArray(feedData.markets) ? feedData.markets : [];
+      renderList('mktGrid', allMarkets.filter((m) => m.kind !== 'fx'), marketCard);
+      renderList('fxGrid', allMarkets.filter((m) => m.kind === 'fx'), marketCard);
       sectionMeta('mktMeta', 'markets', 'Yahoo Finance / Stooq / CoinGecko');
 
       renderList('briefGrid', feedData.briefs, (b) => {

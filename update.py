@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
 
@@ -663,56 +664,86 @@ def load_radiation(previous=None, now=None):
 
 
 def load_markets():
-    markets = []
-    yahoo_items = [
-        ("GOLD", "GC=F", "$"),
-        ("S&P 500", "^GSPC", ""),
-        ("OIL · BRENT", "BZ=F", "$"),
+    # label, Yahoo symbol, Stooq fallback symbol, value format, kind.
+    # Same free no-key sources as before (Yahoo Finance, Stooq fallback,
+    # CoinGecko for Bitcoin), with source and time kept on every entry.
+    items = [
+        ("GOLD", "GC=F", "xauusd", "${:,.2f}", "market"),
+        ("SILVER", "SI=F", "xagusd", "${:,.2f}", "market"),
+        ("S&P 500", "^GSPC", "^spx", "{:,.2f}", "market"),
+        ("NASDAQ 100", "^NDX", "^ndq", "{:,.2f}", "market"),
+        ("OIL \u00b7 BRENT", "BZ=F", "cb.f", "${:,.2f}", "market"),
+        ("OIL \u00b7 WTI", "CL=F", "cl.f", "${:,.2f}", "market"),
+        ("NATURAL GAS", "NG=F", "ng.f", "${:,.3f}", "market"),
+        ("VIX", "^VIX", "^vix", "{:,.2f}", "market"),
+        ("FTSE 100", "^FTSE", "^ftse", "{:,.2f}", "market"),
+        ("GBP/USD", "GBPUSD=X", "gbpusd", "\u00a31 = ${:,.4f}", "fx"),
+        ("EUR/USD", "EURUSD=X", "eurusd", "\u20ac1 = ${:,.4f}", "fx"),
+        ("EUR/GBP", "EURGBP=X", "eurgbp", "\u20ac1 = \u00a3{:,.4f}", "fx"),
+        ("GBP/JPY", "GBPJPY=X", "gbpjpy", "\u00a31 = \u00a5{:,.2f}", "fx"),
     ]
-    for label, sym, prefix in yahoo_items:
-        try:
-            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1d"
-            data = fetch_json(url, timeout=10)
-            meta = data["chart"]["result"][0]["meta"]
-            val = meta.get("regularMarketPrice")
-            if val is not None:
-                entry = {"label": label, "value": f"{prefix}{float(val):,.2f}", "source": "Yahoo Finance"}
-                prev = meta.get("chartPreviousClose") or meta.get("previousClose")
-                if prev:
-                    entry["change_pct"] = round((float(val) - float(prev)) / float(prev) * 100, 2)
-                ts = meta.get("regularMarketTime")
-                if isinstance(ts, (int, float)):
-                    entry["as_of"] = datetime.fromtimestamp(ts, timezone.utc).isoformat().replace("+00:00", "Z")
-                markets.append(entry)
-        except Exception:
-            continue
 
-    have = {m["label"] for m in markets}
-    stooq_items = [
-        ("GOLD", "xauusd", "$"),
-        ("S&P 500", "^spx", ""),
-        ("OIL · BRENT", "cb.f", "$"),
-    ]
-    for label, sym, prefix in stooq_items:
-        if label in have:
+    def entry(label, fmt, kind, val, source, prev=None, ts=None, basis=None):
+        try:
+            val = float(val)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(val) or val <= 0:
+            return None
+        out = {"label": label, "value": fmt.format(val), "source": source, "kind": kind}
+        try:
+            prev = float(prev)
+        except (TypeError, ValueError):
+            prev = None
+        if prev and math.isfinite(prev) and prev > 0:
+            out["change_pct"] = round((val - prev) / prev * 100, 2)
+            if basis:
+                out["change_basis"] = basis
+        if isinstance(ts, (int, float)) and math.isfinite(ts):
+            out["as_of"] = datetime.fromtimestamp(ts, timezone.utc).isoformat().replace("+00:00", "Z")
+        return out
+
+    def from_yahoo(item):
+        label, sym, _stooq, fmt, kind = item
+        try:
+            url = ("https://query1.finance.yahoo.com/v8/finance/chart/"
+                   f"{urllib.parse.quote(sym, safe='')}?interval=1d&range=1d")
+            meta = fetch_json(url, timeout=8)["chart"]["result"][0]["meta"]
+            return entry(label, fmt, kind, meta.get("regularMarketPrice"),
+                         "Yahoo Finance",
+                         meta.get("chartPreviousClose") or meta.get("previousClose"),
+                         meta.get("regularMarketTime"), basis="1d")
+        except Exception:
+            return None
+
+    # Parallel so 13 symbols do not slow the half-hourly run; order kept.
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        found = list(pool.map(from_yahoo, items))
+    by_label = {e["label"]: e for e in found if e}
+
+    for label, _sym, stooq_sym, fmt, kind in items:
+        if label in by_label:
             continue
         try:
-            csv_text = fetch_text(f"https://stooq.com/q/l/?s={sym}&f=sd2t2ohlcv&h&e=csv", timeout=10)
+            csv_text = fetch_text(
+                f"https://stooq.com/q/l/?s={stooq_sym}&f=sd2t2ohlcv&h&e=csv", timeout=8)
             lines = [ln.strip() for ln in csv_text.splitlines() if ln.strip()]
             if len(lines) >= 2:
                 parts = lines[1].split(",")
                 if len(parts) >= 7 and parts[6] not in ("N/D", ""):
-                    val = float(parts[6])
-                    entry = {"label": label, "value": f"{prefix}{val:,.2f}", "source": "Stooq"}
-                    as_of, _ = parse_datetime(f"{parts[1]}T{parts[2]}Z" if len(parts) > 2 else parts[1])
-                    if as_of:
-                        entry["as_of"] = as_of
-                    if len(parts) >= 4 and parts[3] not in ("N/D", "") and float(parts[3]):
-                        entry["change_pct"] = round((val - float(parts[3])) / float(parts[3]) * 100, 2)
-                        entry["change_basis"] = "vs open"
-                    markets.append(entry)
+                    e = entry(label, fmt, kind, parts[6], "Stooq",
+                              parts[3] if len(parts) >= 4 and parts[3] not in ("N/D", "") else None,
+                              basis="vs open")
+                    if e:
+                        as_of, _ = parse_datetime(
+                            f"{parts[1]}T{parts[2]}Z" if len(parts) > 2 else parts[1])
+                        if as_of:
+                            e["as_of"] = as_of
+                        by_label[label] = e
         except Exception:
             continue
+
+    markets = [by_label[label] for label, *_ in items if label in by_label]
 
     try:
         btc = fetch_json(
@@ -722,21 +753,24 @@ def load_markets():
         )
         coin = btc.get("bitcoin", {})
         price = coin.get("usd")
-        if price is not None:
-            entry = {"label": "BITCOIN", "value": f"${price:,.0f}", "source": "CoinGecko"}
+        if price is not None and math.isfinite(float(price)) and float(price) > 0:
+            e = {"label": "BITCOIN", "value": f"${float(price):,.0f}",
+                 "source": "CoinGecko", "kind": "market"}
             if coin.get("usd_24h_change") is not None:
-                entry["change_pct"] = round(float(coin["usd_24h_change"]), 2)
-                entry["change_basis"] = "24h"
+                e["change_pct"] = round(float(coin["usd_24h_change"]), 2)
+                e["change_basis"] = "24h"
             if isinstance(coin.get("last_updated_at"), (int, float)):
-                entry["as_of"] = datetime.fromtimestamp(
+                e["as_of"] = datetime.fromtimestamp(
                     coin["last_updated_at"], timezone.utc
                 ).isoformat().replace("+00:00", "Z")
-            markets.append(entry)
+            # Bitcoin sits with the markets, before the exchange rates.
+            fx_at = next((i for i, m in enumerate(markets) if m.get("kind") == "fx"),
+                         len(markets))
+            markets.insert(fx_at, e)
     except Exception:
         pass
 
     return markets
-
 
 def load_hazards():
     hazards = []
