@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f14">
+<title>Check your phone in 5 minutes · Atlas Intel Monitor</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#c084fc;--section:#c084fc;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.96);border-bottom:1px solid var(--border)}
+.topbar{max-width:1100px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:28px;height:28px;border-radius:6px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:3;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+nav a.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:.86rem;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+button.primary{border-color:var(--accent);color:var(--accent);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:18px 14px 36px}
+h1{font-size:1.35rem;margin:4px 0 8px;color:var(--accent)}
+h2{font-size:1.05rem;margin:0 0 8px}
+.note{color:var(--muted);max-width:920px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--section) 7%,var(--panel)),var(--panel) 96px);border:1px solid var(--border);border-top:3px solid var(--section);border-radius:10px;padding:16px;margin:16px 0}
+.card>h2{color:var(--section)}
+.privacy{border:1px solid var(--accent);border-radius:8px;padding:12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));margin:14px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;min-width:0}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:10px;font-family:inherit;font-size:16px;min-height:44px;width:100%}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1}
+.tabs button[aria-selected="true"]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel));font-weight:700}
+.progress-wrap{margin-top:16px}
+.progress-line{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bar{height:14px;background:var(--panel2);border:1px solid var(--border);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;width:0;background:var(--ok);transition:width .25s ease}
+.step{background:var(--panel2);border:1px solid var(--border);border-left:3px solid var(--section);border-radius:8px;padding:14px;margin:12px 0}
+.step.done{border-left-color:var(--ok)}
+.step-head{display:flex;gap:12px;align-items:flex-start}
+.step-head input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--ok);cursor:pointer}
+.step-head label{font-weight:700;cursor:pointer;font-size:1rem}
+.step p{margin:8px 0 0 38px}
+.why{color:var(--text)}
+.how{color:var(--muted)}
+.country-note{margin:8px 0 0 38px;border:1px solid var(--border);border-radius:8px;padding:9px 11px;color:var(--text);background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.status{min-height:1.5em;color:var(--accent)}
+footer{max-width:1100px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:640px){.controls{grid-template-columns:1fr}.card{padding:13px}h1{font-size:1.18rem}.step p,.country-note{margin-left:0}}
+@page{size:A4;margin:14mm}
+@media print{
+  header,footer,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+  main{max-width:none;padding:0}
+  h1,.card>h2{color:#000}
+  .card,.step,.privacy,.country-note{background:#fff;border:1px solid #999;border-top:1px solid #999;break-inside:avoid}
+  .note,.how{color:#333}
+  .bar{border-color:#999}.bar-fill{background:#000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+<a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
+<button id="langBtn" type="button" aria-label="Language / Γλώσσα">ΕΛ / EN</button>
+<nav id="mainNav" aria-label="Main navigation"></nav>
+</div></header>
+
+<main>
+<h1 id="pageTitle"></h1>
+<p class="note" id="intro"></p>
+<div class="privacy" id="disclaimer"></div>
+
+<section class="card" aria-labelledby="setupTitle">
+<h2 id="setupTitle"></h2>
+<div class="controls">
+<label class="field"><span id="countryLabel"></span><select id="country"></select></label>
+<div class="field"><span id="deviceLabel"></span>
+<div class="tabs" role="tablist" aria-label="Android / iPhone">
+<button type="button" role="tab" id="tabAndroid" aria-selected="true">Android</button>
+<button type="button" role="tab" id="tabIphone" aria-selected="false">iPhone</button>
+</div></div>
+</div>
+<p class="note" id="countryNote"></p>
+<div class="progress-wrap">
+<div class="progress-line"><strong id="progressText"></strong><span id="progressHint" class="note"></span></div>
+<div class="bar" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="progressFill"></div></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="listTitle">
+<h2 id="listTitle"></h2>
+<div id="steps"></div>
+<div class="actions noprint">
+<button type="button" class="primary" id="printBtn"></button>
+<button type="button" id="resetBtn"></button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="note" id="links"></p>
+</section>
+</main>
+
+<footer>
+<div id="footerText"></div>
+<div><a href="./readiness.html" data-t="readinessLink"></a> · <a href="./plan.html" data-t="planLink"></a> · <a href="./guides.html" data-t="guidesLink"></a> · <a href="./inventory.html" data-t="stockLink"></a></div>
+</footer>
+
+<script>
+'use strict';
+var STORAGE_KEY='atlas_phone_check_v1';
+var NAV=[['index.html','DASHBOARD','ΠΙΝΑΚΑΣ'],['countries.html','COUNTRIES','ΧΩΡΕΣ'],['live.html','CAMERAS','ΚΑΜΕΡΕΣ'],['map.html','MAP','ΧΑΡΤΗΣ'],['comms.html','COMMS','ΕΠΙΚΟΙΝΩΝΙΕΣ'],['gear.html','GEAR','ΕΞΟΠΛΙΣΜΟΣ'],['travel.html','TRAVEL','ΤΑΞΙΔΙΑ'],['area.html','MY AREA','Η ΠΕΡΙΟΧΗ ΜΟΥ'],['doomsday.html','DOOMSDAY','DOOMSDAY'],['guides.html','GUIDES','ΟΔΗΓΟΙ'],['readiness.html','READY','ΕΤΟΙΜΟΤΗΤΑ'],['plan.html','PLAN','ΠΛΑΝΟ'],['inventory.html','STOCK','ΑΠΟΘΕΜΑ'],['phone.html','PHONE','ΤΗΛΕΦΩΝΟ'],['index.html#rss','RSS','RSS']];
+var COUNTRIES=['gr','cy','uk','de','fr','it','es','nl','us','ca','au','other'];
+var T={
+en:{title:'📱 Check your phone in 5 minutes',intro:'Your phone is probably the most useful emergency tool you already own. Ten small checks, about five minutes, no app to install and no account. Tick each one off as you do it.',disclaimer:'Atlas is not an official warning service and this page does not replace official alerts. It only helps you check that your phone can receive them and help you in an emergency. Menu names differ between phones, so use the search box in Settings when a name here does not match yours. Your ticks stay only on this device.',setup:'Start here',country:'Where do you live?',device:'Your phone',list:'The ten checks',progress:'{n} of {total} done',progressHint:'About five minutes in total. One check at a time is fine.',allDone:'All ten done. Your phone is ready. Check again when you change phone or move country.',print:'Print checklist',reset:'Start again',confirmReset:'Clear all ticks and start again?',resetDone:'Checklist cleared.',why:'Why: ',how:'How: ',readinessLink:'Home readiness',planLink:'Household plan',guidesLink:'Guides',stockLink:'Home stock',links:'This works beside the readiness check, the household plan, the guides and your home stock.',footer:'Atlas is an informal information tool, not an official warning service. In an emergency call 112 where it works, or your local emergency number. Always follow your local authorities.',countries:{gr:'Greece',cy:'Cyprus',uk:'United Kingdom',de:'Germany',fr:'France',it:'Italy',es:'Spain',nl:'Netherlands',us:'United States',ca:'Canada',au:'Australia',other:'Somewhere else'},countryNotes:{gr:'In Greece, official 112 alerts arrive on smartphones as a cell broadcast message with a loud alarm sound. No app and no registration are needed, and they are on by default on phones sold in Greece since December 2019. Keep your phone software up to date.',cy:'In Cyprus, CY-Alert sends official warnings to compatible phones in the affected area by cell broadcast, in Greek and English, with no app and no internet needed. Keep your phone software up to date and emergency alerts switched on. Real CY-Alert messages never ask for money.',uk:'In the United Kingdom, Emergency Alerts are sent to compatible 4G and 5G phones in an area at risk. They can sound even on silent. You can check a genuine alert at gov.uk/alerts.',de:'In Germany, official Cell Broadcast warnings arrive on compatible phones in the area at risk, with no app and no registration. The free NINA app gives more detail for places you choose. Search Settings for emergency alerts and keep them on.',fr:'In France, FR-Alert sends official warnings to phones in an area in immediate danger, with no app and no registration. Search Settings for emergency alerts and keep them on.',it:'In Italy, IT-alert sends official warnings by cell broadcast to phones in the affected area, with no app and no registration. It covers only some kinds of danger, so also follow civil protection and local news. Search Settings for emergency alerts.',es:'In Spain, ES-Alert sends official civil protection warnings to compatible phones in the danger area, with no app and no registration. Search Settings for emergency alerts and keep them on. Do not call 112 just to ask about an alert.',nl:'In the Netherlands, NL-Alert sends an official warning to mobile phones in the danger area, free and anonymous, with no sign-up. It works over the mobile network, not Wi-Fi. Search Settings for emergency alerts.',us:'In the United States, Wireless Emergency Alerts are free short alerts sent to compatible phones in a targeted area, with no subscription. Search Settings for wireless emergency alerts and keep imminent threat alerts on.',ca:'In Canada, Alert Ready sends critical alerts to television, radio and compatible phones connected to LTE or 5G in the affected area. No sign-up is needed. Keep your phone software up to date.',au:'In Australia, AusAlert sends urgent warnings to compatible phones in the area, and the older Emergency Alert system may still send texts or calls from +61 444 444 444. Do not block that number. Search Settings for emergency or government alerts.',other:'Most countries now send official warnings to phones in an area at risk. Check your government or civil protection website for how yours works, and keep emergency alerts switched on.'}},
+el:{title:'📱 Έλεγξε το τηλέφωνό σου σε 5 λεπτά',intro:'Το τηλέφωνό σου είναι μάλλον το πιο χρήσιμο εργαλείο έκτακτης ανάγκης που έχεις ήδη. Δέκα μικροί έλεγχοι, περίπου πέντε λεπτά, χωρίς εφαρμογή και χωρίς λογαριασμό. Τσέκαρε το καθένα μόλις το κάνεις.',disclaimer:'Το Atlas δεν είναι επίσημη υπηρεσία προειδοποίησης και αυτή η σελίδα δεν αντικαθιστά τις επίσημες ειδοποιήσεις. Σε βοηθάει μόνο να ελέγξεις ότι το τηλέφωνό σου μπορεί να τις λαμβάνει και να σε βοηθήσει σε έκτακτη ανάγκη. Τα ονόματα στα μενού διαφέρουν ανά τηλέφωνο, οπότε χρησιμοποίησε την αναζήτηση στις Ρυθμίσεις όταν κάποιο όνομα εδώ δεν ταιριάζει με το δικό σου. Τα τσεκαρίσματά σου μένουν μόνο σε αυτή τη συσκευή.',setup:'Ξεκίνα από εδώ',country:'Πού μένεις;',device:'Το τηλέφωνό σου',list:'Οι δέκα έλεγχοι',progress:'{n} από {total} έγιναν',progressHint:'Περίπου πέντε λεπτά όλα μαζί. Και ένας έλεγχος τη φορά είναι εντάξει.',allDone:'Και οι δέκα έγιναν. Το τηλέφωνό σου είναι έτοιμο. Έλεγξέ το ξανά όταν αλλάξεις τηλέφωνο ή χώρα.',print:'Εκτύπωση λίστας',reset:'Ξεκίνα από την αρχή',confirmReset:'Να σβηστούν όλα τα τσεκαρίσματα και να ξεκινήσεις από την αρχή;',resetDone:'Η λίστα καθαρίστηκε.',why:'Γιατί: ',how:'Πώς: ',readinessLink:'Ετοιμότητα σπιτιού',planLink:'Πλάνο σπιτιού',guidesLink:'Οδηγοί',stockLink:'Απόθεμα σπιτιού',links:'Αυτό δουλεύει δίπλα στον έλεγχο ετοιμότητας, το πλάνο σπιτιού, τους οδηγούς και το απόθεμά σου.',footer:'Το Atlas είναι ανεπίσημο εργαλείο ενημέρωσης, όχι επίσημη υπηρεσία προειδοποίησης. Σε έκτακτη ανάγκη κάλεσε 112 όπου λειτουργεί, ή τον τοπικό αριθμό έκτακτης ανάγκης. Ακολούθησε πάντα τις τοπικές αρχές.',countries:{gr:'Ελλάδα',cy:'Κύπρος',uk:'Ηνωμένο Βασίλειο',de:'Γερμανία',fr:'Γαλλία',it:'Ιταλία',es:'Ισπανία',nl:'Ολλανδία',us:'Ηνωμένες Πολιτείες',ca:'Καναδάς',au:'Αυστραλία',other:'Κάπου αλλού'},countryNotes:{gr:'Στην Ελλάδα, οι επίσημες ειδοποιήσεις 112 έρχονται στα smartphone ως μήνυμα cell broadcast με δυνατό ήχο συναγερμού. Δεν χρειάζεται εφαρμογή ούτε εγγραφή, και είναι ενεργές από προεπιλογή σε τηλέφωνα που πωλούνται στην Ελλάδα από τον Δεκέμβριο του 2019. Κράτα ενημερωμένο το λογισμικό του τηλεφώνου.',cy:'Στην Κύπρο, το CY-Alert στέλνει επίσημες προειδοποιήσεις σε συμβατά τηλέφωνα στην περιοχή που κινδυνεύει, με cell broadcast, στα ελληνικά και αγγλικά, χωρίς εφαρμογή και χωρίς ίντερνετ. Κράτα ενημερωμένο το λογισμικό και ενεργές τις ειδοποιήσεις έκτακτης ανάγκης. Τα αληθινά μηνύματα CY-Alert δεν ζητούν ποτέ χρήματα.',uk:'Στο Ηνωμένο Βασίλειο, οι Emergency Alerts στέλνονται σε συμβατά τηλέφωνα 4G και 5G στην περιοχή που κινδυνεύει. Μπορούν να ακουστούν ακόμη και στο αθόρυβο. Μπορείς να ελέγξεις μια αληθινή ειδοποίηση στο gov.uk/alerts.',de:'Στη Γερμανία, οι επίσημες προειδοποιήσεις Cell Broadcast έρχονται σε συμβατά τηλέφωνα στην περιοχή που κινδυνεύει, χωρίς εφαρμογή και χωρίς εγγραφή. Η δωρεάν εφαρμογή NINA δίνει περισσότερες λεπτομέρειες για μέρη που διαλέγεις. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης και κράτα τις ενεργές.',fr:'Στη Γαλλία, το FR-Alert στέλνει επίσημες προειδοποιήσεις σε τηλέφωνα σε περιοχή με άμεσο κίνδυνο, χωρίς εφαρμογή και χωρίς εγγραφή. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης και κράτα τις ενεργές.',it:'Στην Ιταλία, το IT-alert στέλνει επίσημες προειδοποιήσεις με cell broadcast σε τηλέφωνα στην περιοχή που επηρεάζεται, χωρίς εφαρμογή και χωρίς εγγραφή. Καλύπτει μόνο μερικά είδη κινδύνου, οπότε ακολούθησε και την πολιτική προστασία και τα τοπικά νέα. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης.',es:'Στην Ισπανία, το ES-Alert στέλνει επίσημες προειδοποιήσεις πολιτικής προστασίας σε συμβατά τηλέφωνα στην περιοχή κινδύνου, χωρίς εφαρμογή και χωρίς εγγραφή. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης και κράτα τις ενεργές. Μην καλείς το 112 μόνο για να ρωτήσεις για μια ειδοποίηση.',nl:'Στην Ολλανδία, το NL-Alert στέλνει επίσημη προειδοποίηση σε κινητά στην περιοχή κινδύνου, δωρεάν και ανώνυμα, χωρίς εγγραφή. Δουλεύει μέσω δικτύου κινητής, όχι Wi-Fi. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης.',us:'Στις Ηνωμένες Πολιτείες, οι Wireless Emergency Alerts είναι δωρεάν σύντομες ειδοποιήσεις σε συμβατά τηλέφωνα σε συγκεκριμένη περιοχή, χωρίς συνδρομή. Ψάξε στις Ρυθμίσεις για wireless emergency alerts και κράτα ενεργές τις ειδοποιήσεις άμεσης απειλής.',ca:'Στον Καναδά, το Alert Ready στέλνει κρίσιμες ειδοποιήσεις σε τηλεόραση, ραδιόφωνο και συμβατά τηλέφωνα συνδεδεμένα σε LTE ή 5G στην περιοχή που επηρεάζεται. Δεν χρειάζεται εγγραφή. Κράτα ενημερωμένο το λογισμικό του τηλεφώνου.',au:'Στην Αυστραλία, το AusAlert στέλνει επείγουσες προειδοποιήσεις σε συμβατά τηλέφωνα στην περιοχή, και το παλαιότερο σύστημα Emergency Alert μπορεί ακόμη να στείλει μηνύματα ή κλήσεις από το +61 444 444 444. Μην μπλοκάρεις αυτόν τον αριθμό. Ψάξε στις Ρυθμίσεις για ειδοποιήσεις έκτακτης ανάγκης ή κυβερνητικές ειδοποιήσεις.',other:'Οι περισσότερες χώρες στέλνουν πλέον επίσημες προειδοποιήσεις σε τηλέφωνα στην περιοχή που κινδυνεύει. Δες την ιστοσελίδα της κυβέρνησης ή της πολιτικής προστασίας για το πώς δουλεύει στη χώρα σου, και κράτα ενεργές τις ειδοποιήσεις έκτακτης ανάγκης.'}}
+};
+var STEPS=[
+{id:'alerts',icon:'🚨',
+ title:{en:'Official emergency alerts are on',el:'Οι επίσημες ειδοποιήσεις έκτακτης ανάγκης είναι ενεργές'},
+ why:{en:'This is how authorities warn everyone in an area at risk, for example for a wildfire, flood or severe weather. It is the single most important setting on this page.',el:'Έτσι προειδοποιούν οι αρχές όλους σε μια περιοχή που κινδυνεύει, για παράδειγμα για πυρκαγιά, πλημμύρα ή έντονο καιρό. Είναι η πιο σημαντική ρύθμιση σε αυτή τη σελίδα.'},
+ android:{en:'Open Settings and search for "emergency alerts". Open Wireless emergency alerts, or the closest match, and switch on severe and extreme alerts. Menu names vary by maker.',el:'Άνοιξε τις Ρυθμίσεις και ψάξε «emergency alerts» ή «ειδοποιήσεις έκτακτης ανάγκης». Άνοιξε το Wireless emergency alerts ή το πιο κοντινό όνομα, και ενεργοποίησε τις σοβαρές και ακραίες ειδοποιήσεις. Τα ονόματα διαφέρουν ανά εταιρεία.'},
+ iphone:{en:'Open Settings, tap Notifications, and scroll to the very bottom. Under Government Alerts, switch on Severe Alerts and Extreme Alerts.',el:'Άνοιξε τις Ρυθμίσεις, πάτα Ειδοποιήσεις και κατέβα μέχρι κάτω κάτω. Στις Κυβερνητικές ειδοποιήσεις, ενεργοποίησε τις Σοβαρές και τις Ακραίες ειδοποιήσεις.'}},
+{id:'quake',icon:'〰️',
+ title:{en:'Earthquake alerts, where available',el:'Ειδοποιήσεις σεισμού, όπου υπάρχουν'},
+ why:{en:'Some phones can warn you seconds before shaking arrives. Seconds are enough to move away from glass and heavy furniture.',el:'Μερικά τηλέφωνα μπορούν να σε προειδοποιήσουν δευτερόλεπτα πριν φτάσει το κούνημα. Τα δευτερόλεπτα φτάνουν για να απομακρυνθείς από τζάμια και βαριά έπιπλα.'},
+ android:{en:'Open Settings and search for "earthquake alerts". If it appears, switch it on. It needs Wi-Fi or mobile data and location to work, and only in supported countries, Greece included. If nothing appears, your phone or country may not support it yet.',el:'Άνοιξε τις Ρυθμίσεις και ψάξε «earthquake alerts» ή «ειδοποιήσεις σεισμού». Αν εμφανιστεί, ενεργοποίησέ το. Χρειάζεται Wi-Fi ή δεδομένα κινητής και τοποθεσία, και μόνο σε χώρες που υποστηρίζονται, μαζί και η Ελλάδα. Αν δεν εμφανιστεί τίποτα, ίσως το τηλέφωνο ή η χώρα σου δεν το υποστηρίζει ακόμη.'},
+ iphone:{en:'iPhones have no built-in earthquake alert in most countries. Your official emergency alerts above are the important ones. If your country offers an official earthquake app, that is the one to trust.',el:'Τα iPhone δεν έχουν ενσωματωμένη ειδοποίηση σεισμού στις περισσότερες χώρες. Οι επίσημες ειδοποιήσεις έκτακτης ανάγκης από πάνω είναι οι σημαντικές. Αν η χώρα σου έχει επίσημη εφαρμογή σεισμών, αυτήν να εμπιστευτείς.'}},
+{id:'medical',icon:'🩺',
+ title:{en:'Medical ID or emergency information filled in',el:'Medical ID ή πληροφορίες έκτακτης ανάγκης συμπληρωμένα'},
+ why:{en:'If you cannot speak for yourself, this tells helpers about allergies, medicines and conditions that matter.',el:'Αν δεν μπορείς να μιλήσεις για τον εαυτό σου, αυτό λέει σε όσους βοηθούν για αλλεργίες, φάρμακα και παθήσεις που έχουν σημασία.'},
+ android:{en:'Open the Safety app, or search Settings for "emergency information" or "medical info". Add allergies, medicines and conditions. Only write what you are happy for a stranger to read.',el:'Άνοιξε την εφαρμογή Safety, ή ψάξε στις Ρυθμίσεις «emergency information», «medical info» ή «ιατρικές πληροφορίες». Βάλε αλλεργίες, φάρμακα και παθήσεις. Γράψε μόνο ό,τι δεν σε πειράζει να διαβάσει ένας άγνωστος.'},
+ iphone:{en:'Open the Health app, tap your picture, then Medical ID. Add conditions, allergies and medicines. Only write what you are happy for a stranger to read.',el:'Άνοιξε την εφαρμογή Υγεία, πάτα τη φωτογραφία σου και μετά Medical ID. Βάλε παθήσεις, αλλεργίες και φάρμακα. Γράψε μόνο ό,τι δεν σε πειράζει να διαβάσει ένας άγνωστος.'}},
+{id:'contact',icon:'👤',
+ title:{en:'Emergency contact visible on the lock screen',el:'Επαφή έκτακτης ανάγκης ορατή στην οθόνη κλειδώματος'},
+ why:{en:'A helper or hospital can call your person without unlocking your phone. Test it the way a stranger would see it.',el:'Ένας βοηθός ή νοσοκομείο μπορεί να καλέσει το δικό σου άτομο χωρίς να ξεκλειδώσει το τηλέφωνο. Δοκίμασέ το όπως θα το έβλεπε ένας άγνωστος.'},
+ android:{en:'In the Safety app or Settings, add an emergency contact and choose Show when locked. Then lock the phone, swipe up, tap Emergency, and check View emergency info shows them.',el:'Στην εφαρμογή Safety ή στις Ρυθμίσεις, πρόσθεσε επαφή έκτακτης ανάγκης και διάλεξε να φαίνεται όταν είναι κλειδωμένο. Μετά κλείδωσε το τηλέφωνο, σύρε προς τα πάνω, πάτα Έκτακτη ανάγκη και έλεγξε ότι φαίνεται η επαφή.'},
+ iphone:{en:'In Medical ID, add an emergency contact and switch on Show When Locked. Then lock the phone, swipe up to the passcode screen, tap Emergency, then Medical ID, and check they appear.',el:'Στο Medical ID, πρόσθεσε επαφή έκτακτης ανάγκης και ενεργοποίησε το «Εμφάνιση όταν είναι κλειδωμένο». Μετά κλείδωσε το τηλέφωνο, σύρε μέχρι την οθόνη κωδικού, πάτα Έκτακτη ανάγκη και μετά Medical ID, και έλεγξε ότι φαίνεται.'}},
+{id:'offline-map',icon:'🗺️',
+ title:{en:'Offline map of your area downloaded',el:'Χάρτης της περιοχής σου κατεβασμένος για offline'},
+ why:{en:'When the network is down or overloaded, a saved map still shows streets, hospitals and your meeting points.',el:'Όταν το δίκτυο πέσει ή φορτωθεί, ένας αποθηκευμένος χάρτης δείχνει ακόμη δρόμους, νοσοκομεία και τα σημεία συνάντησής σου.'},
+ android:{en:'In Google Maps, tap your picture, then Offline maps, then Select your own map. Cover home, work and the routes between them. Download on Wi-Fi.',el:'Στους Χάρτες Google, πάτα τη φωτογραφία σου, μετά Χάρτες εκτός σύνδεσης, μετά Επίλεξε τον δικό σου χάρτη. Κάλυψε σπίτι, δουλειά και τις διαδρομές ανάμεσα. Κατέβασέ τον με Wi-Fi.'},
+ iphone:{en:'In Apple Maps, search for your town, then look for Download or Download Map if your iPhone offers it. Cover home, work and the routes between them. If there is no download option, save screenshots of your area and meeting points instead.',el:'Στους Χάρτες Apple, ψάξε την πόλη σου και δες αν υπάρχει Λήψη ή Λήψη χάρτη. Κάλυψε σπίτι, δουλειά και τις διαδρομές ανάμεσα. Αν δεν υπάρχει λήψη, αποθήκευσε στιγμιότυπα οθόνης της περιοχής και των σημείων συνάντησης.'}},
+{id:'documents',icon:'🪪',
+ title:{en:'Copies of important documents on the phone',el:'Αντίγραφα σημαντικών εγγράφων στο τηλέφωνο'},
+ why:{en:'If you leave home in a hurry, copies of ID, insurance and prescriptions help you prove who you are and get care.',el:'Αν φύγεις από το σπίτι βιαστικά, αντίγραφα ταυτότητας, ασφάλειας και συνταγών σε βοηθούν να αποδείξεις ποιος είσαι και να λάβεις φροντίδα.'},
+ android:{en:'Photograph or scan ID, passport, insurance and prescriptions. Keep them in a locked folder if your phone has one, and a copy somewhere else too, for example with family. Think about who could see them if the phone is lost.',el:'Φωτογράφισε ή σκάναρε ταυτότητα, διαβατήριο, ασφάλεια και συνταγές. Κράτα τα σε κλειδωμένο φάκελο αν έχει το τηλέφωνό σου, και ένα αντίγραφο κάπου αλλού, για παράδειγμα σε οικογένεια. Σκέψου ποιος θα μπορούσε να τα δει αν χαθεί το τηλέφωνο.'},
+ iphone:{en:'Scan documents in the Notes or Files app. Keep them in a locked note or folder if you can, and a copy somewhere else too, for example with family. Think about who could see them if the phone is lost.',el:'Σκάναρε έγγραφα στην εφαρμογή Σημειώσεις ή Αρχεία. Κράτα τα σε κλειδωμένη σημείωση ή φάκελο αν μπορείς, και ένα αντίγραφο κάπου αλλού, για παράδειγμα σε οικογένεια. Σκέψου ποιος θα μπορούσε να τα δει αν χαθεί το τηλέφωνο.'}},
+{id:'power',icon:'🔋',
+ title:{en:'Power bank charged, cable in the bag',el:'Power bank φορτισμένο, καλώδιο στην τσάντα'},
+ why:{en:'Alerts, maps and calls are no use on a dead battery. A charged power bank is the cheapest insurance on this list.',el:'Ειδοποιήσεις, χάρτες και κλήσεις δεν βοηθούν με άδεια μπαταρία. Ένα φορτισμένο power bank είναι η φθηνότερη ασφάλεια σε αυτή τη λίστα.'},
+ android:{en:'Charge the power bank fully today. Put the right cable for your phone with it, in the bag you would grab. Check it again every few months, batteries slowly empty on their own.',el:'Φόρτισε το power bank πλήρως σήμερα. Βάλε μαζί το σωστό καλώδιο για το τηλέφωνό σου, στην τσάντα που θα έπαιρνες. Έλεγξέ το κάθε λίγους μήνες, οι μπαταρίες αδειάζουν σιγά σιγά μόνες τους.'},
+ iphone:{en:'Charge the power bank fully today. Put the right cable for your iPhone with it, in the bag you would grab. Check it again every few months, batteries slowly empty on their own.',el:'Φόρτισε το power bank πλήρως σήμερα. Βάλε μαζί το σωστό καλώδιο για το iPhone σου, στην τσάντα που θα έπαιρνες. Έλεγξέ το κάθε λίγους μήνες, οι μπαταρίες αδειάζουν σιγά σιγά μόνες τους.'}},
+{id:'printed-plan',icon:'🖨️',
+ title:{en:'Printed household plan where people can find it',el:'Εκτυπωμένο πλάνο σπιτιού εκεί που θα το βρουν οι δικοί σου'},
+ why:{en:'Paper works with no battery, no signal and no passcode. Everyone at home should know where it lives.',el:'Το χαρτί δουλεύει χωρίς μπαταρία, χωρίς σήμα και χωρίς κωδικό. Όλοι στο σπίτι πρέπει να ξέρουν πού βρίσκεται.'},
+ android:{en:'Print the Atlas household plan, one copy per person if you can. Keep one near the door or in the emergency bag, and tell everyone where it is.',el:'Εκτύπωσε το πλάνο σπιτιού του Atlas, ένα αντίγραφο για κάθε άτομο αν μπορείς. Κράτα ένα κοντά στην πόρτα ή στην τσάντα έκτακτης ανάγκης, και πες σε όλους πού είναι.'},
+ iphone:{en:'Print the Atlas household plan, one copy per person if you can. Keep one near the door or in the emergency bag, and tell everyone where it is.',el:'Εκτύπωσε το πλάνο σπιτιού του Atlas, ένα αντίγραφο για κάθε άτομο αν μπορείς. Κράτα ένα κοντά στην πόρτα ή στην τσάντα έκτακτης ανάγκης, και πες σε όλους πού είναι.'}},
+{id:'battery-saver',icon:'🪫',
+ title:{en:'You know how to turn on battery saver',el:'Ξέρεις πώς να ανοίξεις την εξοικονόμηση μπαταρίας'},
+ why:{en:'In a power cut, battery saver can stretch your phone for many extra hours of alerts and calls.',el:'Σε διακοπή ρεύματος, η εξοικονόμηση μπαταρίας μπορεί να κρατήσει το τηλέφωνο πολλές ώρες παραπάνω για ειδοποιήσεις και κλήσεις.'},
+ android:{en:'Open Settings and search for "battery saver". Find the switch now, while things are calm. Lower screen brightness and close apps you do not need.',el:'Άνοιξε τις Ρυθμίσεις και ψάξε «battery saver» ή «εξοικονόμηση μπαταρίας». Βρες τον διακόπτη τώρα, όσο όλα είναι ήσυχα. Χαμήλωσε τη φωτεινότητα και κλείσε εφαρμογές που δεν χρειάζεσαι.'},
+ iphone:{en:'Open Settings, tap Battery, and find Low Power Mode. You can also add it to Control Centre. Lower screen brightness and close apps you do not need.',el:'Άνοιξε τις Ρυθμίσεις, πάτα Μπαταρία και βρες τη Χαμηλή κατανάλωση. Μπορείς να τη βάλεις και στο Κέντρο ελέγχου. Χαμήλωσε τη φωτεινότητα και κλείσε εφαρμογές που δεν χρειάζεσαι.'}},
+{id:'know-112',icon:'☎️',
+ title:{en:'You know your emergency number by heart',el:'Ξέρεις τον αριθμό έκτακτης ανάγκης απ’ έξω'},
+ why:{en:'In a real emergency you should not have to search. Say where you are, what happened, and how many people need help.',el:'Σε πραγματική έκτακτη ανάγκη δεν πρέπει να ψάχνεις. Πες πού είσαι, τι έγινε και πόσα άτομα χρειάζονται βοήθεια.'},
+ android:{en:'Save nothing, just know it. Teach children and older family members too, and practise saying your address out loud.',el:'Δεν χρειάζεται να αποθηκεύσεις κάτι, απλώς να το ξέρεις. Μάθε το και σε παιδιά και μεγαλύτερους στην οικογένεια, και εξασκήσου να λες τη διεύθυνσή σου δυνατά.'},
+ iphone:{en:'Save nothing, just know it. Teach children and older family members too, and practise saying your address out loud.',el:'Δεν χρειάζεται να αποθηκεύσεις κάτι, απλώς να το ξέρεις. Μάθε το και σε παιδιά και μεγαλύτερους στην οικογένεια, και εξασκήσου να λες τη διεύθυνσή σου δυνατά.'},
+ countryNotes:{gr:{en:'Greece: call 112, free, for police, fire and ambulance.',el:'Ελλάδα: κάλεσε 112, δωρεάν, για αστυνομία, πυροσβεστική και ασθενοφόρο.'},cy:{en:'Cyprus: call 112 or 199, free, for police, fire and ambulance.',el:'Κύπρος: κάλεσε 112 ή 199, δωρεάν, για αστυνομία, πυροσβεστική και ασθενοφόρο.'},uk:{en:'United Kingdom: call 999 for police, fire and ambulance. 112 also works.',el:'Ηνωμένο Βασίλειο: κάλεσε 999 για αστυνομία, πυροσβεστική και ασθενοφόρο. Δουλεύει και το 112.'},de:{en:'Germany: call 112 for fire and ambulance, 110 for police.',el:'Γερμανία: κάλεσε 112 για πυροσβεστική και ασθενοφόρο, 110 για αστυνομία.'},fr:{en:'France: call 112, or 15 for medical help, 17 for police and 18 for fire and rescue.',el:'Γαλλία: κάλεσε 112, ή 15 για ιατρική βοήθεια, 17 για αστυνομία και 18 για πυροσβεστική και διάσωση.'},it:{en:'Italy: call 112 for police, fire and ambulance.',el:'Ιταλία: κάλεσε 112 για αστυνομία, πυροσβεστική και ασθενοφόρο.'},es:{en:'Spain: call 112 for police, fire and ambulance.',el:'Ισπανία: κάλεσε 112 για αστυνομία, πυροσβεστική και ασθενοφόρο.'},nl:{en:'Netherlands: call 112 for police, fire and ambulance.',el:'Ολλανδία: κάλεσε 112 για αστυνομία, πυροσβεστική και ασθενοφόρο.'},us:{en:'United States: call 911 for police, fire and ambulance.',el:'Ηνωμένες Πολιτείες: κάλεσε 911 για αστυνομία, πυροσβεστική και ασθενοφόρο.'},ca:{en:'Canada: call 911 for police, fire and ambulance.',el:'Καναδάς: κάλεσε 911 για αστυνομία, πυροσβεστική και ασθενοφόρο.'},au:{en:'Australia: call 000, Triple Zero, for police, fire and ambulance.',el:'Αυστραλία: κάλεσε 000, Triple Zero, για αστυνομία, πυροσβεστική και ασθενοφόρο.'},other:{en:'Check your local emergency number now and learn it. In most of Europe it is 112.',el:'Έλεγξε τώρα τον τοπικό αριθμό έκτακτης ανάγκης και μάθε τον. Στις περισσότερες χώρες της Ευρώπης είναι το 112.'}}}
+];
+function detectLang(){try{var s=localStorage.getItem('mw_lang');if(s==='el'||s==='en')return s;}catch(e){}return (navigator.language||'').toLowerCase().indexOf('el')===0?'el':'en';}
+var lang=detectLang();
+var state=loadState();
+function loadState(){
+  var fallback={done:{},country:'gr',device:'android'};
+  try{
+    var raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+    if(!raw||typeof raw!=='object')return fallback;
+    var done={};
+    STEPS.forEach(function(s){if(raw.done&&raw.done[s.id]===true)done[s.id]=true;});
+    return {done:done,country:COUNTRIES.indexOf(raw.country)>=0?raw.country:'gr',device:raw.device==='iphone'?'iphone':'android'};
+  }catch(e){return fallback;}
+}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){}}
+function t(){return T[lang];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function doneCount(){return STEPS.filter(function(s){return state.done[s.id];}).length;}
+function renderNav(){
+  document.getElementById('mainNav').innerHTML=NAV.map(function(n){
+    var active=n[0]==='phone.html'?' class="active" aria-current="page"':'';
+    return '<a href="./'+n[0]+'"'+active+'>'+esc(lang==='el'?n[2]:n[1])+'</a>';
+  }).join('');
+  document.getElementById('mainNav').setAttribute('aria-label',lang==='el'?'Κύρια πλοήγηση':'Main navigation');
+}
+function render(){
+  var x=t();
+  document.documentElement.lang=lang;
+  document.title=(lang==='el'?'Έλεγξε το τηλέφωνό σου σε 5 λεπτά':'Check your phone in 5 minutes')+' · Atlas Intel Monitor';
+  renderNav();
+  document.getElementById('pageTitle').textContent=x.title;
+  document.getElementById('intro').textContent=x.intro;
+  document.getElementById('disclaimer').textContent=x.disclaimer;
+  document.getElementById('setupTitle').textContent=x.setup;
+  document.getElementById('countryLabel').textContent=x.country;
+  document.getElementById('deviceLabel').textContent=x.device;
+  document.getElementById('listTitle').textContent=x.list;
+  document.getElementById('printBtn').textContent=x.print;
+  document.getElementById('resetBtn').textContent=x.reset;
+  document.getElementById('links').textContent=x.links;
+  document.getElementById('footerText').textContent=x.footer;
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=x[el.getAttribute('data-t')]||'';});
+  var sel=document.getElementById('country');
+  sel.innerHTML=COUNTRIES.map(function(c){return '<option value="'+c+'"'+(state.country===c?' selected':'')+'>'+esc(x.countries[c])+'</option>';}).join('');
+  document.getElementById('countryNote').textContent=x.countryNotes[state.country];
+  document.getElementById('tabAndroid').setAttribute('aria-selected',state.device==='android'?'true':'false');
+  document.getElementById('tabIphone').setAttribute('aria-selected',state.device==='iphone'?'true':'false');
+  var n=doneCount(),pct=Math.round(n/STEPS.length*100);
+  document.getElementById('progressText').textContent=x.progress.replace('{n}',n).replace('{total}',STEPS.length);
+  document.getElementById('progressHint').textContent=n===STEPS.length?x.allDone:x.progressHint;
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressBar').setAttribute('aria-valuenow',pct);
+  document.getElementById('steps').innerHTML=STEPS.map(function(s,i){
+    var done=!!state.done[s.id];
+    var note=s.countryNotes&&s.countryNotes[state.country]?'<div class="country-note">'+esc(s.countryNotes[state.country][lang])+'</div>':'';
+    return '<div class="step'+(done?' done':'')+'">'
+      +'<div class="step-head"><input type="checkbox" id="step-'+s.id+'" data-step="'+s.id+'"'+(done?' checked':'')+'><label for="step-'+s.id+'">'+s.icon+' '+(i+1)+'. '+esc(s.title[lang])+'</label></div>'
+      +'<p class="why"><strong>'+esc(x.why)+'</strong>'+esc(s.why[lang])+'</p>'
+      +'<p class="how"><strong>'+esc(x.how)+'</strong>'+esc(s[state.device][lang])+'</p>'
+      +note+'</div>';
+  }).join('');
+  document.querySelectorAll('[data-step]').forEach(function(box){
+    box.addEventListener('change',function(){
+      if(box.checked)state.done[box.getAttribute('data-step')]=true;
+      else delete state.done[box.getAttribute('data-step')];
+      saveState();render();
+    });
+  });
+}
+document.getElementById('langBtn').addEventListener('click',function(){
+  lang=lang==='el'?'en':'el';
+  try{localStorage.setItem('mw_lang',lang);}catch(e){}
+  render();
+});
+document.getElementById('country').addEventListener('change',function(e){state.country=e.target.value;saveState();render();});
+document.getElementById('tabAndroid').addEventListener('click',function(){state.device='android';saveState();render();});
+document.getElementById('tabIphone').addEventListener('click',function(){state.device='iphone';saveState();render();});
+document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+document.getElementById('resetBtn').addEventListener('click',function(){
+  if(!window.confirm(t().confirmReset))return;
+  state.done={};saveState();render();
+  document.getElementById('status').textContent=t().resetDone;
+});
+render();
+</script>
+</body>
+</html>

@@ -235,7 +235,7 @@ const NAV = [
   ['./doomsday.html','DOOMSDAY','DOOMSDAY'],['./comms.html','ΕΠΙΚΟΙΝΩΝΙΕΣ','COMMS'],
   ['./gear.html','ΕΞΟΠΛΙΣΜΟΣ','GEAR'],['./travel.html','ΤΑΞΙΔΙΑ','TRAVEL'],
   ['./area.html','Η ΠΕΡΙΟΧΗ ΜΟΥ','MY AREA'],['./guides.html','ΟΔΗΓΟΙ','GUIDES'],
-  ['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./plan.html','ΠΛΑΝΟ','PLAN'],['./inventory.html','ΑΠΟΘΕΜΑ','STOCK'],['./rss.xml','RSS','RSS']
+  ['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./plan.html','ΠΛΑΝΟ','PLAN'],['./inventory.html','ΑΠΟΘΕΜΑ','STOCK'],['./phone.html','ΤΗΛΕΦΩΝΟ','PHONE'],['./rss.xml','RSS','RSS']
 ];
 const ITEMS = [
   {id:'meds', points:8}, {id:'torch', points:8}, {id:'meeting', points:7},
@@ -297,7 +297,7 @@ el:{
   badgeText:'Τελείωσες και τις τέσσερις εβδομάδες. Η προετοιμασία δεν είναι φόβος, είναι ηρεμία. Ξαναδές το πλάνο σε έξι μήνες.',
   badgeBtn:'Κατέβασε το σήμα', badgeCopy:'Αντιγραφή μηνύματος',
   badgeMsg:'Τελείωσα το πλάνο «Τέσσερις εβδομάδες, ένα πιο έτοιμο σπίτι» στο Atlas. Η προετοιμασία δεν είναι φόβος, είναι ηρεμία.',
-  linksNote:'Χρήσιμα μετά: το <a href="./inventory.html">απόθεμα σπιτιού</a> με λήξεις και λίστα αγορών, οι <a href="./guides.html">οδηγοί προετοιμασίας</a> για σεισμό, πυρκαγιά, πλημμύρα και διακοπή ρεύματος, και το <a href="./gear.html">Gear</a> μόνο όπου βοηθάει πραγματικά, χωρίς καμία υποχρέωση να χρησιμοποιήσεις τα links.',
+  linksNote:'Χρήσιμα μετά: το <a href="./inventory.html">απόθεμα σπιτιού</a> με λήξεις και λίστα αγορών, τον <a href="./phone.html">έλεγχο τηλεφώνου</a> σε πέντε λεπτά, οι <a href="./guides.html">οδηγοί προετοιμασίας</a> για σεισμό, πυρκαγιά, πλημμύρα και διακοπή ρεύματος, και το <a href="./gear.html">Gear</a> μόνο όπου βοηθάει πραγματικά, χωρίς καμία υποχρέωση να χρησιμοποιήσεις τα links.',
   copyHead:'Έλεγχος ετοιμότητας σπιτιού, Atlas',
   copyScore:(s,l)=>'Σκορ: '+s+'/100. '+l,
   copyDays:(w,f)=>'Νερό: '+w+' μέρες. Φαγητό: '+f+' μέρες.',
@@ -358,7 +358,7 @@ en:{
   badgeText:'You finished all four weeks. Getting ready is not fear, it is calm. Look at the plan again in six months.',
   badgeBtn:'Download the badge', badgeCopy:'Copy the message',
   badgeMsg:'I finished the Atlas plan "Four weeks, a readier home". Getting ready is not fear, it is calm.',
-  linksNote:'Useful next: <a href="./inventory.html">home stock</a> with expiry dates and a shopping list, the <a href="./guides.html">preparedness guides</a> for earthquakes, fire, floods and power cuts, and <a href="./gear.html">Gear</a> only where it really helps, with no obligation to use the links.',
+  linksNote:'Useful next: <a href="./inventory.html">home stock</a> with expiry dates and a shopping list, the five-minute <a href="./phone.html">phone check</a>, the <a href="./guides.html">preparedness guides</a> for earthquakes, fire, floods and power cuts, and <a href="./gear.html">Gear</a> only where it really helps, with no obligation to use the links.',
   copyHead:'Home readiness check, Atlas',
   copyScore:(s,l)=>'Score: '+s+'/100. '+l,
   copyDays:(w,f)=>'Water: '+w+' days. Food: '+f+' days.',
