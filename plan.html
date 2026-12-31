@@ -37,7 +37,64 @@ footer{max-width:1100px;margin:auto;padding:0 14px 30px;color:var(--muted);font-
  .blank{border-bottom:1px solid #999;min-height:22px}.line{margin:10px 0}.big{font-size:22pt;font-weight:bold}
  .check{font-size:13pt}.small{font-size:9pt;color:#333}ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
 }
-</style></head><body>
+
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #5eead4; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
+  </style></head><body>
 <header><div class="topbar">
 <a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
 <nav id="mainNav" aria-label="Main navigation"></nav>
@@ -124,13 +181,13 @@ function render(){
   (k!=='home'?'<button type="button" data-route="'+k+'">'+esc(t().route)+'</button>':'')+'</div>'+
   '<p class="note" id="p-route-'+k+'"></p></div>'}).join('');
  $('app').innerHTML='<h1>'+esc(t().title)+'</h1><p class="note">'+esc(t().intro)+'</p><p class="note">'+esc(t().privacy)+'</p>'+
- '<section class="card"><h2>'+esc(t().people)+'</h2>'+members+'<div class="actions"><button id="addMember" type="button">'+esc(t().add)+'</button></div>'+
+ '<section class="card accent-plan"><h2>'+esc(t().people)+'</h2>'+members+'<div class="actions"><button id="addMember" type="button">'+esc(t().add)+'</button></div>'+
  '<p class="warnbox">'+esc(t().sensitive)+'</p><label><input type="checkbox" id="includeSensitive" '+(data.includeSensitive?'checked':'')+' style="width:22px;height:22px;vertical-align:middle"> '+esc(t().include)+'</label></section>'+
- '<section class="card"><h2>'+esc(t().contacts)+'</h2><div class="grid">'+field(t().emergency,'emergency',data.emergency)+field(t().doctor,'doctor',data.doctor)+field(t().vet,'vet',data.vet)+field(t().address,'address',data.address)+'</div></section>'+
- '<section class="card"><h2>'+esc(t().points)+'</h2><p class="note">'+esc(t().pointHelp)+'</p><div id="map" aria-label="'+esc(t().ariaMap)+'"></div>'+points+
+ '<section class="card accent-amber"><h2>'+esc(t().contacts)+'</h2><div class="grid">'+field(t().emergency,'emergency',data.emergency)+field(t().doctor,'doctor',data.doctor)+field(t().vet,'vet',data.vet)+field(t().address,'address',data.address)+'</div></section>'+
+ '<section class="card accent-map"><h2>'+esc(t().points)+'</h2><p class="note">'+esc(t().pointHelp)+'</p><div id="map" aria-label="'+esc(t().ariaMap)+'"></div>'+points+
  '<p class="note">'+esc(t().routeNote)+'</p>'+field(lang==='el'?'Σημειώσεις διαδρομών':'Route notes','notes',data.notes,true)+
  '<div class="actions"><button id="gpxBtn" type="button">'+esc(t().gpx)+'</button></div></section>'+
- '<section class="card"><h2>'+esc(t().pack)+'</h2><p class="note">'+esc(t().packNote)+'</p><p class="note">'+t().links+'</p>'+
+ '<section class="card accent-guides"><h2>'+esc(t().pack)+'</h2><p class="note">'+esc(t().packNote)+'</p><p class="note">'+t().links+'</p>'+
  '<div class="actions"><button id="printBtn" type="button">'+esc(t().print)+'</button><button id="clearBtn" type="button">'+esc(t().clear)+'</button></div></section>';
  $('foot').textContent=t().oss;
  bind();initMap();renderPrint();

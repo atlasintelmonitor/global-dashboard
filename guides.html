@@ -43,7 +43,64 @@ html[data-lang="el"] .lang-en{display:none}
   .note,footer{color:#333}
   a{color:#000}
 }
-</style>
+
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #4ade80; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
+  </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
 <body>
@@ -85,7 +142,7 @@ html[data-lang="el"] .lang-en{display:none}
 <p class="lang-en" lang="en" style="margin:0"><strong>Print it for the whole home.</strong> Make <a href="./plan.html">our household plan</a> with meeting points and phone numbers, then print a copy for each member.</p>
 <p class="lang-el" lang="el" style="margin:0"><strong>Τύπωσέ το για όλο το σπίτι.</strong> Φτιάξε <a href="./plan.html">το πλάνο του σπιτιού μας</a> με σημεία συνάντησης και τηλέφωνα, και τύπωσε ένα αντίγραφο για κάθε μέλος.</p>
 </div>
-<details class="guide" id="earthquake">
+<details class="guide accent-hazards" id="earthquake">
 <summary><span aria-hidden="true">◉</span> <span class="lang-en" lang="en">Earthquake</span><span class="lang-el" lang="el">Σεισμός</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>
@@ -134,7 +191,7 @@ html[data-lang="el"] .lang-en{display:none}
 </ul>
 </div>
 </details>
-<details class="guide" id="wildfire">
+<details class="guide accent-fires" id="wildfire">
 <summary><span aria-hidden="true">▲</span> <span class="lang-en" lang="en">Wildfire</span><span class="lang-el" lang="el">Δασική πυρκαγιά</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>
@@ -183,7 +240,7 @@ html[data-lang="el"] .lang-en{display:none}
 </ul>
 </div>
 </details>
-<details class="guide" id="flood">
+<details class="guide accent-blue" id="flood">
 <summary><span aria-hidden="true">≈</span> <span class="lang-en" lang="en">Flood</span><span class="lang-el" lang="el">Πλημμύρα</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>
@@ -232,7 +289,7 @@ html[data-lang="el"] .lang-en{display:none}
 </ul>
 </div>
 </details>
-<details class="guide" id="heatwave">
+<details class="guide accent-amber" id="heatwave">
 <summary><span aria-hidden="true">☀</span> <span class="lang-en" lang="en">Heatwave</span><span class="lang-el" lang="el">Καύσωνας</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>
@@ -281,7 +338,7 @@ html[data-lang="el"] .lang-en{display:none}
 </ul>
 </div>
 </details>
-<details class="guide" id="blackout">
+<details class="guide accent-violet" id="blackout">
 <summary><span aria-hidden="true">⏻</span> <span class="lang-en" lang="en">Power outage / blackout</span><span class="lang-el" lang="el">Διακοπή ρεύματος</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>
@@ -330,7 +387,7 @@ html[data-lang="el"] .lang-en{display:none}
 </ul>
 </div>
 </details>
-<details class="guide" id="kit">
+<details class="guide accent-guides" id="kit">
 <summary><span aria-hidden="true">▣</span> <span class="lang-en" lang="en">72-hour kit checklist</span><span class="lang-el" lang="el">Λίστα για το κιτ 72 ωρών</span></summary>
 <div class="lang-en" lang="en">
 <h3>Before</h3><ul>

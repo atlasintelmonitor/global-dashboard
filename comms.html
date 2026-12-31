@@ -156,6 +156,63 @@
     @media (max-width: 860px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
+  
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #a78bfa; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
@@ -184,7 +241,7 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="card accent-violet">
       <h1 data-i18n="title">Grid-Down Comms Guide</h1>
       <div class="meta" data-i18n="subtitle">
         Πώς να επικοινωνείς όταν δεν δουλεύουν τα κινητά και το ίντερνετ. Δουλεύει 100% και χωρίς σύνδεση.
@@ -192,7 +249,7 @@
     </section>
 
     <section class="grid-2">
-      <article class="card">
+      <article class="card accent-cyan">
         <h2 data-i18n="mesh_title">1. Mesh &amp; Off-Grid Texting</h2>
         <div class="item">
           <span class="badge">LoRa · 868 / 915 MHz</span>
@@ -217,7 +274,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card accent-violet">
         <h2 data-i18n="radio_title">2. Two-Way Radios</h2>
         <div class="item">
           <span class="badge" data-i18n="badge_no_license">No License (EU/UK)</span>
@@ -240,7 +297,7 @@
     </section>
 
     <section class="grid-2">
-      <article class="card">
+      <article class="card accent-amber">
         <h2 data-i18n="power_title">3. Backup Power &amp; Reception</h2>
         <ul>
           <li data-i18n="p1">Ραδιόφωνο AM/FM και βραχέων (SW), με μανιβέλα ή ηλιακό πάνελ, για να ακούς τις επίσημες ανακοινώσεις.</li>
@@ -249,7 +306,7 @@
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card accent-plan">
         <h2 data-i18n="plan_title">4. Family Comms Plan</h2>
         <ul>
           <li data-i18n-html="f1"><strong>Άτομο εκτός περιοχής:</strong> Ένα άτομο σε άλλη πόλη ή χώρα, στο οποίο θα τηλεφωνούν όλοι για να μαθαίνουν νέα ο ένας για τον άλλον.</li>

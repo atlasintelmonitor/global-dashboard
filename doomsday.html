@@ -264,6 +264,70 @@
       .meta { font-size: 0.75rem; }
       nav a { padding: 6px 9px; }
     }
+  
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #67e8f9; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
+  
+    .grid-4 .card:nth-child(1) { --section: #67e8f9; }
+    .grid-4 .card:nth-child(2) { --section: #a78bfa; }
+    .grid-4 .card:nth-child(3) { --section: #fbbf24; }
+    .grid-4 .card:nth-child(4) { --section: #f472b6; }
+    .grid-4 .card { border-top: 3px solid var(--section); background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px); }
+    .grid-4 .kpi-val { color: var(--section); }
   </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
@@ -292,14 +356,14 @@
   </header>
 
   <main>
-    <section class="card intro-card">
+    <section class="card intro-card accent-aircraft">
       <h2 data-i18n="about_title">Τι βλέπεις σε αυτή τη σελίδα</h2>
       <p data-i18n="about_text">
         Εδώ βλέπεις ποια στρατιωτικά αεροσκάφη και ιδιωτικά τζετ ή αεροσκάφη VIP εντοπίζονται αυτή τη στιγμή από τα δημόσια σήματα που στέλνουν τα ίδια τα αεροσκάφη (ADS-B), μέσω του adsb.fi. Η ιδέα προέρχεται από τον Kyle McDonald. Αν φαίνονται πολλά ταυτόχρονα, μπορεί να σημαίνει ότι υπάρχει αυξημένη κίνηση. Μπορεί όμως να είναι και συνηθισμένη δραστηριότητα. Είναι μια ανεπίσημη ένδειξη, όχι επίσημη προειδοποίηση από στρατό ή κράτος, και δεν φαίνονται όλα τα αεροσκάφη που πετούν.
       </p>
     </section>
 
-    <section class="card">
+    <section class="card accent-aircraft">
       <div class="hero-top">
         <div>
           <h1 data-i18n="title">Doomsday Tracker · Στρατιωτικά αεροσκάφη που φαίνονται τώρα</h1>
@@ -338,21 +402,21 @@
     </section>
 
     <section class="grid-3">
-      <div class="card">
+      <div class="card accent-violet">
         <h2 data-i18n="breakdown_title">Τι περιλαμβάνει το σύνολο</h2>
         <div id="breakdownBars"></div>
       </div>
-      <div class="card">
+      <div class="card accent-cyan">
         <h2 data-i18n="models_title">Μοντέλα που εμφανίζονται πιο συχνά (όλα τα αεροσκάφη)</h2>
         <div id="modelsList"></div>
       </div>
-      <div class="card">
+      <div class="card accent-systems">
         <h2 data-i18n="metrics_title">Στοιχεία για την ενημέρωση</h2>
         <div id="signalsList"></div>
       </div>
     </section>
 
-    <section class="card">
+    <section class="card accent-aircraft">
       <h2 data-i18n="airborne_title">Αεροσκάφη που φαίνονται τώρα</h2>
       <div class="toolbar">
         <input id="searchInput" type="search" aria-label="Search aircraft" data-i18n-aria="aria_search" placeholder="Ψάξε με όνομα πτήσης, κωδικό ή τύπο..." />
@@ -380,7 +444,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card accent-news">
       <h2 data-i18n="faq_title">Συχνές ερωτήσεις</h2>
       <div id="faqList"></div>
     </section>

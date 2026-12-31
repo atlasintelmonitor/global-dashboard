@@ -185,6 +185,63 @@
     @media (max-width: 860px) {
       .grid-2 { grid-template-columns: 1fr; }
     }
+  
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #2dd4bf; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
@@ -213,7 +270,7 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="card accent-home">
       <h1 data-i18n="title">📍 My Area</h1>
       <div class="meta" data-i18n="subtitle">
         Προειδοποιήσεις καιρού, τοπικά νέα, διακοπές ρεύματος και άλλα συμβάντα για τον ταχυδρομικό σου κώδικα. Είναι σε ξεχωριστή σελίδα, για να μένει καθαρή η κεντρική.
@@ -234,18 +291,18 @@
     </section>
 
     <section class="grid-2">
-      <article class="card">
+      <article class="card accent-air">
         <h2 data-i18n="weather_title">Προειδοποιήσεις για τον καιρό</h2>
         <div id="weatherArea" class="meta">—</div>
       </article>
 
-      <article class="card">
+      <article class="card accent-news">
         <h2 data-i18n="links_title">Τοπικά νέα και συμβάντα (από δημόσιες αναζητήσεις)</h2>
         <div id="linksArea" class="meta">—</div>
       </article>
     </section>
 
-    <section class="card">
+    <section class="card accent-alerts">
       <h2 data-i18n="official_title">Επίσημες υπηρεσίες για καιρό και έκτακτη ανάγκη</h2>
       <div class="row"><span data-i18n="row_us">🇺🇸 United States (NWS Alerts)</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">weather.gov ↗</a></div>
       <div class="row"><span data-i18n="row_uk">🇬🇧 United Kingdom (Met Office Warnings)</span><a href="https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings" target="_blank" rel="noopener noreferrer">metoffice.gov.uk ↗</a></div>

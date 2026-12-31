@@ -182,6 +182,63 @@
     @media (max-width: 900px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
+  
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #7dd3fc; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
@@ -210,7 +267,7 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="card accent-air">
       <h1 data-i18n="title">Travel &amp; Expat Safety</h1>
       <div class="meta" data-i18n="subtitle">
         Αποθήκευσε τα ταξίδια σου μόνο σε αυτό το πρόγραμμα περιήγησης (localStorage, δηλαδή στη μνήμη του). Δεν στέλνεται τίποτα σε κανέναν υπολογιστή (server).
@@ -225,21 +282,21 @@
     </section>
 
     <section class="grid-3">
-      <article class="card">
+      <article class="card accent-blue">
         <h2 data-i18n="uk_heading">UK · FCDO</h2>
         <div class="meta" data-i18n="uk_desc">Επίσημες οδηγίες του Ηνωμένου Βασιλείου για ταξίδια στο εξωτερικό (FCDO, το βρετανικό υπουργείο Εξωτερικών).</div>
         <div style="margin-top:10px;">
           <a href="https://www.gov.uk/foreign-travel-advice" target="_blank" rel="noopener noreferrer">gov.uk/foreign-travel-advice ↗</a>
         </div>
       </article>
-      <article class="card">
+      <article class="card accent-rose">
         <h2 data-i18n="us_heading">US · State Dept</h2>
         <div class="meta" data-i18n="us_desc">Προειδοποιήσεις των ΗΠΑ για ταξίδια και εγγραφή στο STEP, το πρόγραμμα ενημέρωσης Αμερικανών ταξιδιωτών.</div>
         <div style="margin-top:10px;">
           <a href="https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories.html" target="_blank" rel="noopener noreferrer">travel.state.gov ↗</a>
         </div>
       </article>
-      <article class="card">
+      <article class="card accent-red">
         <h2 data-i18n="ca_heading">CA · Gov Canada</h2>
         <div class="meta" data-i18n="ca_desc">Επίσημες οδηγίες του Καναδά για την ασφάλεια σε κάθε χώρα.</div>
         <div style="margin-top:10px;">
@@ -249,7 +306,7 @@
     </section>
 
     <section class="grid-2">
-      <article class="card">
+      <article class="card accent-alerts">
         <h2 data-i18n="emergency_title">Τηλέφωνα έκτακτης ανάγκης</h2>
         <div class="row"><span data-i18n="em_eu">🇪🇺 Europe / Greece (General)</span><span class="badge">112</span></div>
         <div class="row"><span data-i18n="em_gr">🇬🇷 Greece (Police / Fire / Med)</span><span class="badge">100 / 199 / 166</span></div>
@@ -259,7 +316,7 @@
         <div class="row"><span data-i18n="em_jp">🇯🇵 Japan (Police / Fire &amp; Med)</span><span class="badge">110 / 119</span></div>
       </article>
 
-      <article class="card">
+      <article class="card accent-guides">
         <h2 data-i18n="phrases_title">Χρήσιμες φράσεις και λίστα ελέγχου</h2>
         <div class="row"><span data-i18n="ph_help">Βοήθεια!</span><span class="meta">Help! / ¡Ayuda! / Au secours!</span></div>
         <div class="row"><span data-i18n="ph_doc">Χρειάζομαι γιατρό</span><span class="meta">I need a doctor / Necesito un médico</span></div>

@@ -141,9 +141,9 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .threat-banner.level-ok { border-color: var(--ok); border-left-color: var(--ok); }
-    .threat-banner.level-warn { border-color: var(--warn); border-left-color: var(--warn); }
-    .threat-banner.level-crit { border-color: var(--crit); border-left-color: var(--crit); }
+    .threat-banner.level-ok { border-color: var(--ok); border-left-color: var(--ok); background: linear-gradient(180deg, color-mix(in srgb, var(--ok) 9%, var(--panel)), var(--panel) 96px); }
+    .threat-banner.level-warn { border-color: var(--warn); border-left-color: var(--warn); background: linear-gradient(180deg, color-mix(in srgb, var(--warn) 9%, var(--panel)), var(--panel) 96px); }
+    .threat-banner.level-crit { border-color: var(--crit); border-left-color: var(--crit); background: linear-gradient(180deg, color-mix(in srgb, var(--crit) 10%, var(--panel)), var(--panel) 96px); }
     .threat-note { color: var(--muted); font-size: 0.8rem; margin-top: 4px; max-width: 720px; }
     .threat-details { margin-top: 8px; max-width: 720px; font-size: 0.8rem; }
     .threat-details summary { cursor: pointer; color: var(--accent); min-height: 32px; }
@@ -293,6 +293,63 @@
     @media (max-width: 768px) {
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
     }
+  
+    /* Section colours: one calm accent per topic, same across the site. */
+    :root { --page-accent: #38bdf8; }
+    .accent-home { --section: #2dd4bf; }
+    .accent-history { --section: #a78bfa; }
+    .accent-brief { --section: #fbbf24; }
+    .accent-near { --section: #22d3ee; }
+    .accent-markets { --section: #facc15; }
+    .accent-countries { --section: #60a5fa; }
+    .accent-news { --section: #cbd5e1; }
+    .accent-alerts { --section: #f87171; }
+    .accent-hazards { --section: #fb923c; }
+    .accent-fires { --section: #ff7a59; }
+    .accent-systems { --section: #a8b8cc; }
+    .accent-radiation { --section: #a3e635; }
+    .accent-space { --section: #c084fc; }
+    .accent-air { --section: #7dd3fc; }
+    .accent-outbreaks { --section: #f472b6; }
+    .accent-aircraft { --section: #67e8f9; }
+    .accent-naval { --section: #818cf8; }
+    .accent-guides { --section: #4ade80; }
+    .accent-readiness { --section: #86efac; }
+    .accent-plan { --section: #5eead4; }
+    .accent-map { --section: #38bdf8; }
+    .accent-gear { --section: #f59e0b; }
+    .accent-rose { --section: #fb7185; }
+    .accent-violet { --section: #a78bfa; }
+    .accent-amber { --section: #fbbf24; }
+    .accent-cyan { --section: #22d3ee; }
+    .accent-blue { --section: #60a5fa; }
+    .accent-green { --section: #4ade80; }
+    .accent-teal { --section: #2dd4bf; }
+    .accent-red { --section: #f87171; }
+    .accent-orange { --section: #fb923c; }
+    .accent-slate { --section: #cbd5e1; }
+    .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+      border-top: 3px solid var(--section);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--section) 7%, var(--panel)), var(--panel) 96px);
+    }
+    .card[class*="accent-"] > h2, .card[class*="accent-"] .panel-head h2,
+    .week[class*="accent-"] > h3, details.guide[class*="accent-"] > summary {
+      color: var(--section);
+    }
+    .card[class*="accent-"] .panel-icon { color: var(--section); }
+    nav a.active {
+      color: var(--page-accent);
+      border-color: var(--page-accent);
+      background: color-mix(in srgb, var(--page-accent) 12%, var(--panel));
+    }
+    main > h1, .card > h1 { color: var(--page-accent); }
+    @media print {
+      .card[class*="accent-"], .week[class*="accent-"], details.guide[class*="accent-"] {
+        background: #fff; border-top: 1px solid #999;
+      }
+      .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
+      details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="./logo.svg" />
 </head>
@@ -341,7 +398,7 @@
       </div>
     </section>
 
-    <section class="card" id="homeCard">
+    <section class="card accent-home" id="homeCard">
       <h2 data-i18n="home_title">In your area today</h2>
       <div class="card-note" data-i18n="home_note">Your area, the air, your home and your next small step, together in one calm card. It uses only what you saved on this device, with no account.</div>
       <div id="homeHeadline" class="home-headline"></div>
@@ -349,7 +406,7 @@
       <div id="homeLinks" class="home-links"></div>
     </section>
 
-    <section class="card" id="historyCard">
+    <section class="card accent-history" id="historyCard">
       <h2 data-i18n="hist_title">Score History · 30 days</h2>
       <div class="card-note" data-i18n="hist_note">Threat score trend, free and with no account. Paid hazard apps charge for history beyond a few days; here the full 30 days are open.</div>
       <div id="historyChart"></div>
@@ -360,7 +417,7 @@
     </section>
 
     <section class="grid-2">
-      <div class="card" id="dailyBriefCard">
+      <div class="card accent-brief" id="dailyBriefCard">
         <div class="panel-head">
           <h2 data-i18n="daily_title">Daily Brief</h2>
           <button id="copyBriefBtn" type="button" data-i18n="daily_copy">Copy brief</button>
@@ -370,7 +427,7 @@
         <div id="briefMeta2" class="section-meta"></div>
       </div>
 
-      <div class="card" id="nearCard">
+      <div class="card accent-near" id="nearCard">
         <h2 data-i18n="near_title">Near Me</h2>
         <div class="card-note" data-i18n="near_note">Saved locations and nearby hazards, free with no account and no subscription. Locations stay in this browser; hazard filtering is local. City searches and the active location's coordinates are sent to Open-Meteo (geocoding + air quality).</div>
         <div id="nearChips" class="near-chips"></div>
@@ -401,7 +458,7 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card accent-markets">
       <h2 data-i18n="mkt_title">Markets Snapshot</h2>
       <div class="card-note" data-i18n="mkt_note">Gold, S&amp;P 500, Brent crude oil and Bitcoin. Change and time shown where the source provides them.</div>
       <div id="mktPlain" class="card-note"></div>
@@ -412,7 +469,7 @@
       <div id="mktMeta" class="section-meta"></div>
     </section>
 
-    <section class="card">
+    <section class="card accent-countries">
       <h2 data-i18n="brief_title">Country Brief (UK / US / EU / RU)</h2>
       <div class="card-note" data-i18n="brief_note">
         Άρθρα RSS ανά περιοχή, με τους νεότερους τίτλους. Στο EU δεν μπαίνουν UK και RU.
@@ -425,7 +482,7 @@
 
     <section class="grid-2">
       <div style="display:grid;gap:14px;align-content:start;">
-      <div class="card">
+      <div class="card accent-news">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <h2 style="margin:0;" data-i18n="wire_title">Latest news articles</h2>
           <button id="toggleWireBtn" type="button">Show all</button>
@@ -438,14 +495,14 @@
         <div id="wireExplain"></div>
         <div id="wireMeta" class="section-meta"></div>
       </div>
-        <div class="card">
+        <div class="card accent-alerts">
           <h2 data-i18n="gov_title">Government Alerts</h2>
           <div id="govPlain" class="card-note"></div>
           <div id="govList"></div>
           <div id="govExplain"></div>
           <div id="govMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-hazards">
           <h2 data-i18n="haz_title">Hazards &amp; Quakes</h2>
           <div class="card-note" data-i18n="haz_note">USGS earthquakes M4.5+ in the last day. MOD = moderate (M4.5–5.9), HIGH = M6.0+.</div>
           <div id="hazPlain" class="card-note"></div>
@@ -453,7 +510,7 @@
           <div id="hazExplain"></div>
           <div id="hazMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-fires">
           <h2 data-i18n="fire_title">Active Fires · NASA FIRMS</h2>
           <div class="card-note" data-i18n="fire_note">Satellite thermal detections (VIIRS) clustered by area, strongest first. Includes agricultural burning and gas flares, not only wildfires; ~3h latency after satellite overpass. Place names from OpenStreetMap contributors via Nominatim.</div>
           <div id="fireSummary" class="meta" style="margin-bottom:6px;"></div>
@@ -465,14 +522,14 @@
       </div>
 
       <div style="display:grid;gap:14px;align-content:start;">
-        <div class="card">
+        <div class="card accent-systems">
           <h2 data-i18n="sys_title">Critical Systems Watch</h2>
           <div id="sysPlain" class="card-note"></div>
           <div id="sysList"></div>
           <div id="sysExplain"></div>
           <div id="sysMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-radiation">
           <h2 data-i18n="rad_title">Radiation</h2>
           <div class="card-note" data-i18n="rad_note">
             Το συνηθισμένο επίπεδο ακτινοβολίας στο περιβάλλον είναι περίπου 50-150 nSv/h και αλλάζει ανάλογα με τη γεωλογία της περιοχής. Δείχνουμε μόνο μετρήσεις των τελευταίων 48 ωρών. Για την Αθήνα και το Λονδίνο οι αισθητήρες είναι από πολίτες, μέσω Safecast. Για το Βερολίνο και το Παρίσι είναι από επίσημα δίκτυα. Αυτό δεν λέει αν μια περιοχή είναι ασφαλής. Για οδηγίες, ακολούθησε τις επίσημες αρχές.
@@ -482,7 +539,7 @@
           <div id="radExplain"></div>
           <div id="radMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-space">
           <h2 data-i18n="sw_title">Space Weather · NOAA SWPC</h2>
           <div class="card-note" data-i18n="sw_note">Geomagnetic activity, solar radiation and radio blackouts from NOAA, free with no account. Paid hazard apps charge for this; the data itself is public.</div>
           <div id="swBody"></div>
@@ -491,7 +548,7 @@
           </div>
           <div id="swMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-air">
           <h2 data-i18n="aq_title">Air Quality · Open-Meteo</h2>
           <div class="card-note" data-i18n="aq_note">Modelled air quality (CAMS via Open-Meteo) for preset cities and your active Near Me location, free with no account. Model estimates, not station measurements.</div>
           <div id="aqBody"></div>
@@ -500,7 +557,7 @@
           </div>
           <div id="aqMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-outbreaks">
           <h2 data-i18n="ob_title">Disease Outbreaks · WHO</h2>
           <div class="card-note" data-i18n="ob_note">Official outbreak notices from WHO, free with no account. Most outbreaks are localised and monitored by health authorities; listing here is information, not a warning for your area.</div>
           <div id="obBody"></div>
@@ -509,7 +566,7 @@
           </div>
           <div id="obMeta" class="section-meta"></div>
         </div>
-        <div class="card">
+        <div class="card accent-aircraft">
           <h2 data-i18n="mil_title">Military Aircraft</h2>
           <div class="card-note" data-i18n="mil_note">
             Δημόσια δεδομένα ADS-B για αυτή τη στιγμή. Δεν είναι πλήρης κάλυψη ραντάρ ούτε ιστορικό. FL σημαίνει Flight Level, δηλαδή ύψος σε μονάδες των 100 ποδιών.
@@ -522,7 +579,7 @@
             <a href="./doomsday.html" data-i18n="mil_more">Δες περισσότερα στη σελίδα Doomsday →</a>
           </div>
         </div>
-        <div class="card">
+        <div class="card accent-naval">
           <h2 data-i18n="naval_title">Naval Watch</h2>
           <div id="navalPlain" class="card-note"></div>
           <div id="navalList"></div>
@@ -533,25 +590,25 @@
       </div>
     </section>
 
-    <section class="card" aria-label="Atlas Map" data-i18n-aria="aria_map_card">
+    <section class="card accent-map" aria-label="Atlas Map" data-i18n-aria="aria_map_card">
       <h2 data-i18n="map_title">Atlas Map</h2>
       <div class="card-note" data-i18n="map_note">Earthquakes, satellite heat spots, official alerts, aircraft, cameras and your areas on one free map. Other services charge for a map like this.</div>
       <a href="./map.html" data-i18n="map_link">Open the map →</a>
     </section>
 
-    <section class="card" aria-label="Home Readiness" data-i18n-aria="aria_ready_card">
+    <section class="card accent-readiness" aria-label="Home Readiness" data-i18n-aria="aria_ready_card">
       <h2 data-i18n="ready_title">Home Readiness</h2>
       <div class="card-note" data-i18n="ready_note">How many days can your home manage on its own? A calm check, what is missing first, and a four-week plan, free, no account. Your answers stay on your device.</div>
       <a href="./readiness.html" data-i18n="ready_link">Check your home →</a>
     </section>
 
-    <section class="card" aria-label="Household Plan" data-i18n-aria="aria_plan_card">
+    <section class="card accent-plan" aria-label="Household Plan" data-i18n-aria="aria_plan_card">
       <h2 data-i18n="plan_title">Our Household Plan</h2>
       <div class="card-note" data-i18n="plan_note">Meeting points, important phone numbers and a printable pack for every member of the home. Free, no account, and your details stay on your device.</div>
       <a href="./plan.html" data-i18n="plan_link">Make our plan →</a>
     </section>
 
-    <section class="card" aria-label="Preparedness Guides" data-i18n-aria="aria_guides_card">
+    <section class="card accent-guides" aria-label="Preparedness Guides" data-i18n-aria="aria_guides_card">
       <h2 data-i18n="guides_title">Preparedness Guides</h2>
       <div class="card-note" data-i18n="guides_note">Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.</div>
       <a href="./guides.html" data-i18n="guides_link">Open the guides →</a>
@@ -1287,7 +1344,7 @@
       mkt_title: '↗', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
       haz_title: '∿', fire_title: '♨', sys_title: '⚙', rad_title: '☢',
       sw_title: '☀', aq_title: '≋', ob_title: '✚', mil_title: '✈',
-      naval_title: '⚓', guides_title: '🧭', ready_title: '🏠', plan_title: '🧭',
+      naval_title: '⚓', map_title: '🗺', guides_title: '🧭', ready_title: '🏠', plan_title: '🧭',
     };
     function addPanelIcons() {
       document.querySelectorAll('h2[data-i18n]').forEach((el) => {
