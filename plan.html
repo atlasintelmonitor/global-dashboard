@@ -105,7 +105,7 @@ footer{max-width:1100px;margin:auto;padding:0 14px 30px;color:var(--muted);font-
 <footer id="foot"></footer>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
-const NAV=[['./index.html','ΠΙΝΑΚΑΣ','DASHBOARD'],['./countries.html','ΧΩΡΕΣ','COUNTRIES'],['./live.html','ΚΑΜΕΡΕΣ','CCTV'],['./map.html','ΧΑΡΤΗΣ','MAP'],['./doomsday.html','DOOMSDAY','DOOMSDAY'],['./comms.html','ΕΠΙΚΟΙΝΩΝΙΕΣ','COMMS'],['./gear.html','ΕΞΟΠΛΙΣΜΟΣ','GEAR'],['./travel.html','ΤΑΞΙΔΙΑ','TRAVEL'],['./area.html','Η ΠΕΡΙΟΧΗ ΜΟΥ','MY AREA'],['./guides.html','ΟΔΗΓΟΙ','GUIDES'],['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./plan.html','ΠΛΑΝΟ','PLAN'],['./inventory.html','ΑΠΟΘΕΜΑ','STOCK'],['./phone.html','ΤΗΛΕΦΩΝΟ','PHONE'],['./rss.xml','RSS','RSS']];
+const NAV=[['./index.html','ΠΙΝΑΚΑΣ','DASHBOARD'],['./countries.html','ΧΩΡΕΣ','COUNTRIES'],['./live.html','ΚΑΜΕΡΕΣ','CCTV'],['./map.html','ΧΑΡΤΗΣ','MAP'],['./doomsday.html','DOOMSDAY','DOOMSDAY'],['./comms.html','ΕΠΙΚΟΙΝΩΝΙΕΣ','COMMS'],['./gear.html','ΕΞΟΠΛΙΣΜΟΣ','GEAR'],['./travel.html','ΤΑΞΙΔΙΑ','TRAVEL'],['./area.html','Η ΠΕΡΙΟΧΗ ΜΟΥ','MY AREA'],['./guides.html','ΟΔΗΓΟΙ','GUIDES'],['./readiness.html','ΕΤΟΙΜΟΤΗΤΑ','READY'],['./plan.html','ΠΛΑΝΟ','PLAN'],['./inventory.html','ΑΠΟΘΕΜΑ','STOCK'],['./phone.html','ΤΗΛΕΦΩΝΟ','PHONE'],['./sources.html','ΠΗΓΕΣ','SOURCES'],['./rss.xml','RSS','RSS']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(_){return f}}

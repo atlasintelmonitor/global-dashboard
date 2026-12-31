@@ -351,6 +351,7 @@
     .accent-plan { --section: #5eead4; }
     .accent-stock { --section: #fbbf24; }
     .accent-phone { --section: #c084fc; }
+    .accent-sources { --section: #2dd4bf; }
     .accent-map { --section: #38bdf8; }
     .accent-gear { --section: #f59e0b; }
     .accent-rose { --section: #fb7185; }
@@ -407,6 +408,7 @@
         <a href="./plan.html" data-i18n="nav_plan">PLAN</a>
         <a href="./inventory.html" data-i18n="nav_stock">STOCK</a>
         <a href="./phone.html" data-i18n="nav_phone">PHONE</a>
+        <a href="./sources.html" data-i18n="nav_sources">SOURCES</a>
         <a href="./rss.xml" data-i18n="nav_rss">RSS</a>
       </nav>
       <div class="controls">
@@ -662,6 +664,12 @@
       <a href="./phone.html" data-i18n="phone_link">Check your phone →</a>
     </section>
 
+    <section class="card accent-sources" id="sourcesCard" aria-label="Source Status" data-i18n-aria="aria_sources_card">
+      <h2 data-i18n="sources_title">Source Status</h2>
+      <div class="card-note" data-i18n="sources_note">Where every number comes from, when it was last fetched, and whether it is fresh, old or missing. Missing data is left out of the score, never counted as zero.</div>
+      <a href="./sources.html" data-i18n="sources_link">Check the sources →</a>
+    </section>
+
     <section class="card accent-guides" id="guidesCard" aria-label="Preparedness Guides" data-i18n-aria="aria_guides_card">
       <h2 data-i18n="guides_title">Preparedness Guides</h2>
       <div class="card-note" data-i18n="guides_note">Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.</div>
@@ -678,6 +686,7 @@
       · <a href="./readiness.html" data-i18n="ready_title">Home Readiness</a>
       · <a href="./inventory.html" data-i18n="stock_title">Home Stock</a>
       · <a href="./phone.html" data-i18n="phone_title">Check Your Phone</a>
+      · <a href="./sources.html" data-i18n="sources_title">Source Status</a>
       · <a href="./gear.html" data-i18n="gear_title">Gear</a>
       · <a href="./rss.xml" data-i18n="rss_link">RSS alerts</a>
       · <a href="./doomsday.html">Doomsday credits</a>
@@ -689,7 +698,7 @@
   <script>
     const I18N = {
       el: {
-        nav_dash: 'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_preset_city: 'Έτοιμη πόλη', aria_radius: 'Ακτίνα', aria_map_card: 'Χάρτης Atlas', aria_ready_card: 'Ετοιμότητα σπιτιού', aria_plan_card: 'Πλάνο σπιτιού', aria_stock_card: 'Απόθεμα σπιτιού', aria_phone_card: 'Έλεγχος τηλεφώνου', aria_guides_card: 'Οδηγοί προετοιμασίας', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
+        nav_dash: 'ΠΙΝΑΚΑΣ', aria_nav: 'Κύρια πλοήγηση', aria_preset_city: 'Έτοιμη πόλη', aria_radius: 'Ακτίνα', aria_map_card: 'Χάρτης Atlas', aria_ready_card: 'Ετοιμότητα σπιτιού', aria_plan_card: 'Πλάνο σπιτιού', aria_stock_card: 'Απόθεμα σπιτιού', aria_phone_card: 'Έλεγχος τηλεφώνου', aria_sources_card: 'Κατάσταση πηγών', aria_guides_card: 'Οδηγοί προετοιμασίας', nav_countries: 'ΧΩΡΕΣ', nav_live: 'ΚΑΜΕΡΕΣ', nav_map: 'ΧΑΡΤΗΣ',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'ΕΠΙΚΟΙΝΩΝΙΕΣ', nav_gear: 'ΕΞΟΠΛΙΣΜΟΣ',
         nav_travel: 'ΤΑΞΙΔΙΑ', nav_area: 'Η ΠΕΡΙΟΧΗ ΜΟΥ',
         refresh: 'ΑΝΑΝΕΩΣΗ', loading: 'ΦΟΡΤΩΣΗ...',
@@ -895,7 +904,7 @@
         aq_ex_model: 'Αυτές οι τιμές είναι εκτιμήσεις από μοντέλο (CAMS), όχι μετρήσεις από σταθμό στη γειτονιά σου. Δείχνουν μια μέση εικόνα για την περιοχή, οπότε δίπλα σε δρόμο με κίνηση ή κοντά σε φωτιά ο αέρας μπορεί να είναι χειρότερος.',
         aq_ex_who: 'Ποιοι πρέπει να προσέχουν περισσότερο: όσοι έχουν άσθμα ή προβλήματα καρδιάς και πνευμόνων, τα παιδιά, οι ηλικιωμένοι και όσοι γυμνάζονται ή δουλεύουν έξω για ώρα.',
         aq_ex_do: 'Τι να κάνεις: έως 100, τίποτα ιδιαίτερο για τους περισσότερους. Από 101 έως 150, οι ευαίσθητες ομάδες ας περιορίσουν την έντονη άσκηση έξω. Πάνω από 150, όλοι ας την περιορίσουν. Πάνω από 200, περιόρισε τον χρόνο έξω, κλείσε παράθυρα και σκέψου να βάλεις μάσκα FFP2 αν πρέπει να βγεις.',
-        nav_guides: 'ΟΔΗΓΟΙ', nav_ready: 'ΕΤΟΙΜΟΤΗΤΑ', nav_plan: 'ΠΛΑΝΟ', nav_stock: 'ΑΠΟΘΕΜΑ', nav_phone: 'ΤΗΛΕΦΩΝΟ', nav_rss: 'RSS',
+        nav_guides: 'ΟΔΗΓΟΙ', nav_ready: 'ΕΤΟΙΜΟΤΗΤΑ', nav_plan: 'ΠΛΑΝΟ', nav_stock: 'ΑΠΟΘΕΜΑ', nav_phone: 'ΤΗΛΕΦΩΝΟ', nav_sources: 'ΠΗΓΕΣ', nav_rss: 'RSS',
         rss_link: 'Ειδοποιήσεις RSS',
         rss_note: 'Δωρεάν ειδοποιήσεις μέσω RSS, χωρίς λογαριασμό. Μόνο σημαντικές αλλαγές, όχι κάθε ενημέρωση.',
         map_title: 'Χάρτης Atlas',
@@ -913,6 +922,9 @@
         phone_title: 'Έλεγξε το τηλέφωνό σου',
         phone_note: 'Δέκα μικροί έλεγχοι σε πέντε λεπτά: επίσημες ειδοποιήσεις, στοιχεία έκτακτης ανάγκης, offline χάρτης και αριθμός έκτακτης ανάγκης για τη χώρα σου. Δωρεάν, χωρίς λογαριασμό.',
         phone_link: 'Έλεγξε το τηλέφωνό σου →',
+        sources_title: 'Κατάσταση πηγών',
+        sources_note: 'Από πού έρχεται κάθε αριθμός, πότε λήφθηκε τελευταία φορά, και αν είναι φρέσκος, παλιός ή λείπει. Ό,τι λείπει μένει έξω από το σκορ, δεν μετράει ποτέ ως μηδέν.',
+        sources_link: 'Έλεγξε τις πηγές →',
         guides_title: 'Οδηγοί προετοιμασίας',
         guides_note: 'Απλές, πρακτικές οδηγίες για σεισμό, πυρκαγιά, πλημμύρα, καύσωνα, διακοπή ρεύματος και κιτ 72 ωρών, δωρεάν και χωρίς λογαριασμό. Άλλες εφαρμογές χρεώνουν για τέτοιες οδηγίες. Εδώ είναι ανοιχτές και μπορείς να τις εκτυπώσεις.',
         guides_link: 'Άνοιξε τους οδηγούς →',
@@ -1024,7 +1036,7 @@
         lang_switch: 'Switch to English'
       },
       en: {
-        nav_dash: 'DASHBOARD', aria_nav: 'Main navigation', aria_preset_city: 'Preset city', aria_radius: 'Radius', aria_map_card: 'Atlas Map', aria_ready_card: 'Home Readiness', aria_plan_card: 'Household Plan', aria_stock_card: 'Home Stock', aria_phone_card: 'Phone Check', aria_guides_card: 'Preparedness Guides', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
+        nav_dash: 'DASHBOARD', aria_nav: 'Main navigation', aria_preset_city: 'Preset city', aria_radius: 'Radius', aria_map_card: 'Atlas Map', aria_ready_card: 'Home Readiness', aria_plan_card: 'Household Plan', aria_stock_card: 'Home Stock', aria_phone_card: 'Phone Check', aria_sources_card: 'Source Status', aria_guides_card: 'Preparedness Guides', nav_countries: 'COUNTRIES', nav_live: 'CCTV', nav_map: 'MAP',
         nav_doomsday: 'DOOMSDAY', nav_comms: 'COMMS', nav_gear: 'GEAR',
         nav_travel: 'TRAVEL', nav_area: 'MY AREA',
         refresh: 'REFRESH', loading: 'LOADING...',
@@ -1230,7 +1242,7 @@
         aq_ex_model: 'These values are model estimates (CAMS), not measurements from a station in your neighbourhood. They show an area average, so next to a busy road or near a fire the air can be worse.',
         aq_ex_who: 'Who should watch this most: people with asthma or heart and lung conditions, children, older people, and anyone exercising or working outside for a long time.',
         aq_ex_do: 'What to do: up to 100, nothing special for most people. From 101 to 150, sensitive groups should ease off hard exercise outside. Above 150, everyone should ease off. Above 200, limit time outside, close windows and consider an FFP2 mask if you must go out.',
-        nav_guides: 'GUIDES', nav_ready: 'READY', nav_plan: 'PLAN', nav_stock: 'STOCK', nav_phone: 'PHONE', nav_rss: 'RSS',
+        nav_guides: 'GUIDES', nav_ready: 'READY', nav_plan: 'PLAN', nav_stock: 'STOCK', nav_phone: 'PHONE', nav_sources: 'SOURCES', nav_rss: 'RSS',
         rss_link: 'RSS alerts',
         rss_note: 'Free alerts via RSS, no account. Only notable changes, not every update.',
         map_title: 'Atlas Map',
@@ -1248,6 +1260,9 @@
         phone_title: 'Check Your Phone',
         phone_note: 'Ten small checks in five minutes: official alerts, emergency information, an offline map and the emergency number for your country. Free, no account.',
         phone_link: 'Check your phone →',
+        sources_title: 'Source Status',
+        sources_note: 'Where every number comes from, when it was last fetched, and whether it is fresh, old or missing. Missing data is left out of the score, never counted as zero.',
+        sources_link: 'Check the sources →',
         guides_title: 'Preparedness Guides',
         guides_note: 'Calm, practical guidance for earthquake, wildfire, flood, heatwave, power outage and a 72-hour kit, free, no account. The kind of guidance paid hazard apps lock away; here it is open, and printable.',
         guides_link: 'Open the guides →',
@@ -1452,7 +1467,7 @@
       mkt_title: '↗', brief_title: '◎', wire_title: '≡', gov_title: '⚠',
       haz_title: '∿', fire_title: '♨', sys_title: '⚙', rad_title: '☢',
       sw_title: '☀', aq_title: '≋', ob_title: '✚', mil_title: '✈',
-      naval_title: '⚓', map_title: '🗺', guides_title: '🧭', ready_title: '🏠', plan_title: '📋', stock_title: '📦', phone_title: '📱',
+      naval_title: '⚓', map_title: '🗺', guides_title: '🧭', ready_title: '🏠', plan_title: '📋', stock_title: '📦', phone_title: '📱', sources_title: '🛰',
     };
     function addPanelIcons() {
       document.querySelectorAll('h2[data-i18n], .panel-title[data-i18n]').forEach((el) => {
@@ -1687,6 +1702,7 @@
         case 'planCard': return cut(t().plan_note, 100);
         case 'stockCard': return cut(t().stock_note, 100);
         case 'phoneCard': return cut(t().phone_note, 100);
+        case 'sourcesCard': return cut(t().sources_note, 100);
         case 'guidesCard': return cut(t().guides_note, 100);
         default: return '';
       }

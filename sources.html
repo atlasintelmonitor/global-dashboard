@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0f14">
+<title>Source status · Atlas Intel Monitor</title>
+<link rel="icon" type="image/svg+xml" href="./logo.svg">
+<link rel="manifest" href="./manifest.json">
+<style>
+:root{--bg:#0b0f14;--panel:#121821;--panel2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#2dd4bf;--section:#2dd4bf;--ok:#22c55e;--warn:#f59e0b;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;line-height:1.55}
+a{color:#38bdf8;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,15,20,.96);border-bottom:1px solid var(--border)}
+.topbar{max-width:1180px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.06em;color:var(--text);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.brand img{width:28px;height:28px;border-radius:6px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%;order:3;padding-bottom:2px}
+nav::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);border:1px solid var(--border);background:var(--panel);padding:6px 10px;border-radius:6px;font-size:.78rem;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+nav a.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+button{background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-family:inherit;font-size:.86rem;cursor:pointer;min-height:44px}
+button:hover{border-color:var(--accent)}
+button.primary{border-color:var(--accent);color:var(--accent);font-weight:700}
+main{max-width:1180px;margin:0 auto;padding:18px 14px 36px}
+h1{font-size:1.35rem;margin:4px 0 8px;color:var(--accent)}
+h2{font-size:1.05rem;margin:0 0 8px}
+.note{color:var(--muted);max-width:960px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--section) 7%,var(--panel)),var(--panel) 96px);border:1px solid var(--border);border-top:3px solid var(--section);border-radius:10px;padding:16px;margin:16px 0}
+.card>h2{color:var(--section)}
+.callout{border:1px solid var(--accent);border-radius:8px;padding:12px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));margin:14px 0}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.metric{background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.metric strong{display:block;font-size:1.25rem;color:var(--accent);overflow-wrap:anywhere}
+.metric span{color:var(--muted);font-size:.84rem}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.status{min-height:1.5em;color:var(--accent)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--border)}
+th{color:var(--accent);font-size:.82rem}
+td{font-size:.9rem}
+.small{color:var(--muted);font-size:.82rem}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:99px;padding:3px 9px;white-space:nowrap;font-weight:700}
+.badge.working{color:var(--ok);border-color:var(--ok)}
+.badge.old{color:var(--warn);border-color:var(--warn)}
+.badge.nodata{color:var(--bad);border-color:var(--bad)}
+.component{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel2);border:1px solid var(--border);border-radius:8px;padding:11px 12px;margin:9px 0}
+.component .small{display:block}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.links a{border:1px solid var(--border);background:var(--panel2);border-radius:6px;padding:9px 12px;min-height:44px;display:inline-flex;align-items:center}
+footer{max-width:1180px;margin:0 auto;padding:0 14px 30px;color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:8px}
+[hidden]{display:none!important}
+@media(max-width:760px){.summary-grid{grid-template-columns:1fr 1fr}.card{padding:13px}h1{font-size:1.18rem}}
+@media(max-width:430px){.summary-grid{grid-template-columns:1fr}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  header,footer,.noprint{display:none!important}
+  body{background:#fff;color:#000;font-family:Arial,Helvetica,sans-serif}
+  main{max-width:none;padding:0}
+  h1,.card>h2,th,.metric strong{color:#000}
+  .card,.callout,.metric,.component{background:#fff;border:1px solid #999;border-top:1px solid #999;break-inside:avoid}
+  .note,.small,.metric span{color:#333}
+  .table-wrap{overflow:visible}
+  table{min-width:0;font-size:9pt}
+  th,td{padding:6px;border-bottom:1px solid #bbb}
+  .badge{color:#000!important;border-color:#666}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+<a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
+<button id="langBtn" type="button" aria-label="Language / Γλώσσα">ΕΛ / EN</button>
+<nav id="mainNav" aria-label="Main navigation"></nav>
+</div></header>
+
+<main>
+<h1 id="pageTitle"></h1>
+<p class="note" id="intro"></p>
+<div class="callout" id="plainRule"></div>
+
+<section class="card" aria-labelledby="feedTitle">
+<h2 id="feedTitle"></h2>
+<div id="feedSummary"></div>
+<div class="actions noprint">
+<button type="button" class="primary" id="refreshBtn"></button>
+<button type="button" id="printBtn"></button>
+</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card" aria-labelledby="coverageTitle">
+<h2 id="coverageTitle"></h2>
+<p class="note" id="coverageNote"></p>
+<div id="components"></div>
+</section>
+
+<section class="card" aria-labelledby="tableTitle">
+<h2 id="tableTitle"></h2>
+<p class="note" id="tableNote"></p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th id="thSection"></th><th id="thStatus"></th><th id="thUse"></th><th id="thSource"></th><th id="thFetched"></th><th id="thLatest"></th>
+</tr></thead>
+<tbody id="sourceRows"></tbody>
+</table></div>
+</section>
+
+<section class="card" aria-labelledby="browserTitle">
+<h2 id="browserTitle"></h2>
+<p class="note" id="browserNote"></p>
+<div id="browserSources"></div>
+</section>
+
+<section class="card" aria-labelledby="openTitle">
+<h2 id="openTitle"></h2>
+<p class="note" id="openNote"></p>
+<div class="links">
+<a href="./feed.json">feed.json</a>
+<a href="./rss.xml">RSS</a>
+<a href="https://github.com/atlasintelmonitor/global-dashboard" target="_blank" rel="noopener noreferrer">GitHub</a>
+<a href="https://github.com/atlasintelmonitor/global-dashboard/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" id="licenseLink"></a>
+</div>
+</section>
+</main>
+
+<footer>
+<div id="footerText"></div>
+<div><a href="./index.html" data-t="homeLink"></a> · <a href="./map.html" data-t="mapLink"></a> · <a href="./readiness.html" data-t="readinessLink"></a> · <a href="./guides.html" data-t="guidesLink"></a></div>
+</footer>
+
+<script>
+'use strict';
+var NAV=[['index.html','DASHBOARD','ΠΙΝΑΚΑΣ'],['countries.html','COUNTRIES','ΧΩΡΕΣ'],['live.html','CAMERAS','ΚΑΜΕΡΕΣ'],['map.html','MAP','ΧΑΡΤΗΣ'],['comms.html','COMMS','ΕΠΙΚΟΙΝΩΝΙΕΣ'],['gear.html','GEAR','ΕΞΟΠΛΙΣΜΟΣ'],['travel.html','TRAVEL','ΤΑΞΙΔΙΑ'],['area.html','MY AREA','Η ΠΕΡΙΟΧΗ ΜΟΥ'],['doomsday.html','DOOMSDAY','DOOMSDAY'],['guides.html','GUIDES','ΟΔΗΓΟΙ'],['readiness.html','READY','ΕΤΟΙΜΟΤΗΤΑ'],['plan.html','PLAN','ΠΛΑΝΟ'],['inventory.html','STOCK','ΑΠΟΘΕΜΑ'],['phone.html','PHONE','ΤΗΛΕΦΩΝΟ'],['sources.html','SOURCES','ΠΗΓΕΣ'],['rss.xml','RSS','RSS']];
+var FRESH_MS=75*60*1000;
+var SECTIONS=[
+ {key:'wire',data:'wire',name:{en:'News and country brief',el:'Ειδήσεις και χώρες'},use:{en:'Latest headlines, country counts, Daily Brief and 30% of the score.',el:'Τελευταίες ειδήσεις, αριθμοί ανά χώρα, ημερήσια σύνοψη και 30% του σκορ.'},sources:[['BBC','https://www.bbc.com/news'],['The Guardian','https://www.theguardian.com/world'],['Al Jazeera','https://www.aljazeera.com/news/']]},
+ {key:'markets',data:'markets',name:{en:'Markets and exchange rates',el:'Αγορές και ισοτιμίες'},use:{en:'Gold, silver, indexes, energy, VIX, Bitcoin and currency rates.',el:'Χρυσός, ασήμι, δείκτες, ενέργεια, VIX, Bitcoin και ισοτιμίες.'},sources:[['Yahoo Finance','https://finance.yahoo.com/markets/'],['Stooq','https://stooq.com/'],['CoinGecko','https://www.coingecko.com/']]},
+ {key:'gov_alerts',data:'gov_alerts',name:{en:'Government and official alerts',el:'Κυβερνητικές και επίσημες ειδοποιήσεις'},use:{en:'Official alerts and 20% of the score.',el:'Επίσημες ειδοποιήσεις και 20% του σκορ.'},sources:[['GDACS','https://www.gdacs.org/'],['CISA','https://www.cisa.gov/news-events/alerts'],['NWS','https://www.weather.gov/'],['MARAD','https://www.maritime.dot.gov/msci'],['Cloudflare Radar','https://radar.cloudflare.com/outage-center']]},
+ {key:'hazards',data:'hazards',name:{en:'Earthquakes and hazards',el:'Σεισμοί και κίνδυνοι'},use:{en:'Strong recent earthquakes, Near Me, map and part of the hazards 10%.',el:'Ισχυροί πρόσφατοι σεισμοί, Κοντά μου, χάρτης και μέρος του 10% κινδύνων.'},sources:[['USGS','https://earthquake.usgs.gov/earthquakes/map/']]},
+ {key:'fires',data:'fires',name:{en:'Satellite heat spots',el:'Θερμά σημεία από δορυφόρο'},use:{en:'Strongest heat groups, Near Me, map and part of the hazards 10%. Place names come from OpenStreetMap.',el:'Ισχυρότερες ομάδες θερμών σημείων, Κοντά μου, χάρτης και μέρος του 10% κινδύνων. Τα ονόματα περιοχών έρχονται από το OpenStreetMap.'},sources:[['NASA FIRMS','https://firms.modaps.eosdis.nasa.gov/'],['OpenStreetMap','https://www.openstreetmap.org/']]},
+ {key:'systems',data:'systems',name:{en:'Critical systems',el:'Κρίσιμα συστήματα'},use:{en:'Public status checks and 10% of the score.',el:'Δημόσιοι έλεγχοι κατάστασης και 10% του σκορ.'},sources:[['Cloudflare Radar','https://radar.cloudflare.com/outage-center'],['GitHub Status','https://www.githubstatus.com/']]},
+ {key:'radiation',data:'radiation',name:{en:'Radiation',el:'Ακτινοβολία'},use:{en:'Fresh city readings only. Values older than 48 hours are not shown as current.',el:'Μόνο φρέσκες μετρήσεις πόλεων. Τιμές παλαιότερες από 48 ώρες δεν φαίνονται ως τωρινές.'},sources:[['Safecast','https://safecast.org/'],['BfS ODL-Info','https://www.bfs.de/EN/topics/ion/environment/radioactivity/odl-info/odl-info_node.html'],['ASNR Téléray','https://www.asnr.fr/']]},
+ {key:'space_weather',data:'space_weather',name:{en:'Space weather',el:'Διαστημικός καιρός'},use:{en:'Kp, geomagnetic, solar and radio scales, forecast and flares.',el:'Kp, γεωμαγνητικές, ηλιακές και ραδιοφωνικές κλίμακες, πρόγνωση και εκλάμψεις.'},sources:[['NOAA SWPC','https://www.swpc.noaa.gov/']]},
+ {key:'air_quality',data:'air_quality',name:{en:'Air quality',el:'Ποιότητα αέρα'},use:{en:'Model values for preset cities. Your saved area is checked separately in your browser.',el:'Τιμές από μοντέλο για έτοιμες πόλεις. Η αποθηκευμένη περιοχή σου ελέγχεται ξεχωριστά στον browser σου.'},sources:[['Open-Meteo','https://open-meteo.com/']]},
+ {key:'outbreaks',data:'outbreaks',name:{en:'Disease outbreaks',el:'Εξάρσεις ασθενειών'},use:{en:'Recent official outbreak notices. Information only, not a local warning.',el:'Πρόσφατες επίσημες ανακοινώσεις για εξάρσεις. Μόνο ενημέρωση, όχι τοπική προειδοποίηση.'},sources:[['WHO','https://www.who.int/emergencies/disease-outbreak-news']]},
+ {key:'military',data:'military',name:{en:'Aircraft and Doomsday',el:'Αεροσκάφη και Doomsday'},use:{en:'Public aircraft signals, Doomsday page, map and 30% of the score.',el:'Δημόσια σήματα αεροσκαφών, σελίδα Doomsday, χάρτης και 30% του σκορ.'},sources:[['adsb.fi','https://opendata.adsb.fi/'],['adsb.lol','https://adsb.lol/']]},
+ {key:'naval',data:'naval',name:{en:'Naval Watch',el:'Ναυτικές ειδοποιήσεις'},use:{en:'Shipping security and naval items from the last seven days.',el:'Ειδήσεις ασφάλειας ναυτιλίας και ναυτικές ειδήσεις των τελευταίων επτά ημερών.'},sources:[['gCaptain','https://gcaptain.com/'],['MARAD','https://www.maritime.dot.gov/msci']]}
+];
+var COMPONENTS=['news','aircraft','alerts','hazards','systems'];
+var T={
+en:{title:'🛰 Source status',intro:'Where every Atlas number comes from, when it was last fetched, and whether it is fresh, old or missing. No account and nothing to install.',rule:'Plain rule: if a source does not answer, Atlas may keep the previous data for a while, but it labels it old. Missing data is left out of the score. It is never quietly counted as zero.',feed:'The data file',feedAge:'Feed age',feedMade:'Feed made',working:'Working',old:'Old',nodata:'No data',sections:'sections',refresh:'Check again',print:'Print this page',loading:'Checking feed.json now.',loaded:'Checked just now.',failed:'feed.json could not be read. The table below cannot show current status.',coverage:'What the score could use',coverageNote:'The World Threat Level uses five parts. If one part is missing, the remaining weights are shared out again and the coverage falls. With less than 70% coverage the score cannot reach Level 4. With less than 40% it cannot reach Level 3.',coveragePct:'Coverage',confidence:'Confidence',score:'Score',included:'Included',leftOut:'Left out, not counted as zero',weight:'weight',contribution:'points in the total',table:'Every feed section',tableNote:'Working means Atlas fetched it in the latest feed and that feed is no more than 75 minutes old. Old means the previous data was kept, or the whole feed has aged. No data means there is nothing honest to show. An empty list can still be working, for example when there are no naval items this week.',thSection:'Section',thStatus:'Status',thUse:'What it is used for',thSource:'Source',thFetched:'Last fetched by Atlas',thLatest:'Newest item',items:'items',noItems:'No items now',unknownTime:'No time in feed',browser:'Only when you ask',browserNote:'These are not in feed.json, so this page cannot mark them fresh or old. They load only for the feature you use, and the page using them explains what is sent.',browserRows:[['OpenFreeMap and OpenStreetMap','Map tiles and place names on the Atlas map and household plan.','https://openfreemap.org/'],['Open-Meteo','City search and air quality for your saved area.','https://open-meteo.com/'],['OSRM','Walking and driving route, only after you press the route button.','https://project-osrm.org/'],['Open Food Facts','Product lookup after you scan or type a barcode.','https://world.openfoodfacts.org/']],open:'Check it yourself',openNote:'Atlas code is open source under GNU AGPL v3. The data belongs to its sources under their own terms. You can read the same feed this page reads.',license:'License',homeLink:'Dashboard',mapLink:'Map',readinessLink:'Home readiness',guidesLink:'Guides',footer:'Atlas is an informal information tool, not an official warning service. In an emergency call 112 where it works, or your local emergency number. Always follow your local authorities.',comp:{news:'News',aircraft:'Aircraft',alerts:'Official alerts',hazards:'Earthquakes and heat spots',systems:'Critical systems'},agoNow:'just now',agoMin:'{n} min ago',agoHour:'{n} h ago',agoDay:'{n} days ago',future:'time is in the future'},
+el:{title:'🛰 Κατάσταση πηγών',intro:'Από πού έρχεται κάθε αριθμός του Atlas, πότε λήφθηκε τελευταία φορά, και αν είναι φρέσκος, παλιός ή λείπει. Χωρίς λογαριασμό και χωρίς εγκατάσταση.',rule:'Απλός κανόνας: αν μια πηγή δεν απαντήσει, το Atlas μπορεί να κρατήσει για λίγο τα προηγούμενα στοιχεία, αλλά τα δείχνει ως παλιά. Ό,τι λείπει μένει έξω από το σκορ. Δεν μετράει ποτέ κρυφά ως μηδέν.',feed:'Το αρχείο δεδομένων',feedAge:'Ηλικία feed',feedMade:'Το feed φτιάχτηκε',working:'Δουλεύει',old:'Παλιά στοιχεία',nodata:'Χωρίς στοιχεία',sections:'ενότητες',refresh:'Έλεγξε ξανά',print:'Εκτύπωση σελίδας',loading:'Ελέγχω το feed.json τώρα.',loaded:'Ελέγχθηκε μόλις τώρα.',failed:'Το feed.json δεν μπόρεσε να διαβαστεί. Ο πίνακας παρακάτω δεν μπορεί να δείξει τωρινή κατάσταση.',coverage:'Τι μπόρεσε να χρησιμοποιήσει το σκορ',coverageNote:'Το World Threat Level χρησιμοποιεί πέντε μέρη. Αν λείπει ένα μέρος, τα βάρη των υπολοίπων μοιράζονται ξανά και η κάλυψη πέφτει. Με κάλυψη κάτω από 70% το σκορ δεν μπορεί να φτάσει επίπεδο 4. Με κάλυψη κάτω από 40% δεν μπορεί να φτάσει επίπεδο 3.',coveragePct:'Πόσα στοιχεία έχουμε',confidence:'Εμπιστοσύνη',score:'Σκορ',included:'Μέσα στο σκορ',leftOut:'Έξω από το σκορ, δεν μετράει ως μηδέν',weight:'βάρος',contribution:'πόντοι στο σύνολο',table:'Κάθε ενότητα του feed',tableNote:'Δουλεύει σημαίνει ότι το Atlas το έλαβε στο τελευταίο feed και αυτό το feed δεν είναι παλαιότερο από 75 λεπτά. Παλιά στοιχεία σημαίνει ότι κρατήθηκαν τα προηγούμενα, ή ότι όλο το feed γέρασε. Χωρίς στοιχεία σημαίνει ότι δεν υπάρχει τίποτα τίμιο να δείξουμε. Μια άδεια λίστα μπορεί να δουλεύει κανονικά, για παράδειγμα όταν δεν υπάρχουν ναυτικές ειδήσεις αυτή την εβδομάδα.',thSection:'Ενότητα',thStatus:'Κατάσταση',thUse:'Για τι χρησιμοποιείται',thSource:'Πηγή',thFetched:'Τελευταία λήψη από Atlas',thLatest:'Νεότερο στοιχείο',items:'στοιχεία',noItems:'Κανένα στοιχείο τώρα',unknownTime:'Χωρίς ώρα στο feed',browser:'Μόνο όταν το ζητήσεις',browserNote:'Αυτά δεν είναι μέσα στο feed.json, οπότε αυτή η σελίδα δεν μπορεί να τα δείξει φρέσκα ή παλιά. Φορτώνουν μόνο για τη λειτουργία που χρησιμοποιείς, και η σελίδα που τα χρησιμοποιεί εξηγεί τι στέλνεται.',browserRows:[['OpenFreeMap και OpenStreetMap','Εικόνες χάρτη και ονόματα περιοχών στον χάρτη Atlas και στο πλάνο σπιτιού.','https://openfreemap.org/'],['Open-Meteo','Αναζήτηση πόλης και ποιότητα αέρα για την αποθηκευμένη περιοχή σου.','https://open-meteo.com/'],['OSRM','Διαδρομή με τα πόδια και αυτοκίνητο, μόνο αφού πατήσεις το κουμπί διαδρομής.','https://project-osrm.org/'],['Open Food Facts','Αναζήτηση προϊόντος αφού σκανάρεις ή γράψεις barcode.','https://world.openfoodfacts.org/']],open:'Έλεγξέ το μόνος σου',openNote:'Ο κώδικας του Atlas είναι ανοιχτός με άδεια GNU AGPL v3. Τα δεδομένα ανήκουν στις πηγές τους με τους δικούς τους όρους. Μπορείς να διαβάσεις το ίδιο feed που διαβάζει αυτή η σελίδα.',license:'Άδεια',homeLink:'Πίνακας',mapLink:'Χάρτης',readinessLink:'Ετοιμότητα σπιτιού',guidesLink:'Οδηγοί',footer:'Το Atlas είναι ανεπίσημο εργαλείο ενημέρωσης, όχι επίσημη υπηρεσία προειδοποίησης. Σε έκτακτη ανάγκη κάλεσε 112 όπου λειτουργεί, ή τον τοπικό αριθμό έκτακτης ανάγκης. Ακολούθησε πάντα τις τοπικές αρχές.',comp:{news:'Ειδήσεις',aircraft:'Αεροσκάφη',alerts:'Επίσημες ειδοποιήσεις',hazards:'Σεισμοί και θερμά σημεία',systems:'Κρίσιμα συστήματα'},agoNow:'μόλις τώρα',agoMin:'πριν {n} λεπτά',agoHour:'πριν {n} ώρες',agoDay:'πριν {n} ημέρες',future:'η ώρα είναι στο μέλλον'}
+};
+var lang='el';
+try{var saved=localStorage.getItem('mw_lang');lang=(saved==='en'||saved==='el')?saved:((navigator.language||'').toLowerCase().indexOf('el')===0?'el':'en');}catch(e){}
+var feed=null,feedError=false;
+function t(){return T[lang];}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function parseDate(v){
+ if(v==null||v==='')return null;
+ if(typeof v==='number'){var n=new Date(v>1e12?v:v*1000);return isNaN(n)?null:n;}
+ var s=String(v).trim().replace(' UTC','Z');
+ if(/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s))s=s.replace(' ','T')+(s.endsWith('Z')?'':'Z');
+ var d=new Date(s);return isNaN(d)?null:d;
+}
+function fmtDate(d){return d?d.toISOString().slice(0,16).replace('T',' ')+' UTC':t().unknownTime;}
+function ageText(d,now){
+ if(!d)return t().unknownTime;
+ var ms=(now||Date.now())-d.getTime();
+ if(ms<-5*60*1000)return t().future;
+ if(ms<60*1000)return t().agoNow;
+ if(ms<60*60*1000)return t().agoMin.replace('{n}',Math.max(1,Math.round(ms/60000)));
+ if(ms<48*60*60*1000)return t().agoHour.replace('{n}',Math.round(ms/3600000));
+ return t().agoDay.replace('{n}',Math.round(ms/86400000));
+}
+function dataCount(data){
+ if(Array.isArray(data))return data.length;
+ if(!data||typeof data!=='object')return 0;
+ if(Array.isArray(data.clusters))return data.clusters.length;
+ if(Array.isArray(data.cities))return data.cities.length;
+ if(Array.isArray(data.items))return data.items.length;
+ return Object.keys(data).length?1:0;
+}
+function hasData(data){return dataCount(data)>0;}
+function classifySection(section,feedData,now){
+ now=now||Date.now();
+ var data=feedData?feedData[section.data]:null;
+ var st=feedData&&feedData.section_status?feedData.section_status[section.key]:null;
+ var fetched=st?parseDate(st.as_of):null;
+ var present=hasData(data);
+ if(!st){
+   return present?{status:'old',fetched:null,count:dataCount(data)}:{status:'nodata',fetched:null,count:0};
+ }
+ if(st.stale){
+   return present?{status:'old',fetched:fetched,count:dataCount(data)}:{status:'nodata',fetched:fetched,count:0};
+ }
+ if(!fetched||now-fetched.getTime()>FRESH_MS){
+   return present||Array.isArray(data)?{status:'old',fetched:fetched,count:dataCount(data)}:{status:'nodata',fetched:fetched,count:0};
+ }
+ return {status:'working',fetched:fetched,count:dataCount(data)};
+}
+function latestTime(section,feedData){
+ var data=feedData?feedData[section.data]:null,times=[];
+ function add(v){var d=parseDate(v);if(d)times.push(d);}
+ function scan(item){
+   if(!item||typeof item!=='object')return;
+   ['published_at','captured_at','checked_at','as_of','latest_at','kp_time','time','generated_at'].forEach(function(k){
+     if(k==='time'&&typeof item[k]==='string'&&/^\d{2}:\d{2}/.test(item[k]))return;
+     add(item[k]);
+   });
+ }
+ if(Array.isArray(data))data.forEach(scan);
+ else if(data&&typeof data==='object'){
+   scan(data);
+   ['clusters','cities','items','alerts'].forEach(function(k){if(Array.isArray(data[k]))data[k].forEach(scan);});
+   if(data.flare)add(data.flare.max_at);
+ }
+ if(!times.length)return null;
+ return new Date(Math.max.apply(null,times.map(function(d){return d.getTime();})));
+}
+function summarizeFeed(feedData,now){
+ now=now||Date.now();
+ var made=feedData?parseDate(feedData.generated_at||feedData.updated_at):null;
+ var counts={working:0,old:0,nodata:0};
+ SECTIONS.forEach(function(s){counts[classifySection(s,feedData,now).status]++;});
+ return {made:made,ageMs:made?now-made.getTime():null,counts:counts,total:SECTIONS.length};
+}
+function renderNav(){
+ document.getElementById('mainNav').innerHTML=NAV.map(function(n){
+  var active=n[0]==='sources.html'?' class="active" aria-current="page"':'';
+  return '<a href="./'+esc(n[0])+'"'+active+'>'+esc(lang==='el'?n[2]:n[1])+'</a>';
+ }).join('');
+ document.getElementById('mainNav').setAttribute('aria-label',lang==='el'?'Κύρια πλοήγηση':'Main navigation');
+}
+function render(){
+ var x=t();
+ document.documentElement.lang=lang;
+ document.title=(lang==='el'?'Κατάσταση πηγών':'Source status')+' · Atlas Intel Monitor';
+ try{localStorage.setItem('mw_lang',lang);}catch(e){}
+ renderNav();
+ document.getElementById('pageTitle').textContent=x.title;
+ document.getElementById('intro').textContent=x.intro;
+ document.getElementById('plainRule').textContent=x.rule;
+ document.getElementById('feedTitle').textContent=x.feed;
+ document.getElementById('refreshBtn').textContent=x.refresh;
+ document.getElementById('printBtn').textContent=x.print;
+ document.getElementById('coverageTitle').textContent=x.coverage;
+ document.getElementById('coverageNote').textContent=x.coverageNote;
+ document.getElementById('tableTitle').textContent=x.table;
+ document.getElementById('tableNote').textContent=x.tableNote;
+ document.getElementById('thSection').textContent=x.thSection;
+ document.getElementById('thStatus').textContent=x.thStatus;
+ document.getElementById('thUse').textContent=x.thUse;
+ document.getElementById('thSource').textContent=x.thSource;
+ document.getElementById('thFetched').textContent=x.thFetched;
+ document.getElementById('thLatest').textContent=x.thLatest;
+ document.getElementById('browserTitle').textContent=x.browser;
+ document.getElementById('browserNote').textContent=x.browserNote;
+ document.getElementById('openTitle').textContent=x.open;
+ document.getElementById('openNote').textContent=x.openNote;
+ document.getElementById('licenseLink').textContent=x.license;
+ document.getElementById('footerText').textContent=x.footer;
+ document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=x[el.getAttribute('data-t')]||'';});
+ document.getElementById('browserSources').innerHTML=x.browserRows.map(function(r){
+  return '<div class="component"><div><strong>'+esc(r[0])+'</strong><span class="small">'+esc(r[1])+'</span></div><a href="'+esc(r[2])+'" target="_blank" rel="noopener noreferrer">'+esc(r[0])+' ↗</a></div>';
+ }).join('');
+ if(feedError||!feed){
+   document.getElementById('feedSummary').innerHTML='<p class="note">'+esc(x.failed)+'</p>';
+   document.getElementById('components').innerHTML='';
+   document.getElementById('sourceRows').innerHTML=SECTIONS.map(function(s){
+     return '<tr><td><strong>'+esc(s.name[lang])+'</strong></td><td><span class="badge nodata">'+esc(x.nodata)+'</span></td><td>'+esc(s.use[lang])+'</td><td>'+sourceLinks(s)+'</td><td>'+esc(x.unknownTime)+'</td><td>'+esc(x.unknownTime)+'</td></tr>';
+   }).join('');
+   return;
+ }
+ var now=Date.now(),sum=summarizeFeed(feed,now);
+ document.getElementById('feedSummary').innerHTML='<div class="summary-grid">'
+  +metric(ageText(sum.made,now),x.feedAge+' · '+fmtDate(sum.made))
+  +metric(sum.counts.working+' / '+sum.total,x.working+' '+x.sections)
+  +metric(String(sum.counts.old),x.old+' '+x.sections)
+  +metric(String(sum.counts.nodata),x.nodata+' '+x.sections)
+  +'</div><p class="note">'+esc(x.feedMade)+': '+esc(fmtDate(sum.made))+'</p>';
+ var threat=feed.threat||{},comps=threat.components||{};
+ var coverage=typeof threat.coverage_pct==='number'?threat.coverage_pct+'%':x.unknownTime;
+ var head='<div class="summary-grid">'
+  +metric(coverage,x.coveragePct)
+  +metric(threat.confidence?esc(threat.confidence):x.unknownTime,x.confidence)
+  +metric(typeof threat.score==='number'?threat.score+'/100':x.unknownTime,x.score)
+  +metric(threat.level?esc(threat.level):x.unknownTime,'World Threat Level')
+  +'</div>';
+ document.getElementById('components').innerHTML=head+COMPONENTS.map(function(key){
+   var c=comps[key]||{},available=!!c.available;
+   var weightText=c.weight==null?'':' · '+x.weight+' '+c.weight+'%';
+   var detail=available
+     ? x.included+weightText+(typeof c.contribution==='number'?' · '+c.contribution+' '+x.contribution:'')
+     : x.leftOut+weightText;
+   return '<div class="component"><div><strong>'+esc(x.comp[key])+'</strong><span class="small">'+esc(detail)+'</span></div><span class="badge '+(available?'working':'old')+'">'+esc(available?x.included:x.leftOut)+'</span></div>';
+ }).join('');
+ document.getElementById('sourceRows').innerHTML=SECTIONS.map(function(s){
+   var c=classifySection(s,feed,now),latest=latestTime(s,feed);
+   var countText=c.count?c.count+' '+x.items:x.noItems;
+   return '<tr><td><strong>'+esc(s.name[lang])+'</strong><div class="small">'+esc(countText)+'</div></td>'
+    +'<td><span class="badge '+c.status+'">'+esc(x[c.status])+'</span></td>'
+    +'<td>'+esc(s.use[lang])+'</td><td>'+sourceLinks(s)+'</td>'
+    +'<td>'+esc(fmtDate(c.fetched))+'<div class="small">'+esc(ageText(c.fetched,now))+'</div></td>'
+    +'<td>'+esc(fmtDate(latest))+'<div class="small">'+esc(ageText(latest,now))+'</div></td></tr>';
+ }).join('');
+}
+function metric(value,label){return '<div class="metric"><strong>'+esc(value)+'</strong><span>'+esc(label)+'</span></div>';}
+function sourceLinks(s){
+ return s.sources.map(function(src){
+  return '<a href="'+esc(src[1])+'" target="_blank" rel="noopener noreferrer">'+esc(src[0])+'</a>';
+ }).join(' · ');
+}
+function loadFeed(){
+ document.getElementById('status').textContent=t().loading;
+ return fetch('./feed.json',{cache:'no-store'}).then(function(r){
+   if(!r.ok)throw new Error('feed '+r.status);
+   return r.json();
+ }).then(function(data){
+   feed=data;feedError=false;render();
+   document.getElementById('status').textContent=t().loaded;
+ }).catch(function(){
+   feed=null;feedError=true;render();
+   document.getElementById('status').textContent=t().failed;
+ });
+}
+document.getElementById('langBtn').addEventListener('click',function(){lang=lang==='el'?'en':'el';render();});
+document.getElementById('refreshBtn').addEventListener('click',loadFeed);
+document.getElementById('printBtn').addEventListener('click',function(){window.print();});
+window.AtlasSources={parseDate:parseDate,ageText:ageText,classifySection:classifySection,latestTime:latestTime,summarizeFeed:summarizeFeed,SECTIONS:SECTIONS,FRESH_MS:FRESH_MS};
+render();
+loadFeed();
+</script>
+</body>
+</html>
