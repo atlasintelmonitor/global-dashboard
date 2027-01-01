@@ -754,10 +754,6 @@
     document.getElementById('searchInput').addEventListener('input', renderAircraftTable);
     document.getElementById('catFilter').addEventListener('change', renderAircraftTable);
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-
     render();
     loadFeed();
     setInterval(render, 60000);

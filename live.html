@@ -508,6 +508,7 @@
 
     const REGIONS = ["ALL", "Ευρώπη", "Ρωσία", "Αμερική", "Ασία", "Μέση Ανατολή", "Παγκόσμια"];
     let lang = localStorage.getItem('mw_lang') || 'el';
+    const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
     let activeRegion = "ALL";
     let activeCamId = CAMS[0].id;
 
@@ -619,7 +620,7 @@
         const box = document.createElement("div");
         box.className = "region-group";
         const heading = document.createElement("h3");
-        heading.innerHTML = `<span>${regionText(region)}</span><span>${items.length}</span>`;
+        heading.innerHTML = `<span>${esc(regionText(region))}</span><span>${esc(items.length)}</span>`;
         box.appendChild(heading);
 
         const list = document.createElement("div");
@@ -629,8 +630,8 @@
           btn.type = "button";
           btn.className = "cam-item" + (cam.id === activeCamId ? " active" : "");
           btn.innerHTML = `
-            <span>${cam.id}. ${cam.title}</span>
-            <span class="badge">${cam.ytId ? cam.ytId : I18N[lang].external_badge}</span>
+            <span>${esc(cam.id)}. ${esc(cam.title)}</span>
+            <span class="badge">${esc(cam.ytId ? cam.ytId : I18N[lang].external_badge)}</span>
           `;
           btn.onclick = () => selectCam(cam, true);
           list.appendChild(btn);
@@ -652,10 +653,6 @@
       const current = CAMS.find((c) => c.id === activeCamId) || CAMS[0];
       selectCam(current, false);
     });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
 
     applyLang();
     selectCam(CAMS[0], false);

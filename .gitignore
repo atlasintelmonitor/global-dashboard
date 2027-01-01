@@ -1,0 +1,27 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# JavaScript / build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Temporary files and local exports
+*.tmp
+*.temp
+*.log
+*.bak
+.DS_Store
+exports/

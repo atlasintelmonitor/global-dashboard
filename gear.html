@@ -668,10 +668,6 @@
     });
     document.getElementById('refreshBtn').addEventListener('click', () => location.reload());
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-
     applyLang();
   </script>
 </body>

@@ -382,6 +382,7 @@
     };
 
     let lang = localStorage.getItem('mw_lang') || 'el';
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
     function applyLang() {
       document.documentElement.lang = lang;
@@ -410,15 +411,15 @@
       const q = encodeURIComponent(zip);
       document.getElementById('linksArea').innerHTML = `
         <div class="row">
-          <span>${lang === 'el' ? 'Τοπικά νέα' : 'Local news'} (${zip} · ${dist} ${lang === 'el' ? 'μίλια' : 'mi'})</span>
+          <span>${lang === 'el' ? 'Τοπικά νέα' : 'Local news'} (${esc(zip)} · ${esc(dist)} ${lang === 'el' ? 'μίλια' : 'mi'})</span>
           <a href="https://news.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Google News ↗</a>
         </div>
         <div class="row">
-          <span>${lang === 'el' ? 'Διακοπές ρεύματος' : 'Power outages'} (${zip})</span>
+          <span>${lang === 'el' ? 'Διακοπές ρεύματος' : 'Power outages'} (${esc(zip)})</span>
           <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' power outage')}" target="_blank" rel="noopener noreferrer">${lang === 'el' ? 'Αναζήτηση' : 'Search'} ↗</a>
         </div>
         <div class="row">
-          <span>${lang === 'el' ? 'Έκτακτα συμβάντα και καιρός' : 'Incidents / weather'} (${zip})</span>
+          <span>${lang === 'el' ? 'Έκτακτα συμβάντα και καιρός' : 'Incidents / weather'} (${esc(zip)})</span>
           <a href="https://news.google.com/search?q=${encodeURIComponent(zip + ' weather alert OR emergency')}" target="_blank" rel="noopener noreferrer">${lang === 'el' ? 'Αναζήτηση' : 'Search'} ↗</a>
         </div>
       `;
@@ -444,16 +445,16 @@
           const features = alertData.features || [];
 
           if (!features.length) {
-            weatherEl.innerHTML = `<div><strong>${label}</strong></div><div class="meta" style="margin-top:6px;">${I18N[lang].no_alerts}</div>`;
+            weatherEl.innerHTML = `<div><strong>${esc(label)}</strong></div><div class="meta" style="margin-top:6px;">${I18N[lang].no_alerts}</div>`;
             return;
           }
-          weatherEl.innerHTML = `<div style="margin-bottom:8px;"><strong>${label}</strong></div>` + features.map((f) => {
+          weatherEl.innerHTML = `<div style="margin-bottom:8px;"><strong>${esc(label)}</strong></div>` + features.map((f) => {
             const p = f.properties || {};
             const sev = (p.severity || '').toLowerCase() === 'severe' || (p.severity || '').toLowerCase() === 'extreme' ? 'severe' : '';
             return `
               <div class="alert-box ${sev}">
-                <div><strong>${p.event || 'Alert'}</strong> <span class="badge">${p.severity || ''}</span></div>
-                <div class="meta" style="margin-top:4px;">${p.headline || ''}</div>
+                <div><strong>${esc(p.event || 'Alert')}</strong> <span class="badge">${esc(p.severity || '')}</span></div>
+                <div class="meta" style="margin-top:4px;">${esc(p.headline || '')}</div>
               </div>
             `;
           }).join('');
@@ -496,10 +497,6 @@
         location.reload();
       }
     });
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
 
     const savedZip = localStorage.getItem('mw_zip') || '';
     const savedDist = localStorage.getItem('mw_dist') || '25';

@@ -3580,10 +3580,6 @@
       }
     });
 
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
-
     window.addEventListener('storage', (ev) => {
       if (['atlas_near_locations', 'atlas_aq_near_v1',
            'atlas_readiness_v1', 'atlas_four_weeks_v1'].includes(ev.key)) {

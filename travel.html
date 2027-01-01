@@ -420,6 +420,7 @@
     };
 
     let lang = localStorage.getItem('mw_lang') || 'el';
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     let trips = JSON.parse(localStorage.getItem('mw_trips') || '[]');
 
     function applyLang() {
@@ -453,8 +454,8 @@
       container.innerHTML = trips.map((t, idx) => `
         <div class="trip-item">
           <div>
-            <strong>${t.country}</strong> ${t.dates ? `<span class="meta">· ${t.dates}</span>` : ''}
-            ${t.note ? `<div class="meta">${t.note}</div>` : ''}
+            <strong>${esc(t.country)}</strong> ${t.dates ? `<span class="meta">· ${esc(t.dates)}</span>` : ''}
+            ${t.note ? `<div class="meta">${esc(t.note)}</div>` : ''}
           </div>
           <button class="danger" type="button" data-idx="${idx}">${I18N[lang].remove}</button>
         </div>
@@ -485,10 +486,6 @@
       applyLang();
     });
     document.getElementById('refreshBtn').addEventListener('click', () => location.reload());
-
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-    }
 
     applyLang();
   </script>
