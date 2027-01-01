@@ -67,11 +67,69 @@ footer{max-width:1100px;margin:0 auto;padding:0 14px 30px;color:var(--muted);fon
   a{color:#000}
 }
 </style>
+<!-- Atlas theme: dark by default, light choice saved on this device only. -->
+<style id="atlas-theme-style">
+html[data-theme="light"]{--bg:#f6f1e7;--panel:#fffdf8;--panel2:#efe7d8;--panel-2:#efe7d8;--text:#1f2937;--muted:#4b5b6d;--border:#d8cdb8;--accent:#0369a1;--warn:#92400e;--crit:#b91c1c;--bad:#b91c1c;--ok:#166534;--page-accent:#0369a1;color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] .accent-home{--section:#115e59}
+html[data-theme="light"] .accent-history{--section:#6d28d9}
+html[data-theme="light"] .accent-brief{--section:#92400e}
+html[data-theme="light"] .accent-near{--section:#155e75}
+html[data-theme="light"] .accent-markets{--section:#854d0e}
+html[data-theme="light"] .accent-countries{--section:#1d4ed8}
+html[data-theme="light"] .accent-news{--section:#475569}
+html[data-theme="light"] .accent-alerts{--section:#b91c1c}
+html[data-theme="light"] .accent-hazards{--section:#9a3412}
+html[data-theme="light"] .accent-fires{--section:#9a3412}
+html[data-theme="light"] .accent-systems{--section:#475569}
+html[data-theme="light"] .accent-radiation{--section:#3f6212}
+html[data-theme="light"] .accent-space{--section:#7e22ce}
+html[data-theme="light"] .accent-air{--section:#0369a1}
+html[data-theme="light"] .accent-outbreaks{--section:#be185d}
+html[data-theme="light"] .accent-aircraft{--section:#155e75}
+html[data-theme="light"] .accent-naval{--section:#4338ca}
+html[data-theme="light"] .accent-guides{--section:#166534}
+html[data-theme="light"] .accent-readiness{--section:#166534}
+html[data-theme="light"] .accent-plan{--section:#115e59}
+html[data-theme="light"] .accent-map{--section:#0369a1}
+html[data-theme="light"] .accent-gear{--section:#92400e}
+html[data-theme="light"] .accent-rose{--section:#be123c}
+html[data-theme="light"] .accent-violet{--section:#6d28d9}
+html[data-theme="light"] .accent-amber{--section:#92400e}
+html[data-theme="light"] .accent-cyan{--section:#155e75}
+html[data-theme="light"] .accent-blue{--section:#1d4ed8}
+html[data-theme="light"] .accent-green{--section:#166534}
+html[data-theme="light"] .accent-teal{--section:#115e59}
+html[data-theme="light"] .accent-red{--section:#b91c1c}
+html[data-theme="light"] .accent-orange{--section:#9a3412}
+html[data-theme="light"] .accent-slate{--section:#475569}
+html[data-theme="light"] .accent-shelf{--section:#3f6212}
+html[data-theme="light"] header{background:rgba(246,241,231,.96)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fffdf8;color:var(--text)}
+html[data-theme="light"] button{background:var(--panel2);color:var(--text)}
+html[data-theme="light"] .maplibregl-popup-content{background:#fffdf8;color:var(--text);border-color:var(--border)}
+html[data-theme="light"] .maplibregl-popup-tip{border-top-color:#fffdf8;border-bottom-color:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-attrib{background:rgba(255,253,248,.9)!important;color:var(--muted)}
+html[data-theme="light"] .maplibregl-ctrl-group{background:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-group button{background:#fffdf8}
+html[data-theme="light"] #map{background:#e8e2d4}
+html[data-theme="light"] .dot{border-color:#0003}
+@media print{#themeBtn{display:none!important}}
+</style>
+<script id="atlas-theme-script">
+(function(){var KEY='atlas_theme';function saved(){try{return localStorage.getItem(KEY)==='light'?'light':'dark'}catch(e){return 'dark'}}
+function lang(){var l=document.documentElement.getAttribute('data-lang');if(l==='el'||l==='en')return l;try{l=localStorage.getItem('mw_lang')}catch(e){}return l==='en'?'en':'el'}
+function apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f1e7':'#0b0f14');var b=document.getElementById('themeBtn');if(b){var el=lang()==='el';b.textContent=t==='light'?(el?'☾ Σκούρα':'☾ Dark'):(el?'☀ Ανοιχτή':'☀ Light');b.setAttribute('aria-pressed',t==='light'?'true':'false');b.setAttribute('aria-label',t==='light'?(el?'Αλλαγή σε σκούρα όψη':'Switch to dark view'):(el?'Αλλαγή σε ανοιχτή όψη':'Switch to light view'))}}
+apply(saved());
+document.addEventListener('DOMContentLoaded',function(){apply(saved());var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem(KEY,t)}catch(e){}apply(t);document.dispatchEvent(new CustomEvent('atlas-theme',{detail:{theme:t}}))});
+var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){apply(document.documentElement.getAttribute('data-theme')||saved())},0)});
+new MutationObserver(function(){apply(document.documentElement.getAttribute('data-theme')||saved())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});});})();
+</script>
 </head>
 <body>
 <header><div class="topbar">
 <a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
-<button id="langBtn" type="button" aria-label="Language / Γλώσσα">ΕΛ / EN</button>
+<button id="langBtn" type="button" aria-label="Language / Γλώσσα">ΕΛ / EN</button> <button id="themeBtn" type="button" aria-pressed="false">☀ Ανοιχτή</button>
 <nav id="mainNav" aria-label="Main navigation"></nav>
 </div></header>
 

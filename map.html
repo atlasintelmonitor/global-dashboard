@@ -104,6 +104,64 @@
     }
       #map{border-top:3px solid #38bdf8}
   </style>
+<!-- Atlas theme: dark by default, light choice saved on this device only. -->
+<style id="atlas-theme-style">
+html[data-theme="light"]{--bg:#f6f1e7;--panel:#fffdf8;--panel2:#efe7d8;--panel-2:#efe7d8;--text:#1f2937;--muted:#4b5b6d;--border:#d8cdb8;--accent:#0369a1;--warn:#92400e;--crit:#b91c1c;--bad:#b91c1c;--ok:#166534;--page-accent:#0369a1;color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] .accent-home{--section:#115e59}
+html[data-theme="light"] .accent-history{--section:#6d28d9}
+html[data-theme="light"] .accent-brief{--section:#92400e}
+html[data-theme="light"] .accent-near{--section:#155e75}
+html[data-theme="light"] .accent-markets{--section:#854d0e}
+html[data-theme="light"] .accent-countries{--section:#1d4ed8}
+html[data-theme="light"] .accent-news{--section:#475569}
+html[data-theme="light"] .accent-alerts{--section:#b91c1c}
+html[data-theme="light"] .accent-hazards{--section:#9a3412}
+html[data-theme="light"] .accent-fires{--section:#9a3412}
+html[data-theme="light"] .accent-systems{--section:#475569}
+html[data-theme="light"] .accent-radiation{--section:#3f6212}
+html[data-theme="light"] .accent-space{--section:#7e22ce}
+html[data-theme="light"] .accent-air{--section:#0369a1}
+html[data-theme="light"] .accent-outbreaks{--section:#be185d}
+html[data-theme="light"] .accent-aircraft{--section:#155e75}
+html[data-theme="light"] .accent-naval{--section:#4338ca}
+html[data-theme="light"] .accent-guides{--section:#166534}
+html[data-theme="light"] .accent-readiness{--section:#166534}
+html[data-theme="light"] .accent-plan{--section:#115e59}
+html[data-theme="light"] .accent-map{--section:#0369a1}
+html[data-theme="light"] .accent-gear{--section:#92400e}
+html[data-theme="light"] .accent-rose{--section:#be123c}
+html[data-theme="light"] .accent-violet{--section:#6d28d9}
+html[data-theme="light"] .accent-amber{--section:#92400e}
+html[data-theme="light"] .accent-cyan{--section:#155e75}
+html[data-theme="light"] .accent-blue{--section:#1d4ed8}
+html[data-theme="light"] .accent-green{--section:#166534}
+html[data-theme="light"] .accent-teal{--section:#115e59}
+html[data-theme="light"] .accent-red{--section:#b91c1c}
+html[data-theme="light"] .accent-orange{--section:#9a3412}
+html[data-theme="light"] .accent-slate{--section:#475569}
+html[data-theme="light"] .accent-shelf{--section:#3f6212}
+html[data-theme="light"] header{background:rgba(246,241,231,.96)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fffdf8;color:var(--text)}
+html[data-theme="light"] button{background:var(--panel2);color:var(--text)}
+html[data-theme="light"] .maplibregl-popup-content{background:#fffdf8;color:var(--text);border-color:var(--border)}
+html[data-theme="light"] .maplibregl-popup-tip{border-top-color:#fffdf8;border-bottom-color:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-attrib{background:rgba(255,253,248,.9)!important;color:var(--muted)}
+html[data-theme="light"] .maplibregl-ctrl-group{background:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-group button{background:#fffdf8}
+html[data-theme="light"] #map{background:#e8e2d4}
+html[data-theme="light"] .dot{border-color:#0003}
+@media print{#themeBtn{display:none!important}}
+</style>
+<script id="atlas-theme-script">
+(function(){var KEY='atlas_theme';function saved(){try{return localStorage.getItem(KEY)==='light'?'light':'dark'}catch(e){return 'dark'}}
+function lang(){var l=document.documentElement.getAttribute('data-lang');if(l==='el'||l==='en')return l;try{l=localStorage.getItem('mw_lang')}catch(e){}return l==='en'?'en':'el'}
+function apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f1e7':'#0b0f14');var b=document.getElementById('themeBtn');if(b){var el=lang()==='el';b.textContent=t==='light'?(el?'☾ Σκούρα':'☾ Dark'):(el?'☀ Ανοιχτή':'☀ Light');b.setAttribute('aria-pressed',t==='light'?'true':'false');b.setAttribute('aria-label',t==='light'?(el?'Αλλαγή σε σκούρα όψη':'Switch to dark view'):(el?'Αλλαγή σε ανοιχτή όψη':'Switch to light view'))}}
+apply(saved());
+document.addEventListener('DOMContentLoaded',function(){apply(saved());var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem(KEY,t)}catch(e){}apply(t);document.dispatchEvent(new CustomEvent('atlas-theme',{detail:{theme:t}}))});
+var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){apply(document.documentElement.getAttribute('data-theme')||saved())},0)});
+new MutationObserver(function(){apply(document.documentElement.getAttribute('data-theme')||saved())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});});})();
+</script>
 </head>
 <body>
 <header><div class="topbar">
@@ -126,7 +184,7 @@
         <a href="./sources.html" data-i18n="nav_sources">SOURCES</a>
     <a href="./rss.xml">RSS</a>
   </nav>
-  <button id="langBtn" type="button">EN / ΕΛ</button>
+  <button id="langBtn" type="button">EN / ΕΛ</button> <button id="themeBtn" type="button" aria-pressed="false">☀ Ανοιχτή</button>
 </div></header>
 
 <main>
@@ -282,7 +340,7 @@ const LAYERS = [
   {id:'aircraft', color:'#38bdf8', on:false},
   {id:'radiation', color:'#a78bfa', on:false},
   {id:'air', color:'#22c55e', on:false},
-  {id:'cams', color:'#e6edf3', on:false},
+  {id:'cams', color:'#64748b', on:false},
   {id:'near', color:'#38bdf8', on:true}
 ];
 const checked = Object.fromEntries(LAYERS.map((l) => [l.id, l.on]));
@@ -295,8 +353,11 @@ let feedError = false;
 // style is recoloured dark here to match Atlas.
 const labelField = () => ['coalesce', ['get', 'name:' + lang], ['get', 'name:en'],
   ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
+let baseStyle=null;
 function darkStyle(style) {
+  const light=document.documentElement.getAttribute('data-theme')==='light';
   for (const layer of style.layers || []) {
+    if(light){ if(layer.type==='symbol'&&layer.layout&&layer.layout['text-field']&&JSON.stringify(layer.layout['text-field']).includes('name'))layer.layout['text-field']=labelField(); continue; }
     layer.paint = layer.paint || {};
     const id = layer.id || '';
     if (layer.type === 'background') layer.paint['background-color'] = '#101722';
@@ -358,7 +419,7 @@ function initMap(style) {
         filter: ['==', ['geometry-type'], 'Point'],
         paint: {'circle-radius': ['get', 'radius'],
           'circle-color': ['get', 'color'],
-          'circle-stroke-color': '#0b0f14', 'circle-stroke-width': 1.5,
+          'circle-stroke-color': document.documentElement.getAttribute('data-theme')==='light'?'#ffffff':'#0b0f14', 'circle-stroke-width': 1.5,
           'circle-opacity': 0.9}});
     }
     mapReady = true;
@@ -380,9 +441,16 @@ function initMap(style) {
       map.queryRenderedFeatures(e.point, {layers: ids}).length ? 'pointer' : '';
   });
 }
+document.addEventListener('atlas-theme',async()=>{ if(!map)return; if(!baseStyle){try{baseStyle=await (await fetch('https://tiles.openfreemap.org/styles/positron')).json()}catch(e){return}} mapReady=false; labelLayerIds.length=0;
+  map.setStyle(darkStyle(JSON.parse(JSON.stringify(baseStyle))),{diff:false});
+  map.once('style.load',()=>{ for(const layer of map.getStyle().layers){ if(layer.type==='symbol'&&layer.layout&&JSON.stringify(layer.layout['text-field']||'').includes('name'))labelLayerIds.push(layer.id); }
+    for(const l of LAYERS){ if(!map.getSource('atlas-'+l.id))map.addSource('atlas-'+l.id,{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      if(l.id==='near'&&!map.getLayer('atlas-near-fill')){map.addLayer({id:'atlas-near-fill',type:'fill',source:'atlas-near',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':'#38bdf8','fill-opacity':0.07}});map.addLayer({id:'atlas-near-line',type:'line',source:'atlas-near',filter:['==',['geometry-type'],'Polygon'],paint:{'line-color':'#38bdf8','line-width':1.5}});}
+      if(!map.getLayer('atlas-'+l.id))map.addLayer({id:'atlas-'+l.id,type:'circle',source:'atlas-'+l.id,filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':['get','radius'],'circle-color':['get','color'],'circle-stroke-color':document.documentElement.getAttribute('data-theme')==='light'?'#ffffff':'#0b0f14','circle-stroke-width':1.5,'circle-opacity':0.9}}); }
+    mapReady=true; applyLabels(); render(); }); });
 fetch('https://tiles.openfreemap.org/styles/positron')
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((style) => initMap(darkStyle(style)))
+  .then((style) => {baseStyle=JSON.parse(JSON.stringify(style));initMap(darkStyle(style))})
   .catch(() => initMap('https://tiles.openfreemap.org/styles/positron'));
 
 const features = Object.fromEntries(LAYERS.map((l) => [l.id, []]));

@@ -94,11 +94,69 @@ footer{max-width:1100px;margin:auto;padding:0 14px 30px;color:var(--muted);font-
       .card[class*="accent-"] > h2, .week[class*="accent-"] > h3,
       details.guide[class*="accent-"] > summary, main > h1 { color: #111; }
     }
-  </style></head><body>
+  </style><!-- Atlas theme: dark by default, light choice saved on this device only. -->
+<style id="atlas-theme-style">
+html[data-theme="light"]{--bg:#f6f1e7;--panel:#fffdf8;--panel2:#efe7d8;--panel-2:#efe7d8;--text:#1f2937;--muted:#4b5b6d;--border:#d8cdb8;--accent:#0369a1;--warn:#92400e;--crit:#b91c1c;--bad:#b91c1c;--ok:#166534;--page-accent:#0369a1;color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] .accent-home{--section:#115e59}
+html[data-theme="light"] .accent-history{--section:#6d28d9}
+html[data-theme="light"] .accent-brief{--section:#92400e}
+html[data-theme="light"] .accent-near{--section:#155e75}
+html[data-theme="light"] .accent-markets{--section:#854d0e}
+html[data-theme="light"] .accent-countries{--section:#1d4ed8}
+html[data-theme="light"] .accent-news{--section:#475569}
+html[data-theme="light"] .accent-alerts{--section:#b91c1c}
+html[data-theme="light"] .accent-hazards{--section:#9a3412}
+html[data-theme="light"] .accent-fires{--section:#9a3412}
+html[data-theme="light"] .accent-systems{--section:#475569}
+html[data-theme="light"] .accent-radiation{--section:#3f6212}
+html[data-theme="light"] .accent-space{--section:#7e22ce}
+html[data-theme="light"] .accent-air{--section:#0369a1}
+html[data-theme="light"] .accent-outbreaks{--section:#be185d}
+html[data-theme="light"] .accent-aircraft{--section:#155e75}
+html[data-theme="light"] .accent-naval{--section:#4338ca}
+html[data-theme="light"] .accent-guides{--section:#166534}
+html[data-theme="light"] .accent-readiness{--section:#166534}
+html[data-theme="light"] .accent-plan{--section:#115e59}
+html[data-theme="light"] .accent-map{--section:#0369a1}
+html[data-theme="light"] .accent-gear{--section:#92400e}
+html[data-theme="light"] .accent-rose{--section:#be123c}
+html[data-theme="light"] .accent-violet{--section:#6d28d9}
+html[data-theme="light"] .accent-amber{--section:#92400e}
+html[data-theme="light"] .accent-cyan{--section:#155e75}
+html[data-theme="light"] .accent-blue{--section:#1d4ed8}
+html[data-theme="light"] .accent-green{--section:#166534}
+html[data-theme="light"] .accent-teal{--section:#115e59}
+html[data-theme="light"] .accent-red{--section:#b91c1c}
+html[data-theme="light"] .accent-orange{--section:#9a3412}
+html[data-theme="light"] .accent-slate{--section:#475569}
+html[data-theme="light"] .accent-shelf{--section:#3f6212}
+html[data-theme="light"] header{background:rgba(246,241,231,.96)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea{background:#fffdf8;color:var(--text)}
+html[data-theme="light"] button{background:var(--panel2);color:var(--text)}
+html[data-theme="light"] .maplibregl-popup-content{background:#fffdf8;color:var(--text);border-color:var(--border)}
+html[data-theme="light"] .maplibregl-popup-tip{border-top-color:#fffdf8;border-bottom-color:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-attrib{background:rgba(255,253,248,.9)!important;color:var(--muted)}
+html[data-theme="light"] .maplibregl-ctrl-group{background:#fffdf8}
+html[data-theme="light"] .maplibregl-ctrl-group button{background:#fffdf8}
+html[data-theme="light"] #map{background:#e8e2d4}
+html[data-theme="light"] .dot{border-color:#0003}
+@media print{#themeBtn{display:none!important}}
+</style>
+<script id="atlas-theme-script">
+(function(){var KEY='atlas_theme';function saved(){try{return localStorage.getItem(KEY)==='light'?'light':'dark'}catch(e){return 'dark'}}
+function lang(){var l=document.documentElement.getAttribute('data-lang');if(l==='el'||l==='en')return l;try{l=localStorage.getItem('mw_lang')}catch(e){}return l==='en'?'en':'el'}
+function apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f1e7':'#0b0f14');var b=document.getElementById('themeBtn');if(b){var el=lang()==='el';b.textContent=t==='light'?(el?'☾ Σκούρα':'☾ Dark'):(el?'☀ Ανοιχτή':'☀ Light');b.setAttribute('aria-pressed',t==='light'?'true':'false');b.setAttribute('aria-label',t==='light'?(el?'Αλλαγή σε σκούρα όψη':'Switch to dark view'):(el?'Αλλαγή σε ανοιχτή όψη':'Switch to light view'))}}
+apply(saved());
+document.addEventListener('DOMContentLoaded',function(){apply(saved());var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem(KEY,t)}catch(e){}apply(t);document.dispatchEvent(new CustomEvent('atlas-theme',{detail:{theme:t}}))});
+var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){apply(document.documentElement.getAttribute('data-theme')||saved())},0)});
+new MutationObserver(function(){apply(document.documentElement.getAttribute('data-theme')||saved())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});});})();
+</script>
+</head><body>
 <header><div class="topbar">
 <a class="brand" href="./index.html"><img src="./logo.svg" alt="">ATLAS INTEL MONITOR</a>
 <nav id="mainNav" aria-label="Main navigation"></nav>
-<span><button id="langBtn" type="button">EN / ΕΛ</button> <button id="printTop" type="button"></button></span>
+<span><button id="langBtn" type="button">EN / ΕΛ</button> <button id="themeBtn" type="button" aria-pressed="false">☀ Ανοιχτή</button> <button id="printTop" type="button"></button></span>
 </div></header>
 <main id="app"></main>
 <section id="printPack" aria-hidden="true"></section>
@@ -235,29 +293,30 @@ async function routeTo(k){
   out.textContent=[walk?t().walking+': '+fmt(walk):'',drive?t().driving+': '+fmt(drive):''].filter(Boolean).join(' · ')||t().routeFail;
  }catch(_){out.textContent=t().routeFail}
 }
-function initMap(){
+function initMap(center,zoom){
  if(!window.maplibregl)return;
  if(map){map.remove();map=null}
- map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[23.7,38],zoom:4});
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:center||[23.7,38],zoom:zoom||4});
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-left');
- map.on('load',()=>{recolor();drawMarkers()});
+ map.on('load',()=>{recolor();drawMarkers(!center)});
 }
 function recolor(){
- try{const s=map.getStyle();for(const layer of s.layers){
-  if(layer.type==='background')map.setPaintProperty(layer.id,'background-color','#101722');
-  if(layer.type==='fill'&&/water/i.test(layer.id))map.setPaintProperty(layer.id,'fill-color','#0e2233');
-  if(layer.type==='symbol'){map.setPaintProperty(layer.id,'text-color','#dbe7f3');map.setPaintProperty(layer.id,'text-halo-color','#101722');
+ try{const light=document.documentElement.getAttribute('data-theme')==='light';const s=map.getStyle();for(const layer of s.layers){
+  if(!light&&layer.type==='background')map.setPaintProperty(layer.id,'background-color','#101722');
+  if(!light&&layer.type==='fill'&&/water/i.test(layer.id))map.setPaintProperty(layer.id,'fill-color','#0e2233');
+  if(layer.type==='symbol'){if(!light){map.setPaintProperty(layer.id,'text-color','#dbe7f3');map.setPaintProperty(layer.id,'text-halo-color','#101722');}
    map.setLayoutProperty(layer.id,'text-field',['coalesce',['get','name:'+lang],['get','name:en'],['get','name_en'],['get','name:latin'],['get','name']]);}
  }}catch(_){}
 }
-function drawMarkers(){
+document.addEventListener('atlas-theme',()=>{if(map){const c=map.getCenter(),z=map.getZoom();initMap(c,z)}});
+function drawMarkers(fit=true){
  if(!map)return;markers.forEach(m=>m.remove());markers=[];
  const bounds=new maplibregl.LngLatBounds();let any=false;
  for(const k of Object.keys(POINTS[lang])){const p=data.points[k];if(!validPoint(p))continue;
   const m=new maplibregl.Marker({color:k==='home'?'#38bdf8':'#f59e0b'}).setLngLat([+p.lon,+p.lat])
    .setPopup(new maplibregl.Popup().setHTML('<b>'+esc(POINTS[lang][k])+'</b><br>'+esc(p.name||''))).addTo(map);
   markers.push(m);bounds.extend([+p.lon,+p.lat]);any=true;}
- if(any)map.fitBounds(bounds,{padding:50,maxZoom:13});
+ if(any&&fit)map.fitBounds(bounds,{padding:50,maxZoom:13});
 }
 function blank(v){return v?esc(v):'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>'}
 function renderPrint(){
