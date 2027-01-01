@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="el">
+<html lang="el" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0b0f14" />
+<meta name="theme-color" content="#f6f1e7" />
 <title>Preparedness Guides · Atlas Intel Monitor</title>
 <style>
 :root{--bg:#0b0f14;--panel:#121821;--panel-2:#18202c;--text:#e6edf3;--muted:#94a3b8;--border:#263244;--accent:#38bdf8;--warn:#f59e0b}
@@ -152,10 +152,10 @@ html[data-theme="light"] .dot{border-color:#0003}
 @media print{#themeBtn{display:none!important}}
 </style>
 <script id="atlas-theme-script">
-(function(){var KEY='atlas_theme';function saved(){try{return localStorage.getItem(KEY)==='light'?'light':'dark'}catch(e){return 'dark'}}
+(function(){var KEY='atlas_theme';function saved(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light'}catch(e){return 'light'}}
 function lang(){var l=document.documentElement.getAttribute('data-lang');if(l==='el'||l==='en')return l;try{l=localStorage.getItem('mw_lang')}catch(e){}return l==='en'?'en':'el'}
 function apply(t){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f6f1e7':'#0b0f14');var b=document.getElementById('themeBtn');if(b){var el=lang()==='el';b.textContent=t==='light'?(el?'☾ Σκούρα':'☾ Dark'):(el?'☀ Ανοιχτή':'☀ Light');b.setAttribute('aria-pressed',t==='light'?'true':'false');b.setAttribute('aria-label',t==='light'?(el?'Αλλαγή σε σκούρα όψη':'Switch to dark view'):(el?'Αλλαγή σε ανοιχτή όψη':'Switch to light view'))}}
-apply(saved());
+window.__atlasApplyTheme=function(){apply(saved())};apply(saved());
 document.addEventListener('DOMContentLoaded',function(){apply(saved());var b=document.getElementById('themeBtn');if(b)b.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';try{localStorage.setItem(KEY,t)}catch(e){}apply(t);document.dispatchEvent(new CustomEvent('atlas-theme',{detail:{theme:t}}))});
 var lb=document.getElementById('langBtn');if(lb)lb.addEventListener('click',function(){setTimeout(function(){apply(document.documentElement.getAttribute('data-theme')||saved())},0)});
 new MutationObserver(function(){apply(document.documentElement.getAttribute('data-theme')||saved())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});});})();
@@ -183,7 +183,7 @@ new MutationObserver(function(){apply(document.documentElement.getAttribute('dat
 <a href="./rss.xml"><span class="lang-en" lang="en">RSS</span><span class="lang-el" lang="el">RSS</span></a>
 </nav>
 <span class="controls">
-<button id="langBtn" type="button">EN / ΕΛ</button> <button id="themeBtn" type="button" aria-pressed="false">☀ Ανοιχτή</button>
+<button id="langBtn" type="button">EN / ΕΛ</button> <button id="themeBtn" type="button" aria-pressed="true" aria-label="Αλλαγή σε σκούρα όψη">☾ Σκούρα</button><script>window.__atlasApplyTheme&&window.__atlasApplyTheme()</script>
 <button id="printBtn" type="button"><span class="lang-en" lang="en">Print</span><span class="lang-el" lang="el">Εκτύπωση</span></button>
 </span>
 </div></header>
