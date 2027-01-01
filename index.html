@@ -3342,7 +3342,7 @@ new MutationObserver(function(){apply(document.documentElement.getAttribute('dat
         const mins = Math.max(0, Math.round((Date.now() - fd) / 60000));
         const age = mins < 60 ? t().feed_age_min.replace('{n}', mins)
           : t().feed_age_h.replace('{n}', Math.round(mins / 60));
-        const stale = mins > 75 ? ` · <span class="stale">${t().feed_stale}</span>` : '';
+        const stale = mins > 150 ? ` · <span class="stale">${t().feed_stale}</span>` : '';
         metaEl.innerHTML = `${t().feed_updated}: ${fd.toISOString().slice(0, 16).replace('T', ' ')} UTC (${age})${stale}`;
       } else {
         metaEl.textContent = feedData.updated_at || '';

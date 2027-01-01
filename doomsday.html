@@ -682,7 +682,7 @@ new MutationObserver(function(){apply(document.documentElement.getAttribute('dat
         const age = mins < 60 ? t().age_min.replace('{n}', mins)
           : t().age_h.replace('{n}', Math.round(mins / 60));
         upd.textContent = `${t().last_update}: ${d.feed_date.toISOString().slice(0, 16).replace('T', ' ')} UTC (${age})`
-          + (mins > 75 ? ` · ${t().stale}` : '');
+          + (mins > 150 ? ` · ${t().stale}` : '');
       } else {
         upd.textContent = `${t().last_update}: ${d.updated_at || '—'}`;
       }
