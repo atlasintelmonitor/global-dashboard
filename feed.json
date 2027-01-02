@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-02 09:29 UTC",
-  "generated_at": "2027-01-02T09:29:29.742593Z",
+  "updated_at": "2027-01-02 10:09 UTC",
+  "generated_at": "2027-01-02T10:08:57.113327Z",
   "threat_level": "LEVEL 2 · ELEVATED",
   "threat": {
-    "score": 37.3,
+    "score": 38.5,
     "level_number": 2,
     "level": "LEVEL 2 · ELEVATED",
     "weights": {
@@ -17,40 +17,40 @@
       "news": {
         "weight": 30,
         "available": true,
-        "score": 56.5,
-        "contribution": 16.9,
+        "score": 56.0,
+        "contribution": 16.8,
         "drivers": [
           {
-            "title": "Iran pledges military response after new US-Israel attacks on key officials",
-            "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+            "title": "As US, Israel resume strikes on Iran, what happens next?",
+            "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
             "source": "Al Jazeera",
-            "points": 11.7
+            "points": 11.9
           },
           {
-            "title": "Strikes on Cuba and Iran prove the dangers of Trump’s lame-duck presidency",
-            "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
-            "source": "Guardian World",
-            "points": 11.7
+            "title": "Colombia’s president says strike on drug trafficking group kills 31",
+            "url": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+            "source": "Al Jazeera",
+            "points": 11.8
           },
           {
-            "title": "Abdul El-Sayed criticises Trump Iran strikes, calls to end war",
-            "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/abdul-el-sayed-criticises-trump-iran-strikes-calls-to-end-war?traffic_source=rss",
-            "source": "Al Jazeera",
-            "points": 11.4
+            "title": "What we know about US and Israel's latest strikes on Iran",
+            "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+            "source": "BBC World",
+            "points": 11.6
           }
         ],
-        "stories_scored": 21
+        "stories_scored": 22
       },
       "aircraft": {
         "weight": 30,
         "available": true,
-        "score": 24.5,
-        "contribution": 7.4,
-        "tracked_total": 54,
-        "business_jets": 3,
-        "tracked_score": 29.6,
-        "jets_score_raw": 33.3,
-        "jets_score_adjusted": 18.3,
+        "score": 29.6,
+        "contribution": 8.9,
+        "tracked_total": 70,
+        "business_jets": 4,
+        "tracked_score": 35.0,
+        "jets_score_raw": 41.7,
+        "jets_score_adjusted": 22.9,
         "seasonal_factor": 0.55,
         "seasonal_window": "christmas_new_year",
         "doomsday_level": "LEVEL 2 · ELEVATED"
@@ -58,14 +58,14 @@
       "alerts": {
         "weight": 20,
         "available": true,
-        "score": 39.1,
-        "contribution": 7.8,
+        "score": 38.6,
+        "contribution": 7.7,
         "drivers": [
           {
             "title": "Internet Outage (IR): Reports of government directed shutdown coinciding with reports of US-Israeli attacks",
             "url": "https://x.com/CloudflareRadar/status/2139171690005270926",
             "source": "Cloudflare Radar",
-            "points": 22.3
+            "points": 21.9
           },
           {
             "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
@@ -77,7 +77,7 @@
             "title": "Green forest fire notification in Central African Republic, Sudan",
             "url": "http://www.gdacs.org/report.aspx?eventtype=WF&eventid=1034836",
             "source": "GDACS",
-            "points": 2.3
+            "points": 2.2
           }
         ],
         "alerts_scored": 7
@@ -85,20 +85,20 @@
       "hazards": {
         "weight": 10,
         "available": true,
-        "score": 37.4,
+        "score": 36.9,
         "contribution": 3.7,
         "drivers": [
           {
             "title": "M5.4 · 80 km WNW of Kirakira, Solomon Islands",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tn",
             "magnitude": 5.4,
-            "points": 7.1
+            "points": 7.0
           },
           {
             "title": "M5.1 · Southwest Indian Ridge",
             "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9uc",
             "magnitude": 5.1,
-            "points": 6.0
+            "points": 5.8
           },
           {
             "title": "Active fires (NASA FIRMS): top cluster 8250.2 MW FRP, 640 detections near Australia at -17.346, 134.249",
@@ -109,12 +109,12 @@
             "lat": -17.346,
             "lon": 134.249,
             "place": "Australia",
-            "points": 49.6
+            "points": 49.0
           }
         ],
         "hazards_scored": 10,
-        "quake_score": 30.8,
-        "fire_score": 49.6,
+        "quake_score": 30.4,
+        "fire_score": 49.0,
         "fires_available": true,
         "strong_fire_clusters": 10
       },
@@ -137,40 +137,40 @@
     "drivers": [
       {
         "component": "news",
-        "contribution": 16.9,
-        "score": 56.5,
+        "contribution": 16.8,
+        "score": 56.0,
         "top": {
-          "title": "Iran pledges military response after new US-Israel attacks on key officials",
-          "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+          "title": "As US, Israel resume strikes on Iran, what happens next?",
+          "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
           "source": "Al Jazeera",
-          "points": 11.7
-        }
-      },
-      {
-        "component": "alerts",
-        "contribution": 7.8,
-        "score": 39.1,
-        "top": {
-          "title": "Internet Outage (IR): Reports of government directed shutdown coinciding with reports of US-Israeli attacks",
-          "url": "https://x.com/CloudflareRadar/status/2139171690005270926",
-          "source": "Cloudflare Radar",
-          "points": 22.3
+          "points": 11.9
         }
       },
       {
         "component": "aircraft",
-        "contribution": 7.4,
-        "score": 24.5
+        "contribution": 8.9,
+        "score": 29.6
+      },
+      {
+        "component": "alerts",
+        "contribution": 7.7,
+        "score": 38.6,
+        "top": {
+          "title": "Internet Outage (IR): Reports of government directed shutdown coinciding with reports of US-Israeli attacks",
+          "url": "https://x.com/CloudflareRadar/status/2139171690005270926",
+          "source": "Cloudflare Radar",
+          "points": 21.9
+        }
       },
       {
         "component": "hazards",
         "contribution": 3.7,
-        "score": 37.4,
+        "score": 36.9,
         "top": {
           "title": "M5.4 · 80 km WNW of Kirakira, Solomon Islands",
           "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9tn",
           "magnitude": 5.4,
-          "points": 7.1
+          "points": 7.0
         }
       },
       {
@@ -191,13 +191,13 @@
     "seasonal": {
       "window": "christmas_new_year",
       "factor": 0.55,
-      "business_jets": 3,
-      "jets_score_raw": 33.3,
-      "jets_score_adjusted": 18.3,
+      "business_jets": 4,
+      "jets_score_raw": 41.7,
+      "jets_score_adjusted": 22.9,
       "note": "Calendar adjustment only (Christmas/New Year travel dampening); no historical jet-count baseline exists yet."
     },
     "methodology": "Composite of news severity (30%), Doomsday/aircraft incl. seasonally adjusted business/VIP jets (30%), government alerts (20%), hazards (10%: earthquakes 65% + NASA FIRMS active fires 35% when available) and critical systems (10%). Radiation is not included. Missing/stale components are excluded and weights renormalised, with the score capped below Level 4 under 70% coverage and below Level 3 under 40%. Informal indicator, not an official warning.",
-    "generated_at": "2027-01-02T09:29:29.742593Z"
+    "generated_at": "2027-01-02T10:08:57.113327Z"
   },
   "history": [
     {
@@ -760,12 +760,12 @@
     },
     {
       "label": "BITCOIN",
-      "value": "$46,942",
+      "value": "$46,932",
       "source": "CoinGecko",
       "kind": "market",
-      "change_pct": -5.09,
+      "change_pct": -5.23,
       "change_basis": "24h",
-      "as_of": "2027-01-02T09:28:36Z"
+      "as_of": "2027-01-02T10:07:46Z"
     },
     {
       "label": "GBP/USD",
@@ -805,7 +805,7 @@
     }
   ],
   "shelf": {
-    "generated_at": "2027-01-02T09:29:31.751606Z",
+    "generated_at": "2027-01-02T10:09:00.413720Z",
     "indicators": [
       {
         "id": "uk_petrol",
@@ -907,45 +907,38 @@
       "summary": "Wire items: 21",
       "headlines": [
         {
-          "title": "Five-year-old boy dies in parents' arms after developing sepsis",
-          "url": "https://www.bbc.co.uk/news/articles/cvwy0dr4rrwko?at_medium=RSS&at_campaign=rss",
+          "title": "Zircon: The spy satellite story that brought police to BBC Scotland",
+          "url": "https://www.bbc.co.uk/news/articles/c60732v8z0jmo?at_medium=RSS&at_campaign=rss",
           "source": "BBC UK",
-          "published_at": "2027-01-02T07:14:38Z",
+          "published_at": "2027-01-02T09:28:57Z",
           "date_only": false
         },
         {
-          "title": "Storm Eric brings snow and ice for parts of the UK",
-          "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
+          "title": "Arrests after 52 dogs stolen from research site",
+          "url": "https://www.bbc.co.uk/news/articles/c68jjgx81r8po?at_medium=RSS&at_campaign=rss",
           "source": "BBC UK",
-          "published_at": "2027-01-02T07:05:48Z",
+          "published_at": "2027-01-02T09:15:18Z",
           "date_only": false
         },
         {
-          "title": "Nigel Farage marries long-term partner Laure Ferrari",
-          "url": "https://www.bbc.co.uk/news/articles/c6pww7dl7ldgo?at_medium=RSS&at_campaign=rss",
+          "title": "My best friend tried to be my surrogate three times after cancer left me infertile",
+          "url": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
           "source": "BBC UK",
-          "published_at": "2027-01-01T19:33:30Z",
+          "published_at": "2027-01-02T07:42:58Z",
           "date_only": false
         }
       ]
     },
     {
       "code": "US",
-      "count": 3,
-      "summary": "Wire items: 3",
+      "count": 2,
+      "summary": "Wire items: 2",
       "headlines": [
         {
           "title": "Condemn loudly, act never: Why the US gets away with striking Cuba",
           "url": "https://www.aljazeera.com/opinions/2027/1/2/condemn-loudly-act-never-why-the-us-gets-away-with-striking-cuba?traffic_source=rss",
           "source": "Al Jazeera",
           "published_at": "2027-01-02T07:00:06Z",
-          "date_only": false
-        },
-        {
-          "title": "Trump wants all of Latin America to do as he says",
-          "url": "https://www.aljazeera.com/opinions/2027/1/2/trump-wants-all-of-latin-america-to-do-as-he-says?traffic_source=rss",
-          "source": "Al Jazeera",
-          "published_at": "2027-01-02T06:55:13Z",
           "date_only": false
         },
         {
@@ -1015,6 +1008,112 @@
     }
   ],
   "wire": [
+    {
+      "title": "As US, Israel resume strikes on Iran, what happens next?",
+      "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "10:00 UTC",
+      "published_at": "2027-01-02T10:00:45Z",
+      "date_only": false,
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
+      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "09:57 UTC",
+      "published_at": "2027-01-02T09:57:02Z",
+      "date_only": false,
+      "country": "Iran",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Colombia’s president says strike on drug trafficking group kills 31",
+      "url": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:48 UTC",
+      "published_at": "2027-01-02T09:48:13Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
+    },
+    {
+      "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
+      "url": "https://www.aljazeera.com/news/2027/1/2/lebanon-president-warns-country-cannot-be-drawn-into-new?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:43 UTC",
+      "published_at": "2027-01-02T09:43:48Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "source": "BBC World",
+      "time": "09:33 UTC",
+      "published_at": "2027-01-02T09:33:32Z",
+      "date_only": false,
+      "country": "Israel",
+      "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Brighton vs Manchester United LIVE: Premier League",
+      "url": "https://www.aljazeera.com/sports/liveblog/2027/1/2/brighton-vs-manchester-united-live-premier-league?traffic_source=rss",
+      "source": "Al Jazeera",
+      "time": "09:32 UTC",
+      "published_at": "2027-01-02T09:32:50Z",
+      "date_only": false,
+      "country": "World",
+      "region": "Global",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Zircon: The spy satellite story that brought police to BBC Scotland",
+      "url": "https://www.bbc.co.uk/news/articles/c60732v8z0jmo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "09:28 UTC",
+      "published_at": "2027-01-02T09:28:57Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Arrests after 52 dogs stolen from research site",
+      "url": "https://www.bbc.co.uk/news/articles/c68jjgx81r8po?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "09:15 UTC",
+      "published_at": "2027-01-02T09:15:18Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
     {
       "title": "Iran pledges military response after new US-Israel attacks on key officials",
       "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
@@ -1107,19 +1206,6 @@
       "critical": false
     },
     {
-      "title": "What we know about US and Israel's latest strikes on Iran",
-      "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
-      "source": "BBC World",
-      "time": "08:23 UTC",
-      "published_at": "2027-01-02T08:23:17Z",
-      "date_only": false,
-      "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "US-Israeli strikes hit cities across Iran as casualties mount",
       "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss",
       "source": "Al Jazeera",
@@ -1198,6 +1284,19 @@
       "critical": false
     },
     {
+      "title": "My best friend tried to be my surrogate three times after cancer left me infertile",
+      "url": "https://www.bbc.co.uk/news/articles/cqe9kepynk38o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "07:42 UTC",
+      "published_at": "2027-01-02T07:42:58Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "US-Israeli ‘brutal aggression’ won’t force Iran into surrender: Pezeshkian",
       "url": "https://www.aljazeera.com/news/2027/1/2/us-israeli-brutal-aggression-wont-force-iran-into-surrender-pezeshkian?traffic_source=rss",
       "source": "Al Jazeera",
@@ -1205,19 +1304,6 @@
       "published_at": "2027-01-02T07:40:24Z",
       "date_only": false,
       "country": "Israel",
-      "region": "Middle East",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Burnham urged alternative to Iran strikes in Trump call, No 10 says",
-      "url": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:31 UTC",
-      "published_at": "2027-01-02T07:31:51Z",
-      "date_only": false,
-      "country": "Iran",
       "region": "Middle East",
       "category": "Wire",
       "tags": [],
@@ -1248,6 +1334,21 @@
       "category": "Wire",
       "tags": [],
       "critical": false
+    },
+    {
+      "title": "Gay veteran wins review of 1980 sex attack case",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gge2dx99qo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "07:07 UTC",
+      "published_at": "2027-01-02T07:07:11Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Alert",
+      "tags": [
+        "alerts"
+      ],
+      "critical": true
     },
     {
       "title": "Storm Eric brings snow and ice for parts of the UK",
@@ -1289,19 +1390,6 @@
       "critical": false
     },
     {
-      "title": "Trump wants all of Latin America to do as he says",
-      "url": "https://www.aljazeera.com/opinions/2027/1/2/trump-wants-all-of-latin-america-to-do-as-he-says?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "06:55 UTC",
-      "published_at": "2027-01-02T06:55:13Z",
-      "date_only": false,
-      "country": "United States",
-      "region": "Americas",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
       "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
       "source": "BBC World",
@@ -1310,6 +1398,19 @@
       "date_only": false,
       "country": "Iran",
       "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Boreen: A cog in the rise of daily quizzing",
+      "url": "https://www.bbc.co.uk/news/articles/c674483yey3go?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "06:47 UTC",
+      "published_at": "2027-01-02T06:47:21Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1328,45 +1429,30 @@
       "critical": false
     },
     {
-      "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
-      "url": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "06:01 UTC",
-      "published_at": "2027-01-02T06:01:19Z",
+      "title": "The Papers: 'Nigel weds in secret' and 'Power struggle over oil'",
+      "url": "https://www.bbc.co.uk/news/articles/cw4ggk8534dxo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "05:49 UTC",
+      "published_at": "2027-01-02T05:49:59Z",
       "date_only": false,
-      "country": "Israel",
-      "region": "Middle East",
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
     },
     {
-      "title": "Mamelodi Sundowns’ Arthur Sales dies aged 24 after training-ground injury",
-      "url": "https://www.aljazeera.com/sports/2027/1/2/mamelodi-sundowns-arthur-sales-brazil-dead-training-ground-injury?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "05:59 UTC",
-      "published_at": "2027-01-02T05:59:33Z",
+      "title": "Traitors series 5 reviews: 'A delightfully chaotic start' but is novelty 'wearing off'?",
+      "url": "https://www.bbc.co.uk/news/articles/c90kk3nxrxl5o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "05:27 UTC",
+      "published_at": "2027-01-02T05:27:29Z",
       "date_only": false,
-      "country": "World",
-      "region": "Global",
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
-    },
-    {
-      "title": "Why did Trump attack Iran now?",
-      "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/why-did-trump-attack-iran-now?traffic_source=rss",
-      "source": "Al Jazeera",
-      "time": "05:47 UTC",
-      "published_at": "2027-01-02T05:47:36Z",
-      "date_only": false,
-      "country": "Iran",
-      "region": "Middle East",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
     },
     {
       "title": "Perth temperature exceeds 44C as extreme heatwave grips WA and northern Australia",
@@ -1429,6 +1515,32 @@
       "date_only": false,
       "country": "Iran",
       "region": "Middle East",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "I kept my new year's resolution all year - here's how I did it",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gglgdkk92o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "01:12 UTC",
+      "published_at": "2027-01-02T01:12:28Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Littler to face Humphries in titanic semi-final tie",
+      "url": "https://www.bbc.co.uk/sport/darts/articles/cqdjj9g7pgg3o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "00:03 UTC",
+      "published_at": "2027-01-02T00:03:42Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
       "category": "Wire",
       "tags": [],
       "critical": false
@@ -1540,11 +1652,11 @@
       "critical": false
     },
     {
-      "title": "Second teen charged with 17-year-old's murder",
-      "url": "https://www.bbc.co.uk/news/articles/cqwyyn9dxj82o?at_medium=RSS&at_campaign=rss",
+      "title": "Baby girl among five seriously injured in motorway crash",
+      "url": "https://www.bbc.co.uk/news/articles/c60eeql1vwjdo?at_medium=RSS&at_campaign=rss",
       "source": "BBC UK",
-      "time": "16:35 UTC",
-      "published_at": "2027-01-01T16:35:37Z",
+      "time": "17:17 UTC",
+      "published_at": "2027-01-01T17:17:04Z",
       "date_only": false,
       "country": "United Kingdom",
       "region": "Europe",
@@ -1571,32 +1683,6 @@
       "source": "BBC UK",
       "time": "15:41 UTC",
       "published_at": "2027-01-01T15:41:18Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Man arrested over attempted rape of girl, 14",
-      "url": "https://www.bbc.co.uk/news/articles/cqdjj9d17wnlo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:33 UTC",
-      "published_at": "2027-01-01T15:33:11Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "New Year's Day parade brings colour to London",
-      "url": "https://www.bbc.co.uk/news/articles/c3dxxkr5780ro?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "15:23 UTC",
-      "published_at": "2027-01-01T15:23:04Z",
       "date_only": false,
       "country": "United Kingdom",
       "region": "Europe",
@@ -1657,32 +1743,6 @@
       "critical": false
     },
     {
-      "title": "Stop young people being 'left behind', archbishop says in new year speech",
-      "url": "https://www.bbc.co.uk/news/articles/c6lyywgkd0jjo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "12:40 UTC",
-      "published_at": "2027-01-01T12:40:49Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Teen dies after car carrying seven people crashes",
-      "url": "https://www.bbc.co.uk/news/articles/cvzeeln1w4x8o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "12:26 UTC",
-      "published_at": "2027-01-01T12:26:53Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Manhunt under way in WA after woman dies and another hospitalised following alleged attack",
       "url": "https://www.theguardian.com/australia-news/2027/jan/01/significant-police-operation-in-hunt-for-allegedly-armed-man-after-person-dies-ntwnfb",
       "source": "Guardian World",
@@ -1698,60 +1758,6 @@
       "critical": true
     },
     {
-      "title": "Energy bills rise for millions as price cap jumps by 26%",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "10:43 UTC",
-      "published_at": "2027-01-01T10:43:50Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Lee Rigby killer accused of prison officer attack",
-      "url": "https://www.bbc.co.uk/news/articles/cm177rljkx1qo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "09:57 UTC",
-      "published_at": "2027-01-01T09:57:34Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Alert",
-      "tags": [
-        "alerts"
-      ],
-      "critical": true
-    },
-    {
-      "title": "The Who to return with first album in nearly eight years in 2027",
-      "url": "https://www.bbc.co.uk/news/articles/cmqll2v049xvo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "09:40 UTC",
-      "published_at": "2027-01-01T09:40:46Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "'Christmas ruined' after woman's car locked in car park",
-      "url": "https://www.bbc.co.uk/news/articles/c9144xpyk8rjo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "07:26 UTC",
-      "published_at": "2027-01-01T07:26:56Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
       "title": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
       "url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
       "source": "Guardian World",
@@ -1765,32 +1771,6 @@
         "alerts"
       ],
       "critical": true
-    },
-    {
-      "title": "Two arrested after man dies in Slough triple stabbing",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg7g9n3v7o?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "06:39 UTC",
-      "published_at": "2027-01-01T06:39:10Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "A lost industry and passion knitted together on an island",
-      "url": "https://www.bbc.co.uk/news/articles/cw7vv5q3qg9lo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "06:08 UTC",
-      "published_at": "2027-01-01T06:08:51Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
     },
     {
       "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
@@ -1824,32 +1804,6 @@
       "source": "BBC UK",
       "time": "00:03 UTC",
       "published_at": "2027-01-01T00:03:29Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Watch: Fireworks, drones and bell tolling at new year celebrations across the world",
-      "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "22:01 UTC",
-      "published_at": "2026-12-31T22:01:34Z",
-      "date_only": false,
-      "country": "United Kingdom",
-      "region": "Europe",
-      "category": "Wire",
-      "tags": [],
-      "critical": false
-    },
-    {
-      "title": "Child killer Mary Bell has died",
-      "url": "https://www.bbc.co.uk/news/articles/c5wyy0elmz9yo?at_medium=RSS&at_campaign=rss",
-      "source": "BBC UK",
-      "time": "21:54 UTC",
-      "published_at": "2026-12-31T21:54:34Z",
       "date_only": false,
       "country": "United Kingdom",
       "region": "Europe",
@@ -2276,6 +2230,32 @@
       "critical": false
     },
     {
+      "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+      "url": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "16:45 UTC",
+      "published_at": "2026-12-26T16:45:35Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: Beaches covered by thousands of seals in pupping season",
+      "url": "https://www.bbc.co.uk/news/videos/cr1559ddwk52o?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "13:59 UTC",
+      "published_at": "2026-12-26T13:59:17Z",
+      "date_only": false,
+      "country": "United Kingdom",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
       "title": "German voice actors who fear being dubbed out of existence by AI",
       "url": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
       "source": "BBC Europe",
@@ -2283,6 +2263,19 @@
       "published_at": "2026-12-26T00:15:05Z",
       "date_only": false,
       "country": "Germany",
+      "region": "Europe",
+      "category": "Wire",
+      "tags": [],
+      "critical": false
+    },
+    {
+      "title": "Watch: The King's Christmas message in full",
+      "url": "https://www.bbc.co.uk/news/videos/cmjrr240nz4wo?at_medium=RSS&at_campaign=rss",
+      "source": "BBC UK",
+      "time": "15:10 UTC",
+      "published_at": "2026-12-25T15:10:04Z",
+      "date_only": false,
+      "country": "United Kingdom",
       "region": "Europe",
       "category": "Wire",
       "tags": [],
@@ -2518,13 +2511,13 @@
       "alert": true
     },
     {
-      "name": "Iran",
+      "name": "Israel",
       "region": "Middle East",
-      "count": 12,
-      "alert": true
+      "count": 11,
+      "alert": false
     },
     {
-      "name": "Israel",
+      "name": "Iran",
       "region": "Middle East",
       "count": 11,
       "alert": false
@@ -2542,12 +2535,6 @@
       "alert": false
     },
     {
-      "name": "United States",
-      "region": "Americas",
-      "count": 3,
-      "alert": false
-    },
-    {
       "name": "Ukraine",
       "region": "Europe",
       "count": 3,
@@ -2557,6 +2544,12 @@
       "name": "China",
       "region": "Asia-Pacific",
       "count": 3,
+      "alert": false
+    },
+    {
+      "name": "United States",
+      "region": "Americas",
+      "count": 2,
       "alert": false
     },
     {
@@ -2583,112 +2576,112 @@
       "name": "Cloudflare",
       "status": "degraded",
       "url": "https://www.cloudflarestatus.com",
-      "checked_at": "2027-01-02T09:29:38.471373Z",
+      "checked_at": "2027-01-02T10:09:04.215002Z",
       "detail": "Partially Degraded Service"
     },
     {
       "name": "GitHub",
       "status": "operational",
       "url": "https://www.githubstatus.com",
-      "checked_at": "2027-01-02T09:29:38.689783Z",
+      "checked_at": "2027-01-02T10:09:04.579869Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "OpenAI",
       "status": "operational",
       "url": "https://status.openai.com",
-      "checked_at": "2027-01-02T09:29:38.892795Z",
+      "checked_at": "2027-01-02T10:09:04.852582Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Discord",
       "status": "operational",
       "url": "https://discordstatus.com",
-      "checked_at": "2027-01-02T09:29:39.141504Z",
+      "checked_at": "2027-01-02T10:09:05.240229Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Reddit",
       "status": "operational",
       "url": "https://www.redditstatus.com",
-      "checked_at": "2027-01-02T09:29:39.553670Z",
+      "checked_at": "2027-01-02T10:09:05.667898Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "DigitalOcean",
       "status": "operational",
       "url": "https://status.digitalocean.com",
-      "checked_at": "2027-01-02T09:29:39.762368Z",
+      "checked_at": "2027-01-02T10:09:05.785895Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Atlassian",
       "status": "operational",
       "url": "https://status.atlassian.com",
-      "checked_at": "2027-01-02T09:29:40.070360Z",
+      "checked_at": "2027-01-02T10:09:06.100096Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Zoom",
       "status": "operational",
       "url": "https://status.zoom.us",
-      "checked_at": "2027-01-02T09:29:40.586638Z",
+      "checked_at": "2027-01-02T10:09:06.734222Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Vercel",
       "status": "operational",
       "url": "https://www.vercel-status.com",
-      "checked_at": "2027-01-02T09:29:40.901330Z",
+      "checked_at": "2027-01-02T10:09:07.132609Z",
       "detail": "All Systems Operational"
     },
     {
       "name": "Microsoft 365",
       "status": "operational",
       "url": "https://status.cloud.microsoft/",
-      "checked_at": "2027-01-02T09:29:40.950959Z",
+      "checked_at": "2027-01-02T10:09:07.194731Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Microsoft Azure",
       "status": "operational",
       "url": "https://azure.status.microsoft/",
-      "checked_at": "2027-01-02T09:29:41.278195Z",
+      "checked_at": "2027-01-02T10:09:07.487020Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Meta",
       "status": "operational",
       "url": "https://metastatus.com/",
-      "checked_at": "2027-01-02T09:29:41.334627Z",
+      "checked_at": "2027-01-02T10:09:07.577294Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "Google Workspace",
       "status": "operational",
       "url": "https://www.google.com/appsstatus/dashboard/",
-      "checked_at": "2027-01-02T09:29:41.395004Z",
+      "checked_at": "2027-01-02T10:09:07.616065Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "AWS",
       "status": "operational",
       "url": "https://health.aws.amazon.com/health/status",
-      "checked_at": "2027-01-02T09:29:41.510999Z",
+      "checked_at": "2027-01-02T10:09:07.986520Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "USGS Quakes",
       "status": "operational",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
-      "checked_at": "2027-01-02T09:29:41.527895Z",
+      "checked_at": "2027-01-02T10:09:08.015990Z",
       "detail": "HTTP reachability check only"
     },
     {
       "name": "ADSB.fi",
       "status": "operational",
       "url": "https://opendata.adsb.fi/api/v2/mil",
-      "checked_at": "2027-01-02T09:29:41.721968Z",
+      "checked_at": "2027-01-02T10:09:08.390143Z",
       "detail": "HTTP reachability check only"
     }
   ],
@@ -2696,37 +2689,37 @@
     {
       "city": "athens",
       "station": "Athens",
-      "value": 50.9,
+      "value": 47.9,
       "unit": "nSv/h",
       "source": "Safecast",
       "source_type": "crowdsourced",
       "attribution": "Safecast (CC0)",
-      "captured_at": "2027-01-02T09:29:11Z",
+      "captured_at": "2027-01-02T10:08:28Z",
       "sample_count": 59,
       "fresh": true
     },
     {
       "city": "london",
       "station": "London",
-      "value": 65.9,
+      "value": 62.9,
       "unit": "nSv/h",
       "source": "Safecast",
       "source_type": "crowdsourced",
       "attribution": "Safecast (CC0)",
-      "captured_at": "2027-01-02T09:29:00.080000Z",
+      "captured_at": "2027-01-02T10:09:00.089000Z",
       "sample_count": 61,
       "fresh": true
     },
     {
       "city": "berlin",
       "station": "Berlin",
-      "value": 105.5,
+      "value": 103.0,
       "unit": "nSv/h",
       "source": "BfS ODL-Info",
       "source_type": "official",
       "attribution": "BfS ODL-Info (dl-de/by-2-0)",
-      "captured_at": "2027-01-02T08:00:00Z",
-      "sample_count": 6,
+      "captured_at": "2027-01-02T09:00:00Z",
+      "sample_count": 5,
       "fresh": true
     },
     {
@@ -2744,62 +2737,39 @@
   ],
   "military": [
     {
-      "hex": "AE1459",
-      "callsign": "RCH1869",
-      "type": "C17",
-      "category": "Military",
-      "alt": 268,
-      "on_ground": false,
-      "speed": 491,
-      "lat": 22.0428,
-      "lon": -156.1495,
-      "track": 55
-    },
-    {
-      "hex": "AE0384",
-      "callsign": "",
-      "type": "K35R",
-      "category": "Military",
-      "alt": 307,
-      "on_ground": false,
-      "speed": 308,
-      "lat": 26.584,
-      "lon": -81.1038,
-      "track": 298
-    },
-    {
-      "hex": "AE023C",
-      "callsign": "",
-      "type": "K35R",
-      "category": "Military",
-      "alt": 330,
-      "on_ground": false,
-      "speed": 518,
-      "lat": 25.9232,
-      "lon": -79.8007,
-      "track": 116
-    },
-    {
       "hex": "514013",
       "callsign": "4LGAA",
       "type": "CRJ2",
       "category": "Military",
-      "alt": null,
-      "on_ground": true,
-      "speed": 0,
-      "lat": 38.7816,
-      "lon": -9.1294
+      "alt": 165,
+      "on_ground": false,
+      "speed": 321,
+      "lat": 40.397,
+      "lon": -8.6705,
+      "track": 5
     },
     {
       "hex": "356343",
       "callsign": "AME4508",
       "type": "A332",
       "category": "Military",
+      "alt": 350,
+      "on_ground": false,
+      "speed": 500,
+      "lat": 37.896,
+      "lon": -0.2009,
+      "track": 172
+    },
+    {
+      "hex": "89404D",
+      "callsign": "",
+      "type": "B764",
+      "category": "Military",
       "alt": null,
       "on_ground": true,
-      "speed": 10,
-      "lat": 40.4896,
-      "lon": -3.4494
+      "speed": 0,
+      "lat": 51.8831,
+      "lon": 0.2256
     },
     {
       "hex": "45F425",
@@ -2808,70 +2778,118 @@
       "category": "Business/VIP",
       "alt": 320,
       "on_ground": false,
-      "speed": 420,
-      "lat": 58.2828,
-      "lon": 7.6058,
-      "track": 311
+      "speed": 429,
+      "lat": 61.1179,
+      "lon": 0.2944,
+      "track": 304
     },
     {
-      "hex": "459904",
-      "callsign": "FHV22",
-      "type": "DHC6",
+      "hex": "3B77C3",
+      "callsign": "CTM3550",
+      "type": "CN35",
       "category": "Military",
-      "alt": 38,
+      "alt": 120,
       "on_ground": false,
-      "speed": 120,
-      "lat": 55.42,
-      "lon": 11.6854,
-      "track": 294
+      "speed": 212,
+      "lat": 49.6739,
+      "lon": 1.5374,
+      "track": 228
+    },
+    {
+      "hex": "06A021",
+      "callsign": "QAF3",
+      "type": "A345",
+      "category": "Military",
+      "alt": 350,
+      "on_ground": false,
+      "speed": 440,
+      "lat": 50.6548,
+      "lon": 1.687,
+      "track": 335
+    },
+    {
+      "hex": "43C5E2",
+      "callsign": "RRR4952",
+      "type": "A400",
+      "category": "Military",
+      "alt": 310,
+      "on_ground": false,
+      "speed": 414,
+      "lat": 52.0151,
+      "lon": 1.8647,
+      "track": 75
+    },
+    {
+      "hex": "44F681",
+      "callsign": "BAF636",
+      "type": "A400",
+      "category": "Military",
+      "alt": 199,
+      "on_ground": false,
+      "speed": 336,
+      "lat": 49.8533,
+      "lon": 6.7903,
+      "track": 80
+    },
+    {
+      "hex": "AE038D",
+      "callsign": "RCH425",
+      "type": "K35R",
+      "category": "Military",
+      "alt": 173,
+      "on_ground": false,
+      "speed": 338,
+      "lat": 49.7387,
+      "lon": 7.2201,
+      "track": 341
     },
     {
       "hex": "ADFE7A",
       "callsign": "",
       "type": "C130",
       "category": "Military",
-      "alt": 220,
+      "alt": 101,
       "on_ground": false,
-      "speed": 248,
-      "lat": 49.8176,
-      "lon": 12.872,
-      "track": 275
+      "speed": 276,
+      "lat": 49.4904,
+      "lon": 8.5345,
+      "track": 264
     },
     {
-      "hex": "4D20EA",
-      "callsign": "AS2633",
-      "type": "HRON",
+      "hex": "AE4F12",
+      "callsign": "RCH4935",
+      "type": "C17",
       "category": "Military",
-      "alt": 29,
+      "alt": 290,
       "on_ground": false,
-      "speed": 59,
-      "lat": 35.6254,
-      "lon": 15.0365,
-      "track": 323
+      "speed": 515,
+      "lat": 49.7714,
+      "lon": 11.108,
+      "track": 86
     },
     {
-      "hex": "320029",
-      "callsign": "V409",
-      "type": "A139",
+      "hex": "32003A",
+      "callsign": "VOLP503",
+      "type": "A169",
       "category": "Military",
-      "alt": 52,
+      "alt": 69,
       "on_ground": false,
-      "speed": 119,
-      "lat": 37.9861,
-      "lon": 15.1179,
-      "track": 190
+      "speed": 109,
+      "lat": 46.7789,
+      "lon": 11.6297,
+      "track": 306
     },
     {
-      "hex": "06A28C",
-      "callsign": "THRB1",
-      "type": "F2TH",
+      "hex": "896636",
+      "callsign": "AUH08",
+      "type": "B77W",
       "category": "Military",
-      "alt": 410,
+      "alt": 360,
       "on_ground": false,
-      "speed": 491,
-      "lat": 42.4883,
-      "lon": 15.8178,
-      "track": 135
+      "speed": 430,
+      "lat": 38.5224,
+      "lon": 11.8155,
+      "track": 293
     },
     {
       "hex": "ADFDDF",
@@ -2880,46 +2898,22 @@
       "category": "Military",
       "alt": 219,
       "on_ground": false,
-      "speed": 242,
-      "lat": 49.0679,
-      "lon": 16.7072,
-      "track": 289
+      "speed": 257,
+      "lat": 50.0587,
+      "lon": 12.8888,
+      "track": 288
     },
     {
-      "hex": "896636",
-      "callsign": "AUH08",
-      "type": "B77W",
+      "hex": "4D20EA",
+      "callsign": "AS2633",
+      "type": "HRON",
       "category": "Military",
-      "alt": 380,
+      "alt": 29,
       "on_ground": false,
-      "speed": 454,
-      "lat": 36.3976,
-      "lon": 17.2301,
-      "track": 289
-    },
-    {
-      "hex": "A0EC98",
-      "callsign": "BRIO66",
-      "type": "CL60",
-      "category": "Business/VIP",
-      "alt": 340,
-      "on_ground": false,
-      "speed": 368,
-      "lat": 55.7329,
-      "lon": 20.5835,
-      "track": 98
-    },
-    {
-      "hex": "14FC09",
-      "callsign": "RSD137",
-      "type": "T204",
-      "category": "Military",
-      "alt": 12,
-      "on_ground": false,
-      "speed": 149,
-      "lat": 55.5931,
-      "lon": 37.2624,
-      "track": 203
+      "speed": 55,
+      "lat": 35.9315,
+      "lon": 14.6052,
+      "track": 235
     }
   ],
   "naval": [
@@ -3095,6 +3089,17 @@
       "title": "M4.6 · Southwest Indian Ridge",
       "severity": "MOD",
       "source": "USGS",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9v9",
+      "magnitude": 4.6,
+      "published_at": "2027-01-02T08:50:52.222000Z",
+      "depth_km": 10.0,
+      "lat": -31.1721,
+      "lon": 58.4873
+    },
+    {
+      "title": "M4.6 · Southwest Indian Ridge",
+      "severity": "MOD",
+      "source": "USGS",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9v2",
       "magnitude": 4.6,
       "published_at": "2027-01-02T08:48:07.479000Z",
@@ -3178,17 +3183,6 @@
       "depth_km": 10.0,
       "lat": -20.7776,
       "lon": -173.8909
-    },
-    {
-      "title": "M4.5 · 9 km N of Coihueco, Chile",
-      "severity": "MOD",
-      "source": "USGS",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9sy",
-      "magnitude": 4.5,
-      "published_at": "2027-01-01T19:55:14.614000Z",
-      "depth_km": 82.2,
-      "lat": -36.5458,
-      "lon": -71.8433
     }
   ],
   "fires": {
@@ -3198,7 +3192,7 @@
       "VIIRS_NOAA21_NRT"
     ],
     "window_hours": 24,
-    "total_detections": 15930,
+    "total_detections": 16160,
     "clusters": [
       {
         "lat": -17.346,
@@ -3364,12 +3358,12 @@
       "-18.07,125.68": "Western Australia, Australia",
       "-17.29,134.15": "Australia"
     },
-    "generated_at": "2027-01-02T09:29:37.187813Z"
+    "generated_at": "2027-01-02T10:09:02.158850Z"
   },
   "space_weather": {
     "source": "NOAA Space Weather Prediction Center (SWPC)",
-    "kp_current": 0.0,
-    "kp_time": "2027-01-02T09:25:00Z",
+    "kp_current": 1.0,
+    "kp_time": "2027-01-02T10:04:00Z",
     "kp_max_24h": 4.0,
     "g_scale": {
       "scale": 0,
@@ -3425,81 +3419,81 @@
       }
     ],
     "flare": {
-      "current_class": "B8.6",
+      "current_class": "B8.8",
       "max_class": "C1.6",
       "max_at": "2027-01-02T08:54:00Z"
     },
-    "generated_at": "2027-01-02T09:29:37.427079Z"
+    "generated_at": "2027-01-02T10:09:02.444896Z"
   },
   "air_quality": {
     "source": "Open-Meteo Air Quality (CAMS modelled)",
-    "generated_at": "2027-01-02T09:29:37.924982Z",
+    "generated_at": "2027-01-02T10:09:03.101795Z",
     "cities": [
       {
         "name": "Athens",
         "lat": 37.984,
         "lon": 23.727,
         "us_aqi": 52,
-        "eu_aqi": 52,
-        "pm2_5": 9.3,
-        "pm10": 15.4,
-        "time": "2027-01-02T09:00:00Z"
+        "eu_aqi": 45,
+        "pm2_5": 7.3,
+        "pm10": 11.4,
+        "time": "2027-01-02T10:00:00Z"
       },
       {
         "name": "Thessaloniki",
         "lat": 40.64,
         "lon": 22.944,
-        "us_aqi": 71,
+        "us_aqi": 70,
         "eu_aqi": 41,
-        "pm2_5": 17.2,
-        "pm10": 22.8,
-        "time": "2027-01-02T09:00:00Z"
+        "pm2_5": 15.9,
+        "pm10": 22.3,
+        "time": "2027-01-02T10:00:00Z"
       },
       {
         "name": "Nicosia",
         "lat": 35.186,
         "lon": 33.382,
         "us_aqi": 39,
-        "eu_aqi": 29,
-        "pm2_5": 6.1,
-        "pm10": 9.7,
-        "time": "2027-01-02T09:00:00Z"
+        "eu_aqi": 32,
+        "pm2_5": 5.4,
+        "pm10": 7.9,
+        "time": "2027-01-02T10:00:00Z"
       },
       {
         "name": "London",
         "lat": 51.507,
         "lon": -0.128,
-        "us_aqi": 28,
-        "eu_aqi": 43,
-        "pm2_5": 5.2,
-        "pm10": 8.4,
-        "time": "2027-01-02T09:00:00Z"
+        "us_aqi": 29,
+        "eu_aqi": 40,
+        "pm2_5": 5.4,
+        "pm10": 8.1,
+        "time": "2027-01-02T10:00:00Z"
       },
       {
         "name": "Berlin",
         "lat": 52.52,
         "lon": 13.405,
         "us_aqi": 23,
-        "eu_aqi": 19,
-        "pm2_5": 4.8,
-        "pm10": 5.0,
-        "time": "2027-01-02T09:00:00Z"
+        "eu_aqi": 17,
+        "pm2_5": 4.0,
+        "pm10": 4.9,
+        "time": "2027-01-02T10:00:00Z"
       },
       {
         "name": "Paris",
         "lat": 48.857,
         "lon": 2.352,
-        "us_aqi": 23,
-        "eu_aqi": 48,
-        "pm2_5": 6.8,
-        "pm10": 11.1,
-        "time": "2027-01-02T09:00:00Z"
+        "us_aqi": 25,
+        "eu_aqi": 43,
+        "pm2_5": 5.7,
+        "pm10": 9.6,
+        "time": "2027-01-02T10:00:00Z"
       }
     ]
   },
   "outbreaks": {
     "source": "WHO Disease Outbreak News",
-    "generated_at": "2027-01-02T09:29:38.330060Z",
+    "generated_at": "2027-01-02T10:09:03.999145Z",
     "items": [
       {
         "title": "Middle East respiratory syndrome (MERS) - China",
@@ -3547,24 +3541,24 @@
   },
   "doomsday": {
     "level": "LEVEL 2 · ELEVATED",
-    "business_jets": 3,
-    "military": 46,
-    "untracked": 5,
-    "tracked_total": 54,
-    "aircraft_shown": 54,
-    "delta": "54 tracked live",
+    "business_jets": 4,
+    "military": 58,
+    "untracked": 8,
+    "tracked_total": 70,
+    "aircraft_shown": 60,
+    "delta": "70 tracked live",
     "drivers": {
-      "tracked_total": 54,
-      "business_jets": 3,
-      "military": 46,
-      "untracked": 5,
+      "tracked_total": 70,
+      "business_jets": 4,
+      "military": 58,
+      "untracked": 8,
       "source": "adsb.fi",
       "basis": "adsb.fi military snapshot count + business/VIP jet count thresholds"
     },
     "top_models": [
       {
         "model": "TWR",
-        "count": 8
+        "count": 10
       },
       {
         "model": "K35R",
@@ -3576,11 +3570,7 @@
       },
       {
         "model": "C130",
-        "count": 3
-      },
-      {
-        "model": "C17",
-        "count": 2
+        "count": 4
       },
       {
         "model": "A332",
@@ -3591,68 +3581,49 @@
         "count": 2
       },
       {
-        "model": "CRJ2",
-        "count": 1
+        "model": "CN35",
+        "count": 2
+      },
+      {
+        "model": "A400",
+        "count": 2
       }
     ],
     "aircraft": [
-      {
-        "hex": "AE1459",
-        "callsign": "RCH1869",
-        "type": "C17",
-        "category": "Military",
-        "alt": 268,
-        "on_ground": false,
-        "speed": 491,
-        "lat": 22.0428,
-        "lon": -156.1495,
-        "track": 55
-      },
-      {
-        "hex": "AE0384",
-        "callsign": "",
-        "type": "K35R",
-        "category": "Military",
-        "alt": 307,
-        "on_ground": false,
-        "speed": 308,
-        "lat": 26.584,
-        "lon": -81.1038,
-        "track": 298
-      },
-      {
-        "hex": "AE023C",
-        "callsign": "",
-        "type": "K35R",
-        "category": "Military",
-        "alt": 330,
-        "on_ground": false,
-        "speed": 518,
-        "lat": 25.9232,
-        "lon": -79.8007,
-        "track": 116
-      },
       {
         "hex": "514013",
         "callsign": "4LGAA",
         "type": "CRJ2",
         "category": "Military",
-        "alt": null,
-        "on_ground": true,
-        "speed": 0,
-        "lat": 38.7816,
-        "lon": -9.1294
+        "alt": 165,
+        "on_ground": false,
+        "speed": 321,
+        "lat": 40.397,
+        "lon": -8.6705,
+        "track": 5
       },
       {
         "hex": "356343",
         "callsign": "AME4508",
         "type": "A332",
         "category": "Military",
+        "alt": 350,
+        "on_ground": false,
+        "speed": 500,
+        "lat": 37.896,
+        "lon": -0.2009,
+        "track": 172
+      },
+      {
+        "hex": "89404D",
+        "callsign": "",
+        "type": "B764",
+        "category": "Military",
         "alt": null,
         "on_ground": true,
-        "speed": 10,
-        "lat": 40.4896,
-        "lon": -3.4494
+        "speed": 0,
+        "lat": 51.8831,
+        "lon": 0.2256
       },
       {
         "hex": "45F425",
@@ -3661,70 +3632,118 @@
         "category": "Business/VIP",
         "alt": 320,
         "on_ground": false,
-        "speed": 420,
-        "lat": 58.2828,
-        "lon": 7.6058,
-        "track": 311
+        "speed": 429,
+        "lat": 61.1179,
+        "lon": 0.2944,
+        "track": 304
       },
       {
-        "hex": "459904",
-        "callsign": "FHV22",
-        "type": "DHC6",
+        "hex": "3B77C3",
+        "callsign": "CTM3550",
+        "type": "CN35",
         "category": "Military",
-        "alt": 38,
+        "alt": 120,
         "on_ground": false,
-        "speed": 120,
-        "lat": 55.42,
-        "lon": 11.6854,
-        "track": 294
+        "speed": 212,
+        "lat": 49.6739,
+        "lon": 1.5374,
+        "track": 228
+      },
+      {
+        "hex": "06A021",
+        "callsign": "QAF3",
+        "type": "A345",
+        "category": "Military",
+        "alt": 350,
+        "on_ground": false,
+        "speed": 440,
+        "lat": 50.6548,
+        "lon": 1.687,
+        "track": 335
+      },
+      {
+        "hex": "43C5E2",
+        "callsign": "RRR4952",
+        "type": "A400",
+        "category": "Military",
+        "alt": 310,
+        "on_ground": false,
+        "speed": 414,
+        "lat": 52.0151,
+        "lon": 1.8647,
+        "track": 75
+      },
+      {
+        "hex": "44F681",
+        "callsign": "BAF636",
+        "type": "A400",
+        "category": "Military",
+        "alt": 199,
+        "on_ground": false,
+        "speed": 336,
+        "lat": 49.8533,
+        "lon": 6.7903,
+        "track": 80
+      },
+      {
+        "hex": "AE038D",
+        "callsign": "RCH425",
+        "type": "K35R",
+        "category": "Military",
+        "alt": 173,
+        "on_ground": false,
+        "speed": 338,
+        "lat": 49.7387,
+        "lon": 7.2201,
+        "track": 341
       },
       {
         "hex": "ADFE7A",
         "callsign": "",
         "type": "C130",
         "category": "Military",
-        "alt": 220,
+        "alt": 101,
         "on_ground": false,
-        "speed": 248,
-        "lat": 49.8176,
-        "lon": 12.872,
-        "track": 275
+        "speed": 276,
+        "lat": 49.4904,
+        "lon": 8.5345,
+        "track": 264
       },
       {
-        "hex": "4D20EA",
-        "callsign": "AS2633",
-        "type": "HRON",
+        "hex": "AE4F12",
+        "callsign": "RCH4935",
+        "type": "C17",
         "category": "Military",
-        "alt": 29,
+        "alt": 290,
         "on_ground": false,
-        "speed": 59,
-        "lat": 35.6254,
-        "lon": 15.0365,
-        "track": 323
+        "speed": 515,
+        "lat": 49.7714,
+        "lon": 11.108,
+        "track": 86
       },
       {
-        "hex": "320029",
-        "callsign": "V409",
-        "type": "A139",
+        "hex": "32003A",
+        "callsign": "VOLP503",
+        "type": "A169",
         "category": "Military",
-        "alt": 52,
+        "alt": 69,
         "on_ground": false,
-        "speed": 119,
-        "lat": 37.9861,
-        "lon": 15.1179,
-        "track": 190
+        "speed": 109,
+        "lat": 46.7789,
+        "lon": 11.6297,
+        "track": 306
       },
       {
-        "hex": "06A28C",
-        "callsign": "THRB1",
-        "type": "F2TH",
+        "hex": "896636",
+        "callsign": "AUH08",
+        "type": "B77W",
         "category": "Military",
-        "alt": 410,
+        "alt": 360,
         "on_ground": false,
-        "speed": 491,
-        "lat": 42.4883,
-        "lon": 15.8178,
-        "track": 135
+        "speed": 430,
+        "lat": 38.5224,
+        "lon": 11.8155,
+        "track": 293
       },
       {
         "hex": "ADFDDF",
@@ -3733,22 +3752,34 @@
         "category": "Military",
         "alt": 219,
         "on_ground": false,
-        "speed": 242,
-        "lat": 49.0679,
-        "lon": 16.7072,
-        "track": 289
+        "speed": 257,
+        "lat": 50.0587,
+        "lon": 12.8888,
+        "track": 288
       },
       {
-        "hex": "896636",
-        "callsign": "AUH08",
-        "type": "B77W",
+        "hex": "4D20EA",
+        "callsign": "AS2633",
+        "type": "HRON",
         "category": "Military",
-        "alt": 380,
+        "alt": 29,
         "on_ground": false,
-        "speed": 454,
-        "lat": 36.3976,
-        "lon": 17.2301,
-        "track": 289
+        "speed": 55,
+        "lat": 35.9315,
+        "lon": 14.6052,
+        "track": 235
+      },
+      {
+        "hex": "06A28C",
+        "callsign": "THRB1",
+        "type": "F2TH",
+        "category": "Military",
+        "alt": 409,
+        "on_ground": false,
+        "speed": 477,
+        "lat": 38.942,
+        "lon": 20.7037,
+        "track": 131
       },
       {
         "hex": "A0EC98",
@@ -3757,34 +3788,103 @@
         "category": "Business/VIP",
         "alt": 340,
         "on_ground": false,
-        "speed": 368,
-        "lat": 55.7329,
-        "lon": 20.5835,
-        "track": 98
+        "speed": 330,
+        "lat": 53.7875,
+        "lon": 22.7614,
+        "track": 253
       },
       {
-        "hex": "14FC09",
-        "callsign": "RSD137",
+        "hex": "ADFDC9",
+        "callsign": "RCH296",
+        "type": "C130",
+        "category": "Military",
+        "alt": 199,
+        "on_ground": false,
+        "speed": 273,
+        "lat": 43.4972,
+        "lon": 23.2934,
+        "track": 354
+      },
+      {
+        "hex": "06A3CF",
+        "callsign": "QAF9",
+        "type": "A320",
+        "category": "Military",
+        "alt": 360,
+        "on_ground": false,
+        "speed": 447,
+        "lat": 34.9841,
+        "lon": 27.4731,
+        "track": 331
+      },
+      {
+        "hex": "4BB745",
+        "callsign": "",
+        "type": "GLF6",
+        "category": "Business/VIP",
+        "alt": null,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "14FA3B",
+        "callsign": "RSD603",
         "type": "T204",
         "category": "Military",
-        "alt": 12,
+        "alt": 154,
         "on_ground": false,
-        "speed": 149,
-        "lat": 55.5931,
-        "lon": 37.2624,
-        "track": 203
+        "speed": 329,
+        "lat": 54.7142,
+        "lon": 38.1625,
+        "track": 318
+      },
+      {
+        "hex": "06A3D5",
+        "callsign": "",
+        "type": "B77L",
+        "category": "Military",
+        "alt": 380,
+        "on_ground": false,
+        "speed": 397,
+        "lat": 24.3952,
+        "lon": 61.3217,
+        "track": 261
       },
       {
         "hex": "800414",
         "callsign": "INDIA2",
         "type": "A321",
         "category": "Military",
-        "alt": 300,
+        "alt": 59,
         "on_ground": false,
-        "speed": 389,
-        "lat": 25.1776,
-        "lon": 79.5188,
-        "track": 319
+        "speed": 222,
+        "lat": 28.3862,
+        "lon": 77.3362,
+        "track": 13
+      },
+      {
+        "hex": "8003E5",
+        "callsign": "AF321",
+        "type": "A321",
+        "category": "Military",
+        "alt": 320,
+        "on_ground": false,
+        "speed": 380,
+        "lat": 26.6535,
+        "lon": 88.5284,
+        "track": 281
+      },
+      {
+        "hex": "885337",
+        "callsign": "WHK205",
+        "type": "A320",
+        "category": "Military",
+        "alt": 25,
+        "on_ground": false,
+        "speed": 170,
+        "lat": 14.0445,
+        "lon": 100.6825,
+        "track": 206
       },
       {
         "hex": "7A3854",
@@ -3793,22 +3893,10 @@
         "category": "Military",
         "alt": 331,
         "on_ground": false,
-        "speed": 467,
-        "lat": 33.2832,
-        "lon": 110.3732,
-        "track": 25
-      },
-      {
-        "hex": "A7A2BE",
-        "callsign": "",
-        "type": "GLEX",
-        "category": "Business/VIP",
-        "alt": 380,
-        "on_ground": false,
-        "speed": 344,
-        "lat": 37.1383,
-        "lon": 124.5019,
-        "track": 262
+        "speed": 396,
+        "lat": 36.5268,
+        "lon": 114.7435,
+        "track": 358
       },
       {
         "hex": "AE43C9",
@@ -3820,30 +3908,12 @@
         "speed": null
       },
       {
-        "hex": "06A3CF",
-        "callsign": "",
-        "type": "A320",
-        "category": "Military",
-        "alt": 360,
-        "on_ground": false,
-        "speed": null
-      },
-      {
         "hex": "896302",
         "callsign": "EK0202",
         "type": "A319",
         "category": "Military",
         "alt": null,
         "on_ground": true,
-        "speed": null
-      },
-      {
-        "hex": "AE5BC6",
-        "callsign": "",
-        "type": "B762",
-        "category": "Military",
-        "alt": 240,
-        "on_ground": false,
         "speed": null
       },
       {
@@ -3860,46 +3930,53 @@
         "callsign": "",
         "type": "K35R",
         "category": "Military",
-        "alt": 103,
-        "on_ground": false,
-        "speed": 284,
-        "track": 106
+        "alt": null,
+        "on_ground": true,
+        "speed": null
       },
       {
-        "hex": "06A370",
-        "callsign": "QAF5",
-        "type": "GA7C",
+        "hex": "896C68",
+        "callsign": "",
+        "type": "A139",
         "category": "Military",
-        "alt": 270,
+        "alt": null,
         "on_ground": false,
         "speed": null
       },
       {
-        "hex": "06A0A2",
-        "callsign": "",
-        "type": "B748",
-        "category": "Military",
-        "alt": 154,
-        "on_ground": false,
-        "speed": 374,
-        "track": 42
-      },
-      {
-        "hex": "AEF421",
+        "hex": "AE5FA7",
         "callsign": "",
         "type": "B762",
         "category": "Military",
         "alt": null,
-        "on_ground": true,
+        "on_ground": false,
         "speed": null
       },
       {
-        "hex": "ADFA72",
+        "hex": "8002DF",
+        "callsign": "VUFGX",
+        "type": "IL76",
+        "category": "Military",
+        "alt": 210,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "AE038C",
+        "callsign": "RCH424",
+        "type": "K35R",
+        "category": "Military",
+        "alt": 25,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "AF8444",
         "callsign": "",
-        "type": "",
-        "category": "Untracked",
-        "alt": null,
-        "on_ground": true,
+        "type": "B762",
+        "category": "Military",
+        "alt": 180,
+        "on_ground": false,
         "speed": null
       },
       {
@@ -3912,11 +3989,29 @@
         "speed": null
       },
       {
-        "hex": "AF8444",
+        "hex": "AE0384",
         "callsign": "",
-        "type": "B762",
+        "type": "K35R",
         "category": "Military",
         "alt": null,
+        "on_ground": true,
+        "speed": null
+      },
+      {
+        "hex": "AADA4C",
+        "callsign": "",
+        "type": "GLEX",
+        "category": "Business/VIP",
+        "alt": 123,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "896C0E",
+        "callsign": "",
+        "type": "C130",
+        "category": "Military",
+        "alt": 58,
         "on_ground": false,
         "speed": null
       },
@@ -3930,12 +4025,39 @@
         "speed": null
       },
       {
-        "hex": "AE023E",
+        "hex": "AE63B7",
         "callsign": "",
-        "type": "K35R",
+        "type": "B762",
+        "category": "Military",
+        "alt": 282,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "3EA3B8",
+        "callsign": "",
+        "type": "TWR",
         "category": "Military",
         "alt": null,
-        "on_ground": true,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "377367",
+        "callsign": "",
+        "type": "",
+        "category": "Untracked",
+        "alt": null,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "33FD03",
+        "callsign": "",
+        "type": "A169",
+        "category": "Military",
+        "alt": 22,
+        "on_ground": false,
         "speed": null
       },
       {
@@ -3953,6 +4075,15 @@
         "type": "TWR",
         "category": "Military",
         "alt": null,
+        "on_ground": false,
+        "speed": null
+      },
+      {
+        "hex": "0200A3",
+        "callsign": "RMAF351",
+        "type": "C27J",
+        "category": "Military",
+        "alt": 210,
         "on_ground": false,
         "speed": null
       },
@@ -3984,23 +4115,23 @@
         "speed": 0
       },
       {
-        "hex": "AE2FA8",
-        "callsign": "RCH582",
-        "type": "C17",
-        "category": "Military",
-        "alt": 310,
-        "on_ground": false,
-        "speed": null
-      },
-      {
         "hex": "AE05B1",
         "callsign": "",
         "type": "K35R",
         "category": "Military",
-        "alt": 370,
+        "alt": 20,
         "on_ground": false,
-        "speed": 454,
-        "track": 123
+        "speed": 154,
+        "track": 208
+      },
+      {
+        "hex": "ADFAE0",
+        "callsign": "",
+        "type": "",
+        "category": "Untracked",
+        "alt": null,
+        "on_ground": false,
+        "speed": null
       },
       {
         "hex": "40001C",
@@ -4067,130 +4198,67 @@
         "track": 0
       },
       {
-        "hex": "ADF897",
-        "callsign": "",
-        "type": "",
-        "category": "Untracked",
-        "alt": null,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "3B77C3",
-        "callsign": "CTM3550",
+        "hex": "4B8215",
+        "callsign": "MARTI 13",
         "type": "CN35",
         "category": "Military",
-        "alt": 167,
+        "alt": 25,
         "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "40000B",
-        "callsign": "TEST1234",
-        "type": "",
-        "category": "Military",
-        "alt": null,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "AE6805",
-        "callsign": "",
-        "type": "P8",
-        "category": "Military",
-        "alt": 214,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "4A360F",
-        "callsign": "",
-        "type": "EC35",
-        "category": "Military",
-        "alt": 33,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "ADFDC9",
-        "callsign": "",
-        "type": "C130",
-        "category": "Military",
-        "alt": 199,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "ADFBE0",
-        "callsign": "LABBOT",
-        "type": "",
-        "category": "Military",
-        "alt": null,
-        "on_ground": false,
-        "speed": null
-      },
-      {
-        "hex": "ADF7E3",
-        "callsign": "",
-        "type": "TWR",
-        "category": "Military",
-        "alt": null,
-        "on_ground": true,
         "speed": null
       }
     ]
   },
   "section_status": {
     "wire": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "markets": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "shelf": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "systems": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "radiation": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "military": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "naval": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "gov_alerts": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "hazards": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "fires": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "space_weather": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "air_quality": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     },
     "outbreaks": {
-      "as_of": "2027-01-02T09:29:29.742593Z",
+      "as_of": "2027-01-02T10:08:57.113327Z",
       "stale": false
     }
   }
